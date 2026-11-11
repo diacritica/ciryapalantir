@@ -15,6 +15,8 @@
   {"name": "not a sixth tampa standing", "board": {"a1": ["T1"], "b1": ["T1"], "c1": ["T1"], "d1": ["T1"], "e1": ["T1"], "a5": ["C2"]}, "turn": 3, "move": "Tc3", "legal": false},
   {"name": "but a flat cirya", "board": {"a1": ["T1"], "b1": ["T1"], "c1": ["T1"], "d1": ["T1"], "e1": ["T1"], "a5": ["C2"]}, "turn": 3, "move": "c3", "legal": true},
   {"name": "a flattened tampa does not count", "board": {"a1": ["T1"], "b1": ["T1"], "c1": ["T1"], "d1": ["T1"], "e1": ["C1", "H2"]}, "turn": 3, "move": "Tc3", "legal": true},
+  {"name": "the limit is for each player: four of white and five of black", "board": {"a1": ["T1"], "b1": ["T1"], "c1": ["T1"], "d1": ["T1"], "a5": ["T2"], "b5": ["T2"], "c5": ["T2"], "d5": ["T2"], "e5": ["T2"]}, "turn": 3, "move": "Tc3", "legal": true},
+  {"name": "and black, with its five, cannot add one", "board": {"a1": ["T1"], "b1": ["T1"], "c1": ["T1"], "d1": ["T1"], "a5": ["T2"], "b5": ["T2"], "c5": ["T2"], "d5": ["T2"], "e5": ["T2"]}, "turn": 4, "move": "Tc3", "legal": false},
   {"name": "nor the tampar of the opponent", "board": {"a1": ["T2"], "b1": ["T2"], "c1": ["T2"], "d1": ["T2"], "e1": ["T2"], "a5": ["C1"]}, "turn": 3, "move": "Tc3", "legal": true},
 
   {"name": "a stone to the next square", "board": {"c3": ["C1"]}, "turn": 3, "move": "c3+", "legal": true},
