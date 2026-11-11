@@ -135,7 +135,7 @@ func can_drop(hand, square):
 # A tampa from the fleet when the player has all the tampar it can on the board
 func _too_many_tampar(hand):
     var piece = instance_from_id(hand[0])
-    return hand.size() == 1 and piece.block and board.square_of(hand[0]) == null and tampar_full()
+    return hand.size() == 1 and piece.get_notation_name() == "T" and board.square_of(hand[0]) == null and tampar_full()
 
 # The player has as many tampar standing on the board as the board is wide
 func tampar_full():

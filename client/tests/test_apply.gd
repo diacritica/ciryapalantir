@@ -169,3 +169,15 @@ func test_tampar_on_the_board():
     check_equal("not a sixth", "Ya hay 5 tampar de quien juega en el tablero, las que puede haber", apply("Ta3", 1).error)
     check_equal("but a flat cirya", "", apply("a3", 1).error)
     check_equal("black has none", "", apply("Ta3", 2).error)
+
+# A hallacirya stands, as a tampa, but it is no tampa: with four tampar and
+# the hallacirya on the board there is room for a fifth. The game asks the
+# pieces themselves, without blocks
+func test_the_hallacirya_is_no_tampa():
+    for square in ["a1", "b1", "c1", "d1"]:
+        put(square, ["T1"])
+
+    put("e1", ["H1"])
+    check_equal("four, by the pieces", 4, Rules.tampar(board, null, 1))
+    check_equal("four, by the blocks", 4, Rules.tampar(board, blocks, 1))
+    check_equal("so a fifth fits", "", apply("Ta3", 1).error)

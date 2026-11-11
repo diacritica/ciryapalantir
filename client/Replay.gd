@@ -57,7 +57,7 @@ func start(scene, list, clean, player):
     for piece in game._pieces():
         pieces.append(piece.get_instance_id())
 
-        if piece.block and !clean:
+        if piece.get_notation_name() == "T" and !clean:
             blocks[piece.get_instance_id()] = true
 
     states = [{"board": board, "blocks": blocks}]

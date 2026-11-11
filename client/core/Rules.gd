@@ -46,7 +46,8 @@ static func fits(stack, size):
     return pieces <= size
 
 # The tampar of the player standing on the board: there can be as many as
-# the board is wide. Standing are the pieces in blocks, or that say so
+# the board is wide. Standing are the ciryar in blocks, or that say so (a
+# hallacirya also stands in the scene, but it is no tampa)
 static func tampar(board, blocks, player):
     var count = 0
 
@@ -57,7 +58,7 @@ static func tampar(board, blocks, player):
             if stack:
                 var top = instance_from_id(stack.back())
 
-                if top.player == player and (blocks.has(stack.back()) if blocks != null else top.block):
+                if top.player == player and (blocks.has(stack.back()) if blocks != null else top.get_notation_name() == "T"):
                     count += 1
 
     return count
