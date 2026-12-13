@@ -1,0 +1,75 @@
+# Cirya Online
+
+Un juego de tablero a la manera de Tak, con un cliente en Godot 3.5.3 (GDScript) y un servidor en Go. El plan y el estado
+del trabajo están en [PLAN_MULTIPLAYER.md](PLAN_MULTIPLAYER.md) (cada paso hecho lleva su nota "Hecho"),
+[HACKATHON.md](HACKATHON.md) y [REFACTOR.md](REFACTOR.md). El protocolo entre los dos lados es
+[server/doc/Protocol.md](server/doc/Protocol.md): si cambia, se actualiza en el mismo commit.
+
+**El servidor es la única fuente de verdad.** El cliente anima y valida para responder al momento, pero el tablero que vale
+es el de `status.board`.
+
+## Cómo trabajamos
+
+- Pablo escribe en español: respóndele en español. El código, sus comentarios y los mensajes de commit van en inglés, con
+  el estilo del código que hay alrededor: comentarios para personas, frases completas, sin abreviaturas.
+- **Commits solo cuando Pablo lo pide** ("Commit y push"). Un commit por tema, a su nombre (el usuario de git configurado),
+  **sin** línea `Co-Authored-By`. Push a la rama de trabajo en el remoto `github`.
+- "Lo pruebo antes" quiere decir que Pablo prueba a mano antes de commitear: no commitees hasta que lo diga.
+- Sin refactor por refactor: un cambio de estructura se justifica con lo que ya duele o con lo que viene.
+
+## Estructura
+
+- `server/internal/cirya`: las reglas (tablero, jugadas en notación de Tak, fin de partida).
+- `server/internal/app`: salas, partidas, relojes y revancha. `server/api`: el websocket. `server/cmd/cirya-bot`: un bot
+  para los tests.
+- `client/core`: lógica pura, sin escena y testeable (reglas, notación, estado del tablero, el bot y su tablero).
+- `client/Match.gd` (autoload): la partida en curso. `client/Server.gd` (autoload): la conexión.
+- `client/Game.gd`: la mesa (arrastrar piezas, turnos del rival), con `table/WrittenMove.gd` y `table/SchematicView.gd`.
+- `client/UI.gd`: los paneles, con `ui/MoveEntry.gd`, `ui/GameOverDialog.gd` y `ui/DemoPanel.gd`.
+- `client/BotPlayer.gd`: el bot local, una segunda conexión a la sala.
+
+## Las reglas están en tres sitios
+
+El servidor (`server/internal/cirya`), el cliente (`client/core/Rules.gd`, más las comprobaciones de `Match.gd`) y el
+tablero del bot (`client/core/BotBoard.gd`). Una regla nueva o cambiada se toca en los tres, y se añade un caso a
+`server/internal/cirya/testdata/turns.json`, que comprueban los tres (`turns_test.go` y `client/tests/test_shared.gd`).
+Si cambia lo que es legal, se regeneran las partidas del bot con `client/tests/dump_bot_games.gd`.
+
+Las piezas falsas de los tests (`client/tests/fakes/Piece.gd`) tienen que comportarse como las de la escena
+(`client/units/Unit.gd`): una hallacirya también está de pie (`block`), pero no es una tampa.
+
+## Godot
+
+- El binario de Godot 3.5.3 va en la variable `GODOT`; en el PC de siempre es
+  `/home/diacritica/Programs/godot/Godot_v3.5.3-stable_x11.64`. Las plantillas de exportación tienen que ser las 3.5.3.
+- **Antes de lanzar Godot sin ventana, copia `client/project.godot`** y comprueba después que no ha cambiado: el editor
+  a veces reescribe los autoloads.
+- Los `*.import` de los assets se commitean; la carpeta `.import/` no.
+
+## Tests
+
+Desde `client/`, con `GODOT` apuntando al binario:
+
+```sh
+sh tests/run.sh   # tests unitarios (tests/test_*.gd) y pruebas smoke de la escena
+sh tests/e2e.sh   # partidas completas contra el servidor real: unos minutos
+```
+
+Desde `server/`:
+
+```sh
+go test -race ./...
+```
+
+Antes de dar algo por hecho, pasan los tres.
+
+## Exportar
+
+"Exporta" quiere decir los dos presets de `client/export_presets.cfg`, desde `client/`:
+
+```sh
+$GODOT --no-window --path . --export "ciryatest" /media/DYSON/C/ciryav.x86_64
+$GODOT --no-window --path . --export "HTML5" /media/DYSON/C/static/index.html
+```
+
+El servidor lo compila y lo despliega Pablo; si lo pide, se compila en `/media/DYSON/C/cirya-server`.
