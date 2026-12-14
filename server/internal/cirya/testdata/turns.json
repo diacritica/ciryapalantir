@@ -38,6 +38,8 @@
   {"name": "and the last drop of a nossë", "board": {"b2": ["T2"], "d2": ["C1", "H1"]}, "turn": 3, "move": "2d2<11", "legal": true},
 
   {"name": "not a sixth stone on a nossë", "board": {"a1": ["C1"], "b1": ["C2", "C1", "C2", "C1", "C2"]}, "turn": 3, "move": "a1>", "legal": false},
+  {"name": "a break may drop all it carries on a nossë of four, if it leaves five there", "board": {"c2": ["C2", "T2"], "c3": ["C1", "C1", "C2", "C1"], "c4": ["C1"]}, "turn": 14, "move": "2c2+11", "legal": true},
+  {"name": "but not leave six on it", "board": {"c2": ["C2", "T2"], "c3": ["C1", "C1", "C2", "C1"], "c4": ["C1"]}, "turn": 14, "move": "2c2+2", "legal": false},
   {"name": "unless T4K", "board": {"a1": ["C1"], "b1": ["C2", "C1", "C2", "C1", "C2"]}, "turn": 3, "move": "a1>", "legal": true, "unlimited": true},
   {"name": "but a hallacirya on top", "board": {"a2": ["H1"], "b2": ["C2", "C1", "C2", "C1", "C2"]}, "turn": 3, "move": "a2>", "legal": true},
   {"name": "not more stones carried than the board is wide", "board": {"a3": ["C1", "C1", "C1", "C1", "C1", "C1"]}, "turn": 3, "move": "6a3+6", "legal": false, "unlimited": true},

@@ -115,17 +115,18 @@ func _write_nosse(parsed):
 
         carried -= drop
 
+    # Passing over a full nossë is fine, but not leaving it too high
+    var tall = Match.too_tall()
+
+    if tall != null:
+        return "En %s ya no cabe más: un nossë tiene %d piezas como mucho, y la hallacirya encima" % [Notation.square_name(tall), Match.board.size()]
+
     return ""
 
 func _write_drop(square):
     if !_on_board(square) or !Match.can_drop(game._hand_ids(), square):
         var name = Notation.square_name(square) if _on_board(square) else "fuera del tablero"
-        var full = _on_board(square) and Match.overflows(game._hand_ids(), square)
         game._let_go()
-
-        if full:
-            return "En %s ya no cabe más: un nossë tiene %d piezas como mucho, y la hallacirya encima" % [name, Match.board.size()]
-
         return "No se puede soltar en %s" % name
 
     game.release(game.get_node("Board").tile(square))

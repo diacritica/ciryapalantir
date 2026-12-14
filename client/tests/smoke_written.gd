@@ -184,6 +184,43 @@ func _full_nosse():
     write("d4+")
     check("not on a full nossë", help_text() == "En d5 ya no cabe más: un nossë tiene 5 piezas como mucho, y la hallacirya encima")
     check("which stays as it was", stack("d5").size() == 5 and stack("d4").size() == 1)
+    _break_over_four()
+
+# A break may go over a nossë of four: the hand drops all it carries there,
+# six for a while, and the turn cannot be confirmed until it takes some on
+func _break_over_four():
+    var black = []
+    var any = []
+
+    for piece in game._pieces():
+        if piece.get_notation_name() == "C" and state.board.square_of(piece.get_instance_id()) == null:
+            (black if piece.player == 2 and black.size() < 2 else any).append(piece)
+
+    for i in range(4):
+        game._place(any[i], Notation.parse_square("e4"))
+
+    for piece in black:
+        game._place(piece, Notation.parse_square("e3"))
+
+    game._remember_turn_start()
+    var confirm = ui.get_node("TurnPanel/Confirm")
+    game.take(black[0])
+    game.release(game.get_node("Board").tile(Notation.parse_square("e4")))
+    check("the hand drops two on four", stack("e4").size() == 6 and state.too_tall() == Notation.parse_square("e4"))
+    check("and the turn waits", confirm.disabled and !state.confirm())
+    check("saying why", help_text() == "En e4 hay 6 piezas: sigue rompiendo el nossë hasta dejar 5 como mucho")
+    game.take(black[1])
+    game.release(game.get_node("Board").tile(Notation.parse_square("e5")))
+    check("one goes on", stack("e4").size() == 5 and stack("e5").size() == 1 and state.too_tall() == null)
+    check("and the turn can be confirmed", !confirm.disabled and state.move_notation() == "2e3+11")
+    check("and the help comes back", !help_text().begins_with("En e4 hay"))
+
+    write("2e3+2")
+    check("written, it cannot end with six", help_text() == "En e4 ya no cabe más: un nossë tiene 5 piezas como mucho, y la hallacirya encima")
+    check("and the move by the hand comes back", state.move_notation() == "2e3+11")
+    write("2e3+11")
+    check("written as it goes, it can", state.move_notation() == "2e3+11" and !confirm.disabled)
+    game._undo()
 
 # Five tampar of black standing on the board, the most there can be: a sixth
 # is refused, written or turned with R, and says why

@@ -426,6 +426,9 @@ parte de su carga en él y seguir. Cambia mucho la táctica respecto a Tak.
 **Hecho.** La regla va por defecto en el servidor (`Board.fits` en `cirya/move.go`: un sat no puede quedar con más de `Size`
 piezas sin contar la hallacirya, que siempre es la de arriba) y en el cliente (`Rules.fits`, que aplican `Match.can_drop`
 para el ratón y la jugada escrita, que dice "En d5 ya no cabe más…", y `Rules.apply_turn` para la reproducción de la demo).
+Con el ratón, la mano suelta todo lo que lleva en cada sat y recoge lo que sigue, así que al pasar por un nossë de 4 con
+dos piezas hay 6 un momento: se puede, pero el turno no se confirma (ni con el botón ni con Enter) mientras quede un sat
+demasiado alto, y la ayuda dice cómo seguir (`Match.too_tall`, probado en `smoke_written.gd` y en el corpus compartido).
 El límite de carga sigue siendo el tamaño del tablero (confirmado por Pablo): una pila de 5 y la hallacirya no se mueve
 entera, al menos la de abajo se queda en su sat.
 

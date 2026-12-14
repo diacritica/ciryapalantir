@@ -130,7 +130,9 @@ func can_drop(hand, square):
         var stack = board.stack(square)
         return stack.empty() or hand.has(stack.back()) or instance_from_id(stack.back()).get_notation_name() != "H"
 
-    return Rules.can_drop(hand, square, board, move, player, opening()) and !overflows(hand, square) and !_too_many_tampar(hand)
+    # A nossë may be too high for a while, as the break passes over a full
+    # one; the turn cannot be confirmed until it is not (too_tall)
+    return Rules.can_drop(hand, square, board, move, player, opening()) and !_too_many_tampar(hand)
 
 # A tampa from the fleet when the player has all the tampar it can on the board
 func _too_many_tampar(hand):
@@ -141,14 +143,21 @@ func _too_many_tampar(hand):
 func tampar_full():
     return Rules.tampar(board, null, player) >= board.size()
 
-# The pieces would go over the height of a nossë there
-func overflows(hand, square):
-    if tak():
-        return false
+# A square with a nossë higher than the board allows, or null. While the
+# hand breaks a nossë it may leave one so for a while, but not end there.
+# Only a move can make one
+func too_tall():
+    if tak() or !move:
+        return null
 
-    var after = board.copy()
-    after.put(hand, square)
-    return !Rules.fits(after.stack(square), board.size())
+    for row in range(board.size()):
+        for column in range(board.size()):
+            var square = Vector2(row, column)
+
+            if !Rules.fits(board.stack(square), board.size()):
+                return square
+
+    return null
 
 # The variant T4K, chosen for the game: no limit to the height of a nossë
 func tak():
@@ -185,7 +194,7 @@ func move_notation():
 func confirm():
     var notation = move_notation()
 
-    if phase != Phase.MY_TURN or notation == "":
+    if phase != Phase.MY_TURN or notation == "" or too_tall() != null:
         return false
 
     if sandbox:

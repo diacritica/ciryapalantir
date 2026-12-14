@@ -9,6 +9,7 @@ extends Control
 #   ui/DemoPanel.gd       the panels in the demo and the replay of a list
 
 const DemoPanel = preload("res://ui/DemoPanel.gd")
+const Notation = preload("res://core/Notation.gd")
 const GameOverDialog = preload("res://ui/GameOverDialog.gd")
 
 signal turn_confirmation(confirmed)
@@ -48,6 +49,8 @@ onready var active_style = load("res://assets/interface/background_active.tres")
 
 # Counts the passing messages, so an old one does not hide a newer one
 var messages = 0
+# The message says a nossë is too high for now
+var telling_too_tall = false
 # The look of the help in the story, and in the schematic view
 var story_help = {}
 var schematic_help = {}
@@ -186,7 +189,7 @@ func _on_phase_changed(phase):
     if Match.demo:
         return
 
-    $TurnPanel/Confirm.disabled = Match.move_notation() == ""
+    _enable_confirm()
 
     var active = $WhiteTurn if Match.current == 1 else $BlackTurn
     var inactive = $BlackTurn if Match.current == 1 else $WhiteTurn
@@ -248,8 +251,32 @@ func _on_connection_lost():
     messages += 1
     help("Reconectando…")
 
-func _on_move_changed(notation):
-    $TurnPanel/Confirm.disabled = notation == ""
+# A break that leaves a nossë too high for now says how to go on, and the
+# help comes back as soon as it is not
+func _on_move_changed(_notation):
+    var tall = _enable_confirm()
+
+    if tall != null:
+        var name = Notation.square_name(tall)
+
+        # A full nossë takes nothing, as a tampa: going on does not help
+        if Match.move.before.stack(tall).size() >= Match.board.size():
+            say("En %s había un nossë lleno: no se le puede soltar nada encima" % name)
+        else:
+            say("En %s hay %d piezas: sigue rompiendo el nossë hasta dejar %d como mucho" % [name, Match.board.stack(tall).size(), Match.board.size()])
+
+        telling_too_tall = true
+    elif telling_too_tall:
+        telling_too_tall = false
+        messages += 1
+        _show_help()
+
+# Confirming needs a move, and no nossë left too high on the way. The square
+# of the one too high, if any
+func _enable_confirm():
+    var tall = Match.too_tall()
+    $TurnPanel/Confirm.disabled = Match.move_notation() == "" or tall != null
+    return tall
 
 func _on_turn_refused(reason):
     say("Movimiento no válido: %s" % reason)
