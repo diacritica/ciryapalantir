@@ -98,6 +98,7 @@ func _placements():
     game._on_turn_confirmation(false)
     write("d3<")
     check("d3 onto c3", stack("c3").size() == 2 and stack("d3").empty())
+    _check_stacked("c3")
     ui.get_node("MoveEntry/Field/Send").emit_signal("pressed")
     check("the arrow with the empty field does nothing", state.turn == 3)
     game._on_turn_confirmation(true)
@@ -105,6 +106,18 @@ func _placements():
     write("b1")
     game._on_turn_confirmation(true)
     check("black placed b1", state.turn == 5 and stack("b1").size() == 1)
+
+# A cirya on a stack turns like the one at the bottom, but not quite: it was
+# laid by a hand
+func _check_stacked(square):
+    var pieces = []
+    for piece_id in stack(square):
+        pieces.append(instance_from_id(piece_id))
+
+    var bottom = pieces[0].global_transform.basis.get_euler().y
+    var top = pieces.back().global_transform.basis.get_euler().y
+    var off = abs(wrapf(top - bottom, -PI, PI))
+    check("the stack turns like its bottom", off <= game.SLACK_ANGLE + 0.001)
 
 func _nosse():
     # c3 has the black cirya and the white one on top: two to the left, one by one

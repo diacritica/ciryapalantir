@@ -158,7 +158,7 @@ func _resting(piece):
 
     var transform = piece.global_transform
     transform.origin = _place_on(square, Match.board.stack(square).find(piece_id), piece)
-    return transform
+    return game.stacked(piece, square, transform)
 
 func _place_on(square, height, piece):
     var place = game.get_node("Board").tile(square).global_transform.origin

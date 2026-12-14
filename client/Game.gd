@@ -36,6 +36,10 @@ const BLACK_FILL_LAYER = 1 << 19
 # Lines of the 3D picture at most, see _render_3d_apart
 const MAX_3D_LINES = 1440.0
 const RETURN_TIME = 0.35
+# A cirya laid on a stack turns like the one at its bottom and sits on its
+# centre, but laid by a hand, in a tavern: off by up to so much
+const SLACK_ANGLE = deg2rad(8.0)
+const SLACK = 0.07
 const TAMPAR_FULL = "Ya tienes %d tampar en el tablero: no caben más"
 
 # IDLE: nothing in the hand. DRAGGING: the hand follows the mouse.
@@ -293,7 +297,7 @@ func drop(tile):
     for piece in hand.get_children():
         var height = piece.global_transform.origin.y
         _land(piece)
-        _put_at(piece, Vector3(tile.global_transform.origin.x, height, tile.global_transform.origin.z))
+        _put_at(piece, Vector3(tile.global_transform.origin.x, height, tile.global_transform.origin.z), _square(tile))
 
     _close_hand()
 
@@ -554,7 +558,7 @@ func _lay_out():
 
             for piece_id in Match.board.stack(square):
                 var piece = instance_from_id(piece_id)
-                _put_at(piece, position + Vector3(0, HAND_GAP, 0))
+                _put_at(piece, position + Vector3(0, HAND_GAP, 0), square)
                 position.y += piece.get_height()
 
 # Puts a piece on top of a square. A hallacirya flattens the tampa under it
@@ -566,15 +570,32 @@ func _place(piece, square):
 
     var position = $Board.tile(square).global_transform.origin
     position.y = max(_stack_height(square) + HAND_GAP, PLACE_MIN_HEIGHT)
-    _put_at(piece, position)
     Match.board.put([piece.get_instance_id()], square)
+    _put_at(piece, position, square)
 
 # Leaves the piece there and lets it fall on what is below
-func _put_at(piece, position):
+func _put_at(piece, position, square):
     var transform = piece.global_transform
     transform.origin = position
-    piece.global_transform = transform
+    piece.global_transform = stacked(piece, square, transform)
     piece.apply_central_impulse(FALL_IMPULSE)
+
+# Where a piece already on the stack of the square goes from where it would
+# be, see SLACK. A piece alone keeps the turn it had, as does a hallacirya,
+# whose figure looks its own way. Every piece is off in a way of its own,
+# the same whenever the stack is laid out again
+func stacked(piece, square, transform):
+    var stack = Match.board.stack(square)
+
+    if stack.find(piece.get_instance_id()) < 1 or piece.type != "CIRYA":
+        return transform
+
+    var hand = RandomNumberGenerator.new()
+    hand.seed = piece.get_instance_id()
+    var bottom = instance_from_id(stack[0]).global_transform.basis.get_euler().y
+    transform.basis = Basis(Vector3.UP, bottom + hand.randf_range(-SLACK_ANGLE, SLACK_ANGLE))
+    transform.origin += Vector3(hand.randf_range(-SLACK, SLACK), 0, hand.randf_range(-SLACK, SLACK))
+    return transform
 
 func _stack_height(square, exclude = []):
     var height = STACK_BASE

@@ -27,9 +27,16 @@ const HIGHLIGHT = Color(1, 0.42, 0)
 const OUTLINE_WIDTH = 3.5
 const HIGHLIGHT_WIDTH = 10.0
 const OUTLINE = preload("res://units/outline.tres")
+# The wood of the white pieces is a little paler than its texture, so that
+# the white and the black layers of a stack tell apart from afar
+const WHITE_WOOD = Color(1.06, 1.14, 1.22)
 
 func _ready():
     story_material = $Mesh.mesh.surface_get_material(0)
+
+    if fleet and fleet.white:
+        story_material.albedo_color = WHITE_WOOD
+
     add_to_group("pieces")
     connect("mouse_entered", self, "_on_mouse_entered")
     connect("mouse_exited", self, "_on_mouse_exited")
