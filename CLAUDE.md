@@ -24,7 +24,9 @@ es el de `status.board`.
   para los tests.
 - `client/core`: lógica pura, sin escena y testeable (reglas, notación, estado del tablero, el bot y su tablero).
 - `client/Match.gd` (autoload): la partida en curso. `client/Server.gd` (autoload): la conexión.
-- `client/Game.gd`: la mesa (arrastrar piezas, turnos del rival), con `table/WrittenMove.gd` y `table/SchematicView.gd`.
+- `client/Game.gd`: la mesa (arrastrar piezas, turnos del rival), con `table/WrittenMove.gd`, `table/SchematicView.gd` y
+  `table/HeadSway.gd` (la cámara que se mueve alrededor del tablero con W, A, S y D y se acerca con la
+  rueda).
 - `client/UI.gd`: los paneles, con `ui/MoveEntry.gd`, `ui/GameOverDialog.gd` y `ui/DemoPanel.gd`.
 - `client/BotPlayer.gd`: el bot local, una segunda conexión a la sala.
 

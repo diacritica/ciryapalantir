@@ -38,6 +38,14 @@ func _watch():
     check("as a spectator", state.player == 0)
     check("with the board of the server", state.status != null and Status.matches(state.status.board, state.board))
     check("and the moves", current_scene.get_node("UI/Moves/MovesText").get_line_count() == state.status.moves.size())
+
+    # A spectator moves the head around the board like a player
+    var camera = current_scene.get_viewport().get_camera()
+    var start = camera.global_transform
+    current_scene.sway.update(10.0, Vector2(1, 1))
+    check("and can look from another place", camera.global_transform.origin.y > start.origin.y + 1)
+    current_scene.sway.update(10.0, Vector2.ZERO)
+    check("and back", camera.global_transform.is_equal_approx(start))
     print("e2e spectator: %d failures" % failures)
     quit(1 if failures else 0)
 

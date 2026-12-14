@@ -30,6 +30,7 @@ func _play():
     yield(self, "idle_frame")
     game = current_scene
     _board()
+    yield(_head_sway(), "completed")
 
     yield(_sandbox(), "completed")
     _online()
@@ -51,6 +52,99 @@ func _board():
 
     check("the tiles keep the height of Tile.tscn", is_equal_approx(tile.translation.y, height))
     check("and the highlight is over the board", tile.global_transform.origin.y > game.get_node("Board").global_transform.origin.y)
+
+# Holding D slides the camera to its right around the board, still looking at
+# its centre, with the haze in front of it, and letting it go brings it back;
+# A goes to the left, W up and S down, and two keys at once go both ways.
+# While a turn is written the letters do not move it
+func _head_sway():
+    var camera = game.get_viewport().get_camera()
+    var eye = game.get_node("View3D").get_child(0)
+    var start = camera.global_transform
+    var centre = game.get_node("Board").global_transform.origin
+    var distance = start.origin.distance_to(centre)
+    var haze = game.get_node("Particles")
+    var haze_start = haze.global_transform
+    check("the far blur starts past the board", game.get_node("WorldEnvironment").environment.dof_blur_far_distance > distance + 8)
+
+    _hold(KEY_D, true)
+    yield(create_timer(1.0), "timeout")
+    var leaned = camera.global_transform
+    check("D leans to the right", (leaned.origin - start.origin).dot(start.basis.x) > 1)
+    check("along the rail around the board", is_equal_approx(leaned.origin.distance_to(centre), distance))
+    check("at the same height", is_equal_approx(leaned.origin.y, start.origin.y))
+    var ahead = -leaned.basis.z
+    var to_centre = (centre - leaned.origin).normalized()
+    var straight = -start.basis.z
+    var start_to_centre = (centre - start.origin).normalized()
+    check("still looking at the board", is_equal_approx(ahead.dot(to_centre), straight.dot(start_to_centre)))
+    check("and the 3D view goes with it", eye.global_transform.is_equal_approx(leaned))
+    var haze_seen = start.xform_inv(haze_start.origin)
+    check("and the haze in front of it", leaned.xform_inv(haze.global_transform.origin).distance_to(haze_seen) < haze_seen.length() * 0.3)
+
+    _hold(KEY_D, false)
+    yield(create_timer(2.5), "timeout")
+    check("letting it go brings it back", camera.global_transform.is_equal_approx(start))
+    check("and the haze", haze.global_transform.is_equal_approx(haze_start))
+
+    _hold(KEY_A, true)
+    yield(create_timer(1.0), "timeout")
+    check("A leans to the left", (camera.global_transform.origin - start.origin).dot(start.basis.x) < -1)
+    _hold(KEY_A, false)
+    yield(create_timer(2.5), "timeout")
+
+    _hold(KEY_W, true)
+    yield(create_timer(1.0), "timeout")
+    var raised = camera.global_transform
+    check("W rises", raised.origin.y > start.origin.y + 1)
+    check("around the board", is_equal_approx(raised.origin.distance_to(centre), distance))
+    check("looking at it", is_equal_approx((-raised.basis.z).dot((centre - raised.origin).normalized()), straight.dot(start_to_centre)))
+    _hold(KEY_D, true)
+    yield(create_timer(1.0), "timeout")
+    check("W and D rise and go right", camera.global_transform.origin.y > start.origin.y + 1 and (camera.global_transform.origin - raised.origin).dot(raised.basis.x) > 1)
+    _hold(KEY_W, false)
+    _hold(KEY_D, false)
+    _hold(KEY_S, true)
+    yield(create_timer(1.0), "timeout")
+    check("S sinks", camera.global_transform.origin.y < start.origin.y - 1 and is_equal_approx(camera.global_transform.origin.distance_to(centre), distance))
+    _hold(KEY_S, false)
+    yield(create_timer(2.5), "timeout")
+    check("and comes back", camera.global_transform.is_equal_approx(start))
+
+    # The wheel over the table comes closer, at most so much, and stays there
+    var middle = game.get_viewport().get_visible_rect().size / 2
+    for i in range(20):
+        _wheel_at(middle, BUTTON_WHEEL_UP)
+    yield(create_timer(2.5), "timeout")
+    var close = camera.global_transform.origin.distance_to(centre)
+    check("the wheel comes closer", is_equal_approx(close, distance / game.sway.ZOOM_IN))
+    var environment = game.get_node("WorldEnvironment").environment
+    check("and the far blur comes with it, past the board", is_equal_approx(environment.dof_blur_far_distance, close + game.sway.SHARP_BEYOND))
+    check("looking the same way", camera.global_transform.basis.is_equal_approx(start.basis))
+    for i in range(30):
+        _wheel_at(middle, BUTTON_WHEEL_DOWN)
+    yield(create_timer(2.5), "timeout")
+    check("and goes farther", is_equal_approx(camera.global_transform.origin.distance_to(centre), distance / game.sway.ZOOM_OUT))
+    game.sway.zoom_target = 1.0
+    yield(create_timer(2.5), "timeout")
+
+    var field = game.get_node("UI/MoveEntry/Field/Text")
+    game.get_node("UI/MoveEntry").show()
+    field.grab_focus()
+    _hold(KEY_D, true)
+    check("writing a turn does not lean", game.sway_direction() == Vector2.ZERO)
+    _hold(KEY_D, false)
+    field.text = ""
+    field.release_focus()
+    game.get_node("UI/MoveEntry").hide()
+    check("back where it was", camera.global_transform.is_equal_approx(start))
+
+func _hold(scancode, pressed):
+    var event = InputEventKey.new()
+    event.scancode = scancode
+    event.pressed = pressed
+    Input.parse_input_event(event)
+    Input.flush_buffered_events()
 
 func _sandbox():
     check("the opening hint", help_text().begins_with("Toma una cirya de tu oponente"))
@@ -228,6 +322,7 @@ func _long_game():
         yield(self, "idle_frame")
     yield(self, "idle_frame")
     check("the wheel scrolls up", bar.value < bottom)
+    check("and does not come closer to the board", game.sway.zoom_target == 1.0)
     var up = bar.value
     yield(self, "idle_frame")
     yield(self, "idle_frame")
@@ -287,6 +382,17 @@ func _key(scancode, control):
         event.scancode = scancode
         event.control = control
         event.pressed = pressed
+        Input.parse_input_event(event)
+        Input.flush_buffered_events()
+
+func _wheel_at(position, button):
+    for pressed in [true, false]:
+        var event = InputEventMouseButton.new()
+        event.button_index = button
+        event.pressed = pressed
+        event.button_mask = (1 << (button - 1)) if pressed else 0
+        event.position = position
+        event.global_position = position
         Input.parse_input_event(event)
         Input.flush_buffered_events()
 

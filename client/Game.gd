@@ -7,9 +7,12 @@ extends Spatial
 #
 #   table/WrittenMove.gd    a turn written in the field, made as the mouse would
 #   table/SchematicView.gd  the tavern or the plain schematic table
+#   table/HeadSway.gd       the camera moving around the board with W, A, S and D
+#                           and coming closer with the wheel
 
 const Rules = preload("res://core/Rules.gd")
 const Status = preload("res://core/Status.gd")
+const HeadSway = preload("res://table/HeadSway.gd")
 const SchematicView = preload("res://table/SchematicView.gd")
 const WrittenMove = preload("res://table/WrittenMove.gd")
 
@@ -59,6 +62,8 @@ var rebuilds = 0
 # The look of the table, story or schematic, and the turns written in the field
 var view = null
 var written = null
+# The camera leaning to a side
+var sway = null
 func _ready():
     _render_3d_apart()
     Settings.medium()
@@ -103,6 +108,7 @@ func _ready():
 
     $sandboxlogo.visible = Match.sandbox
     _follow_camera()
+    sway = HeadSway.new(self)
     _fade_hallaciryar()
 
     view = SchematicView.new(self)
@@ -118,6 +124,29 @@ func _ready():
     # Opened in a game already started
     if Match.status:
         _on_status_received(Match.status, true)
+
+func _process(delta):
+    sway.update(delta, sway_direction())
+
+# A moves the head to the left and D to the right, W up and S down; both keys
+# of a way, or none, look straight. While a turn is being written the letters
+# go to the field
+func sway_direction():
+    var focus = $UI.get_focus_owner()
+
+    if (focus is LineEdit and focus.editable) or (focus is TextEdit and !focus.readonly):
+        return Vector2.ZERO
+
+    return Vector2(
+        int(Input.is_key_pressed(KEY_D)) - int(Input.is_key_pressed(KEY_A)),
+        int(Input.is_key_pressed(KEY_W)) - int(Input.is_key_pressed(KEY_S)))
+
+# The wheel over the table, not over a panel, comes closer to the board or
+# goes farther
+func _unhandled_input(event):
+    if event is InputEventMouseButton and event.pressed and event.button_index in [BUTTON_WHEEL_UP, BUTTON_WHEEL_DOWN]:
+        get_tree().set_input_as_handled()
+        sway.zoom_by(1 if event.button_index == BUTTON_WHEEL_UP else -1)
 
 func _input(event):
     # The pieces of a list replayed move by the arrows
