@@ -31,7 +31,7 @@ fog_depth_end = 350.0
 fog_depth_curve = 0.87055
 fog_height_curve = 2.21914
 tonemap_mode = 1
-tonemap_white = 10.4
+tonemap_white = 6.0
 ss_reflections_enabled = true
 ssao_enabled = true
 ssao_edge_sharpness = 5.06
@@ -46,9 +46,9 @@ dof_blur_near_transition = 35.0
 dof_blur_near_amount = 1.0
 dof_blur_near_quality = 0
 glow_enabled = true
-glow_intensity = 8.0
+glow_intensity = 2.0
 glow_strength = 0.68
-glow_bloom = 0.2
+glow_bloom = 0.05
 
 [sub_resource type="SpatialMaterial" id=3]
 flags_transparent = true
