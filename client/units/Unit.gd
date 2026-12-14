@@ -9,9 +9,10 @@ export(String, "CIRYA", "HALLACIRYA") var type = "CIRYA"
 export(int) var player = 0
 
 var fleet = null
-# The wooden material of the piece, shared with the others of its kind. It
-# holds big textures, so the glow and the fade copy it shallowly, keeping
-# them shared: a deep copy for every piece fills the memory of the GPU
+# The wooden material of the piece: a shallow copy of the one of its kind, so
+# every piece has its own grain but the big textures stay shared, as in the
+# copies of the glow and the fade. A deep copy for every piece fills the
+# memory of the GPU
 var story_material = null
 var glowing = false
 var faded = false
@@ -30,12 +31,28 @@ const OUTLINE = preload("res://units/outline.tres")
 # The wood of the white pieces is a little paler than its texture, so that
 # the white and the black layers of a stack tell apart from afar
 const WHITE_WOOD = Color(1.06, 1.14, 1.22)
+# The grain is felt, not carved: the textures came with a relief three to six
+# times as deep, and the wood looked painted
+const GRAIN_DEPTH = 1.5
+# No two pieces of wood are alike: every cirya shows another part of the
+# grain, a little lighter or darker than the others
+const SHADE = 0.05
 
 func _ready():
-    story_material = $Mesh.mesh.surface_get_material(0)
+    story_material = $Mesh.mesh.surface_get_material(0).duplicate()
+    story_material.normal_scale = GRAIN_DEPTH
+    var wood = WHITE_WOOD if fleet and fleet.white else Color(1, 1, 1)
 
-    if fleet and fleet.white:
-        story_material.albedo_color = WHITE_WOOD
+    # The hallaciryar are carved figures, their texture is not a plain grain
+    if type == "CIRYA":
+        var hand = RandomNumberGenerator.new()
+        hand.randomize()
+        story_material.uv1_offset = Vector3(hand.randf(), hand.randf(), 0)
+        var shade = 1.0 + hand.randf_range(-SHADE, SHADE)
+        wood = Color(wood.r * shade, wood.g * shade, wood.b * shade)
+
+    story_material.albedo_color = wood
+    $Mesh.set_surface_material(0, story_material)
 
     add_to_group("pieces")
     connect("mouse_entered", self, "_on_mouse_entered")
