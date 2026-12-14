@@ -119,8 +119,8 @@ light_specular = 0.63
 
 [node name="light4" type="SpotLight" parent="."]
 transform = Transform( 0.794083, -0.242187, 0.557474, -0.503252, -0.776303, 0.379594, 0.340836, -0.581979, -0.73833, 7.89064, 4.87363, -8.75398 )
-light_color = Color( 0.145098, 0.203922, 0.235294, 1 )
-light_energy = 15.0
+light_color = Color( 0.22, 0.2, 0.18, 1 )
+light_energy = 12.0
 spot_range = 29.2
 
 [node name="light5" type="SpotLight" parent="."]

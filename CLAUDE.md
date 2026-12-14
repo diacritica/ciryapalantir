@@ -29,6 +29,8 @@ es el de `status.board`.
   rueda).
 - `client/UI.gd`: los paneles, con `ui/MoveEntry.gd`, `ui/GameOverDialog.gd` y `ui/DemoPanel.gd`.
 - `client/BotPlayer.gd`: el bot local, una segunda conexión a la sala.
+- `tools/pieces`: las ciryar planas y el script (Blender y Godot) que les hace el chaflán; `sh tools/pieces/make.sh`
+  regenera `client/units/cirya-w.mesh` y `cirya-b.mesh`.
 
 ## Las reglas están en tres sitios
 
