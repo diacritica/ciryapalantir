@@ -134,12 +134,17 @@ func _process(delta):
 
 # A moves the head to the left and D to the right, W up and S down; both keys
 # of a way, or none, look straight. While a turn is being written the letters
-# go to the field
+# go to the field, and with Control, Alt or Command they are shortcuts, as
+# Control+A to choose the whole list of moves
 func sway_direction():
     var focus = $UI.get_focus_owner()
 
     if (focus is LineEdit and focus.editable) or (focus is TextEdit and !focus.readonly):
         return Vector2.ZERO
+
+    for modifier in [KEY_CONTROL, KEY_ALT, KEY_META]:
+        if Input.is_key_pressed(modifier):
+            return Vector2.ZERO
 
     return Vector2(
         int(Input.is_key_pressed(KEY_D)) - int(Input.is_key_pressed(KEY_A)),

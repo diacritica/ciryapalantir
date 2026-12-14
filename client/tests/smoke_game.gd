@@ -128,6 +128,13 @@ func _head_sway():
     game.sway.zoom_target = 1.0
     yield(create_timer(2.5), "timeout")
 
+    # Control+A chooses the whole list of moves, and does not lean
+    _hold(KEY_CONTROL, true)
+    _hold(KEY_A, true)
+    check("Control+A does not lean", game.sway_direction() == Vector2.ZERO)
+    _hold(KEY_A, false)
+    _hold(KEY_CONTROL, false)
+
     var field = game.get_node("UI/MoveEntry/Field/Text")
     game.get_node("UI/MoveEntry").show()
     field.grab_focus()
