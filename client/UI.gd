@@ -21,8 +21,11 @@ const MESSAGE_TIME = 4.0
 # Space between the help and the turn buttons under it
 const HELP_GAP = 8
 
+# The amber of the text, lighter than the amber of the edges and the icons
+# (color.text.accent in the Penpot design system)
+const TEXT_ACCENT = Color(1, 0.788235, 0.490196)
 # The clock that runs, the one that waits, and one with little time left
-const CLOCK_RUNNING = Color(1, 0.690196, 0.258824)
+const CLOCK_RUNNING = TEXT_ACCENT
 const CLOCK_WAITING = Color(0.631373, 0.631373, 0.631373)
 const CLOCK_SHORT = Color(0.95, 0.33, 0.27)
 # Milliseconds under which the clock turns red, and shows tenths

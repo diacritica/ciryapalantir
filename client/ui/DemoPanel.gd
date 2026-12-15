@@ -83,7 +83,7 @@ func _dress():
     insert.focus_mode = Control.FOCUS_NONE
     insert.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
     insert.set("custom_fonts/font", ui.get_node("MoveEntry/Handle/Label").get("custom_fonts/font"))
-    insert.set("custom_colors/font_color", ui.VIEW_CHOSEN)
+    insert.set("custom_colors/font_color", ui.TEXT_ACCENT)
     insert.set("custom_colors/font_color_hover", Color(1, 1, 1))
     moves.add_child(insert)
     insert.set_anchors_and_margins_preset(Control.PRESET_BOTTOM_WIDE)
