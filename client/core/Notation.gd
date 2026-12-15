@@ -75,11 +75,11 @@ static func parse_list(text):
         var turn = normalize(typed)
 
         if parse(turn).empty():
-            return {"turns": turns, "error": "No entiendo «%s»" % token}
+            return {"turns": turns, "error": TranslationServer.translate("No entiendo «%s»") % token}
 
         turns.append(turn)
 
-    return {"turns": turns, "error": "" if turns else "No hay ninguna jugada"}
+    return {"turns": turns, "error": "" if turns else TranslationServer.translate("No hay ninguna jugada")}
 
 # Writes a move as Rules.move_state describes it
 static func write(state):

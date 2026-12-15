@@ -22,30 +22,30 @@ var accepted = []
 var until = 0
 
 func _ready():
-    window_title = "Fin de la partida"
-    get_ok().text = "Volver al menú"
+    window_title = tr("Fin de la partida")
+    get_ok().text = tr("Volver al menú")
     get_close_button().hide()
     Match.connect("rematch_changed", self, "_on_rematch_changed")
     set_process(false)
 
 func show_result(result, condition):
-    result_text = RESULTS.get(result, result)
+    result_text = tr(RESULTS.get(result, result))
 
     if result != "DRAW":
-        result_text += " " + CONDITIONS.get(condition, "")
+        result_text += " " + tr(CONDITIONS.get(condition, ""))
 
     if Match.player == 0:
-        result_text += "\n¡Esperamos que hayas disfrutado de la partida!"
+        result_text += "\n" + tr("¡Esperamos que hayas disfrutado de la partida!")
     else:
         var mine = "WIN_%d" % Match.player
-        result_text += "\n" + ("¡Has ganado!" if result == mine else ("Has empatado" if result == "DRAW" else "Has perdido"))
+        result_text += "\n" + (tr("¡Has ganado!") if result == mine else (tr("Has empatado") if result == "DRAW" else tr("Has perdido")))
 
     dialog_text = result_text
 
     if Match.player != 0 and !Match.sandbox:
         # Each one goes before the others, so they read Adelante, Ahora no
-        add_button("Ahora no", false, "no_rematch").name = "NoRematch"
-        add_button("Adelante", false, "rematch").name = "Rematch"
+        add_button(tr("Ahora no"), false, "no_rematch").name = "NoRematch"
+        add_button(tr("Adelante"), false, "rematch").name = "Rematch"
         connect("custom_action", self, "_on_answered")
         rematch_state = "OPEN"
         until = OS.get_ticks_msec() + REMATCH_TIME
@@ -91,15 +91,15 @@ func _show_rematch():
     match rematch_state:
         "OPEN":
             if mine:
-                line = "Esperando al otro jugador… %d s" % seconds
+                line = tr("Esperando al otro jugador… %d s") % seconds
             elif theirs:
-                line = "El otro jugador quiere otra partida · %d s" % seconds
+                line = tr("El otro jugador quiere otra partida · %d s") % seconds
             else:
-                line = "¿Otra partida? Os cambiáis los colores · %d s" % seconds
+                line = tr("¿Otra partida? Os cambiáis los colores · %d s") % seconds
         "DECLINED":
-            line = "No habrá una nueva partida"
+            line = tr("No habrá una nueva partida")
         "EXPIRED":
-            line = "No habrá una nueva partida: se acabó el tiempo"
+            line = tr("No habrá una nueva partida: se acabó el tiempo")
 
     var text = result_text + "\n\n" + line
 

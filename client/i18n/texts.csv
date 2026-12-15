@@ -1,0 +1,118 @@
+keys,en
+Nuevo Juego,New Game
+Unirse al Juego,Join Game
+Comparte el enlace,Share the link
+Código del juego,Game code
+Elige tu Ciryarimbe,Choose your Ciryarimbe
+Tu Nombre,Your Name
+Jugar,Play
+Comenzar,Start
+Bot local,Local bot
+◆ Bot local ◆,◆ Local bot ◆
+Tiempo por jugador,Time per player
+Sin reloj,No clock
+Regla Henneth Annûn,Henneth Annûn rule
+"La Hallacirya solo puede ponerse en juego en el turno 9+7 (16) de Morqua y en el siguiente (17) de Ninquë, salvo que jugarla provoque la derrota instantánea de quien la juega","The Hallacirya can only come into play in turn 9+7 (16) of Morqua and in the next one (17) of Ninquë, unless playing it brings the instant defeat of the one who plays it"
+◆ Variante T4K: sin límite del nossë ◆,◆ T4K variant: no limit to the nossë ◆
+"Variante T4K: sin límite de altura del nossë, casi como en Tak. Se quita tecleando otra vez T4K","T4K variant: no limit to the height of a nossë, almost as in Tak. Type T4K again to turn it off"
+"Variante T4K: sin límite de altura del nossë, casi como en Tak","T4K variant: no limit to the height of a nossë, almost as in Tak"
+Introduce un código válido...,Enter a valid code...
+(Q. «alargar el juego es alargar la vida/el despertar»),(Q. “to lengthen the game is to lengthen life/the awakening”)
+"Historia: la partida en la taberna, con su luz y sus piezas de madera","Story: the game in the tavern, with its light and its wooden pieces"
+"Esquemático: la misma partida en alto contraste, sin decorado","Schematic: the same game in high contrast, without the scenery"
+Movimientos,Moves
+Deshacer,Undo
+Confirmar Movimiento,Confirm Move
+Escribir jugada,Write a move
+"Escribe la jugada, como en la lista de movimientos","Write the move, as in the list of moves"
+Cerrar,Close
+Al tablero,To the board
+Esperando a que empiece la partida,Waiting for the game to start
+Toma una cirya de tu oponente y ubícala en un sat,Take a cirya of your opponent and place it on a sat
+Henneth Annûn: es tu turno de poner la Hallacirya,Henneth Annûn: it is your turn to place the Hallacirya
+Esperando al servidor…,Waiting for the server…
+Turno de las blancas,White to play
+Turno de las negras,Black to play
+Reconectando…,Reconnecting…
+En %s había un nossë lleno: no se le puede soltar nada encima,There was a full nossë on %s: nothing can be dropped on it
+En %s hay %d piezas: sigue rompiendo el nossë hasta dejar %d como mucho,%s has %d pieces: keep breaking the nossë until %d are left at most
+Movimiento no válido: %s,Invalid move: %s
+Alguien ha entrado en la sala,Someone has come into the room
+Alguien ha salido de la sala,Someone has left the room
+Salir de la partida,Leave the game
+¿Volver al menú de inicio?,Go back to the start menu?
+La partida de sandbox se pierde.,The sandbox game will be lost.
+La posición de la demo se pierde.,The position of the demo will be lost.
+Tu asiento te espera: entra con el código %s para seguir.,Your seat waits for you: come in with the code %s to go on.
+Salir,Leave
+Seguir jugando,Keep playing
+%s en el tablero: ENTER o Confirmar para enviarla,%s on the board: ENTER or Confirm to send it
+¿Renuncias para siempre a tu Hallacirya?,Do you give up your Hallacirya for ever?
+Solo puede ponerse en juego en este turno.,It can only come into play in this turn.
+Renuncio,I give it up
+Volver al tablero,Back to the board
+Fin de la partida,End of the game
+Volver al menú,Back to the menu
+Ganan las blancas,White wins
+Ganan las negras,Black wins
+Empate,Draw
+por Londë,by Londë
+por recuento de ciryar,by count of ciryar
+por tiempo,on time
+¡Esperamos que hayas disfrutado de la partida!,We hope you enjoyed the game!
+¡Has ganado!,You have won!
+Has empatado,You have drawn
+Has perdido,You have lost
+Ahora no,Not now
+Adelante,Go ahead
+Esperando al otro jugador… %d s,Waiting for the other player… %d s
+El otro jugador quiere otra partida · %d s,The other player wants another game · %d s
+¿Otra partida? Os cambiáis los colores · %d s,Another game? You swap colours · %d s
+No habrá una nueva partida,There will be no new game
+No habrá una nueva partida: se acabó el tiempo,There will be no new game: the time is over
+Modo Demo,Demo Mode
+Juega en,Play at
+Insertar movimientos,Insert moves
+Terminar la reproducción,End the replay
+"→ avanza, ← retrocede","→ forward, ← back"
+Demo: mueve cualquier pieza a cualquier sat. Fuera del tablero vuelve a su bandeja. Con R se levanta una tampa,Demo: move any piece to any sat. Off the board it goes back to its tray. R stands a tampa up
+Seguir,Next
+Cancelar,Cancel
+"Pega la lista de movimientos, como se copia de una partida (1. c3, 2. a1…)","Paste the list of moves, as copied from a game (1. c3, 2. a1…)"
+%d jugadas. ¿Cómo se juegan?,%d moves. How are they played?
+Limpiar el tablero: todas las piezas vuelven a su bandeja y se juega desde la apertura.,Clear the board: every piece goes back to its tray and they are played from the opening.
+Respetar el tablero: se juega sobre la posición que hay ahora.,Keep the board: they are played on the position there is now.
+Limpiar el tablero,Clear the board
+Respetar el tablero,Keep the board
+"¿Quién hace la primera jugada, %s?","Who makes the first move, %s?"
+Ninquë (blancas),Ninquë (white)
+Morqua (negras),Morqua (black)
+← no cabe,← does not fit
+Jugada %d de %d,Move %d of %d
+%d jugadas,%d moves
+"La jugada %d, %s, no cabe: %s","Move %d, %s, does not fit: %s"
+Ya tienes %d tampar en el tablero: no caben más,You already have %d tampar on the board: there is no room for more
+No entiendo «%s»,I do not understand “%s”
+No hay ninguna jugada,There are no moves
+No hay ningún sat %s,There is no sat %s
+No hay ningún sat así,There is no such sat
+%s no está libre,%s is not free
+La apertura pone una cirya plana del rival,The opening places a flat cirya of the opponent
+"Ya hay %d tampar de quien juega en el tablero, las que puede haber","The player already has %d tampar on the board, the most there can be"
+No queda ninguna %s en la bandeja,There is no %s left in the tray
+%s no es de quien juega,%s does not belong to the player
+En %s no hay %d piezas que mover,%s does not have %d pieces to move
+Las piezas que se sueltan tienen que sumar %d,The pieces dropped have to add up to %d
+La jugada se sale del tablero,The move goes off the board
+Nada cabe sobre la hallacirya de %s,Nothing fits on the hallacirya of %s
+Sobre la tampa de %s solo cabe la hallacirya sola,Only the hallacirya alone fits on the tampa of %s
+"En %s ya no cabe más: un nossë tiene %d piezas como mucho, y la hallacirya encima","There is no more room on %s: a nossë has %d pieces at most, and the hallacirya on top"
+Suelta antes la pieza que llevas,Drop the piece you carry first
+«%s» no es una jugada válida ahora,“%s” is not a valid move now
+En la apertura no se puede poner una tampa,A tampa cannot be placed in the opening
+Con Henneth Annûn la Hallacirya solo se juega en la jugada 16 de Morqua o en la 17 de Ninquë,With Henneth Annûn the Hallacirya is only played in move 16 of Morqua or 17 of Ninquë
+Esa pieza no se puede poner ahora,That piece cannot be placed now
+En %s no hay %d piezas,%s does not have %d pieces
+Esas piezas de %s no se pueden mover ahora,Those pieces of %s cannot be moved now
+fuera del tablero,off the board
+No se puede soltar en %s,It cannot be dropped: %s

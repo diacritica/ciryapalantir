@@ -29,6 +29,9 @@ es el de `status.board`.
   rueda).
 - `client/UI.gd`: los paneles, con `ui/MoveEntry.gd`, `ui/GameOverDialog.gd` y `ui/DemoPanel.gd`.
 - `client/BotPlayer.gd`: el bot local, una segunda conexión a la sala.
+- `client/i18n/texts.csv`: los textos en inglés. La clave es el texto en español, tal como está en las escenas y en el
+  código, donde va dentro de `tr()` (o `TranslationServer.translate()` en las funciones estáticas). Un texto nuevo o
+  cambiado se toca también ahí; `tests/test_texts.gd` avisa si falta. `Settings.gd` elige el idioma.
 - `tools/pieces`: las ciryar planas y el script (Blender y Godot) que les hace el chaflán; `sh tools/pieces/make.sh`
   regenera `client/units/cirya-w.mesh` y `cirya-b.mesh`.
 
@@ -70,7 +73,7 @@ Las pruebas smoke y las e2e son lentas (sin GPU, cada smoke pasa de dos minutos)
 | Cambio | Qué se pasa |
 |---|---|
 | Solo aspecto: colores, márgenes y fuentes en `.tscn`/`.tres`, constantes de color | `tests/run.gd` y una captura comparada con Penpot; ninguna smoke, salvo que cambien nombres o rutas de nodos que use un script |
-| Lógica de un script de escena | `tests/run.gd` y la smoke de esa parte: `Game.gd`/`Match.gd` → `smoke_game`, `DemoPanel` → `smoke_demo`, `WrittenMove`/`MoveEntry` → `smoke_written`, las vistas → `smoke_view`, la regla de Henneth Annûn → `smoke_henneth` |
+| Lógica de un script de escena | `tests/run.gd` y la smoke de esa parte: `Game.gd`/`Match.gd` → `smoke_game`, `DemoPanel` → `smoke_demo`, `WrittenMove`/`MoveEntry` → `smoke_written`, las vistas → `smoke_view`, la regla de Henneth Annûn → `smoke_henneth`, `MainMenu` y el idioma → `smoke_menu` |
 | Reglas (`client/core`, `server/internal/cirya`) | `tests/run.gd` y `go test -race ./...`, con su caso en `turns.json` |
 | Protocolo, `Server.gd`, la parte en línea de `Match.gd`, el servidor | Todo lo anterior y `sh tests/e2e.sh` |
 

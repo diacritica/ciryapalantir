@@ -7,6 +7,8 @@ extends SceneTree
 # It exits with 1 when a test fails
 
 func _init():
+    # The checks compare the texts in Spanish
+    TranslationServer.set_locale("es")
     var total = 0
     var failures = 0
 

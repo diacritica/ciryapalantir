@@ -21,10 +21,10 @@ func play(text):
     var parsed = Notation.parse(turn)
 
     if parsed.empty():
-        return "No entiendo «%s»" % text.strip_edges()
+        return tr("No entiendo «%s»") % text.strip_edges()
 
     if game.drag != game.Drag.IDLE:
-        return "Suelta antes la pieza que llevas"
+        return tr("Suelta antes la pieza que llevas")
 
     var before = Match.move_notation()
     game._undo()
@@ -32,7 +32,7 @@ func play(text):
 
     # What the board ended up with has to be what was written
     if error == "" and str(Notation.parse(Match.move_notation())) != str(parsed):
-        error = "«%s» no es una jugada válida ahora" % turn
+        error = tr("«%s» no es una jugada válida ahora") % turn
 
     if error != "":
         game._undo()
@@ -47,13 +47,13 @@ func _write(parsed):
 
 func _write_placement(parsed):
     if !_on_board(parsed.square):
-        return "No hay ningún sat %s" % Notation.square_name(parsed.square)
+        return tr("No hay ningún sat %s") % Notation.square_name(parsed.square)
 
     if parsed.stone == "T" and Match.opening():
-        return "En la apertura no se puede poner una tampa"
+        return tr("En la apertura no se puede poner una tampa")
 
     if parsed.stone == "T" and Match.tampar_full():
-        return game.TAMPAR_FULL % Match.board.size()
+        return tr(game.TAMPAR_FULL) % Match.board.size()
 
     var owner = 3 - Match.player if Match.opening() else Match.player
     var kind = "H" if parsed.stone == "H" else "C"
@@ -65,13 +65,13 @@ func _write_placement(parsed):
             break
 
     if !piece:
-        return "No queda ninguna %s en la bandeja" % ("hallacirya" if kind == "H" else "cirya")
+        return tr("No queda ninguna %s en la bandeja") % ("hallacirya" if kind == "H" else "cirya")
 
     if kind == "H" and !Match.hallacirya_playable(Match.player):
-        return "Con Henneth Annûn la Hallacirya solo se juega en la jugada 16 de Morqua o en la 17 de Ninquë"
+        return tr("Con Henneth Annûn la Hallacirya solo se juega en la jugada 16 de Morqua o en la 17 de Ninquë")
 
     if !Match.can_take(piece.get_instance_id()):
-        return "Esa pieza no se puede poner ahora"
+        return tr("Esa pieza no se puede poner ahora")
 
     game.take(piece)
 
@@ -88,10 +88,10 @@ func _write_nosse(parsed):
         total += drop
 
     if stack.size() < parsed.count:
-        return "En %s no hay %d piezas" % [Notation.square_name(parsed.from), parsed.count]
+        return tr("En %s no hay %d piezas") % [Notation.square_name(parsed.from), parsed.count]
 
     if total != parsed.count:
-        return "Las piezas que se sueltan tienen que sumar %d" % parsed.count
+        return tr("Las piezas que se sueltan tienen que sumar %d") % parsed.count
 
     # All the carried pieces go to each square, and the ones left there are
     # taken again for the next, as with the mouse
@@ -103,7 +103,7 @@ func _write_nosse(parsed):
         var piece_id = stack[stack.size() - carried]
 
         if !Match.can_take(piece_id):
-            return "Esas piezas de %s no se pueden mover ahora" % Notation.square_name(square)
+            return tr("Esas piezas de %s no se pueden mover ahora") % Notation.square_name(square)
 
         game.take(instance_from_id(piece_id))
         square += parsed.step
@@ -119,15 +119,15 @@ func _write_nosse(parsed):
     var tall = Match.too_tall()
 
     if tall != null:
-        return "En %s ya no cabe más: un nossë tiene %d piezas como mucho, y la hallacirya encima" % [Notation.square_name(tall), Match.board.size()]
+        return tr("En %s ya no cabe más: un nossë tiene %d piezas como mucho, y la hallacirya encima") % [Notation.square_name(tall), Match.board.size()]
 
     return ""
 
 func _write_drop(square):
     if !_on_board(square) or !Match.can_drop(game._hand_ids(), square):
-        var name = Notation.square_name(square) if _on_board(square) else "fuera del tablero"
+        var name = Notation.square_name(square) if _on_board(square) else tr("fuera del tablero")
         game._let_go()
-        return "No se puede soltar en %s" % name
+        return tr("No se puede soltar en %s") % name
 
     game.release(game.get_node("Board").tile(square))
     return ""

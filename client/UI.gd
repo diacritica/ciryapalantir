@@ -78,6 +78,9 @@ func _ready():
     $TurnPanel/Undo.connect("pressed", self, "_on_undo_pressed")
     # Invisible for now, in the bottom left corner
     $Exit.connect("pressed", self, "_ask_to_leave")
+    # A player can be called as any text of the game
+    $WhiteTurn/User.set_message_translation(false)
+    $BlackTurn/User.set_message_translation(false)
     $MoveEntry.connect("confirm_requested", self, "_on_confirm_requested")
     $View/Story.connect("pressed", self, "_choose_view", [Settings.STORY])
     $View/Schematic.connect("pressed", self, "_choose_view", [Settings.SCHEMATIC])
@@ -214,16 +217,16 @@ func _show_help():
 
     match Match.phase:
         Match.Phase.WAITING:
-            text = "Esperando a que empiece la partida"
+            text = tr("Esperando a que empiece la partida")
         Match.Phase.MY_TURN:
             if Match.opening():
-                text = "Toma una cirya de tu oponente y ubícala en un sat"
+                text = tr("Toma una cirya de tu oponente y ubícala en un sat")
             elif Match.hallacirya_due():
-                text = "Henneth Annûn: es tu turno de poner la Hallacirya"
+                text = tr("Henneth Annûn: es tu turno de poner la Hallacirya")
         Match.Phase.SUBMITTED:
-            text = "Esperando al servidor…"
+            text = tr("Esperando al servidor…")
         Match.Phase.OPPONENT:
-            text = "Turno de las blancas" if Match.current == 1 else "Turno de las negras"
+            text = tr("Turno de las blancas") if Match.current == 1 else tr("Turno de las negras")
 
     help(text)
 
@@ -252,7 +255,7 @@ func _after_message(mine):
 # It stays until the connection is back
 func _on_connection_lost():
     messages += 1
-    help("Reconectando…")
+    help(tr("Reconectando…"))
 
 # A break that leaves a nossë too high for now says how to go on, and the
 # help comes back as soon as it is not
@@ -264,9 +267,9 @@ func _on_move_changed(_notation):
 
         # A full nossë takes nothing, as a tampa: going on does not help
         if Match.move.before.stack(tall).size() >= Match.board.size():
-            say("En %s había un nossë lleno: no se le puede soltar nada encima" % name)
+            say(tr("En %s había un nossë lleno: no se le puede soltar nada encima") % name)
         else:
-            say("En %s hay %d piezas: sigue rompiendo el nossë hasta dejar %d como mucho" % [name, Match.board.stack(tall).size(), Match.board.size()])
+            say(tr("En %s hay %d piezas: sigue rompiendo el nossë hasta dejar %d como mucho") % [name, Match.board.stack(tall).size(), Match.board.size()])
 
         telling_too_tall = true
     elif telling_too_tall:
@@ -282,14 +285,14 @@ func _enable_confirm():
     return tall
 
 func _on_turn_refused(reason):
-    say("Movimiento no válido: %s" % reason)
+    say(tr("Movimiento no válido: %s") % reason)
 
 func _on_notification(message):
     match message.type:
         "UserJoined":
-            say("Alguien ha entrado en la sala")
+            say(tr("Alguien ha entrado en la sala"))
         "UserLeft":
-            say("Alguien ha salido de la sala")
+            say(tr("Alguien ha salido de la sala"))
         "PlayerJoined":
             _show_room()
 
@@ -318,18 +321,18 @@ func _ask_to_leave():
 
     var dialog = ConfirmationDialog.new()
     dialog.name = "Leave"
-    dialog.window_title = "Salir de la partida"
-    dialog.dialog_text = "¿Volver al menú de inicio?"
+    dialog.window_title = tr("Salir de la partida")
+    dialog.dialog_text = tr("¿Volver al menú de inicio?")
 
     if Match.sandbox:
-        dialog.dialog_text += "\nLa partida de sandbox se pierde."
+        dialog.dialog_text += "\n" + tr("La partida de sandbox se pierde.")
     elif Match.demo:
-        dialog.dialog_text += "\nLa posición de la demo se pierde."
+        dialog.dialog_text += "\n" + tr("La posición de la demo se pierde.")
     elif Match.player != 0 and Match.phase != Match.Phase.FINISHED:
-        dialog.dialog_text += "\nTu asiento te espera: entra con el código %s para seguir." % Server.get_code()
+        dialog.dialog_text += "\n" + tr("Tu asiento te espera: entra con el código %s para seguir.") % Server.get_code()
 
-    dialog.get_ok().text = "Salir"
-    dialog.get_cancel().text = "Seguir jugando"
+    dialog.get_ok().text = tr("Salir")
+    dialog.get_cancel().text = tr("Seguir jugando")
     dialog.connect("confirmed", self, "_back_to_menu")
     dialog.connect("popup_hide", dialog, "queue_free")
     add_child(dialog)
@@ -354,7 +357,7 @@ func move_written_result(error):
         return
 
     $MoveEntry.clear()
-    say("%s en el tablero: ENTER o Confirmar para enviarla" % Match.move_notation())
+    say(tr("%s en el tablero: ENTER o Confirmar para enviarla") % Match.move_notation())
 
 # With Henneth Annûn, another move in the turn of the hallacirya gives it up
 # for ever, so it is asked first
@@ -371,9 +374,9 @@ func _ask_to_renounce():
     var dialog = ConfirmationDialog.new()
     dialog.name = "Renounce"
     dialog.window_title = "Henneth Annûn"
-    dialog.dialog_text = "¿Renuncias para siempre a tu Hallacirya?\nSolo puede ponerse en juego en este turno."
-    dialog.get_ok().text = "Renuncio"
-    dialog.get_cancel().text = "Volver al tablero"
+    dialog.dialog_text = tr("¿Renuncias para siempre a tu Hallacirya?") + "\n" + tr("Solo puede ponerse en juego en este turno.")
+    dialog.get_ok().text = tr("Renuncio")
+    dialog.get_cancel().text = tr("Volver al tablero")
     dialog.connect("confirmed", self, "emit_signal", ["turn_confirmation", true])
     dialog.connect("popup_hide", dialog, "queue_free")
     add_child(dialog)

@@ -7,12 +7,19 @@ extends Node
 # The view of the game: the story, the tavern as it is, or the schematic one,
 # the same game in high contrast. The game always opens in the story, and
 # the schematic view lasts while the player stays in the game
+#
+# The language: the one chosen in the first screen, kept with the user, or
+# else the one of the system. The texts are written in Spanish in the code
+# and in the scenes, and i18n/texts.csv has them in English
 
 # Frames per second of a window without the focus, still smooth to watch
 const BACKGROUND_FPS = 30
 
 const STORY = "story"
 const SCHEMATIC = "schematic"
+
+const SPANISH = "es"
+const ENGLISH = "en"
 
 enum GIQuality {
     DISABLED = 0,
@@ -52,6 +59,20 @@ var ssao_quality = SSAOQuality.DISABLED
 var bloom_quality = BloomQuality.HIGH
 var resolution = Resolution.NATIVE
 var view = STORY
+
+onready var Server = get_node("/root/Server")
+
+func _ready():
+    var kept = Server.config.get_value("user", "language", "")
+    TranslationServer.set_locale(kept if kept in [SPANISH, ENGLISH] else language_for(OS.get_locale()))
+
+# Spanish for any Spanish, as es_AR, and English for everyone else
+static func language_for(locale):
+    return SPANISH if locale.left(2) == SPANISH else ENGLISH
+
+func choose_language(language):
+    TranslationServer.set_locale(language)
+    Server.keep("user", "language", language)
 
 func schematic():
     return view == SCHEMATIC

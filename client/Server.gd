@@ -56,6 +56,11 @@ func _read_command_line():
         elif argument.begins_with("--profile="):
             profile = argument.trim_prefix("--profile=")
 
+# Written down for the next time, with the user and the seats
+func keep(section, key, value):
+    config.set_value(section, key, value)
+    config.save(_config_path())
+
 func _config_path():
     return "user://cirya-%s.cfg" % profile
 

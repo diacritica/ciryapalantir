@@ -49,7 +49,7 @@ func toggle():
 
 func _shape(animated):
     var top = CLOSED_TOP - (ENTRY_HEIGHT if open else 0)
-    $Handle/Label.text = "Cerrar" if open else "Escribir jugada"
+    $Handle/Label.text = tr("Cerrar") if open else tr("Escribir jugada")
 
     if !animated:
         margin_top = top

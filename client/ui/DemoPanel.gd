@@ -37,12 +37,12 @@ var replaying = false
 
 func _ready():
     _dress()
-    ui.help(DEMO_HELP)
+    ui.help(tr(DEMO_HELP))
     get_tree().create_timer(DEMO_HELP_TIME).connect("timeout", self, "_end_help")
 
 # Unless a replay says something else by then
 func _end_help():
-    if ui.get_node("HelpPanel/AdviceLavel").text == DEMO_HELP:
+    if ui.get_node("HelpPanel/AdviceLavel").text == tr(DEMO_HELP):
         ui.help("")
 
 func _dress():
@@ -66,7 +66,7 @@ func _dress():
 
     var demo = Label.new()
     demo.name = "DemoText"
-    demo.text = "Modo Demo"
+    demo.text = tr("Modo Demo")
     demo.align = Label.ALIGN_CENTER
     demo.valign = Label.VALIGN_CENTER
     demo.set("custom_fonts/font", text.get("custom_fonts/font"))
@@ -78,7 +78,7 @@ func _dress():
 
     var insert = Button.new()
     insert.name = "Insert"
-    insert.text = INSERT_TEXT
+    insert.text = tr(INSERT_TEXT)
     insert.flat = true
     insert.focus_mode = Control.FOCUS_NONE
     insert.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -93,7 +93,7 @@ func _dress():
 
     var code = ui.get_node("CodePanel")
     code.get_node("CodeText").hide()
-    code.get_node("ShareText/Label").text = "Juega en"
+    code.get_node("ShareText/Label").text = tr("Juega en")
     code.margin_bottom = code.margin_top + DEMO_CODE_HEIGHT
 
 func _make_moves_short():
@@ -116,14 +116,14 @@ func _on_insert_pressed():
 func _ask_for_list():
     var dialog = ConfirmationDialog.new()
     dialog.name = "InsertMoves"
-    dialog.window_title = INSERT_TEXT
+    dialog.window_title = tr(INSERT_TEXT)
     dialog.dialog_hide_on_ok = false
-    dialog.get_ok().text = "Seguir"
-    dialog.get_cancel().text = "Cancelar"
+    dialog.get_ok().text = tr("Seguir")
+    dialog.get_cancel().text = tr("Cancelar")
 
     var column = VBoxContainer.new()
     var about = Label.new()
-    about.text = "Pega la lista de movimientos, como se copia de una partida (1. c3, 2. a1…)"
+    about.text = tr("Pega la lista de movimientos, como se copia de una partida (1. c3, 2. a1…)")
     var list = TextEdit.new()
     list.name = "List"
     list.rect_min_size = Vector2(460, 300)
@@ -152,11 +152,13 @@ func _on_list_confirmed(dialog):
 func _ask_how(turns):
     var dialog = ConfirmationDialog.new()
     dialog.name = "HowToPlay"
-    dialog.window_title = INSERT_TEXT
-    dialog.dialog_text = "%d jugadas. ¿Cómo se juegan?\nLimpiar el tablero: todas las piezas vuelven a su bandeja y se juega desde la apertura.\nRespetar el tablero: se juega sobre la posición que hay ahora." % turns.size()
-    dialog.get_ok().text = "Limpiar el tablero"
-    dialog.add_button("Respetar el tablero", false, "keep")
-    dialog.get_cancel().text = "Cancelar"
+    dialog.window_title = tr(INSERT_TEXT)
+    dialog.dialog_text = tr("%d jugadas. ¿Cómo se juegan?") % turns.size()
+    dialog.dialog_text += "\n" + tr("Limpiar el tablero: todas las piezas vuelven a su bandeja y se juega desde la apertura.")
+    dialog.dialog_text += "\n" + tr("Respetar el tablero: se juega sobre la posición que hay ahora.")
+    dialog.get_ok().text = tr("Limpiar el tablero")
+    dialog.add_button(tr("Respetar el tablero"), false, "keep")
+    dialog.get_cancel().text = tr("Cancelar")
     dialog.connect("confirmed", self, "emit_signal", ["replay_requested", turns, true, 1])
     dialog.connect("custom_action", self, "_on_keep_the_board", [turns, dialog])
     _popup(dialog)
@@ -172,11 +174,11 @@ func _on_keep_the_board(_action, turns, dialog):
 
     var who = ConfirmationDialog.new()
     who.name = "WhoStarts"
-    who.window_title = INSERT_TEXT
-    who.dialog_text = "¿Quién hace la primera jugada, %s?" % turns[0]
-    who.get_ok().text = "Ninquë (blancas)"
-    who.add_button("Morqua (negras)", false, "black")
-    who.get_cancel().text = "Cancelar"
+    who.window_title = tr(INSERT_TEXT)
+    who.dialog_text = tr("¿Quién hace la primera jugada, %s?") % turns[0]
+    who.get_ok().text = tr("Ninquë (blancas)")
+    who.add_button(tr("Morqua (negras)"), false, "black")
+    who.get_cancel().text = tr("Cancelar")
     who.connect("confirmed", self, "emit_signal", ["replay_requested", turns, false, 1])
     who.connect("custom_action", self, "_on_black_starts", [turns, who])
     _popup(who)
@@ -204,7 +206,7 @@ func show_replay(index, replay):
     moves.margin_right = moves_right
     moves.get_node("Title").margin_right = moves_right - moves.margin_left - moves.get_node("Title").margin_left
     moves.get_node("DemoText").hide()
-    moves.get_node("Insert").text = STOP_TEXT
+    moves.get_node("Insert").text = tr(STOP_TEXT)
     text.show()
     text.focus_mode = Control.FOCUS_NONE
     text.margin_bottom = -DEMO_MOVES_HEIGHT / 2
@@ -213,7 +215,7 @@ func show_replay(index, replay):
     var shown = replay.turns.size() if replay.wrong < 0 else replay.wrong + 1
 
     for i in range(shown):
-        lines.append("%d. %s%s" % [i + 1, replay.turns[i], "  ← no cabe" if i == replay.wrong else ""])
+        lines.append("%d. %s%s" % [i + 1, replay.turns[i], "  " + tr("← no cabe") if i == replay.wrong else ""])
 
     text.text = PoolStringArray(lines).join("\n")
     text.deselect()
@@ -223,12 +225,12 @@ func show_replay(index, replay):
         text.cursor_set_line(index - 1)
         text.center_viewport_to_cursor()
 
-    var where = "Jugada %d de %d" % [index, replay.playable()] if index > 0 else "%d jugadas" % replay.playable()
+    var where = tr("Jugada %d de %d") % [index, replay.playable()] if index > 0 else tr("%d jugadas") % replay.playable()
 
     if index == replay.playable() and replay.wrong >= 0:
-        ui.help("La jugada %d, %s, no cabe: %s" % [replay.wrong + 1, replay.turns[replay.wrong], replay.error])
+        ui.help(tr("La jugada %d, %s, no cabe: %s") % [replay.wrong + 1, replay.turns[replay.wrong], replay.error])
     else:
-        ui.help("%s · %s" % [where, REPLAY_KEYS])
+        ui.help("%s · %s" % [where, tr(REPLAY_KEYS)])
 
 func _end_replay():
     replaying = false
@@ -236,5 +238,5 @@ func _end_replay():
     _make_moves_short()
     moves.get_node("MovesText").hide()
     moves.get_node("DemoText").show()
-    moves.get_node("Insert").text = INSERT_TEXT
+    moves.get_node("Insert").text = tr(INSERT_TEXT)
     ui.help("")

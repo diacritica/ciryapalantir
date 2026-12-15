@@ -8,15 +8,22 @@ extends Control
 # Typing T4K there, out of any field, takes away the limit to the height of
 # a nossë, almost as in Tak, and typing it again brings it back.
 # Once seated, the card of the other colour turns the bot of this client on
-# and off for that seat; with it on, Comenzar sits it and the game starts
+# and off for that seat; with it on, Comenzar sits it and the game starts.
+# The language is chosen in the first screen only, so a game opens in it
 
 # The seconds for each player that the server takes, 0 for no clock
 const CLOCKS = [0, 180, 300, 600, 900]
 const TAK_CODE = "T4K"
 const BOT_NAME = "Bot local"
 
+# The language in use, and the other one (color.text.accent and
+# color.text.muted in the Penpot design system)
+const LANGUAGE_CHOSEN = Color(1, 0.788235, 0.490196)
+const LANGUAGE_OTHER = Color(0.631373, 0.631373, 0.631373)
+
 onready var Server = get_node("/root/Server")
 onready var Match = get_node("/root/Match")
+onready var Settings = get_node("/root/Settings")
 onready var WhiteButton = $CreateGame/Panel/WhiteButton
 onready var BlackButton = $CreateGame/Panel/BlackButton
 onready var Config = $CreateGame/Panel/Config
@@ -39,11 +46,33 @@ func _ready():
     Config.get_node("Clock/More").connect("pressed", self, "_change_clock", [1])
     Config.get_node("HennethAnnun").connect("toggled", self, "_on_henneth_annun_toggled")
     $CreateGame/Panel/Start.connect("pressed", self, "_on_start_pressed")
+    $Welcome/Language/Spanish.connect("pressed", self, "_choose_language", [Settings.SPANISH])
+    $Welcome/Language/English.connect("pressed", self, "_choose_language", [Settings.ENGLISH])
+    _show_language()
     _show_config()
+
+    # A player can be called as any text of the game
+    for card in [WhiteButton, BlackButton]:
+        card.get_node("Display/Label").set_message_translation(false)
 
     # Back from a game: the user logged in long ago
     if Server.logged_in():
         _on_user_logged()
+
+# The texts of the scene change by themselves, the one of the clock does not
+func _choose_language(language):
+    Settings.choose_language(language)
+    _show_language()
+    _show_config()
+
+func _show_language():
+    var spanish = TranslationServer.get_locale() == Settings.SPANISH
+    _paint_language($Welcome/Language/Spanish, spanish)
+    _paint_language($Welcome/Language/English, !spanish)
+
+func _paint_language(button, chosen):
+    for state in ["font_color", "font_color_hover", "font_color_pressed"]:
+        button.set("custom_colors/" + state, LANGUAGE_CHOSEN if chosen else LANGUAGE_OTHER)
 
 func _on_user_logged():
     $Welcome/Panel/NewGameButton.disabled = false
@@ -200,7 +229,7 @@ func _show_local_bot():
 func _on_start_pressed():
     bot_started = true
     _show_local_bot()
-    Server.start_bot(3 - Match.player, BOT_NAME)
+    Server.start_bot(3 - Match.player, tr(BOT_NAME))
 
 # The seat is taken: it shows the name and cannot be picked any more
 func _show_player(button, name):
@@ -223,7 +252,7 @@ func _show_config():
     var editable = can_change_config()
     var rule = Config.get_node("HennethAnnun")
 
-    Config.get_node("Clock/Value").text = "Sin reloj" if clock == 0 else "%d min" % (clock / 60)
+    Config.get_node("Clock/Value").text = tr("Sin reloj") if clock == 0 else "%d min" % (clock / 60)
     Config.get_node("Clock/Less").disabled = !editable or index <= 0
     Config.get_node("Clock/More").disabled = !editable or index < 0 or index >= CLOCKS.size() - 1
     rule.set_pressed_no_signal(config.get("hennethAnnun", false))

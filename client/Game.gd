@@ -455,7 +455,7 @@ func _rotate():
 
     if hand.get_child_count() == 1 and piece.get_notation_name() != "H" and from_fleet and !Match.opening():
         if !piece.block and !Match.demo and Match.tampar_full():
-            $UI.say(TAMPAR_FULL % Match.board.size())
+            $UI.say(tr(TAMPAR_FULL) % Match.board.size())
             return
 
         piece.toggle_block()

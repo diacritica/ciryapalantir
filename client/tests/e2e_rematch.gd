@@ -17,6 +17,7 @@ var failures = 0
 var rematches = []
 
 func _initialize():
+    TranslationServer.set_locale("es")
     call_deferred("_play")
 
 func check(label, condition):

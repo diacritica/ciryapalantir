@@ -18,6 +18,7 @@ var before
 var failures = 0
 
 func _initialize():
+    TranslationServer.set_locale("es")
     state = get_root().get_node("Match")
     settings = get_root().get_node("Settings")
     state.start_sandbox()

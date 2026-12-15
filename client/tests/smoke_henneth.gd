@@ -13,6 +13,7 @@ var state
 var failures = 0
 
 func _initialize():
+    TranslationServer.set_locale("es")
     state = get_root().get_node("Match")
     state.start_sandbox()
     state.status = {"config": {"hennethAnnun": true}, "fleets": {"1": {"hallaciryar": 1}, "2": {"hallaciryar": 1}}}

@@ -16,6 +16,7 @@ var failures = 0
 var statuses = 0
 
 func _initialize():
+    TranslationServer.set_locale("es")
     call_deferred("_play")
 
 func check(label, condition):

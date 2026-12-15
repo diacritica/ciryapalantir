@@ -13,6 +13,7 @@ var state
 var failures = 0
 
 func _initialize():
+    TranslationServer.set_locale("es")
     state = get_root().get_node("Match")
     state.start_demo()
     change_scene("res://Game.tscn")

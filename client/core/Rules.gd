@@ -234,22 +234,22 @@ static func apply_turn(turn, player, opening, board, blocks, pieces, unlimited =
     var standing = blocks.duplicate()
 
     if parsed.empty():
-        return {"error": "No entiendo «%s»" % turn}
+        return {"error": TranslationServer.translate("No entiendo «%s»") % turn}
 
     if parsed.has("stone"):
         var square = parsed.square
 
         if !_on(square, board):
-            return {"error": "No hay ningún sat %s" % Notation.square_name(square)}
+            return {"error": TranslationServer.translate("No hay ningún sat %s") % Notation.square_name(square)}
 
         if !board.stack(square).empty():
-            return {"error": "%s no está libre" % Notation.square_name(square)}
+            return {"error": TranslationServer.translate("%s no está libre") % Notation.square_name(square)}
 
         if opening and parsed.stone != "C":
-            return {"error": "La apertura pone una cirya plana del rival"}
+            return {"error": TranslationServer.translate("La apertura pone una cirya plana del rival")}
 
         if parsed.stone == "T" and tampar(board, standing, player) >= board.size():
-            return {"error": "Ya hay %d tampar de quien juega en el tablero, las que puede haber" % board.size()}
+            return {"error": TranslationServer.translate("Ya hay %d tampar de quien juega en el tablero, las que puede haber") % board.size()}
 
         var owner = 3 - player if opening else player
         var hallacirya = parsed.stone == "H"
@@ -263,7 +263,7 @@ static func apply_turn(turn, player, opening, board, blocks, pieces, unlimited =
                 break
 
         if piece == null:
-            return {"error": "No queda ninguna %s en la bandeja" % ("hallacirya" if hallacirya else "cirya")}
+            return {"error": TranslationServer.translate("No queda ninguna %s en la bandeja") % ("hallacirya" if hallacirya else "cirya")}
 
         after.put([piece], square)
 
@@ -273,7 +273,7 @@ static func apply_turn(turn, player, opening, board, blocks, pieces, unlimited =
         return {"error": "", "steps": [{"piece": piece, "square": square, "stand": parsed.stone == "T"}], "board": after, "blocks": standing}
 
     if opening:
-        return {"error": "La apertura pone una cirya plana del rival"}
+        return {"error": TranslationServer.translate("La apertura pone una cirya plana del rival")}
 
     var origin = parsed.from
     var name = Notation.square_name(origin) if _on(origin, board) else ""
@@ -284,13 +284,13 @@ static func apply_turn(turn, player, opening, board, blocks, pieces, unlimited =
         total += drop
 
     if stack.empty() or instance_from_id(stack.back()).player != player:
-        return {"error": "%s no es de quien juega" % name if name else "No hay ningún sat así"}
+        return {"error": TranslationServer.translate("%s no es de quien juega") % name if name else TranslationServer.translate("No hay ningún sat así")}
 
     if parsed.count > stack.size() or parsed.count > board.size():
-        return {"error": "En %s no hay %d piezas que mover" % [name, parsed.count]}
+        return {"error": TranslationServer.translate("En %s no hay %d piezas que mover") % [name, parsed.count]}
 
     if total != parsed.count:
-        return {"error": "Las piezas que se sueltan tienen que sumar %d" % parsed.count}
+        return {"error": TranslationServer.translate("Las piezas que se sueltan tienen que sumar %d") % parsed.count}
 
     var carried = _tail(stack, stack.size() - parsed.count)
     var square = origin
@@ -300,7 +300,7 @@ static func apply_turn(turn, player, opening, board, blocks, pieces, unlimited =
         square += parsed.step
 
         if !_on(square, board):
-            return {"error": "La jugada se sale del tablero"}
+            return {"error": TranslationServer.translate("La jugada se sale del tablero")}
 
         var dropped = _head(carried, count)
         var under = after.stack(square)
@@ -309,18 +309,18 @@ static func apply_turn(turn, player, opening, board, blocks, pieces, unlimited =
             var top = under.back()
 
             if instance_from_id(top).type == "HALLACIRYA":
-                return {"error": "Nada cabe sobre la hallacirya de %s" % Notation.square_name(square)}
+                return {"error": TranslationServer.translate("Nada cabe sobre la hallacirya de %s") % Notation.square_name(square)}
 
             if standing.has(top):
                 if count != 1 or instance_from_id(dropped[0]).type != "HALLACIRYA":
-                    return {"error": "Sobre la tampa de %s solo cabe la hallacirya sola" % Notation.square_name(square)}
+                    return {"error": TranslationServer.translate("Sobre la tampa de %s solo cabe la hallacirya sola") % Notation.square_name(square)}
 
                 standing.erase(top)
 
         after.put(dropped, square)
 
         if !unlimited and !fits(after.stack(square), board.size()):
-            return {"error": "En %s ya no cabe más: un nossë tiene %d piezas como mucho, y la hallacirya encima" % [Notation.square_name(square), board.size()]}
+            return {"error": TranslationServer.translate("En %s ya no cabe más: un nossë tiene %d piezas como mucho, y la hallacirya encima") % [Notation.square_name(square), board.size()]}
 
         for piece_id in dropped:
             steps.append({"piece": piece_id, "square": square, "stand": false})
