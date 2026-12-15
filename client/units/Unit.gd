@@ -31,6 +31,9 @@ const OUTLINE = preload("res://units/outline.tres")
 # The wood of the white pieces is a little paler than its texture, so that
 # the white and the black layers of a stack tell apart from afar
 const WHITE_WOOD = Color(1.06, 1.14, 1.22)
+# A tampa turns around its middle, and is raised this much for its lower edge
+# to rest where the flat cirya did, neither in the air nor in the wood
+const STANDING_RISE = 0.854
 # The grain is felt, not carved: the textures came with a relief three to six
 # times as deep, and the wood looked painted
 const GRAIN_DEPTH = 1.5
@@ -132,7 +135,7 @@ func toggle_block():
 
     var transform = $Mesh.transform
     transform.basis = transform.basis.rotated(Vector3(1, 0, 0), PI / 2 if block else -PI / 2)
-    transform.origin.y += 1 if block else -1
+    transform.origin.y += STANDING_RISE if block else -STANDING_RISE
     $Mesh.transform = transform
 
 func get_height():

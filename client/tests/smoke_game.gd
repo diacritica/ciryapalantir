@@ -244,8 +244,9 @@ func _online():
     check("with room for its text", dialog.rect_size.x >= dialog.get_label().get_combined_minimum_size().x)
 
 # A nossë of the opponent drops several pieces on an empty square at once:
-# they land in the order of the board. Seen upside down, a nossë looked of
-# the other player and could not be taken
+# they land in the order of the board, and a tampa stands on what is under
+# it. Seen upside down, a nossë looked of the other player and could not be
+# taken
 func _stacks_shown():
     var kept = state.board.copy()
     var square = Notation.parse_square("a5")
@@ -260,6 +261,15 @@ func _stacks_shown():
     check("two on an empty square, in order", stack("a4").size() == 2 and _in_order("a4"))
     check("and three on the next", stack("a3").size() == 3 and _in_order("a3"))
 
+    var tampa = fleet_piece(1)
+    tampa.toggle_block()
+    game._place(tampa, Notation.parse_square("b5"))
+    var flat = fleet_piece(1)
+    game._place(flat, Notation.parse_square("d5"))
+    yield(create_timer(1.5), "timeout")
+    check("a tampa rests as low as a flat cirya", abs(_lowest(tampa) - _lowest(flat)) < 0.02)
+    tampa.toggle_block()
+
     # Back to the board the other checks go on with
     state.set_board(kept)
     game._lay_out()
@@ -272,6 +282,10 @@ func _in_order(name):
             return false
 
     return true
+
+func _lowest(piece):
+    var mesh = piece.get_node("Mesh")
+    return mesh.global_transform.xform(mesh.mesh.get_aabb()).position.y
 
 # The client missed where a piece went: the status of the next turn says it
 func _out_of_step():
