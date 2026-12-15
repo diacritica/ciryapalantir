@@ -28,9 +28,19 @@ const HIGHLIGHT = Color(1, 0.42, 0)
 const OUTLINE_WIDTH = 3.5
 const HIGHLIGHT_WIDTH = 10.0
 const OUTLINE = preload("res://units/outline.tres")
-# The wood of the white pieces is a little paler than its texture, so that
-# the white and the black layers of a stack tell apart from afar
-const WHITE_WOOD = Color(1.06, 1.14, 1.22)
+# The white pieces are of a pale wood, as birch, and the black ones of a cold
+# dark one, as ebony: the textures are two browns, and under the candle the
+# layers of a stack were hard to tell apart
+const WHITE_WOOD = Color(1.12, 1.28, 1.42)
+const BLACK_WOOD = Color(0.8, 0.82, 0.88)
+# The candle and the fill lights leave some sides without any light, and the
+# side of a white piece was as black as a black one. The wood gives back this
+# part of the colour of its texture, so it is seen in the deepest shade; more
+# than this and the pieces waiting in the dark of the trays seem to glow
+const WHITE_IN_SHADE = 0.065
+const BLACK_IN_SHADE = 0.06
+# That light is warm, as what the walls of a tavern would give back
+const SHADE_LIGHT = Color(1, 0.9, 0.74)
 # A tampa turns around its middle, and is raised this much for its lower edge
 # to rest where the flat cirya did, neither in the air nor in the wood
 const STANDING_RISE = 0.854
@@ -44,7 +54,8 @@ const SHADE = 0.05
 func _ready():
     story_material = $Mesh.mesh.surface_get_material(0).duplicate()
     story_material.normal_scale = GRAIN_DEPTH
-    var wood = WHITE_WOOD if fleet and fleet.white else Color(1, 1, 1)
+    var white = fleet and fleet.white
+    var wood = WHITE_WOOD if white else BLACK_WOOD
 
     # The hallaciryar are carved figures, their texture is not a plain grain
     if type == "CIRYA":
@@ -55,6 +66,11 @@ func _ready():
         wood = Color(wood.r * shade, wood.g * shade, wood.b * shade)
 
     story_material.albedo_color = wood
+    story_material.emission_enabled = true
+    story_material.emission_operator = SpatialMaterial.EMISSION_OP_MULTIPLY
+    story_material.emission_texture = story_material.albedo_texture
+    story_material.emission = SHADE_LIGHT
+    story_material.emission_energy = WHITE_IN_SHADE if white else BLACK_IN_SHADE
     $Mesh.set_surface_material(0, story_material)
 
     add_to_group("pieces")
@@ -117,7 +133,7 @@ func _paint():
         material = story_material.duplicate()
 
     if glowing:
-        material.emission_enabled = true
+        material.emission_operator = SpatialMaterial.EMISSION_OP_ADD
         material.emission_energy = 0.2
         material.emission = Color(0.62, 0.27, 0.0) if fleet.white else Color(0.63, 0.34, 0.84)
 
