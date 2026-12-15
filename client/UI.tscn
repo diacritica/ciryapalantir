@@ -170,7 +170,8 @@ custom_styles/panel = ExtResource( 4 )
 [node name="Time" type="Label" parent="WhiteTurn/Clock"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_bottom = -10.0
+margin_top = -2.0
+margin_bottom = -7.0
 custom_colors/font_color = Color( 0.631373, 0.631373, 0.631373, 1 )
 custom_fonts/font = SubResource( 10 )
 text = "5:00"
@@ -250,7 +251,8 @@ custom_styles/panel = ExtResource( 4 )
 [node name="Time" type="Label" parent="BlackTurn/Clock"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_bottom = -10.0
+margin_top = -2.0
+margin_bottom = -7.0
 custom_colors/font_color = Color( 0.631373, 0.631373, 0.631373, 1 )
 custom_fonts/font = SubResource( 10 )
 text = "5:00"
@@ -465,6 +467,7 @@ margin_right = 140.0
 margin_bottom = 34.0
 hint_tooltip = "Escribe la jugada, como en la lista de movimientos"
 focus_mode = 0
+custom_fonts/font = SubResource( 2 )
 enabled_focus_mode = 0
 flat = true
 
