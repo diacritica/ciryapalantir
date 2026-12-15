@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The window of the dialogs, in the schematic view: Dialog Window in the Penpot
+     design system. The bar of the title is 20 px over the panel, and around
+     both there are 5 px for the shadow; dialog_window*.tres cuts it in nine -->
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="50" viewBox="0 0 30 50">
+  <!-- shadow.dialog -->
+  <g fill="none" stroke="#000000" stroke-width="1">
+    <rect x="4.5" y="24.5" width="21" height="21" rx="2.5" stroke-opacity="0.5"/>
+    <rect x="3.5" y="23.5" width="23" height="23" rx="3.5" stroke-opacity="0.34"/>
+    <rect x="2.5" y="22.5" width="25" height="25" rx="4.5" stroke-opacity="0.2"/>
+    <rect x="1.5" y="21.5" width="27" height="27" rx="5.5" stroke-opacity="0.09"/>
+    <rect x="0.5" y="20.5" width="29" height="29" rx="6.5" stroke-opacity="0.04"/>
+  </g>
+  <!-- color.action.bg and color.dialog.border -->
+  <rect x="5.5" y="25.5" width="19" height="19" rx="1.5" fill="#7b390a" stroke="#43414c" stroke-width="1"/>
+  <!-- color.banner.bg and color.dialog.title-border -->
+  <rect x="5" y="5" width="20" height="20" fill="#0a0a0a" fill-opacity="0.92"/>
+  <rect x="5.5" y="5.5" width="19" height="19" fill="none" stroke="#e8e5f1" stroke-width="1"/>
+</svg>

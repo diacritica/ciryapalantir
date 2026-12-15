@@ -2,7 +2,11 @@
 
 Fichero: Cirya DS, `585a0d18-a204-8154-8009-19816b5ebe77`, equipo «Cirya Palantír», en design.penpot.dev.
 Medidas sacadas ejecutando `GameOverDialog.gd` y `DemoPanel._ask_for_list()` en un
-proyecto mínimo aparte (1920 × 1080, `Theme.tres`); los colores, de las texturas del tema por defecto de Godot 3.5.3.
+proyecto mínimo aparte (1920 × 1080, `Theme.tres`); los colores de los botones y la lista,
+de las texturas del tema por defecto de Godot 3.5.3.
+
+La ventana (`Dialog Window`) ya está pasada de Penpot a Godot y vale para todos los diálogos, también los de salir de la partida y
+renunciar a la Hallacirya. Los botones y la lista, todavía no.
 
 ## Dónde está
 
@@ -19,7 +23,8 @@ proyecto mínimo aparte (1920 × 1080, `Theme.tres`); los colores, de las textur
 
 | Penpot | Godot |
 |---|---|
-| `window` / `panel` | stylebox `WindowDialog/panel` (AcceptDialog usa el mismo) |
+| `window` / `panel` | stylebox `WindowDialog/panel` de `Theme.tres`: `dialog_window.tres`, que recorta `dialog-window.svg` |
+| `window` / `title-bar` | la parte de arriba de `dialog-window.svg` |
 | `window` / `title-bar` / `title` | `window_title`; `title_font`, `title_color`, `title_height` = 20 |
 | `label` | `get_label()`: `dialog_text`, cuatro líneas en un solo Label |
 | `buttons` | el HBoxContainer interno (`get_ok().get_parent()`) |
@@ -31,7 +36,7 @@ proyecto mínimo aparte (1920 × 1080, `Theme.tres`); los colores, de las textur
 
 | Penpot | Godot |
 |---|---|
-| `window` / `title-bar` / `close` | `get_close_button()`, icono `WindowDialog/close`, 18 × 18 |
+| `window` / `title-bar` / `close` | `get_close_button()`, iconos `WindowDialog/close` y `close_highlight`: `dialog-close.svg` |
 | `column` | el VBoxContainer (sin nombre en el código) |
 | `column/about` | el Label de ayuda (sin nombre en el código) |
 | `column/list` | `List` (TextEdit, `rect_min_size` 460 × 300) |
@@ -46,8 +51,11 @@ proyecto mínimo aparte (1920 × 1080, `Theme.tres`); los colores, de las textur
 | color.text.default | `Label/font_color` |
 | color.text.control, -hover | `Button/font_color`, `font_color_hover`, `TextEdit/font_color` |
 | color.text.disabled-faint | `Button/font_color_disabled` |
-| color.text.on-light | `WindowDialog/title_color` |
-| color.dialog.border, title-border | bordes de `WindowDialog/panel` |
+| color.action.bg | fondo del panel, en `dialog-window.svg` y `dialog-window-schematic.svg` |
+| color.banner.bg | fondo de la barra; cambia con la vista, uno en cada SVG |
+| color.banner.fg | `WindowDialog/title_color`: en `Theme.tres` el de la vista Historia, en `UI.gd` (`SCHEMATIC_HELP_TEXT`) el de la esquemática |
+| color.dialog.close | apunta a color.banner.fg: `dialog-close.svg` en la vista Historia y `dialog-close-schematic.svg` en la esquemática |
+| color.dialog.border, title-border | bordes del panel y de la barra, en los dos SVG |
 | color.dialog.action-border* | bordes de `Button/normal`, `hover`, `pressed`, `disabled`, `focus` |
 | color.dialog.field, field-border | `TextEdit/normal` |
 | color.scroll.* | `VScrollBar/scroll` (track, track-border, edge) y `grabber` |
@@ -57,16 +65,22 @@ proyecto mínimo aparte (1920 × 1080, `Theme.tres`); los colores, de las textur
 | size.dialog.title-bar | `WindowDialog/title_height` = 20 |
 | type.dialog.text | Alegreya 24; 34 px de fuente + `Label/line_spacing` 3 = 37 |
 | type.dialog.list | Alegreya 24; 34 px de fuente + `TextEdit/line_spacing` 4 = 38 |
-| shadow.dialog, shadow.dialog-action | sombras pintadas en las texturas del panel y del botón |
+| shadow.dialog | los cinco contornos del primer grupo de cada SVG |
+| shadow.dialog-action | sombra pintada en la textura del botón |
 
 ## Lo que no casa del todo
 
-- **Texturas.** El tema por defecto pinta panel y botones con texturas (StyleBoxTexture). En Penpot son relleno, borde y sombra.
-- **Degradados.** El fondo del panel, la barra y los botones llevan un degradado que no puede ser token en Penpot, así que está
-  puesto a mano en el componente. Un StyleBoxFlat de Godot 3.5 tampoco tiene degradado: al volver, color liso o textura.
-- **Bordes.** En Godot el borde también varía un poco de arriba abajo; aquí es un color único intermedio.
-- **Barra de título.** Godot la dibuja fuera del rect (20 px por encima) y en la misma textura que el panel. Un StyleBox nuevo
-  necesita `expand_margin_top`. La letra mide 34 px y la barra 20, así que la «p» se sale por abajo también en el juego.
+- **La ventana.** Un StyleBoxFlat no puede pintar el panel y la barra, que tienen fondo y borde distintos, así que van en un SVG
+  cortado en nueve. Los colores están escritos en él, con el nombre de su token en un comentario: si cambian en Penpot, se
+  cambian en los dos SVG y Godot los vuelve a importar.
+- **La vista esquemática.** `UI.gd` pone otro tema, con `dialog_window_schematic.tres` y el título en blanco, como el tema
+  Esquemático de Penpot.
+- **Botones y lista.** Siguen con el tema por defecto de Godot, que los pinta con texturas: en Penpot son relleno, borde y sombra.
+  El degradado de los botones está puesto a mano en el componente, porque no puede ser un token.
+- **Barra de título.** Godot la dibuja fuera del rect, 20 px por encima (`expand_margin_top`). La letra mide 34 px y la barra 20,
+  así que la «p» se sale por abajo también en el juego.
+- **Tamaño de `window`.** Al cambiar el componente `Dialog Window`, Penpot puede devolver la ventana de las pantallas a su tamaño
+  original: se estira otra vez hasta cubrir el diálogo, con 20 px de más por arriba.
 - **Anchos.** Godot redondea el avance de cada letra: los textos largos le salen hasta 9 px más anchos. `game-over` mide 403 en
   vez de 405; `insert-moves` mide 724, como en Godot, porque la lista está fija a 708.
 - **Altura del texto.** `label` lleva márgenes de -2 y -1 px para caer donde Godot; no tienen token.

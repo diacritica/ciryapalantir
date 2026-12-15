@@ -40,6 +40,10 @@ const VIEW_OTHER = Color(0.631373, 0.631373, 0.631373, 0.7)
 # needs over the wood
 const SCHEMATIC_HELP_BACKGROUND = Color(0.04, 0.04, 0.04, 0.92)
 const SCHEMATIC_HELP_TEXT = Color(1, 1, 1)
+# The dialogs too have the bar of their title darker there, with the text of
+# the help (color.banner.bg and color.banner.fg in the Penpot design system)
+const SCHEMATIC_DIALOG = preload("res://assets/interface/dialog_window_schematic.tres")
+const SCHEMATIC_DIALOG_CLOSE = preload("res://assets/interface/dialog-close-schematic.svg")
 
 # Room under the seals of the rules in the panel of the code
 const SEAL_MARGIN = 10
@@ -57,6 +61,9 @@ var telling_too_tall = false
 # The look of the help in the story, and in the schematic view
 var story_help = {}
 var schematic_help = {}
+# The theme of the scene, and the same one with the dialogs of the schematic view
+var story_theme
+var schematic_theme
 # The bottom of the panel of the code before the seals of the rules
 var code_bottom = 0
 
@@ -149,6 +156,9 @@ func show_view():
 
     if story_help.empty():
         _make_help_looks()
+        _make_themes()
+
+    theme = schematic_theme if Settings.schematic() else story_theme
 
     var look = schematic_help if Settings.schematic() else story_help
     $HelpPanel.set("custom_styles/panel", look.panel)
@@ -166,6 +176,14 @@ func _make_help_looks():
     var font = story_help.font.duplicate()
     font.outline_size = 0
     schematic_help = {"panel": panel, "font": font, "color": SCHEMATIC_HELP_TEXT}
+
+func _make_themes():
+    story_theme = theme
+    schematic_theme = theme.duplicate()
+    schematic_theme.set_stylebox("panel", "WindowDialog", SCHEMATIC_DIALOG)
+    schematic_theme.set_color("title_color", "WindowDialog", SCHEMATIC_HELP_TEXT)
+    schematic_theme.set_icon("close", "WindowDialog", SCHEMATIC_DIALOG_CLOSE)
+    schematic_theme.set_icon("close_highlight", "WindowDialog", SCHEMATIC_DIALOG_CLOSE)
 
 # The seals of the Henneth Annûn rule and the variant T4K, one under the
 # other below the code, when the game has them; the panel grows for them
