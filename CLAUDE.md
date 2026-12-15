@@ -65,7 +65,22 @@ Desde `server/`:
 go test -race ./...
 ```
 
-Antes de dar algo por hecho, pasan los tres.
+Las pruebas smoke y las e2e son lentas (sin GPU, cada smoke pasa de dos minutos), así que se pasa lo que toca el cambio:
+
+| Cambio | Qué se pasa |
+|---|---|
+| Solo aspecto: colores, márgenes y fuentes en `.tscn`/`.tres`, constantes de color | `tests/run.gd` y una captura comparada con Penpot; ninguna smoke, salvo que cambien nombres o rutas de nodos que use un script |
+| Lógica de un script de escena | `tests/run.gd` y la smoke de esa parte: `Game.gd`/`Match.gd` → `smoke_game`, `DemoPanel` → `smoke_demo`, `WrittenMove`/`MoveEntry` → `smoke_written`, las vistas → `smoke_view`, la regla de Henneth Annûn → `smoke_henneth` |
+| Reglas (`client/core`, `server/internal/cirya`) | `tests/run.gd` y `go test -race ./...`, con su caso en `turns.json` |
+| Protocolo, `Server.gd`, la parte en línea de `Match.gd`, el servidor | Todo lo anterior y `sh tests/e2e.sh` |
+| Antes de «Commit y push» | Los tres completos, en el PC de Pablo, donde son rápidos |
+
+Una prueba suelta, desde `client/`:
+
+```sh
+$GODOT --no-window --path . -s tests/run.gd -- --profile=tests
+$GODOT --no-window --path . -s tests/smoke_demo.gd -- --profile=tests
+```
 
 ## Exportar
 
