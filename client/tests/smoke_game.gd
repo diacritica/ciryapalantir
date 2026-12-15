@@ -34,6 +34,7 @@ func _play():
 
     yield(_sandbox(), "completed")
     _online()
+    yield(_stacks_shown(), "completed")
     _out_of_step()
     yield(_clocks(), "completed")
     yield(_long_game(), "completed")
@@ -241,6 +242,36 @@ func _online():
     var screen = game.get_viewport().get_visible_rect()
     check("in the middle of the screen", dialog.get_global_rect().get_center().distance_to(screen.get_center()) < 2)
     check("with room for its text", dialog.rect_size.x >= dialog.get_label().get_combined_minimum_size().x)
+
+# A nossë of the opponent drops several pieces on an empty square at once:
+# they land in the order of the board. Seen upside down, a nossë looked of
+# the other player and could not be taken
+func _stacks_shown():
+    var kept = state.board.copy()
+    var square = Notation.parse_square("a5")
+
+    for i in range(5):
+        game._place(fleet_piece(1 + i % 2), square)
+
+    yield(create_timer(1.5), "timeout")
+    check("five pieces in order", _in_order("a5"))
+    game._on_opponent_played(1, "5a5-23", false)
+    yield(create_timer(1.5), "timeout")
+    check("two on an empty square, in order", stack("a4").size() == 2 and _in_order("a4"))
+    check("and three on the next", stack("a3").size() == 3 and _in_order("a3"))
+
+    # Back to the board the other checks go on with
+    state.set_board(kept)
+    game._lay_out()
+
+func _in_order(name):
+    var ids = stack(name)
+
+    for i in range(1, ids.size()):
+        if instance_from_id(ids[i]).global_transform.origin.y < instance_from_id(ids[i - 1]).global_transform.origin.y + 0.2:
+            return false
+
+    return true
 
 # The client missed where a piece went: the status of the next turn says it
 func _out_of_step():

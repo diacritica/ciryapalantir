@@ -27,8 +27,10 @@ const RAY_LENGTH = 200
 const STACK_BASE = 0.5
 const HAND_GAP = 0.2
 const HAND_MIN_HEIGHT = 2.2
-# A piece shown for the opponent appears at least this high, and falls
-const PLACE_MIN_HEIGHT = 1.0
+# A piece shown for the opponent appears this much over the stack, and falls.
+# Every piece of a turn is put before the first one lands: each has to start
+# over the one before, or the physics may leave them the other way round
+const PLACE_GAP = 0.5
 const FALL_IMPULSE = Vector3(0, -0.1, 0)
 # Seconds for rejected pieces to fly back
 # Visual layer of the black pieces, the only thing BlackFill lights
@@ -574,7 +576,7 @@ func _place(piece, square):
         instance_from_id(stack.back()).toggle_block()
 
     var position = $Board.tile(square).global_transform.origin
-    position.y = max(_stack_height(square) + HAND_GAP, PLACE_MIN_HEIGHT)
+    position.y = _stack_height(square) + PLACE_GAP
     Match.board.put([piece.get_instance_id()], square)
     _put_at(piece, position, square)
 

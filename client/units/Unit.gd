@@ -136,8 +136,12 @@ func toggle_block():
     $Mesh.transform = transform
 
 func get_height():
-    if type == "HALLACIRYA" or !block:
+    if type == "HALLACIRYA":
         return $CollisionShape.scale.y * 2
+
+    # The cylinder of a cirya is flat by its scale, and its height is its own
+    if !block:
+        return $CollisionShape.shape.height * $CollisionShape.scale.y
 
     return $CollisionShape.scale.z * 2
 
