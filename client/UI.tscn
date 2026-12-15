@@ -23,6 +23,10 @@
 size = 18
 font_data = ExtResource( 5 )
 
+[sub_resource type="DynamicFont" id=10]
+size = 44
+font_data = ExtResource( 5 )
+
 [sub_resource type="DynamicFont" id=2]
 size = 14
 font_data = ExtResource( 10 )
@@ -31,20 +35,11 @@ font_data = ExtResource( 10 )
 size = 36
 font_data = ExtResource( 5 )
 
+[sub_resource type="StyleBoxEmpty" id=9]
+
 [sub_resource type="StyleBoxFlat" id=4]
 bg_color = Color( 0, 0, 0, 0.4 )
 border_color = Color( 0.482353, 0.223529, 0.0392157, 1 )
-
-[sub_resource type="StyleBoxFlat" id=5]
-bg_color = Color( 0.6, 0.6, 0.6, 0 )
-
-[sub_resource type="DynamicFont" id=6]
-size = 14
-font_data = ExtResource( 10 )
-
-[sub_resource type="DynamicFont" id=7]
-size = 18
-font_data = ExtResource( 5 )
 
 [sub_resource type="DynamicFont" id=8]
 size = 26
@@ -52,15 +47,26 @@ outline_size = 2
 outline_color = Color( 0, 0, 0, 0.8 )
 font_data = ExtResource( 5 )
 
-[sub_resource type="StyleBoxEmpty" id=9]
-
-[sub_resource type="DynamicFont" id=10]
-size = 44
-font_data = ExtResource( 5 )
+[sub_resource type="StyleBoxFlat" id=5]
+bg_color = Color( 0.6, 0.6, 0.6, 0 )
 
 [sub_resource type="DynamicFont" id=11]
 size = 30
 font_data = ExtResource( 5 )
+
+[sub_resource type="StyleBoxFlat" id=13]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color( 0.0588235, 0.0392157, 0.0196078, 0.92 )
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color( 1, 0.690196, 0.258824, 1 )
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id=12]
 content_margin_left = 14.0
@@ -76,19 +82,13 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id=13]
-content_margin_left = 14.0
-content_margin_right = 14.0
-bg_color = Color( 0.0588235, 0.0392157, 0.0196078, 0.92 )
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color( 1, 0.690196, 0.258824, 1 )
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+[sub_resource type="DynamicFont" id=6]
+size = 14
+font_data = ExtResource( 10 )
+
+[sub_resource type="DynamicFont" id=7]
+size = 18
+font_data = ExtResource( 5 )
 
 [node name="UI" type="Control"]
 anchor_right = 1.0
@@ -141,12 +141,9 @@ margin_left = 203.495
 margin_top = -12.1305
 margin_right = 304.495
 margin_bottom = 13.8695
-custom_fonts/font = SubResource( 1 )
 custom_colors/font_color = Color( 1, 0.690196, 0.258824, 1 )
+custom_fonts/font = SubResource( 1 )
 text = "Ninquë"
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="CurrentTurn" type="TextureRect" parent="WhiteTurn"]
 visible = false
@@ -173,8 +170,8 @@ custom_styles/panel = ExtResource( 4 )
 [node name="Time" type="Label" parent="WhiteTurn/Clock"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_fonts/font = SubResource( 10 )
 custom_colors/font_color = Color( 0.631373, 0.631373, 0.631373, 1 )
+custom_fonts/font = SubResource( 10 )
 text = "5:00"
 align = 1
 valign = 1
@@ -220,8 +217,8 @@ margin_left = 203.495
 margin_top = -11.2287
 margin_right = 304.495
 margin_bottom = 14.7713
-custom_fonts/font = SubResource( 1 )
 custom_colors/font_color = Color( 1, 0.690196, 0.258824, 1 )
+custom_fonts/font = SubResource( 1 )
 text = "Morqua"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -252,8 +249,8 @@ custom_styles/panel = ExtResource( 4 )
 [node name="Time" type="Label" parent="BlackTurn/Clock"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_fonts/font = SubResource( 10 )
 custom_colors/font_color = Color( 0.631373, 0.631373, 0.631373, 1 )
+custom_fonts/font = SubResource( 10 )
 text = "5:00"
 align = 1
 valign = 1
@@ -267,9 +264,9 @@ custom_styles/panel = ExtResource( 4 )
 
 [node name="Story" type="Button" parent="View"]
 margin_left = 6.0
-margin_top = 2.0
+margin_top = -1.0
 margin_right = 42.0
-margin_bottom = 34.0
+margin_bottom = 39.0
 hint_tooltip = "Historia: la partida en la taberna, con su luz y sus piezas de madera"
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -280,9 +277,9 @@ expand_icon = true
 
 [node name="Schematic" type="Button" parent="View"]
 margin_left = 54.0
-margin_top = 2.0
+margin_top = -1.0
 margin_right = 90.0
-margin_bottom = 34.0
+margin_bottom = 39.0
 hint_tooltip = "Esquemático: la misma partida en alto contraste, sin decorado"
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -317,8 +314,8 @@ __meta__ = {
 [node name="Label2" type="Label" parent="Moves/Title"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_fonts/font = SubResource( 2 )
 custom_colors/font_color = Color( 1, 0.690196, 0.258824, 1 )
+custom_fonts/font = SubResource( 2 )
 text = "Movimientos"
 align = 1
 valign = 1
@@ -334,18 +331,16 @@ margin_left = 34.0
 margin_top = 60.0
 margin_right = -16.0
 margin_bottom = -26.0
+custom_colors/selection_color = Color( 1, 0.690196, 0.258824, 0.35 )
+custom_colors/font_color_selected = Color( 1, 0.92, 0.78, 1 )
+custom_colors/font_color_readonly = Color( 0.631373, 0.631373, 0.631373, 1 )
+custom_fonts/font = SubResource( 3 )
 custom_styles/read_only = SubResource( 9 )
 custom_styles/focus = SubResource( 9 )
 custom_styles/normal = SubResource( 9 )
-custom_fonts/font = SubResource( 3 )
-custom_colors/selection_color = Color( 1, 0.690196, 0.258824, 0.35 )
-custom_colors/font_color_readonly = Color( 0.631373, 0.631373, 0.631373, 1 )
-custom_colors/font_color_selected = Color( 1, 0.92, 0.78, 1 )
 readonly = true
 context_menu_enabled = false
-shortcut_keys_enabled = true
 virtual_keyboard_enabled = false
-selecting_enabled = true
 deselect_on_focus_loss_enabled = false
 wrap_enabled = true
 
@@ -369,8 +364,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 margin_left = 16.0
 margin_right = -16.0
-custom_fonts/font = SubResource( 8 )
 custom_colors/font_color = Color( 1, 0.92, 0.78, 1 )
+custom_fonts/font = SubResource( 8 )
 text = "Toma una cirya de tu oponente y ubícala en un sat"
 align = 1
 valign = 1
@@ -398,8 +393,8 @@ margin_left = 41.5
 margin_top = 39.0
 margin_right = 242.5
 margin_bottom = 89.0
-custom_styles/normal = SubResource( 5 )
 custom_colors/font_color = Color( 1, 0.690196, 0.258824, 1 )
+custom_styles/normal = SubResource( 5 )
 text = "Deshacer"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -410,12 +405,12 @@ margin_left = 326.278
 margin_top = 39.0
 margin_right = 625.278
 margin_bottom = 89.0
+custom_colors/font_color = Color( 1, 0.690196, 0.258824, 1 )
 custom_styles/hover = ExtResource( 14 )
 custom_styles/pressed = ExtResource( 14 )
 custom_styles/focus = ExtResource( 13 )
 custom_styles/disabled = ExtResource( 13 )
 custom_styles/normal = ExtResource( 13 )
-custom_colors/font_color = Color( 1, 0.690196, 0.258824, 1 )
 text = "Confirmar Movimiento"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -482,8 +477,8 @@ stretch_mode = 1
 [node name="Label" type="Label" parent="MoveEntry/Handle"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_fonts/font = SubResource( 2 )
 custom_colors/font_color = Color( 1, 0.690196, 0.258824, 1 )
+custom_fonts/font = SubResource( 2 )
 text = "Escribir jugada"
 align = 1
 valign = 1
@@ -500,12 +495,12 @@ margin_left = 14.0
 margin_top = 10.0
 margin_right = 486.0
 margin_bottom = 58.0
-custom_styles/focus = SubResource( 13 )
-custom_styles/normal = SubResource( 12 )
-custom_fonts/font = SubResource( 11 )
 custom_colors/cursor_color = Color( 1, 0.690196, 0.258824, 1 )
 custom_colors/font_color = Color( 1, 0.92, 0.78, 1 )
 custom_colors/font_color_uneditable = Color( 0.631373, 0.631373, 0.631373, 1 )
+custom_fonts/font = SubResource( 11 )
+custom_styles/focus = SubResource( 13 )
+custom_styles/normal = SubResource( 12 )
 max_length = 20
 context_menu_enabled = false
 placeholder_text = "c3, Tb2, 3a1>12…"
@@ -559,8 +554,8 @@ __meta__ = {
 [node name="Label" type="Label" parent="CodePanel/ShareText"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_fonts/font = SubResource( 6 )
 custom_colors/font_color = Color( 1, 0.690196, 0.258824, 1 )
+custom_fonts/font = SubResource( 6 )
 text = "Comparte el enlace"
 align = 1
 valign = 1
@@ -592,8 +587,8 @@ __meta__ = {
 [node name="Label" type="Label" parent="CodePanel/CodeText"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_fonts/font = SubResource( 6 )
 custom_colors/font_color = Color( 1, 0.690196, 0.258824, 1 )
+custom_fonts/font = SubResource( 6 )
 text = "Código del juego"
 align = 1
 valign = 1
@@ -619,8 +614,8 @@ margin_bottom = 266.0
 hint_tooltip = "La Hallacirya solo puede ponerse en juego en el turno 9+7 (16) de Morqua y en el siguiente (17) de Ninquë, salvo que jugarla provoque la derrota instantánea de quien la juega"
 mouse_filter = 0
 mouse_default_cursor_shape = 16
-custom_fonts/font = SubResource( 7 )
 custom_colors/font_color = Color( 1, 0.690196, 0.258824, 1 )
+custom_fonts/font = SubResource( 7 )
 text = "◆ Henneth Annûn ◆"
 align = 1
 valign = 1
@@ -634,8 +629,8 @@ margin_bottom = 294.0
 hint_tooltip = "Variante T4K: sin límite de altura del nossë, casi como en Tak"
 mouse_filter = 0
 mouse_default_cursor_shape = 16
-custom_fonts/font = SubResource( 7 )
 custom_colors/font_color = Color( 1, 0.690196, 0.258824, 1 )
+custom_fonts/font = SubResource( 7 )
 text = "◆ T4K ◆"
 align = 1
 valign = 1
