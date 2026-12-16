@@ -1372,14 +1372,7 @@
   }
  },
  "design": "Cirya DS",
- "overrides": [
-  [
-   "Menú — Unirse/code-field/placeholder",
-   "font",
-   "type.ui.body",
-   "type.ui.caption"
-  ]
- ],
+ "overrides": [],
  "sets": {
   "primitives": {
    "active": true,
