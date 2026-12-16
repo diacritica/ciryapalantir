@@ -5,8 +5,8 @@ Medidas sacadas ejecutando `GameOverDialog.gd` y `DemoPanel._ask_for_list()` en 
 proyecto mínimo aparte (1920 × 1080, `Theme.tres`); los colores de los botones y la lista,
 de las texturas del tema por defecto de Godot 3.5.3.
 
-La ventana (`Dialog Window`) ya está pasada de Penpot a Godot y vale para todos los diálogos, también los de salir de la partida y
-renunciar a la Hallacirya. Los botones y la lista, todavía no.
+La ventana, los botones, la lista y su barra vienen ya de Penpot, con `tools/penpot/sync.py`, y valen para todos los diálogos. Cómo se
+traen está en [tools/penpot/README.md](../../tools/penpot/README.md); esta nota explica cómo son los diálogos.
 
 ## Dónde está
 
@@ -53,30 +53,30 @@ renunciar a la Hallacirya. Los botones y la lista, todavía no.
 | color.text.disabled-faint | `Button/font_color_disabled` |
 | color.action.bg | fondo del panel, en `dialog-window.svg` y `dialog-window-schematic.svg` |
 | color.banner.bg | fondo de la barra; cambia con la vista, uno en cada SVG |
-| color.banner.fg | `WindowDialog/title_color`: en `Theme.tres` el de la vista Historia, en `UI.gd` (`SCHEMATIC_HELP_TEXT`) el de la esquemática |
+| color.banner.fg | `WindowDialog/title_color`: en `Theme.tres` el de la vista Historia, en `UI.gd` (`SCHEMATIC_DIALOG_TITLE`) el de la esquemática |
 | color.dialog.close | apunta a color.banner.fg: `dialog-close.svg` en la vista Historia y `dialog-close-schematic.svg` en la esquemática |
 | color.dialog.border, title-border | bordes del panel y de la barra, en los dos SVG |
-| color.dialog.action-border* | bordes de `Button/normal`, `hover`, `pressed`, `disabled`, `focus` |
-| color.dialog.field, field-border | `TextEdit/normal` |
-| color.scroll.* | `VScrollBar/scroll` (track, track-border, edge) y `grabber` |
+| color.dialog.action-border* | bordes de los `dialog-button*.svg`, uno por estado: `Button/styles` de `Theme.tres` |
+| color.dialog.field, field-border | `dialog_list.tres`: `TextEdit/styles/normal` de `Theme.tres` |
+| color.scroll.* | `dialog-scroll.svg` (track, track-border, edge) y `dialog-scroll-grabber.svg`: `VScrollBar` y `HScrollBar` de `Theme.tres` |
 | spacing.dialog.inset | `Dialogs/margin` = 8 |
 | spacing.dialog.gap | el hueco de 8 px entre el contenido y los botones, medido |
 | spacing.dialog.separation | `HBoxContainer/separation` y `VBoxContainer/separation` = 4 |
 | size.dialog.title-bar | `WindowDialog/title_height` = 20 |
 | type.dialog.text | Alegreya 24; 34 px de fuente + `Label/line_spacing` 3 = 37 |
 | type.dialog.list | Alegreya 24; 34 px de fuente + `TextEdit/line_spacing` 4 = 38 |
-| shadow.dialog | los cinco contornos del primer grupo de cada SVG |
-| shadow.dialog-action | sombra pintada en la textura del botón |
+| shadow.dialog | los primeros rectángulos de cada SVG de la ventana, uno por píxel de distancia |
+| shadow.dialog-action | lo mismo, en los `dialog-button*.svg` |
 
 ## Lo que no casa del todo
 
 - **La ventana.** Un StyleBoxFlat no puede pintar el panel y la barra, que tienen fondo y borde distintos, así que van en un SVG
-  cortado en nueve. Los colores están escritos en él, con el nombre de su token en un comentario: si cambian en Penpot, se
-  cambian en los dos SVG y Godot los vuelve a importar.
+  cortado en nueve, que dibuja `sync.py`.
 - **La vista esquemática.** `UI.gd` pone otro tema, con `dialog_window_schematic.tres` y el título en blanco, como el tema
   Esquemático de Penpot.
-- **Botones y lista.** Siguen con el tema por defecto de Godot, que los pinta con texturas: en Penpot son relleno, borde y sombra.
-  El degradado de los botones está puesto a mano en el componente, porque no puede ser un token.
+- **Degradado de los botones.** Está puesto a mano en el componente, porque no puede ser un token.
+- **Foco de los botones.** Godot lo pinta encima del botón, así que de la variante Focus solo se trae el borde: el relleno es el de
+  Default.
 - **Barra de título.** Godot la dibuja fuera del rect, 20 px por encima (`expand_margin_top`). La letra mide 34 px y la barra 20,
   así que la «p» se sale por abajo también en el juego.
 - **Tamaño de `window`.** Al cambiar el componente `Dialog Window`, Penpot puede devolver la ventana de las pantallas a su tamaño

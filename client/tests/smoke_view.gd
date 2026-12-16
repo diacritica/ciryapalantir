@@ -76,7 +76,7 @@ func _schematic(board):
     var help = ui.get_node("HelpPanel/AdviceLavel")
     check("the help is white on black", help.get("custom_colors/font_color") == ui.SCHEMATIC_HELP_TEXT and ui.get_node("HelpPanel").get("custom_styles/panel").bg_color == ui.SCHEMATIC_HELP_BACKGROUND)
     check("without the dark outline", help.get("custom_fonts/font").outline_size == 0)
-    check("the dialogs are dressed for it", ui.theme.get_stylebox("panel", "WindowDialog") == ui.SCHEMATIC_DIALOG and ui.theme.get_color("title_color", "WindowDialog") == ui.SCHEMATIC_HELP_TEXT and ui.theme.get_icon("close", "WindowDialog") == ui.SCHEMATIC_DIALOG_CLOSE)
+    check("the dialogs are dressed for it", ui.theme.get_stylebox("panel", "WindowDialog") == ui.SCHEMATIC_DIALOG and ui.theme.get_color("title_color", "WindowDialog") == ui.SCHEMATIC_DIALOG_TITLE and ui.theme.get_icon("close", "WindowDialog") == ui.SCHEMATIC_DIALOG_CLOSE)
 
     for name in ["table-tavern2", "candle-tavern3", "wood-mug3", "Particles", "SpotLight", "light2"]:
         check("no %s" % name, !game.get_node(name).visible)

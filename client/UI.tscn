@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=2]
+[gd_scene load_steps=40 format=2]
 
 [ext_resource path="res://UI.gd" type="Script" id=1]
 [ext_resource path="res://assets/interface/logo.png" type="Texture" id=2]
@@ -10,14 +10,21 @@
 [ext_resource path="res://assets/interface/WorkSans-Regular.ttf" type="DynamicFontData" id=10]
 [ext_resource path="res://assets/interface/opacity_gradient.tres" type="Material" id=11]
 [ext_resource path="res://assets/interface/Theme.tres" type="Theme" id=12]
-[ext_resource path="res://assets/interface/button_style.tres" type="StyleBox" id=13]
-[ext_resource path="res://assets/interface/button_style_hover.tres" type="StyleBox" id=14]
 [ext_resource path="res://assets/interface/ribbon-btn.svg" type="Texture" id=15]
 [ext_resource path="res://assets/interface/ribbon-small.svg" type="Texture" id=16]
 [ext_resource path="res://assets/interface/send-up.svg" type="Texture" id=17]
 [ext_resource path="res://assets/interface/view-story.svg" type="Texture" id=18]
 [ext_resource path="res://assets/interface/view-schematic.svg" type="Texture" id=19]
 [ext_resource path="res://ui/MoveEntry.gd" type="Script" id=20]
+[ext_resource path="res://assets/interface/player_waiting.tres" type="StyleBox" id=21]
+[ext_resource path="res://assets/interface/clock_waiting.tres" type="StyleBox" id=22]
+[ext_resource path="res://assets/interface/panel_fade.tres" type="StyleBox" id=23]
+[ext_resource path="res://assets/interface/ribbon_button_style.tres" type="StyleBox" id=24]
+[ext_resource path="res://assets/interface/ribbon_button_style_hover.tres" type="StyleBox" id=25]
+[ext_resource path="res://assets/interface/ribbon_button_style_disabled.tres" type="StyleBox" id=26]
+[ext_resource path="res://assets/interface/send_button_style.tres" type="StyleBox" id=27]
+[ext_resource path="res://assets/interface/send_button_style_hover.tres" type="StyleBox" id=28]
+[ext_resource path="res://assets/interface/flat_button.tres" type="StyleBox" id=29]
 
 [sub_resource type="DynamicFont" id=1]
 size = 18
@@ -38,6 +45,10 @@ font_data = ExtResource( 5 )
 [sub_resource type="StyleBoxEmpty" id=9]
 
 [sub_resource type="StyleBoxFlat" id=4]
+bg_color = Color( 0, 0, 0, 0.4 )
+border_color = Color( 0.482353, 0.223529, 0.0392157, 1 )
+
+[sub_resource type="StyleBoxFlat" id=14]
 bg_color = Color( 0, 0, 0, 0.4 )
 border_color = Color( 0.482353, 0.223529, 0.0392157, 1 )
 
@@ -105,7 +116,7 @@ margin_left = 39.0
 margin_top = 40.0
 margin_right = 359.0
 margin_bottom = 106.0
-custom_styles/panel = ExtResource( 4 )
+custom_styles/panel = ExtResource( 21 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -129,6 +140,7 @@ margin_left = 73.0
 margin_top = -17.0
 margin_right = 101.0
 margin_bottom = 17.0
+custom_colors/font_color = Color( 1, 1, 1, 1 )
 text = "Username"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -165,7 +177,7 @@ margin_left = 376.0
 margin_right = 516.0
 margin_bottom = 66.0
 mouse_filter = 2
-custom_styles/panel = ExtResource( 4 )
+custom_styles/panel = ExtResource( 22 )
 
 [node name="Time" type="Label" parent="WhiteTurn/Clock"]
 anchor_right = 1.0
@@ -183,7 +195,7 @@ margin_left = 39.0
 margin_top = 126.0
 margin_right = 359.0
 margin_bottom = 192.0
-custom_styles/panel = ExtResource( 4 )
+custom_styles/panel = ExtResource( 21 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -207,6 +219,7 @@ margin_left = 73.0
 margin_top = -17.0
 margin_right = 101.0
 margin_bottom = 17.0
+custom_colors/font_color = Color( 1, 1, 1, 1 )
 text = "Username"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -246,7 +259,7 @@ margin_left = 376.0
 margin_right = 516.0
 margin_bottom = 66.0
 mouse_filter = 2
-custom_styles/panel = ExtResource( 4 )
+custom_styles/panel = ExtResource( 22 )
 
 [node name="Time" type="Label" parent="BlackTurn/Clock"]
 anchor_right = 1.0
@@ -275,6 +288,7 @@ hint_tooltip = "Historia: la partida en la taberna, con su luz y sus piezas de m
 focus_mode = 0
 mouse_default_cursor_shape = 2
 enabled_focus_mode = 0
+custom_styles/normal = ExtResource( 29 )
 icon = ExtResource( 18 )
 flat = true
 expand_icon = true
@@ -288,6 +302,7 @@ hint_tooltip = "Esquemático: la misma partida en alto contraste, sin decorado"
 focus_mode = 0
 mouse_default_cursor_shape = 2
 enabled_focus_mode = 0
+custom_styles/normal = ExtResource( 29 )
 icon = ExtResource( 19 )
 flat = true
 expand_icon = true
@@ -298,7 +313,7 @@ margin_left = 39.0
 margin_top = 241.0
 margin_right = 359.0
 margin_bottom = 710.0
-custom_styles/panel = ExtResource( 4 )
+custom_styles/panel = ExtResource( 23 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -387,7 +402,7 @@ margin_left = -345.5
 margin_top = -244.0
 margin_right = 345.5
 margin_bottom = -122.0
-custom_styles/panel = SubResource( 4 )
+custom_styles/panel = SubResource( 14 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -398,7 +413,14 @@ margin_top = 36.0
 margin_right = 242.5
 margin_bottom = 86.0
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
 custom_styles/normal = SubResource( 5 )
+custom_styles/hover = SubResource( 5 )
+custom_styles/pressed = SubResource( 5 )
+custom_styles/focus = SubResource( 5 )
+custom_styles/disabled = SubResource( 5 )
 text = "Deshacer"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -410,11 +432,14 @@ margin_top = 36.0
 margin_right = 625.278
 margin_bottom = 86.0
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_styles/hover = ExtResource( 14 )
-custom_styles/pressed = ExtResource( 14 )
-custom_styles/focus = ExtResource( 13 )
-custom_styles/disabled = ExtResource( 13 )
-custom_styles/normal = ExtResource( 13 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
+custom_styles/hover = ExtResource( 25 )
+custom_styles/pressed = ExtResource( 25 )
+custom_styles/focus = ExtResource( 24 )
+custom_styles/disabled = ExtResource( 26 )
+custom_styles/normal = ExtResource( 24 )
 text = "Confirmar Movimiento"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -468,6 +493,7 @@ margin_bottom = 34.0
 hint_tooltip = "Escribe la jugada, como en la lista de movimientos"
 focus_mode = 0
 custom_fonts/font = SubResource( 2 )
+custom_styles/normal = ExtResource( 29 )
 enabled_focus_mode = 0
 flat = true
 
@@ -519,9 +545,9 @@ margin_right = 546.0
 margin_bottom = 58.0
 hint_tooltip = "Al tablero"
 focus_mode = 0
-custom_styles/hover = ExtResource( 14 )
-custom_styles/pressed = ExtResource( 14 )
-custom_styles/normal = ExtResource( 13 )
+custom_styles/hover = ExtResource( 28 )
+custom_styles/pressed = ExtResource( 28 )
+custom_styles/normal = ExtResource( 27 )
 enabled_focus_mode = 0
 icon = ExtResource( 17 )
 icon_align = 1
@@ -534,7 +560,7 @@ margin_left = -279.402
 margin_top = 97.9094
 margin_right = -43.4023
 margin_bottom = 375.91
-custom_styles/panel = ExtResource( 4 )
+custom_styles/panel = ExtResource( 23 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -571,6 +597,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 margin_top = 35.0
 margin_bottom = 38.0
+custom_colors/font_color = Color( 1, 1, 1, 1 )
 custom_fonts/font = SubResource( 7 )
 text = "play.cirya.me"
 align = 1
@@ -604,6 +631,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 margin_top = 35.0
 margin_bottom = 38.0
+custom_colors/font_color = Color( 1, 1, 1, 1 )
 custom_fonts/font = SubResource( 7 )
 text = "?????"
 align = 1
@@ -647,4 +675,5 @@ margin_top = -120.0
 margin_right = 160.0
 focus_mode = 0
 enabled_focus_mode = 0
+custom_styles/normal = ExtResource( 29 )
 flat = true

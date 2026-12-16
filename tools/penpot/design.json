@@ -1,0 +1,2477 @@
+{
+ "components": {
+  "Background No": {},
+  "Background Yes": {},
+  "Button Fit/Dialog/None/Default": {
+   ".": {
+    "fill": {
+     "from": [
+      0.5,
+      0
+     ],
+     "gradient": [
+      [
+       "#413e49",
+       1,
+       0
+      ],
+      [
+       "#36343e",
+       1,
+       1
+      ]
+     ],
+     "to": [
+      0.5,
+      1
+     ]
+    },
+    "radius": "radius.dialog",
+    "shadow": "shadow.dialog-action",
+    "stroke": "color.dialog.action-border",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.control",
+    "font": "type.control.default"
+   }
+  },
+  "Button Fit/Dialog/None/Disabled": {
+   ".": {
+    "fill": {
+     "from": [
+      0.5,
+      0
+     ],
+     "gradient": [
+      [
+       "#434343",
+       1,
+       0
+      ],
+      [
+       "#393939",
+       1,
+       1
+      ]
+     ],
+     "to": [
+      0.5,
+      1
+     ]
+    },
+    "radius": "radius.dialog",
+    "shadow": "shadow.dialog-action",
+    "stroke": "color.dialog.action-border-disabled",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.disabled-faint",
+    "font": "type.control.default"
+   }
+  },
+  "Button Fit/Dialog/None/Focus": {
+   ".": {
+    "fill": {
+     "from": [
+      0.5,
+      0
+     ],
+     "gradient": [
+      [
+       "#413e49",
+       1,
+       0
+      ],
+      [
+       "#36343e",
+       1,
+       1
+      ]
+     ],
+     "to": [
+      0.5,
+      1
+     ]
+    },
+    "radius": "radius.dialog",
+    "shadow": "shadow.dialog-action",
+    "stroke": "color.dialog.action-border-focus",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.control",
+    "font": "type.control.default"
+   }
+  },
+  "Button Fit/Dialog/None/Hover": {
+   ".": {
+    "fill": {
+     "from": [
+      0.5,
+      0
+     ],
+     "gradient": [
+      [
+       "#484551",
+       1,
+       0
+      ],
+      [
+       "#423f4c",
+       1,
+       1
+      ]
+     ],
+     "to": [
+      0.5,
+      1
+     ]
+    },
+    "radius": "radius.dialog",
+    "shadow": "shadow.dialog-action",
+    "stroke": "color.dialog.action-border-hover",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.control-hover",
+    "font": "type.control.default"
+   }
+  },
+  "Button Fit/Dialog/None/Pressed": {
+   ".": {
+    "fill": {
+     "from": [
+      0.5,
+      0
+     ],
+     "gradient": [
+      [
+       "#0b0a0c",
+       1,
+       0
+      ],
+      [
+       "#383740",
+       1,
+       1
+      ]
+     ],
+     "to": [
+      0.5,
+      1
+     ]
+    },
+    "radius": "radius.dialog",
+    "shadow": "shadow.dialog-action",
+    "stroke": "color.dialog.action-border",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   }
+  },
+  "Button Large/Ghost/None/Default": {
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   }
+  },
+  "Button Large/Ghost/None/Disabled": {
+   "label": {
+    "fill": "color.text.disabled-faint",
+    "font": "type.control.default"
+   }
+  },
+  "Button Large/Primary/None/Default": {
+   ".": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   }
+  },
+  "Button Large/Primary/None/Disabled": {
+   ".": {
+    "fill": "color.action.bg-disabled",
+    "stroke": "color.border.disabled",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.disabled-faint",
+    "font": "type.control.default"
+   }
+  },
+  "Button Large/Primary/None/Focus": {
+   ".": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   }
+  },
+  "Button Large/Primary/None/Hover": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   }
+  },
+  "Button Large/Primary/None/Pressed": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   }
+  },
+  "Button Large/Primary/Ribbons/Default": {
+   ".": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   },
+   "ornament-left/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   },
+   "ornament-right/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   }
+  },
+  "Button Large/Primary/Ribbons/Disabled": {
+   ".": {
+    "fill": "color.action.bg-disabled",
+    "stroke": "color.border.disabled",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.disabled-faint",
+    "font": "type.control.default"
+   },
+   "ornament-left/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   },
+   "ornament-right/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   }
+  },
+  "Button Large/Primary/Ribbons/Focus": {
+   ".": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   },
+   "ornament-left/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   },
+   "ornament-right/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   }
+  },
+  "Button Large/Primary/Ribbons/Hover": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   },
+   "ornament-left/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   },
+   "ornament-right/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   }
+  },
+  "Button Large/Primary/Ribbons/Pressed": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   },
+   "ornament-left/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   },
+   "ornament-right/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   }
+  },
+  "Button Ornament": {
+   "ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   }
+  },
+  "Button Small/Primary/None/Default": {
+   ".": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.small"
+   }
+  },
+  "Button Small/Primary/None/Disabled": {
+   ".": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.disabled",
+    "font": "type.control.small"
+   }
+  },
+  "Button Small/Primary/None/Focus": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.small"
+   }
+  },
+  "Button Small/Primary/None/Hover": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.small"
+   }
+  },
+  "Button Small/Primary/None/Pressed": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.small"
+   }
+  },
+  "Clock Running": {
+   ".": {
+    "fill": "color.surface.panel-active",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "time": {
+    "fill": "color.text.accent",
+    "font": "type.display.clock"
+   }
+  },
+  "Clock Short": {
+   ".": {
+    "fill": "color.surface.panel-active",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "time": {
+    "fill": "color.text.danger",
+    "font": "type.display.clock"
+   }
+  },
+  "Clock Waiting": {
+   ".": {
+    "fill": "color.surface.panel",
+    "stroke": "color.border.subtle",
+    "width": "border.panel"
+   },
+   "time": {
+    "fill": "color.text.muted",
+    "font": "type.display.clock"
+   }
+  },
+  "Dialog Window False": {
+   "panel": {
+    "fill": "color.action.bg",
+    "radius": "radius.dialog",
+    "shadow": "shadow.dialog",
+    "stroke": "color.dialog.border",
+    "width": "border.control"
+   },
+   "title-bar": {
+    "fill": "color.banner.bg",
+    "stroke": "color.dialog.title-border",
+    "width": "border.control"
+   },
+   "title-bar/title": {
+    "fill": "color.banner.fg",
+    "font": "type.control.default"
+   }
+  },
+  "Dialog Window True": {
+   "panel": {
+    "fill": "color.action.bg",
+    "radius": "radius.dialog",
+    "shadow": "shadow.dialog",
+    "stroke": "color.dialog.border",
+    "width": "border.control"
+   },
+   "title-bar": {
+    "fill": "color.banner.bg",
+    "stroke": "color.dialog.title-border",
+    "width": "border.control"
+   },
+   "title-bar/close/cross": {
+    "stroke": "color.dialog.close",
+    "width": "border.icon"
+   },
+   "title-bar/title": {
+    "fill": "color.banner.fg",
+    "font": "type.control.default"
+   }
+  },
+  "Glyph Button Less/Default": {
+   ".": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.glyph"
+   }
+  },
+  "Glyph Button Less/Disabled": {
+   ".": {
+    "fill": "color.action.bg-disabled",
+    "stroke": "color.border.disabled",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.disabled",
+    "font": "type.control.glyph"
+   }
+  },
+  "Glyph Button Less/Hover": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.glyph"
+   }
+  },
+  "Glyph Button Less/Pressed": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.glyph"
+   }
+  },
+  "Glyph Button More/Default": {
+   ".": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.glyph"
+   }
+  },
+  "Glyph Button More/Disabled": {
+   ".": {
+    "fill": "color.action.bg-disabled",
+    "stroke": "color.border.disabled",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.disabled",
+    "font": "type.control.glyph"
+   }
+  },
+  "Glyph Button More/Hover": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.glyph"
+   }
+  },
+  "Glyph Button More/Pressed": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.glyph"
+   }
+  },
+  "Help Banner": {
+   ".": {
+    "fill": "color.banner.bg",
+    "stroke": "color.banner.border",
+    "width": "border.banner"
+   },
+   "advice": {
+    "fill": "color.banner.fg",
+    "font": "type.help",
+    "stroke": "color.banner.outline",
+    "width": "border.text-outline"
+   }
+  },
+  "Icon Close": {
+   "cross": {
+    "stroke": "color.dialog.close",
+    "width": "border.icon"
+   }
+  },
+  "Icon Schematic": {
+   "board": {
+    "stroke": "color.icon.chosen",
+    "width": 2.6
+   },
+   "grid": {
+    "stroke": "color.icon.chosen",
+    "width": 1.6
+   },
+   "stone": {
+    "fill": "color.icon.chosen"
+   }
+  },
+  "Icon Send": {
+   "arrow": {
+    "fill": "color.icon.chosen"
+   },
+   "diamond": {
+    "stroke": "color.icon.chosen",
+    "width": "border.icon"
+   }
+  },
+  "Icon Story": {
+   "book": {
+    "stroke": "color.icon.chosen",
+    "width": "border.icon"
+   },
+   "lines": {
+    "stroke": "color.icon.chosen",
+    "width": 1.4
+   },
+   "spine": {
+    "stroke": "color.icon.chosen",
+    "width": "border.icon"
+   }
+  },
+  "Info Field Large": {
+   "Ribbon Title/label": {
+    "fill": "color.text.accent",
+    "font": "type.ui.caption"
+   },
+   "Ribbon Title/ribbon/ribbon": {
+    "fill": "color.ornament.default"
+   },
+   "value": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   }
+  },
+  "Info Field Small": {
+   "Ribbon Title/label": {
+    "fill": "color.text.accent",
+    "font": "type.ui.caption"
+   },
+   "Ribbon Title/ribbon/ribbon": {
+    "fill": "color.ornament.default"
+   },
+   "value": {
+    "fill": "color.text.default",
+    "font": "type.label.tag"
+   }
+  },
+  "Language Switch EN": {
+   "en/label": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "es/label": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "separator": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   }
+  },
+  "Language Switch ES": {
+   "en/label": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "es/label": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "separator": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   }
+  },
+  "Logo": {},
+  "Move Entry Closed": {
+   "handle/label": {
+    "fill": "color.text.accent",
+    "font": "type.ui.caption"
+   },
+   "handle/ribbon/ribbon": {
+    "fill": "color.ornament.default"
+   }
+  },
+  "Move Entry Open": {
+   "field-panel": {
+    "fill": "color.surface.panel",
+    "stroke": "color.border.subtle",
+    "width": "border.panel"
+   },
+   "field-panel/move-field": {
+    "fill": "color.surface.field",
+    "radius": "radius.field",
+    "stroke": "color.border.field",
+    "width": "border.control"
+   },
+   "field-panel/move-field/placeholder": {
+    "fill": "color.text.placeholder",
+    "font": "type.field.move"
+   },
+   "field-panel/send": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "field-panel/send/Icon/arrow": {
+    "fill": "color.icon.chosen"
+   },
+   "field-panel/send/Icon/diamond": {
+    "stroke": "color.icon.chosen",
+    "width": "border.icon"
+   },
+   "handle/label": {
+    "fill": "color.text.accent",
+    "font": "type.ui.caption"
+   },
+   "handle/ribbon/ribbon": {
+    "fill": "color.ornament.default"
+   }
+  },
+  "Panel No": {
+   ".": {
+    "fill": "color.surface.panel",
+    "stroke": "color.border.subtle",
+    "width": "border.panel"
+   }
+  },
+  "Panel Yes": {
+   ".": {
+    "fill": {
+     "from": [
+      0.5,
+      0
+     ],
+     "gradient": [
+      [
+       "#000000",
+       0,
+       0
+      ],
+      [
+       "#000000",
+       0.7,
+       0.7
+      ],
+      [
+       "#000000",
+       0.7,
+       1
+      ]
+     ],
+     "to": [
+      0.5,
+      1
+     ]
+    },
+    "stroke": {
+     "from": [
+      0.5,
+      0
+     ],
+     "gradient": [
+      [
+       "#7b390a",
+       0,
+       0
+      ],
+      [
+       "#7b390a",
+       1,
+       1
+      ]
+     ],
+     "to": [
+      0.5,
+      1
+     ]
+    },
+    "width": "border.panel"
+   }
+  },
+  "Player Panel Morqua/Active": {
+   ".": {
+    "fill": "color.surface.panel-active",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "current-turn/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   },
+   "name-slot/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Player Panel Morqua/Waiting": {
+   ".": {
+    "fill": "color.surface.panel",
+    "stroke": "color.border.subtle",
+    "width": "border.panel"
+   },
+   "name-slot/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Player Panel Ninquë/Active": {
+   ".": {
+    "fill": "color.surface.panel-active",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "current-turn/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   },
+   "name-slot/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Player Panel Ninquë/Waiting": {
+   ".": {
+    "fill": "color.surface.panel",
+    "stroke": "color.border.subtle",
+    "width": "border.panel"
+   },
+   "name-slot/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Ribbon Large": {
+   "ribbon": {
+    "fill": "color.ornament.default"
+   }
+  },
+  "Ribbon Medium": {
+   "ribbon": {
+    "fill": "color.ornament.default"
+   }
+  },
+  "Ribbon Small": {
+   "ribbon": {
+    "fill": "color.ornament.default"
+   }
+  },
+  "Ribbon Title Medium": {
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.ui.caption"
+   },
+   "ribbon/ribbon": {
+    "fill": "color.ornament.default"
+   }
+  },
+  "Ribbon Title Small": {
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.ui.caption"
+   },
+   "ribbon/ribbon": {
+    "fill": "color.ornament.default"
+   }
+  },
+  "Scroll Bar": {
+   ".": {
+    "radius": "radius.pill",
+    "stroke": "color.scroll.edge",
+    "width": "border.control"
+   },
+   "grabber": {
+    "fill": "color.scroll.grabber",
+    "radius": "radius.pill"
+   },
+   "track": {
+    "fill": "color.scroll.track",
+    "radius": "radius.pill",
+    "stroke": "color.scroll.track-border",
+    "width": "border.control"
+   }
+  },
+  "Seal": {
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Send Button Default": {
+   ".": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "Icon/arrow": {
+    "fill": "color.icon.chosen"
+   },
+   "Icon/diamond": {
+    "stroke": "color.icon.chosen",
+    "width": "border.icon"
+   }
+  },
+  "Send Button Hover": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "Icon/arrow": {
+    "fill": "color.icon.chosen"
+   },
+   "Icon/diamond": {
+    "stroke": "color.icon.chosen",
+    "width": "border.icon"
+   }
+  },
+  "Send Button Pressed": {
+   ".": {
+    "fill": "color.action.bg-hover",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "Icon/arrow": {
+    "fill": "color.icon.chosen"
+   },
+   "Icon/diamond": {
+    "stroke": "color.icon.chosen",
+    "width": "border.icon"
+   }
+  },
+  "Side Art Morqua": {},
+  "Side Art Ninquë": {},
+  "Side Card Morqua/Default": {
+   ".": {
+    "fill": "color.surface.card",
+    "stroke": "color.border.subtle",
+    "width": "border.control"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Side Card Morqua/Editing": {
+   ".": {
+    "fill": "color.surface.panel-active",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "name-field": {
+    "fill": "color.surface.field-light"
+   },
+   "name-field/placeholder": {
+    "fill": "color.text.on-light-placeholder",
+    "font": "type.ui.caption"
+   },
+   "play": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "play/label": {
+    "fill": "color.text.accent",
+    "font": "type.control.small"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Side Card Morqua/Hover": {
+   ".": {
+    "fill": "color.surface.card",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Side Card Morqua/Seated": {
+   ".": {
+    "fill": "color.surface.card",
+    "stroke": "color.border.subtle",
+    "width": "border.control"
+   },
+   "player-name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Side Card Ninquë/Default": {
+   ".": {
+    "fill": "color.surface.card",
+    "stroke": "color.border.subtle",
+    "width": "border.control"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Side Card Ninquë/Editing": {
+   ".": {
+    "fill": "color.surface.panel-active",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "name-field": {
+    "fill": "color.surface.field-light"
+   },
+   "name-field/placeholder": {
+    "fill": "color.text.on-light-placeholder",
+    "font": "type.ui.caption"
+   },
+   "play": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "play/label": {
+    "fill": "color.text.accent",
+    "font": "type.control.small"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Side Card Ninquë/Hover": {
+   ".": {
+    "fill": "color.surface.card",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Side Card Ninquë/Seated": {
+   ".": {
+    "fill": "color.surface.card",
+    "stroke": "color.border.subtle",
+    "width": "border.control"
+   },
+   "player-name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Side Icon Morqua": {},
+  "Side Icon Ninquë": {},
+  "Stepper Row": {
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "less": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "less/label": {
+    "fill": "color.text.accent",
+    "font": "type.control.glyph"
+   },
+   "more": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "more/label": {
+    "fill": "color.text.accent",
+    "font": "type.control.glyph"
+   },
+   "value": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   }
+  },
+  "Switch False/False": {
+   "knob": {
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "track": {
+    "fill": "color.toggle.track-off",
+    "radius": "radius.pill",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   }
+  },
+  "Switch False/True": {
+   "knob": {
+    "stroke": "color.toggle.line-disabled",
+    "width": "border.panel"
+   },
+   "track": {
+    "fill": "color.toggle.track-off-disabled",
+    "radius": "radius.pill",
+    "stroke": "color.toggle.line-disabled",
+    "width": "border.panel"
+   }
+  },
+  "Switch Row False/False": {
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "switch/knob": {
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "switch/track": {
+    "fill": "color.toggle.track-off",
+    "radius": "radius.pill",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   }
+  },
+  "Switch Row False/True": {
+   "label": {
+    "fill": "color.text.disabled",
+    "font": "type.control.option"
+   },
+   "switch/knob": {
+    "stroke": "color.toggle.line-disabled",
+    "width": "border.panel"
+   },
+   "switch/track": {
+    "fill": "color.toggle.track-off-disabled",
+    "radius": "radius.pill",
+    "stroke": "color.toggle.line-disabled",
+    "width": "border.panel"
+   }
+  },
+  "Switch Row True/False": {
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "switch/knob": {
+    "fill": "color.border.accent"
+   },
+   "switch/track": {
+    "fill": "color.toggle.track-on",
+    "radius": "radius.pill",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   }
+  },
+  "Switch Row True/True": {
+   "label": {
+    "fill": "color.text.disabled",
+    "font": "type.control.option"
+   },
+   "switch/knob": {
+    "fill": "color.toggle.knob-on-disabled"
+   },
+   "switch/track": {
+    "fill": "color.toggle.track-on-disabled",
+    "radius": "radius.pill",
+    "stroke": "color.toggle.line-disabled",
+    "width": "border.panel"
+   }
+  },
+  "Switch True/False": {
+   "knob": {
+    "fill": "color.border.accent"
+   },
+   "track": {
+    "fill": "color.toggle.track-on",
+    "radius": "radius.pill",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   }
+  },
+  "Switch True/True": {
+   "knob": {
+    "fill": "color.toggle.knob-on-disabled"
+   },
+   "track": {
+    "fill": "color.toggle.track-on-disabled",
+    "radius": "radius.pill",
+    "stroke": "color.toggle.line-disabled",
+    "width": "border.panel"
+   }
+  },
+  "Text Area": {
+   ".": {
+    "fill": "color.dialog.field",
+    "radius": "radius.dialog",
+    "stroke": "color.dialog.field-border",
+    "width": "border.control"
+   },
+   "scroll-bar": {
+    "radius": "radius.pill",
+    "stroke": "color.scroll.edge",
+    "width": "border.control"
+   },
+   "scroll-bar/grabber": {
+    "fill": "color.scroll.grabber",
+    "radius": "radius.pill"
+   },
+   "scroll-bar/track": {
+    "fill": "color.scroll.track",
+    "radius": "radius.pill",
+    "stroke": "color.scroll.track-border",
+    "width": "border.control"
+   },
+   "text": {
+    "fill": "color.text.control",
+    "font": "type.dialog.list"
+   }
+  },
+  "Text Field Dark/Filled": {
+   ".": {
+    "fill": "color.surface.field",
+    "radius": "radius.field",
+    "stroke": "color.border.field",
+    "width": "border.control"
+   },
+   "value": {
+    "fill": "color.text.parchment",
+    "font": "type.field.move"
+   }
+  },
+  "Text Field Dark/Focus": {
+   ".": {
+    "fill": "color.surface.field",
+    "radius": "radius.field",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "cursor": {
+    "fill": "color.border.accent"
+   },
+   "value": {
+    "fill": "color.text.parchment",
+    "font": "type.field.move"
+   }
+  },
+  "Text Field Dark/Placeholder": {
+   ".": {
+    "fill": "color.surface.field",
+    "radius": "radius.field",
+    "stroke": "color.border.field",
+    "width": "border.control"
+   },
+   "placeholder": {
+    "fill": "color.text.placeholder",
+    "font": "type.field.move"
+   }
+  },
+  "Text Field Light/Filled": {
+   ".": {
+    "fill": "color.surface.field-light"
+   },
+   "value": {
+    "fill": "color.text.on-light",
+    "font": "type.ui.caption"
+   }
+  },
+  "Text Field Light/Placeholder": {
+   ".": {
+    "fill": "color.surface.field-light"
+   },
+   "placeholder": {
+    "fill": "color.text.on-light-placeholder",
+    "font": "type.ui.caption"
+   }
+  },
+  "Turn Bar": {
+   ".": {
+    "fill": "color.surface.overlay"
+   },
+   "confirm": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "confirm/label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   },
+   "confirm/ornament-left/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   },
+   "confirm/ornament-right/ornament": {
+    "stroke": "color.ornament.accent",
+    "width": "border.ornament"
+   },
+   "undo/label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   }
+  },
+  "View Button Schematic/False": {
+   "Icon/board": {
+    "stroke": "color.icon.other",
+    "width": 2.6
+   },
+   "Icon/grid": {
+    "stroke": "color.icon.other",
+    "width": 1.6
+   },
+   "Icon/stone": {
+    "fill": "color.icon.other"
+   }
+  },
+  "View Button Schematic/True": {
+   "Icon/board": {
+    "stroke": "color.icon.chosen",
+    "width": 2.6
+   },
+   "Icon/grid": {
+    "stroke": "color.icon.chosen",
+    "width": 1.6
+   },
+   "Icon/stone": {
+    "fill": "color.icon.chosen"
+   }
+  },
+  "View Button Story/False": {
+   "Icon/book": {
+    "stroke": "color.icon.other",
+    "width": "border.icon"
+   },
+   "Icon/lines": {
+    "stroke": "color.icon.other",
+    "width": 1.4
+   },
+   "Icon/spine": {
+    "stroke": "color.icon.other",
+    "width": "border.icon"
+   }
+  },
+  "View Button Story/True": {
+   "Icon/book": {
+    "stroke": "color.icon.chosen",
+    "width": "border.icon"
+   },
+   "Icon/lines": {
+    "stroke": "color.icon.chosen",
+    "width": 1.4
+   },
+   "Icon/spine": {
+    "stroke": "color.icon.chosen",
+    "width": "border.icon"
+   }
+  }
+ },
+ "design": "Cirya DS",
+ "overrides": [
+  [
+   "Menú — Unirse/code-field/placeholder",
+   "font",
+   "type.ui.body",
+   "type.ui.caption"
+  ]
+ ],
+ "sets": {
+  "primitives": {
+   "active": true,
+   "tokens": {
+    "border.0": "0",
+    "border.1": "1",
+    "border.1-25": "1.25",
+    "border.2": "2",
+    "color.amber.200": "#ffc97d",
+    "color.amber.500": "#FFB042",
+    "color.amber.a35": "rgba(255, 176, 66, 0.35)",
+    "color.ash.600": "#524943",
+    "color.ash.900": "#282219",
+    "color.ash.a39": "rgba(82, 73, 67, 0.392)",
+    "color.azure.a48": "rgba(71, 140, 191, 0.48)",
+    "color.black.a100": "#000000",
+    "color.black.a40": "rgba(0, 0, 0, 0.4)",
+    "color.black.a60": "rgba(0, 0, 0, 0.6)",
+    "color.black.a65": "rgba(0, 0, 0, 0.65)",
+    "color.black.a70": "rgba(0, 0, 0, 0.7)",
+    "color.black.a80": "rgba(0, 0, 0, 0.8)",
+    "color.bronze.400": "#B07A36",
+    "color.bronze.500": "#996626",
+    "color.bronze.600": "#7A5A32",
+    "color.ember.950": "#0F0A05",
+    "color.ember.a92": "rgba(15, 10, 5, 0.92)",
+    "color.grey.100": "#F0F0F0",
+    "color.grey.200": "#E0E0E0",
+    "color.grey.400": "#A1A1A1",
+    "color.grey.700": "#4F4F4F",
+    "color.grey.a70": "rgba(161, 161, 161, 0.7)",
+    "color.iron.100": "#E8E5F1",
+    "color.iron.500": "#565362",
+    "color.iron.550": "#514F58",
+    "color.iron.600": "#4B4955",
+    "color.iron.700": "#43414C",
+    "color.iron.800": "#2C2A32",
+    "color.iron.850": "#25252A",
+    "color.iron.900": "#211F25",
+    "color.iron.950": "#1E1E23",
+    "color.iron.a40": "rgba(77, 75, 89, 0.4)",
+    "color.mist.a20": "rgba(230, 230, 230, 0.2)",
+    "color.night.900": "#080808",
+    "color.night.950": "#0A0A0A",
+    "color.night.a92": "rgba(10, 10, 10, 0.92)",
+    "color.parchment.100": "#FFEBC7",
+    "color.parchment.a40": "rgba(255, 235, 199, 0.4)",
+    "color.rust.700": "#7B390A",
+    "color.rust.750": "#7A3F0A",
+    "color.rust.a50": "rgba(122, 56, 10, 0.5)",
+    "color.slate.500": "#75757A",
+    "color.slate.800": "#3D3D40",
+    "color.slate.900": "#29292B",
+    "color.transparent": "rgba(0, 0, 0, 0)",
+    "color.umber.800": "#4A2A0C",
+    "color.umber.950": "#1A0F05",
+    "color.umber.a60": "rgba(26, 15, 5, 0.6)",
+    "color.umber.a85": "rgba(26, 15, 5, 0.85)",
+    "color.vermilion.500": "#F25445",
+    "color.white.a100": "#FFFFFF",
+    "font.family.alegreya": [
+     "Alegreya"
+    ],
+    "font.family.work-sans": [
+     "Work Sans"
+    ],
+    "font.size.14": "14",
+    "font.size.16": "16",
+    "font.size.18": "18",
+    "font.size.20": "20",
+    "font.size.24": "24",
+    "font.size.26": "26",
+    "font.size.28": "28",
+    "font.size.30": "30",
+    "font.size.36": "36",
+    "font.size.44": "44",
+    "font.size.48": "48",
+    "font.weight.regular": "400",
+    "radius.0": "0",
+    "radius.12-5": "12.5",
+    "radius.2": "2",
+    "radius.3": "3",
+    "space.0": "0",
+    "space.10": "10",
+    "space.12": "12",
+    "space.14": "14",
+    "space.16": "16",
+    "space.17": "17",
+    "space.2": "2",
+    "space.20": "20",
+    "space.24": "24",
+    "space.32": "32",
+    "space.4": "4",
+    "space.40": "40",
+    "space.48": "48",
+    "space.6": "6",
+    "space.8": "8"
+   }
+  },
+  "semantic": {
+   "active": true,
+   "tokens": {
+    "border.control": "{border.1}",
+    "border.icon": "{border.2}",
+    "border.ornament": "{border.1-25}",
+    "border.panel": "{border.2}",
+    "border.text-outline": "{border.2}",
+    "color.action.bg": "{color.rust.700}",
+    "color.action.bg-disabled": "{color.ash.a39}",
+    "color.action.bg-hover": "{color.black.a100}",
+    "color.border.accent": "{color.amber.500}",
+    "color.border.disabled": "{color.ash.900}",
+    "color.border.field": "{color.bronze.500}",
+    "color.border.subtle": "{color.rust.700}",
+    "color.dialog.action-border": "{color.iron.600}",
+    "color.dialog.action-border-disabled": "{color.grey.700}",
+    "color.dialog.action-border-focus": "{color.azure.a48}",
+    "color.dialog.action-border-hover": "{color.iron.500}",
+    "color.dialog.border": "{color.iron.700}",
+    "color.dialog.close": "{color.banner.fg}",
+    "color.dialog.field": "{color.iron.800}",
+    "color.dialog.field-border": "{color.iron.900}",
+    "color.dialog.title-border": "{color.iron.100}",
+    "color.doc.canvas": "{color.slate.900}",
+    "color.icon.chosen": "{color.amber.500}",
+    "color.icon.other": "{color.grey.a70}",
+    "color.ornament.accent": "{color.amber.500}",
+    "color.ornament.default": "{color.rust.700}",
+    "color.scene.schematic.bg": "{color.slate.900}",
+    "color.scene.schematic.table": "{color.slate.800}",
+    "color.scene.schematic.tray": "{color.slate.500}",
+    "color.scroll.edge": "{color.iron.a40}",
+    "color.scroll.grabber": "{color.iron.550}",
+    "color.scroll.track": "{color.iron.850}",
+    "color.scroll.track-border": "{color.iron.950}",
+    "color.selection": "{color.amber.a35}",
+    "color.surface.card": "{color.black.a65}",
+    "color.surface.field": "{color.ember.a92}",
+    "color.surface.field-light": "{color.white.a100}",
+    "color.surface.overlay": "{color.black.a40}",
+    "color.surface.panel": "{color.black.a70}",
+    "color.surface.panel-active": "{color.rust.a50}",
+    "color.text.accent": "{color.amber.200}",
+    "color.text.control": "{color.grey.200}",
+    "color.text.control-hover": "{color.grey.100}",
+    "color.text.danger": "{color.vermilion.500}",
+    "color.text.default": "{color.white.a100}",
+    "color.text.disabled": "{color.bronze.600}",
+    "color.text.disabled-faint": "{color.mist.a20}",
+    "color.text.muted": "{color.grey.400}",
+    "color.text.on-light": "{color.black.a100}",
+    "color.text.on-light-placeholder": "{color.black.a60}",
+    "color.text.outline": "{color.black.a80}",
+    "color.text.parchment": "{color.parchment.100}",
+    "color.text.placeholder": "{color.parchment.a40}",
+    "color.toggle.knob-on-disabled": "{color.bronze.400}",
+    "color.toggle.line-disabled": "{color.bronze.600}",
+    "color.toggle.track-off": "{color.umber.a85}",
+    "color.toggle.track-off-disabled": "{color.umber.a60}",
+    "color.toggle.track-on": "{color.rust.750}",
+    "color.toggle.track-on-disabled": "{color.umber.800}",
+    "radius.dialog": "{radius.2}",
+    "radius.field": "{radius.3}",
+    "radius.pill": "{radius.12-5}",
+    "radius.surface": "{radius.0}",
+    "shadow.dialog": [
+     {
+      "blur": "3",
+      "color": "{color.black.a100}",
+      "inset": false,
+      "offsetX": "0",
+      "offsetY": "0",
+      "spread": "1"
+     }
+    ],
+    "shadow.dialog-action": [
+     {
+      "blur": "2",
+      "color": "{color.black.a40}",
+      "inset": false,
+      "offsetX": "0",
+      "offsetY": "0",
+      "spread": "1"
+     }
+    ],
+    "size.art.side": "120",
+    "size.button.dialog.height": "40",
+    "size.button.glyph": "38",
+    "size.button.large.height": "50",
+    "size.button.large.width": "250",
+    "size.button.send.height": "48",
+    "size.button.send.width": "50",
+    "size.button.small.height": "35",
+    "size.button.small.width": "120",
+    "size.button.view": "36",
+    "size.card.height.choose": "200",
+    "size.card.height.editing": "300",
+    "size.card.height.seated": "250",
+    "size.card.width": "141",
+    "size.clock.width": "140",
+    "size.dialog.close": "18",
+    "size.dialog.title-bar": "20",
+    "size.field.height": "48",
+    "size.field.light.height": "44",
+    "size.icon.side": "50",
+    "size.panel.player.height": "66",
+    "size.panel.player.width": "320",
+    "size.player.name": "130",
+    "size.ribbon.height": "31",
+    "size.scroll.width": "12",
+    "size.toggle.height": "28",
+    "size.toggle.width": "52",
+    "size.turn-ornament.height": "81",
+    "size.turn-ornament.width": "58",
+    "spacing.dialog.gap": "{space.8}",
+    "spacing.dialog.inset": "{space.8}",
+    "spacing.dialog.separation": "{space.4}",
+    "spacing.gap.field": "{space.8}",
+    "spacing.gap.hud": "{space.20}",
+    "spacing.gap.menu": "{space.48}",
+    "spacing.gap.ribbon": "{space.4}",
+    "spacing.gap.tight": "{space.6}",
+    "spacing.inset.lg": "{space.16}",
+    "spacing.inset.md": "{space.14}",
+    "spacing.inset.sm": "{space.8}",
+    "spacing.inset.xs": "{space.6}",
+    "spacing.optical.clock": "{space.10}",
+    "spacing.optical.glyph": "{space.6}",
+    "spacing.optical.value": "{space.4}",
+    "spacing.player.icon-gap": "{space.17}",
+    "spacing.screen.edge": "{space.40}",
+    "type.control.default": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.24}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.36",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.control.glyph": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.28}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.36",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.control.option": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.20}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.36",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.control.small": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.16}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.36",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.dialog.list": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.24}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.58",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.dialog.text": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.24}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.54",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.display.clock": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.44}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.36",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.display.quote": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.48}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.36",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.field.move": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.30}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.36",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.help": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.26}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.36",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.label.tag": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.18}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.36",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.list.moves": {
+     "fontFamily": [
+      "{font.family.alegreya}"
+     ],
+     "fontSize": "{font.size.36}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.36",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.ui.body": {
+     "fontFamily": [
+      "{font.family.work-sans}"
+     ],
+     "fontSize": "{font.size.16}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.17",
+     "textCase": "none",
+     "textDecoration": "none"
+    },
+    "type.ui.caption": {
+     "fontFamily": [
+      "{font.family.work-sans}"
+     ],
+     "fontSize": "{font.size.14}",
+     "fontWeight": "{font.weight.regular}",
+     "letterSpacing": "0",
+     "lineHeight": "1.17",
+     "textCase": "none",
+     "textDecoration": "none"
+    }
+   }
+  },
+  "view/schematic": {
+   "active": false,
+   "tokens": {
+    "border.banner": "{border.1}",
+    "color.banner.bg": "{color.night.a92}",
+    "color.banner.border": "{color.amber.500}",
+    "color.banner.fg": "{color.white.a100}",
+    "color.banner.outline": "{color.transparent}"
+   }
+  },
+  "view/story": {
+   "active": true,
+   "tokens": {
+    "border.banner": "{border.0}",
+    "color.banner.bg": "{color.black.a40}",
+    "color.banner.border": "{color.rust.700}",
+    "color.banner.fg": "{color.parchment.100}",
+    "color.banner.outline": "{color.black.a80}"
+   }
+  }
+ },
+ "sizes": {
+  "Background No": [
+   1920,
+   1080
+  ],
+  "Background Yes": [
+   1920,
+   1080
+  ],
+  "Button Fit/Dialog/None/Default": [
+   100,
+   40,
+   0,
+   6,
+   0,
+   6
+  ],
+  "Button Fit/Dialog/None/Disabled": [
+   100,
+   40,
+   0,
+   6,
+   0,
+   6
+  ],
+  "Button Fit/Dialog/None/Focus": [
+   100,
+   40,
+   0,
+   6,
+   0,
+   6
+  ],
+  "Button Fit/Dialog/None/Hover": [
+   100,
+   40,
+   0,
+   6,
+   0,
+   6
+  ],
+  "Button Fit/Dialog/None/Pressed": [
+   100,
+   40,
+   0,
+   6,
+   0,
+   6
+  ],
+  "Button Large/Ghost/None/Default": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Large/Ghost/None/Disabled": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Large/Primary/None/Default": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Large/Primary/None/Disabled": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Large/Primary/None/Focus": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Large/Primary/None/Hover": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Large/Primary/None/Pressed": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Large/Primary/Ribbons/Default": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Large/Primary/Ribbons/Disabled": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Large/Primary/Ribbons/Focus": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Large/Primary/Ribbons/Hover": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Large/Primary/Ribbons/Pressed": [
+   250,
+   50,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Ornament": [
+   49,
+   64
+  ],
+  "Button Small/Primary/None/Default": [
+   120,
+   35,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Small/Primary/None/Disabled": [
+   120,
+   35,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Small/Primary/None/Focus": [
+   120,
+   35,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Small/Primary/None/Hover": [
+   120,
+   35,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Button Small/Primary/None/Pressed": [
+   120,
+   35,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Clock Running": [
+   140,
+   66,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Clock Short": [
+   140,
+   66,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Clock Waiting": [
+   140,
+   66,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Dialog Window False": [
+   405,
+   229
+  ],
+  "Dialog Window True": [
+   405,
+   229
+  ],
+  "Glyph Button Less/Default": [
+   38,
+   38,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Glyph Button Less/Disabled": [
+   38,
+   38,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Glyph Button Less/Hover": [
+   38,
+   38,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Glyph Button Less/Pressed": [
+   38,
+   38,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Glyph Button More/Default": [
+   38,
+   38,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Glyph Button More/Disabled": [
+   38,
+   38,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Glyph Button More/Hover": [
+   38,
+   38,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Glyph Button More/Pressed": [
+   38,
+   38,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Help Banner": [
+   840,
+   60,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Icon Close": [
+   18,
+   18
+  ],
+  "Icon Schematic": [
+   36,
+   36
+  ],
+  "Icon Send": [
+   36,
+   36
+  ],
+  "Icon Story": [
+   36,
+   36
+  ],
+  "Info Field Large": [
+   451,
+   68,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Info Field Small": [
+   207,
+   63,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Language Switch EN": [
+   94,
+   40,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Language Switch ES": [
+   94,
+   40,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Logo": [
+   376,
+   170
+  ],
+  "Move Entry Closed": [
+   560,
+   36,
+   2,
+   0,
+   0,
+   0
+  ],
+  "Move Entry Open": [
+   560,
+   108,
+   2,
+   0,
+   0,
+   0
+  ],
+  "Panel No": [
+   500,
+   400
+  ],
+  "Panel Yes": [
+   500,
+   400
+  ],
+  "Player Panel Morqua/Active": [
+   320,
+   66,
+   0,
+   0,
+   0,
+   6
+  ],
+  "Player Panel Morqua/Waiting": [
+   320,
+   66,
+   0,
+   0,
+   0,
+   6
+  ],
+  "Player Panel Ninquë/Active": [
+   320,
+   66,
+   0,
+   0,
+   0,
+   6
+  ],
+  "Player Panel Ninquë/Waiting": [
+   320,
+   66,
+   0,
+   0,
+   0,
+   6
+  ],
+  "Ribbon Large": [
+   401,
+   31
+  ],
+  "Ribbon Medium": [
+   268,
+   31
+  ],
+  "Ribbon Small": [
+   186,
+   31
+  ],
+  "Ribbon Title Medium": [
+   451,
+   31,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Ribbon Title Small": [
+   207,
+   31,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Scroll Bar": [
+   12,
+   300
+  ],
+  "Seal": [
+   207,
+   28,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Send Button Default": [
+   50,
+   48,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Send Button Hover": [
+   50,
+   48,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Send Button Pressed": [
+   50,
+   48,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Side Art Morqua": [
+   120,
+   120
+  ],
+  "Side Art Ninquë": [
+   120,
+   120
+  ],
+  "Side Card Morqua/Default": [
+   141,
+   200,
+   12,
+   0,
+   0,
+   0
+  ],
+  "Side Card Morqua/Editing": [
+   141,
+   300,
+   12,
+   0,
+   0,
+   0
+  ],
+  "Side Card Morqua/Hover": [
+   141,
+   200,
+   12,
+   0,
+   0,
+   0
+  ],
+  "Side Card Morqua/Seated": [
+   141,
+   250,
+   12,
+   0,
+   0,
+   0
+  ],
+  "Side Card Ninquë/Default": [
+   141,
+   200,
+   12,
+   0,
+   0,
+   0
+  ],
+  "Side Card Ninquë/Editing": [
+   141,
+   300,
+   12,
+   0,
+   0,
+   0
+  ],
+  "Side Card Ninquë/Hover": [
+   141,
+   200,
+   12,
+   0,
+   0,
+   0
+  ],
+  "Side Card Ninquë/Seated": [
+   141,
+   250,
+   12,
+   0,
+   0,
+   0
+  ],
+  "Side Icon Morqua": [
+   50,
+   50
+  ],
+  "Side Icon Ninquë": [
+   50,
+   50
+  ],
+  "Stepper Row": [
+   420,
+   42,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Switch False/False": [
+   52,
+   28
+  ],
+  "Switch False/True": [
+   52,
+   28
+  ],
+  "Switch Row False/False": [
+   420,
+   42,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Switch Row False/True": [
+   420,
+   42,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Switch Row True/False": [
+   420,
+   42,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Switch Row True/True": [
+   420,
+   42,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Switch True/False": [
+   52,
+   28
+  ],
+  "Switch True/True": [
+   52,
+   28
+  ],
+  "Text Area": [
+   708,
+   300
+  ],
+  "Text Field Dark/Filled": [
+   472,
+   48,
+   0,
+   14,
+   0,
+   14
+  ],
+  "Text Field Dark/Focus": [
+   472,
+   48,
+   0,
+   14,
+   0,
+   14
+  ],
+  "Text Field Dark/Placeholder": [
+   472,
+   48,
+   0,
+   14,
+   0,
+   14
+  ],
+  "Text Field Light/Filled": [
+   120,
+   44,
+   0,
+   8,
+   0,
+   8
+  ],
+  "Text Field Light/Placeholder": [
+   120,
+   44,
+   0,
+   8,
+   0,
+   8
+  ],
+  "Turn Bar": [
+   691,
+   122,
+   0,
+   0,
+   0,
+   41.5
+  ],
+  "View Button Schematic/False": [
+   36,
+   40,
+   0,
+   0,
+   0,
+   0
+  ],
+  "View Button Schematic/True": [
+   36,
+   40,
+   0,
+   0,
+   0,
+   0
+  ],
+  "View Button Story/False": [
+   36,
+   40,
+   0,
+   0,
+   0,
+   0
+  ],
+  "View Button Story/True": [
+   36,
+   40,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

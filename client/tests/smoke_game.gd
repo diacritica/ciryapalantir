@@ -323,7 +323,7 @@ func _clocks():
     yield(self, "idle_frame")
     check("the clocks show", white.visible and black.visible)
     check("white runs", white.get_node("Time").text == "4:14" and white.get_node("Time").get("custom_colors/font_color") == ui.CLOCK_RUNNING)
-    check("in a lit frame", white.get("custom_styles/panel") == ui.active_style and black.get("custom_styles/panel") == ui.inactive_style)
+    check("in a lit frame", white.get("custom_styles/panel") == ui.clock_running_style and black.get("custom_styles/panel") == ui.clock_waiting_style)
     check("black is short of time", black.get_node("Time").text == "9.4" and black.get_node("Time").get("custom_colors/font_color") == ui.CLOCK_SHORT)
     check("beside the players, not over them", white.get_global_rect().position.x >= ui.get_node("WhiteTurn/CurrentTurn").get_global_rect().end.x)
 

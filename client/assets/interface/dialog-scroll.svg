@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Text Area, scroll-bar in the Penpot design system, drawn by tools/penpot/sync.py -->
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="16" viewBox="0 0 12 16">
+  <rect x="1" y="1" width="10" height="14" rx="5" fill="#25252a"/>
+  <rect x="1.5" y="1.5" width="9" height="13" rx="4.5" fill="none" stroke="#1e1e23" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="11" height="15" rx="5.5" fill="none" stroke="#4d4b59" stroke-opacity="0.4" stroke-width="1"/>
+</svg>

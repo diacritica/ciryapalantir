@@ -1,8 +1,16 @@
-[gd_resource type="Theme" load_steps=5 format=2]
+[gd_resource type="Theme" load_steps=13 format=2]
 
 [ext_resource path="res://assets/interface/Alegreya-Regular.ttf" type="DynamicFontData" id=1]
 [ext_resource path="res://assets/interface/dialog_window.tres" type="StyleBox" id=2]
 [ext_resource path="res://assets/interface/dialog-close.svg" type="Texture" id=3]
+[ext_resource path="res://assets/interface/dialog_button.tres" type="StyleBox" id=4]
+[ext_resource path="res://assets/interface/dialog_button_hover.tres" type="StyleBox" id=5]
+[ext_resource path="res://assets/interface/dialog_button_pressed.tres" type="StyleBox" id=6]
+[ext_resource path="res://assets/interface/dialog_button_focus.tres" type="StyleBox" id=7]
+[ext_resource path="res://assets/interface/dialog_button_disabled.tres" type="StyleBox" id=8]
+[ext_resource path="res://assets/interface/dialog_list.tres" type="StyleBox" id=9]
+[ext_resource path="res://assets/interface/dialog_scroll.tres" type="StyleBox" id=10]
+[ext_resource path="res://assets/interface/dialog_scroll_grabber.tres" type="StyleBox" id=11]
 
 [sub_resource type="DynamicFont" id=1]
 size = 24
@@ -10,6 +18,27 @@ font_data = ExtResource( 1 )
 
 [resource]
 default_font = SubResource( 1 )
+Button/colors/font_color = Color( 0.878431, 0.878431, 0.878431, 1 )
+Button/colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
+Button/colors/font_color_focus = Color( 0.878431, 0.878431, 0.878431, 1 )
+Button/colors/font_color_hover = Color( 0.941176, 0.941176, 0.941176, 1 )
+Button/colors/font_color_pressed = Color( 1, 1, 1, 1 )
+Button/styles/disabled = ExtResource( 8 )
+Button/styles/focus = ExtResource( 7 )
+Button/styles/hover = ExtResource( 5 )
+Button/styles/normal = ExtResource( 4 )
+Button/styles/pressed = ExtResource( 6 )
+HScrollBar/styles/grabber = ExtResource( 11 )
+HScrollBar/styles/grabber_highlight = ExtResource( 11 )
+HScrollBar/styles/grabber_pressed = ExtResource( 11 )
+HScrollBar/styles/scroll = ExtResource( 10 )
+Label/colors/font_color = Color( 1, 1, 1, 1 )
+TextEdit/colors/font_color = Color( 0.878431, 0.878431, 0.878431, 1 )
+TextEdit/styles/normal = ExtResource( 9 )
+VScrollBar/styles/grabber = ExtResource( 11 )
+VScrollBar/styles/grabber_highlight = ExtResource( 11 )
+VScrollBar/styles/grabber_pressed = ExtResource( 11 )
+VScrollBar/styles/scroll = ExtResource( 10 )
 WindowDialog/colors/title_color = Color( 1, 0.921569, 0.780392, 1 )
 WindowDialog/icons/close = ExtResource( 3 )
 WindowDialog/icons/close_highlight = ExtResource( 3 )

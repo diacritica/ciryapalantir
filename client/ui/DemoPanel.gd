@@ -23,6 +23,7 @@ const INSERT_TEXT = "Insertar movimientos"
 const STOP_TEXT = "Terminar la reproducción"
 const REPLAY_KEYS = "→ avanza, ← retrocede"
 const DEMO_HELP = "Demo: mueve cualquier pieza a cualquier sat. Fuera del tablero vuelve a su bandeja. Con R se levanta una tampa"
+const INSERT_HOVER = Color(1, 1, 1)
 
 const Notation = preload("res://core/Notation.gd")
 
@@ -82,9 +83,10 @@ func _dress():
     insert.flat = true
     insert.focus_mode = Control.FOCUS_NONE
     insert.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+    insert.set("custom_styles/normal", ui.get_node("MoveEntry/Handle").get("custom_styles/normal"))
     insert.set("custom_fonts/font", ui.get_node("MoveEntry/Handle/Label").get("custom_fonts/font"))
     insert.set("custom_colors/font_color", ui.TEXT_ACCENT)
-    insert.set("custom_colors/font_color_hover", Color(1, 1, 1))
+    insert.set("custom_colors/font_color_hover", INSERT_HOVER)
     moves.add_child(insert)
     insert.set_anchors_and_margins_preset(Control.PRESET_BOTTOM_WIDE)
     insert.margin_top = -DEMO_MOVES_HEIGHT / 2

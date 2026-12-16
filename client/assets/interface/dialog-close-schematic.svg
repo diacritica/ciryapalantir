@@ -2,5 +2,5 @@
 <!-- The cross that closes the dialogs, in the schematic view: color.dialog.close in
      the Penpot design system, the same as the title -->
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-  <path d="M4 4L12 12M12 4L4 12" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <path id="cross" d="M4 4L12 12M12 4L4 12" fill="none" stroke="#ffffff" stroke-width="2"/>
 </svg>

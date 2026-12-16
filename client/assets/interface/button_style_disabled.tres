@@ -6,4 +6,4 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color( 0.15625, 0.134888, 0.10498, 1 )
+border_color = Color( 0.156863, 0.133333, 0.098039, 1 )

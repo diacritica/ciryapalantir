@@ -25,7 +25,7 @@ const HELP_GAP = 8
 # (color.text.accent in the Penpot design system)
 const TEXT_ACCENT = Color(1, 0.788235, 0.490196)
 # The clock that runs, the one that waits, and one with little time left
-const CLOCK_RUNNING = TEXT_ACCENT
+const CLOCK_RUNNING = Color(1, 0.788235, 0.490196)
 const CLOCK_WAITING = Color(0.631373, 0.631373, 0.631373)
 const CLOCK_SHORT = Color(0.95, 0.33, 0.27)
 # Milliseconds under which the clock turns red, and shows tenths
@@ -40,9 +40,13 @@ const VIEW_OTHER = Color(0.631373, 0.631373, 0.631373, 0.7)
 # needs over the wood
 const SCHEMATIC_HELP_BACKGROUND = Color(0.04, 0.04, 0.04, 0.92)
 const SCHEMATIC_HELP_TEXT = Color(1, 1, 1)
-# The dialogs too have the bar of their title darker there, with the text of
-# the help (color.banner.bg and color.banner.fg in the Penpot design system)
+const SCHEMATIC_HELP_EDGE = Color(1, 0.690196, 0.258824)
+const SCHEMATIC_HELP_EDGE_WIDTH = 1
+const SCHEMATIC_HELP_OUTLINE = Color(0, 0, 0, 0)
+# The dialogs too have the bar of their title darker there, with its text as
+# the one of the help
 const SCHEMATIC_DIALOG = preload("res://assets/interface/dialog_window_schematic.tres")
+const SCHEMATIC_DIALOG_TITLE = Color(1, 1, 1)
 const SCHEMATIC_DIALOG_CLOSE = preload("res://assets/interface/dialog-close-schematic.svg")
 
 # Room under the seals of the rules in the panel of the code
@@ -51,8 +55,12 @@ const SEAL_MARGIN = 10
 onready var Match = get_node("/root/Match")
 onready var Server = get_node("/root/Server")
 onready var Settings = get_node("/root/Settings")
-onready var inactive_style = load("res://assets/interface/background_inactive.tres")
-onready var active_style = load("res://assets/interface/background_active.tres")
+# The frames of the player whose turn it is and of the other one, and the
+# ones of their clocks
+onready var inactive_style = load("res://assets/interface/player_waiting.tres")
+onready var active_style = load("res://assets/interface/player_active.tres")
+onready var clock_waiting_style = load("res://assets/interface/clock_waiting.tres")
+onready var clock_running_style = load("res://assets/interface/clock_running.tres")
 
 # Counts the passing messages, so an old one does not hide a newer one
 var messages = 0
@@ -126,7 +134,7 @@ func _show_clock(clock, seat):
     var label = clock.get_node("Time")
 
     label.text = clock_text(left)
-    clock.set("custom_styles/panel", active_style if running else inactive_style)
+    clock.set("custom_styles/panel", clock_running_style if running else clock_waiting_style)
 
     if left < SHORT_TIME:
         label.set("custom_colors/font_color", CLOCK_SHORT)
@@ -171,17 +179,21 @@ func _make_help_looks():
 
     var panel = StyleBoxFlat.new()
     panel.bg_color = SCHEMATIC_HELP_BACKGROUND
-    panel.border_color = VIEW_CHOSEN
-    panel.set_border_width_all(1)
+    panel.border_color = SCHEMATIC_HELP_EDGE
+    panel.set_border_width_all(SCHEMATIC_HELP_EDGE_WIDTH)
     var font = story_help.font.duplicate()
-    font.outline_size = 0
+    font.outline_color = SCHEMATIC_HELP_OUTLINE
+
+    if SCHEMATIC_HELP_OUTLINE.a == 0:
+        font.outline_size = 0
+
     schematic_help = {"panel": panel, "font": font, "color": SCHEMATIC_HELP_TEXT}
 
 func _make_themes():
     story_theme = theme
     schematic_theme = theme.duplicate()
     schematic_theme.set_stylebox("panel", "WindowDialog", SCHEMATIC_DIALOG)
-    schematic_theme.set_color("title_color", "WindowDialog", SCHEMATIC_HELP_TEXT)
+    schematic_theme.set_color("title_color", "WindowDialog", SCHEMATIC_DIALOG_TITLE)
     schematic_theme.set_icon("close", "WindowDialog", SCHEMATIC_DIALOG_CLOSE)
     schematic_theme.set_icon("close_highlight", "WindowDialog", SCHEMATIC_DIALOG_CLOSE)
 

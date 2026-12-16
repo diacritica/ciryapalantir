@@ -1,0 +1,39 @@
+# De Penpot al juego
+
+`sync.py` trae al cliente lo que se ve de los componentes de Cirya DS (fichero `585a0d18-a204-8154-8009-19816b5ebe77`, en
+design.penpot.dev).
+
+## Cómo se hace
+
+1. Con el fichero abierto en Penpot y su MCP conectado, se ejecuta `export.js` con `execute_code`. Solo lee. El resultado es
+   grande y Claude Code lo deja en un fichero.
+2. `python3 tools/penpot/sync.py read FICHERO` lo guarda en `design.json` y dice qué ha cambiado en Penpot.
+3. `python3 tools/penpot/sync.py` escribe los cambios en las escenas, los estilos, los iconos y los scripts. Con `--check` solo
+   dice qué es distinto.
+4. Se exporta como siempre: Godot importa los dibujos nuevos al exportar.
+
+Al final `sync.py` dice lo que no ha podido seguir ("Not followed"): es lo que no se verá en el juego.
+
+## Qué llega a Godot
+
+Los colores, los bordes y su grosor, las esquinas, el tamaño de letra y, en los diálogos, las sombras, los degradados y el alto y el
+margen de los botones. Da igual si cambia el valor de un token, el token de una capa o un color puesto a mano.
+
+No llegan:
+
+- Las posiciones, los tamaños y los textos, que están en las escenas.
+- Las imágenes y el dibujo de los iconos; su color sí.
+- Otra familia de letra: avisa, y se cambia a mano.
+- Lo que se cambia en una copia de Pantallas y no en su componente: avisa.
+- Un degradado que no sea de arriba abajo: avisa, y lo dibuja como si lo fuera.
+
+## Detalles
+
+- `map.txt` dice dónde va cada capa. Un componente nuevo se añade ahí; mientras falte, `sync.py` avisa.
+- Cada componente tiene su estilo en `client/assets/interface/`, aunque hoy algunos se vean iguales, porque en Penpot cambian por
+  separado. Los estados presionado y con el ratón encima comparten estilo: si dejan de ser iguales, avisa. Los botones de los diálogos
+  tienen uno para cada estado.
+- Los `dialog-*.svg` y `dialog_*.tres` de la ventana, los botones y la barra los dibuja `sync.py` enteros.
+- `Button` en `Theme.tres` es el botón de los diálogos. Cualquier otro botón lleva sus estilos, y los planos, `flat_button.tres`.
+- `Panel` con degradado (Fade=Yes: los paneles del menú, de los movimientos y del código) lleva los colores a mano en Penpot, que no
+  admite tokens en un degradado: no cambia con `color.surface.panel` ni con `color.border.subtle`.

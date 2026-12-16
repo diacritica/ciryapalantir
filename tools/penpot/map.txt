@@ -1,0 +1,408 @@
+// Where each layer of the components of Penpot goes in the client. sync.py
+// reads it. There are two spaces or more between the columns.
+//
+// [Component Variant/Variant] or [One | Another], as many as look the same
+//   layer   kind   places
+//
+// The layer is its path in the component, and . the component itself. [token]
+// has tokens instead of layers, for what is in no component. A place is a
+// file of client/, then # and the node with : and its property, the property
+// of a resource, the constant of a script or the id in an SVG. When two
+// layers have the same place, the first one wins and sync.py says when they
+// do not agree. With @schematic a kind has the look of that view.
+//
+//   style    a StyleBoxFlat: fill, edge, its width and the corners
+//   text     a node: colour and size of its text; text:hover, the colour of a state
+//   fill, stroke, width, size, alpha   only that; width:0.5, half of it
+//   outline  the line around the letters of a node
+//   shape    an element of an SVG
+//   box, frame, window, scroll   an SVG and its style, drawn by sync.py
+//   ignore   nothing to do in Godot; * is every layer
+
+// ---- The start menu and the turn: buttons
+
+[Button Large/Primary/Ribbons/Default]
+.      style       assets/interface/ribbon_button_style.tres
+label  text        menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm
+[Button Large/Primary/Ribbons/Hover]
+.      style       assets/interface/ribbon_button_style_hover.tres
+label  text:hover  menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm
+[Button Large/Primary/Ribbons/Pressed]
+.      style       assets/interface/ribbon_button_style_hover.tres
+label  text:pressed  menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm
+[Button Large/Primary/Ribbons/Focus]
+.      style       assets/interface/ribbon_button_style.tres
+label  text        menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm
+[Button Large/Primary/Ribbons/Disabled]
+.      style       assets/interface/ribbon_button_style_disabled.tres
+label  text:disabled  menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm
+
+[Button Large/Primary/None/Default]
+.      style       assets/interface/button_style.tres
+label  text        menus/MainMenu.tscn#Welcome/Panel/SandboxButton menus/MainMenu.tscn#Welcome/Panel/DemoButton
+[Button Large/Primary/None/Hover]
+.      style       assets/interface/button_style_hover.tres
+label  text:hover  menus/MainMenu.tscn#Welcome/Panel/SandboxButton menus/MainMenu.tscn#Welcome/Panel/DemoButton
+[Button Large/Primary/None/Pressed]
+.      style       assets/interface/button_style_hover.tres
+label  text:pressed  menus/MainMenu.tscn#Welcome/Panel/SandboxButton menus/MainMenu.tscn#Welcome/Panel/DemoButton
+[Button Large/Primary/None/Focus]
+.      style       assets/interface/button_style.tres
+label  text        menus/MainMenu.tscn#Welcome/Panel/SandboxButton menus/MainMenu.tscn#Welcome/Panel/DemoButton
+[Button Large/Primary/None/Disabled]
+.      style       assets/interface/button_style_disabled.tres
+label  text:disabled  menus/MainMenu.tscn#Welcome/Panel/SandboxButton menus/MainMenu.tscn#Welcome/Panel/DemoButton
+
+[Button Small/Primary/None/Default]
+.      style       assets/interface/small_button_style.tres
+label  text        menus/MainMenu.tscn#CreateGame/Panel/Start menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/BlackButton/Edit/PlayButton
+[Button Small/Primary/None/Hover]
+.      style       assets/interface/small_button_style_hover.tres
+label  text:hover  menus/MainMenu.tscn#CreateGame/Panel/Start menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/BlackButton/Edit/PlayButton
+[Button Small/Primary/None/Pressed]
+.      style       assets/interface/small_button_style_hover.tres
+label  text:pressed  menus/MainMenu.tscn#CreateGame/Panel/Start menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/BlackButton/Edit/PlayButton
+[Button Small/Primary/None/Focus]
+.      style       assets/interface/small_button_style_hover.tres
+label  text        menus/MainMenu.tscn#CreateGame/Panel/Start menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/BlackButton/Edit/PlayButton
+[Button Small/Primary/None/Disabled]
+.      style       assets/interface/small_button_style.tres
+label  text:disabled  menus/MainMenu.tscn#CreateGame/Panel/Start menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/BlackButton/Edit/PlayButton
+
+[Button Large/Ghost/None/Default]
+.      style       UI.tscn#TurnPanel/Undo:custom_styles/normal
+label  text        UI.tscn#TurnPanel/Undo
+label  text:hover  UI.tscn#TurnPanel/Undo
+label  text:pressed  UI.tscn#TurnPanel/Undo
+[Button Large/Ghost/None/Disabled]
+label  text:disabled  UI.tscn#TurnPanel/Undo
+
+// ---- The dialogs. Button in the theme is the one of the dialogs, the only
+// ones without styles of their own. Godot paints the focus over the button,
+// so only its edge is taken
+
+[Button Fit/Dialog/None/Default]
+.      box         assets/interface/dialog-button
+label  fill        assets/interface/Theme.tres#Button/colors/font_color
+label  size        assets/interface/Theme.tres#default_font
+[Button Fit/Dialog/None/Hover]
+.      box         assets/interface/dialog-button-hover
+label  fill        assets/interface/Theme.tres#Button/colors/font_color_hover
+label  size        assets/interface/Theme.tres#default_font
+[Button Fit/Dialog/None/Pressed]
+.      box         assets/interface/dialog-button-pressed
+label  fill        assets/interface/Theme.tres#Button/colors/font_color_pressed
+label  size        assets/interface/Theme.tres#default_font
+[Button Fit/Dialog/None/Focus]
+.      frame       assets/interface/dialog-button-focus
+label  fill        assets/interface/Theme.tres#Button/colors/font_color_focus
+label  size        assets/interface/Theme.tres#default_font
+[Button Fit/Dialog/None/Disabled]
+.      box         assets/interface/dialog-button-disabled
+label  fill        assets/interface/Theme.tres#Button/colors/font_color_disabled
+label  size        assets/interface/Theme.tres#default_font
+
+[Dialog Window True | Dialog Window False]
+panel  window      assets/interface/dialog-window
+panel  window@schematic  assets/interface/dialog-window-schematic
+title-bar/title  fill  assets/interface/Theme.tres#WindowDialog/colors/title_color
+title-bar/title  size  assets/interface/Theme.tres#default_font
+title-bar/title  fill@schematic  UI.gd#SCHEMATIC_DIALOG_TITLE
+[Dialog Window True]
+title-bar/close/cross  shape  assets/interface/dialog-close.svg#cross
+title-bar/close/cross  shape@schematic  assets/interface/dialog-close-schematic.svg#cross
+
+[Text Area]
+.      style       assets/interface/dialog_list.tres
+text   fill        assets/interface/Theme.tres#TextEdit/colors/font_color
+text   size        assets/interface/Theme.tres#default_font
+scroll-bar  scroll  assets/interface/dialog-scroll
+scroll-bar/grabber  scroll  assets/interface/dialog-scroll-grabber
+[Scroll Bar]
+.        scroll    assets/interface/dialog-scroll
+grabber  scroll    assets/interface/dialog-scroll-grabber
+
+// ---- The panels of the game
+
+[Player Panel Ninquë/Active | Player Panel Morqua/Active]
+.      style       assets/interface/player_active.tres
+current-turn/ornament  stroke  assets/interface/ribbon-btn.svg#path874
+current-turn/ornament  width:0.635  assets/interface/ribbon-btn.svg#path874
+[Player Panel Ninquë/Waiting | Player Panel Morqua/Waiting]
+.      style       assets/interface/player_waiting.tres
+[Player Panel Ninquë/Active | Player Panel Ninquë/Waiting]
+name-slot/name  text  UI.tscn#WhiteTurn/User
+side   text        UI.tscn#WhiteTurn/Label
+[Player Panel Morqua/Active | Player Panel Morqua/Waiting]
+name-slot/name  text  UI.tscn#BlackTurn/User
+side   text        UI.tscn#BlackTurn/Label
+
+[Clock Running]
+.      style       assets/interface/clock_running.tres
+time   fill        UI.gd#CLOCK_RUNNING
+time   size        UI.tscn#WhiteTurn/Clock/Time:custom_fonts/font UI.tscn#BlackTurn/Clock/Time:custom_fonts/font
+[Clock Waiting]
+.      style       assets/interface/clock_waiting.tres
+time   fill        UI.gd#CLOCK_WAITING
+time   text        UI.tscn#WhiteTurn/Clock/Time UI.tscn#BlackTurn/Clock/Time
+[Clock Short]
+.      style       assets/interface/clock_running.tres
+time   fill        UI.gd#CLOCK_SHORT
+time   size        UI.tscn#WhiteTurn/Clock/Time:custom_fonts/font UI.tscn#BlackTurn/Clock/Time:custom_fonts/font
+
+[Panel No]
+.      style       assets/interface/background_inactive.tres
+// Godot fades it with opacity_gradient.tres: only its solid end is taken
+[Panel Yes]
+.      style       assets/interface/panel_fade.tres
+
+[Info Field Small]
+Ribbon Title/ribbon/ribbon  fill  assets/interface/ribbon-small.svg#path896
+Ribbon Title/label  text  UI.tscn#CodePanel/ShareText/Label UI.tscn#CodePanel/CodeText/Label
+value  text        UI.tscn#CodePanel/ShareText/Link UI.tscn#CodePanel/CodeText/Code
+[Info Field Large]
+Ribbon Title/ribbon/ribbon  fill  assets/interface/ribbon-medium.svg#path894
+Ribbon Title/label  text  menus/MainMenu.tscn#CreateGame/Panel/Share/Label menus/MainMenu.tscn#CreateGame/Panel/Code/Label menus/MainMenu.tscn#CreateGame/Panel/Choose/Label menus/MainMenu.tscn#JoinGame/Panel/Code/Label
+value  text        menus/MainMenu.tscn#CreateGame/Panel/Share/URL menus/MainMenu.tscn#CreateGame/Panel/Code/CodeLabel
+[Ribbon Title Small | Ribbon Title Medium]
+label  text        UI.tscn#Moves/Title/Label2
+[Ribbon Title Small]
+ribbon/ribbon  fill  assets/interface/ribbon-small.svg#path896
+[Ribbon Title Medium]
+ribbon/ribbon  fill  assets/interface/ribbon-medium.svg#path894
+[Ribbon Small]
+ribbon  fill       assets/interface/ribbon-small.svg#path896
+[Ribbon Medium]
+ribbon  fill       assets/interface/ribbon-medium.svg#path894
+[Ribbon Large]
+ribbon  fill       assets/interface/ribbon-large.svg#path884
+[Seal]
+label  text        UI.tscn#CodePanel/HennethAnnun UI.tscn#CodePanel/Tak
+
+[Help Banner]
+.      style       UI.tscn#HelpPanel:custom_styles/panel
+.      fill@schematic    UI.gd#SCHEMATIC_HELP_BACKGROUND
+.      stroke@schematic  UI.gd#SCHEMATIC_HELP_EDGE
+.      width@schematic   UI.gd#SCHEMATIC_HELP_EDGE_WIDTH
+advice  text       UI.tscn#HelpPanel/AdviceLavel
+advice  outline    UI.tscn#HelpPanel/AdviceLavel
+advice  fill@schematic    UI.gd#SCHEMATIC_HELP_TEXT
+advice  stroke@schematic  UI.gd#SCHEMATIC_HELP_OUTLINE
+
+[Turn Bar]
+.      style       UI.tscn#TurnPanel:custom_styles/panel
+undo/label  text   UI.tscn#TurnPanel/Undo
+confirm  style     assets/interface/ribbon_button_style.tres
+confirm/label  text  UI.tscn#TurnPanel/Confirm
+
+[View Button Story/True]
+Icon/book   stroke  UI.gd#VIEW_CHOSEN
+Icon/book  width  assets/interface/view-story.svg#book
+Icon/spine  stroke  UI.gd#VIEW_CHOSEN
+Icon/spine  width  assets/interface/view-story.svg#spine
+Icon/lines  stroke  UI.gd#VIEW_CHOSEN
+Icon/lines  width  assets/interface/view-story.svg#lines
+[View Button Schematic/True]
+Icon/board  stroke  UI.gd#VIEW_CHOSEN
+Icon/board  width  assets/interface/view-schematic.svg#board
+Icon/grid   stroke  UI.gd#VIEW_CHOSEN
+Icon/grid  width  assets/interface/view-schematic.svg#grid
+Icon/stone  fill    UI.gd#VIEW_CHOSEN
+[View Button Story/False]
+Icon/book   stroke  UI.gd#VIEW_OTHER
+Icon/book  width  assets/interface/view-story.svg#book
+Icon/spine  stroke  UI.gd#VIEW_OTHER
+Icon/spine  width  assets/interface/view-story.svg#spine
+Icon/lines  stroke  UI.gd#VIEW_OTHER
+Icon/lines  width  assets/interface/view-story.svg#lines
+[View Button Schematic/False]
+Icon/board  stroke  UI.gd#VIEW_OTHER
+Icon/board  width  assets/interface/view-schematic.svg#board
+Icon/grid   stroke  UI.gd#VIEW_OTHER
+Icon/grid  width  assets/interface/view-schematic.svg#grid
+Icon/stone  fill    UI.gd#VIEW_OTHER
+
+// ---- Writing a move
+
+[Text Field Dark/Filled]
+.      style       UI.tscn#MoveEntry/Field/Text:custom_styles/normal
+value  text        UI.tscn#MoveEntry/Field/Text
+[Text Field Dark/Placeholder]
+.      style       UI.tscn#MoveEntry/Field/Text:custom_styles/normal
+placeholder  alpha  UI.tscn#MoveEntry/Field/Text:placeholder_alpha
+placeholder  size  UI.tscn#MoveEntry/Field/Text:custom_fonts/font
+[Text Field Dark/Focus]
+.      style       UI.tscn#MoveEntry/Field/Text:custom_styles/focus
+value  text        UI.tscn#MoveEntry/Field/Text
+cursor  fill       UI.tscn#MoveEntry/Field/Text:custom_colors/cursor_color
+
+[Send Button Default]
+.      style       assets/interface/send_button_style.tres
+[Send Button Hover | Send Button Pressed]
+.      style       assets/interface/send_button_style_hover.tres
+[Send Button Default | Send Button Hover | Send Button Pressed]
+Icon/diamond  shape  assets/interface/send-up.svg#diamond
+Icon/arrow  shape  assets/interface/send-up.svg#arrow
+[Move Entry Open | Move Entry Closed]
+handle/ribbon/ribbon  fill  assets/interface/ribbon-medium.svg#path894
+handle/label  text  UI.tscn#MoveEntry/Handle/Label
+[Move Entry Open]
+field-panel  style  assets/interface/background_inactive.tres
+field-panel/move-field  style  UI.tscn#MoveEntry/Field/Text:custom_styles/normal
+field-panel/move-field/placeholder  alpha  UI.tscn#MoveEntry/Field/Text:placeholder_alpha
+field-panel/move-field/placeholder  size  UI.tscn#MoveEntry/Field/Text:custom_fonts/font
+field-panel/send  style  assets/interface/send_button_style.tres
+field-panel/send/Icon/diamond  shape  assets/interface/send-up.svg#diamond
+field-panel/send/Icon/arrow  shape  assets/interface/send-up.svg#arrow
+
+// ---- A new game
+
+[Side Card Ninquë/Default]
+.      style       menus/MainMenu.tscn#CreateGame/Panel/WhiteButton:custom_styles/normal
+[Side Card Ninquë/Hover]
+.      style       menus/MainMenu.tscn#CreateGame/Panel/WhiteButton:custom_styles/hover
+[Side Card Ninquë/Editing]
+.      style       menus/MainMenu.tscn#CreateGame/Panel/WhiteButton:custom_styles/focus
+[Side Card Ninquë/Seated]
+.      style       menus/MainMenu.tscn#CreateGame/Panel/WhiteButton:custom_styles/disabled
+player-name  text  menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Display/Label
+[Side Card Ninquë/Default | Side Card Ninquë/Hover | Side Card Ninquë/Editing | Side Card Ninquë/Seated]
+side   text        menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Label
+[Side Card Morqua/Default]
+.      style       menus/MainMenu.tscn#CreateGame/Panel/BlackButton:custom_styles/normal
+[Side Card Morqua/Hover]
+.      style       menus/MainMenu.tscn#CreateGame/Panel/BlackButton:custom_styles/hover
+[Side Card Morqua/Editing]
+.      style       menus/MainMenu.tscn#CreateGame/Panel/BlackButton:custom_styles/focus
+[Side Card Morqua/Seated]
+.      style       menus/MainMenu.tscn#CreateGame/Panel/BlackButton:custom_styles/disabled
+player-name  text  menus/MainMenu.tscn#CreateGame/Panel/BlackButton/Display/Label
+[Side Card Morqua/Default | Side Card Morqua/Hover | Side Card Morqua/Editing | Side Card Morqua/Seated]
+side   text        menus/MainMenu.tscn#CreateGame/Panel/BlackButton/Label
+
+[Text Field Light/Filled]
+.      style       menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/InputName:custom_styles/normal menus/MainMenu.tscn#CreateGame/Panel/BlackButton/Edit/InputName:custom_styles/normal menus/MainMenu.tscn#JoinGame/Panel/Code/InputCode:custom_styles/normal
+value  text        menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/InputName menus/MainMenu.tscn#CreateGame/Panel/BlackButton/Edit/InputName
+value  fill        menus/MainMenu.tscn#JoinGame/Panel/Code/InputCode:custom_colors/font_color
+[Text Field Light/Placeholder]
+.      style       menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/InputName:custom_styles/normal
+placeholder  alpha  menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/InputName:placeholder_alpha menus/MainMenu.tscn#CreateGame/Panel/BlackButton/Edit/InputName:placeholder_alpha menus/MainMenu.tscn#JoinGame/Panel/Code/InputCode:placeholder_alpha
+placeholder  size  menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/InputName:custom_fonts/font
+[Side Card Ninquë/Editing | Side Card Morqua/Editing]
+name-field  style  menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/InputName:custom_styles/normal
+name-field/placeholder  alpha  menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/InputName:placeholder_alpha
+name-field/placeholder  size  menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/InputName:custom_fonts/font
+play   style       assets/interface/small_button_style.tres
+play/label  text   menus/MainMenu.tscn#CreateGame/Panel/WhiteButton/Edit/PlayButton
+
+[Glyph Button Less/Default | Glyph Button More/Default]
+.      style       assets/interface/glyph_button_style.tres
+label  text        menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/More
+[Glyph Button Less/Hover | Glyph Button More/Hover]
+.      style       assets/interface/glyph_button_style_hover.tres
+label  text:hover  menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/More
+[Glyph Button Less/Pressed | Glyph Button More/Pressed]
+.      style       assets/interface/glyph_button_style_hover.tres
+label  text:pressed  menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/More
+[Glyph Button Less/Disabled | Glyph Button More/Disabled]
+.      style       assets/interface/glyph_button_style_disabled.tres
+label  text:disabled  menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/More
+[Stepper Row]
+label  text        menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/Label
+value  text        menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/Value
+less   style       assets/interface/glyph_button_style.tres
+less/label  text   menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/Less
+more   style       assets/interface/glyph_button_style.tres
+more/label  text   menus/MainMenu.tscn#CreateGame/Panel/Config/Clock/More
+
+[Switch True/False]
+track  shape       assets/interface/toggle-on.svg#track
+knob   shape       assets/interface/toggle-on.svg#knob
+[Switch False/False]
+track  shape       assets/interface/toggle-off.svg#track
+knob   shape       assets/interface/toggle-off.svg#knob
+[Switch True/True]
+track  shape       assets/interface/toggle-on-disabled.svg#track
+knob   shape       assets/interface/toggle-on-disabled.svg#knob
+[Switch False/True]
+track  shape       assets/interface/toggle-disabled.svg#track
+knob   shape       assets/interface/toggle-disabled.svg#knob
+[Switch Row True/False]
+label  text:pressed  menus/MainMenu.tscn#CreateGame/Panel/Config/HennethAnnun
+label  text:hover_pressed  menus/MainMenu.tscn#CreateGame/Panel/Config/HennethAnnun
+switch/track  shape  assets/interface/toggle-on.svg#track
+switch/knob  shape  assets/interface/toggle-on.svg#knob
+[Switch Row False/False]
+label  text        menus/MainMenu.tscn#CreateGame/Panel/Config/HennethAnnun
+label  text:hover  menus/MainMenu.tscn#CreateGame/Panel/Config/HennethAnnun
+switch/track  shape  assets/interface/toggle-off.svg#track
+switch/knob  shape  assets/interface/toggle-off.svg#knob
+[Switch Row True/True | Switch Row False/True]
+label  text:disabled  menus/MainMenu.tscn#CreateGame/Panel/Config/HennethAnnun
+[Switch Row True/True]
+switch/track  shape  assets/interface/toggle-on-disabled.svg#track
+switch/knob  shape  assets/interface/toggle-on-disabled.svg#knob
+[Switch Row False/True]
+switch/track  shape  assets/interface/toggle-disabled.svg#track
+switch/knob  shape  assets/interface/toggle-disabled.svg#knob
+
+[Language Switch ES]
+es/label  fill     menus/MainMenu.gd#LANGUAGE_CHOSEN
+es/label  size     menus/MainMenu.tscn#Welcome/Language/Spanish:custom_fonts/font
+en/label  fill     menus/MainMenu.gd#LANGUAGE_OTHER
+en/label  size     menus/MainMenu.tscn#Welcome/Language/English:custom_fonts/font
+separator  text    menus/MainMenu.tscn#Welcome/Language/Separator
+[Language Switch EN]
+en/label  fill     menus/MainMenu.gd#LANGUAGE_CHOSEN
+en/label  size     menus/MainMenu.tscn#Welcome/Language/English:custom_fonts/font
+es/label  fill     menus/MainMenu.gd#LANGUAGE_OTHER
+es/label  size     menus/MainMenu.tscn#Welcome/Language/Spanish:custom_fonts/font
+separator  text    menus/MainMenu.tscn#Welcome/Language/Separator
+
+// ---- Ornaments and icons on their own
+
+[Button Ornament]
+ornament  stroke   assets/interface/ribbon-btn.svg#path874
+ornament  width:0.635  assets/interface/ribbon-btn.svg#path874
+[Button Large/Primary/Ribbons/Default | Button Large/Primary/Ribbons/Hover | Button Large/Primary/Ribbons/Pressed | Button Large/Primary/Ribbons/Focus | Button Large/Primary/Ribbons/Disabled]
+ornament-left/ornament   stroke  assets/interface/ribbon-btn.svg#path874
+ornament-left/ornament   width:0.635  assets/interface/ribbon-btn.svg#path874
+ornament-right/ornament  stroke  assets/interface/ribbon-btn.svg#path874
+ornament-right/ornament  width:0.635  assets/interface/ribbon-btn.svg#path874
+[Turn Bar]
+confirm/ornament-left/ornament   stroke  assets/interface/ribbon-btn.svg#path874
+confirm/ornament-left/ornament   width:0.635  assets/interface/ribbon-btn.svg#path874
+confirm/ornament-right/ornament  stroke  assets/interface/ribbon-btn.svg#path874
+confirm/ornament-right/ornament  width:0.635  assets/interface/ribbon-btn.svg#path874
+[Icon Send]
+diamond  shape     assets/interface/send-up.svg#diamond
+arrow  shape       assets/interface/send-up.svg#arrow
+[Icon Close]
+cross  shape       assets/interface/dialog-close.svg#cross
+cross  shape@schematic  assets/interface/dialog-close-schematic.svg#cross
+// The buttons of the view tint them
+[Icon Story | Icon Schematic]
+*      ignore
+
+// ---- Texts and colours that are in no component
+
+// This placeholder has the letter of the field, not the one of the component
+[screens]
+Menú — Unirse/code-field/placeholder  ignore
+
+[token]
+color.text.default  fill  assets/interface/Theme.tres#Label/colors/font_color
+type.dialog.text  size  assets/interface/Theme.tres#default_font
+color.text.accent  fill  UI.gd#TEXT_ACCENT menus/MainMenu.tscn#CreateGame/Panel/LocalBot:custom_colors/font_color menus/MainMenu.tscn#CreateGame/Panel/Config/Tak:custom_colors/font_color menus/MainMenu.tscn#Loading/Panel/Label2:custom_colors/font_color menus/MainMenu.tscn#Welcome/RichTextLabel:bbcode_text
+color.text.default  fill  ui/DemoPanel.gd#INSERT_HOVER
+color.text.parchment  fill  UI.tscn#Moves/MovesText:custom_colors/font_color_selected
+color.text.muted  fill  UI.tscn#Moves/MovesText:custom_colors/font_color_readonly UI.tscn#MoveEntry/Field/Text:custom_colors/font_color_uneditable
+color.selection  fill  UI.tscn#Moves/MovesText:custom_colors/selection_color
+type.list.moves  size  UI.tscn#Moves/MovesText:custom_fonts/font
+type.display.quote  size  menus/MainMenu.tscn#Loading/Panel/Label:custom_fonts/font
+type.control.default  size  menus/MainMenu.tscn#Loading/Panel/Label2:custom_fonts/font
+type.ui.body  size  menus/MainMenu.tscn#Welcome/RichTextLabel:custom_fonts/normal_font menus/MainMenu.tscn#JoinGame/Panel/Code/InputCode:custom_fonts/font
+type.control.option  size  menus/MainMenu.tscn#CreateGame/Panel/LocalBot:custom_fonts/font menus/MainMenu.tscn#CreateGame/Panel/Config/Tak:custom_fonts/font
+color.scene.schematic.bg  fill  table/SchematicView.gd#SCHEMATIC_BACKGROUND
+color.scene.schematic.table  fill  table/SchematicView.gd#SCHEMATIC_TABLE
+color.scene.schematic.tray  fill  table/SchematicView.gd#SCHEMATIC_TRAY
