@@ -1,0 +1,32 @@
+{
+  "source": "Cirya DS — tokens (primitives, semantic, view/story)",
+  "defaultMode": "default",
+  "fonts": {
+    "body": { "token": "font.family.work-sans", "value": "Work Sans" },
+    "display": { "token": "font.family.alegreya", "value": "Alegreya" }
+  },
+  "modes": {
+    "default": {
+      "bg-canvas": { "token": "color.doc.canvas", "value": "#29292B" },
+      "bg-surface": { "token": "color.surface.panel", "value": "rgba(0, 0, 0, 0.7)" },
+      "bg-sunken": { "token": "color.surface.field", "value": "rgba(15, 10, 5, 0.92)" },
+      "bg-selected": { "token": "color.surface.panel-active", "value": "rgba(122, 56, 10, 0.5)" },
+      "text-primary": { "token": "color.text.default", "value": "#FFFFFF" },
+      "text-secondary": { "token": "color.text.muted", "value": "#A1A1A1" },
+      "text-tertiary": { "token": "color.text.muted", "value": "#A1A1A1" },
+      "text-accent": { "token": "color.text.accent", "value": "#FFC97D" },
+      "border-subtle": { "token": "color.border.subtle", "value": "#7B390A" },
+      "border-strong": { "token": "color.border.field", "value": "#996626" },
+      "error": { "token": "color.text.danger", "value": "#F25445" },
+      "radius-sm": { "token": "radius.dialog", "value": "2" },
+      "radius-md": { "token": "radius.field", "value": "3" },
+      "radius-lg": { "token": "radius.surface", "value": "0" }
+    }
+  },
+  "review": [
+    "bg-surface is color.surface.panel, translucent black as the panels over the scene in the game; the page draws it over color.doc.canvas.",
+    "text-tertiary is color.text.muted: color.text.placeholder (rgba(255, 235, 199, 0.4)) is too faint for labels.",
+    "display is Alegreya, the family of the type.display, type.control and type.dialog typographies; body is Work Sans, the one of type.ui.",
+    "Cirya DS has no success, warning or info tokens: those roles keep the neutral fallback of the report."
+  ]
+}

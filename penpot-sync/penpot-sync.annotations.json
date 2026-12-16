@@ -1,0 +1,147 @@
+[
+  {
+    "name": "Background",
+    "status": "penpot",
+    "text": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes."
+  },
+  {
+    "name": "Button Ornament",
+    "status": "both",
+    "text": "Button Ornament"
+  },
+  {
+    "name": "Icon",
+    "status": "both",
+    "text": "Icon"
+  },
+  {
+    "name": "Logo",
+    "status": "penpot",
+    "text": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes."
+  },
+  {
+    "name": "Ribbon",
+    "status": "both",
+    "text": "Ribbon"
+  },
+  {
+    "name": "Side Art",
+    "status": "penpot",
+    "text": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes."
+  },
+  {
+    "name": "Side Icon",
+    "status": "penpot",
+    "text": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes."
+  },
+  {
+    "name": "Switch",
+    "status": "both",
+    "text": "Switch"
+  },
+  {
+    "name": "Button",
+    "status": "both",
+    "text": "Button"
+  },
+  {
+    "name": "Clock",
+    "status": "both",
+    "text": "Clock"
+  },
+  {
+    "name": "Dialog Window",
+    "status": "both",
+    "text": "Dialog Window"
+  },
+  {
+    "name": "Glyph Button",
+    "status": "both",
+    "text": "Glyph Button"
+  },
+  {
+    "name": "Help Banner",
+    "status": "both",
+    "text": "Help Banner"
+  },
+  {
+    "name": "Info Field",
+    "status": "both",
+    "text": "Info Field"
+  },
+  {
+    "name": "Language Switch",
+    "status": "both",
+    "text": "Language Switch"
+  },
+  {
+    "name": "Move Entry",
+    "status": "both",
+    "text": "Move Entry"
+  },
+  {
+    "name": "Panel",
+    "status": "both",
+    "text": "Panel"
+  },
+  {
+    "name": "Player Panel",
+    "status": "both",
+    "text": "Player Panel"
+  },
+  {
+    "name": "Ribbon Title",
+    "status": "both",
+    "text": "Ribbon Title"
+  },
+  {
+    "name": "Scroll Bar",
+    "status": "both",
+    "text": "Scroll Bar"
+  },
+  {
+    "name": "Seal",
+    "status": "both",
+    "text": "Seal"
+  },
+  {
+    "name": "Send Button",
+    "status": "both",
+    "text": "Send Button"
+  },
+  {
+    "name": "Side Card",
+    "status": "both",
+    "text": "Side Card"
+  },
+  {
+    "name": "Stepper Row",
+    "status": "both",
+    "text": "Stepper Row"
+  },
+  {
+    "name": "Switch Row",
+    "status": "both",
+    "text": "Switch Row"
+  },
+  {
+    "name": "Text Area",
+    "status": "both",
+    "text": "Text Area"
+  },
+  {
+    "name": "Text Field",
+    "status": "both",
+    "text": "Text Field"
+  },
+  {
+    "name": "Turn Bar",
+    "status": "both",
+    "text": "Turn Bar"
+  },
+  {
+    "name": "View Button",
+    "status": "both",
+    "text": "View Button"
+  }
+]

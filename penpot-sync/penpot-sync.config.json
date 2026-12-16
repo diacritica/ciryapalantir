@@ -1,0 +1,13 @@
+{
+  "name": "Cirya DS",
+  "codeScope": ["client/"],
+  "penpotOnly": {
+    "Background": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes.",
+    "Logo": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes.",
+    "Side Art": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes.",
+    "Side Icon": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes."
+  },
+  "notes": {
+    "Icon": "Story y Schematic llegan a Godot a través de View Button, que los tiñe; su dibujo no se sincroniza."
+  }
+}

@@ -37,3 +37,16 @@ No llegan:
 - `Button` en `Theme.tres` es el botón de los diálogos. Cualquier otro botón lleva sus estilos, y los planos, `flat_button.tres`.
 - `Panel` con degradado (Fade=Yes: los paneles del menú, de los movimientos y del código) lleva los colores a mano en Penpot, que no
   admite tokens en un degradado: no cambia con `color.surface.panel` ni con `color.border.subtle`.
+
+## El inventario de penpot-sync
+
+`penpot-sync/penpot-sync.html` es el inventario del skill `penpot-sync` del Penpot AI Kit: cada componente de Penpot con su sitio en
+el cliente. El escáner del skill no lee Godot, así que el lado del código lo escribe `inventory.py` a partir de `map.txt`:
+
+1. `scripts/exportPenpotComponents.js` del skill, con `execute_code`; su resultado va a `penpot-sync/penpot-components.cirya-ds.json`.
+2. `python3 tools/penpot/inventory.py penpot-sync/penpot-components.cirya-ds.json penpot-sync/code-inventory.json`.
+3. `node <skill>/tools/build-sync.mjs --penpot penpot-sync/penpot-components.cirya-ds.json --code penpot-sync/code-inventory.json
+   --config penpot-sync/penpot-sync.config.json --theme penpot-sync/penpot-sync.theme.json --out-html penpot-sync/penpot-sync.html
+   --name "Cirya DS"`.
+
+Las decisiones (lo que se queda solo en Penpot y por qué) están en `penpot-sync/penpot-sync.config.json`.

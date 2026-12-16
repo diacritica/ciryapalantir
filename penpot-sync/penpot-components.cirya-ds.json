@@ -1,0 +1,63 @@
+{
+  "schema": "penpot-sync/components@1",
+  "file": "Cirya DS",
+  "fileId": "585a0d18-a204-8154-8009-19816b5ebe77",
+  "penpotVersion": "2.20.1",
+  "exportedAt": "2026-12-16",
+  "link": {
+    "href": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe688e21&layout=tokens",
+    "baseUrl": "https://design.penpot.dev/",
+    "params": {
+      "screen": "workspace",
+      "team-id": "585a0d18-a204-8154-8009-197fcb877180",
+      "file-id": "585a0d18-a204-8154-8009-19816b5ebe77",
+      "page-id": "3b52d389-618e-80af-8009-1981fe688e21",
+      "layout": "tokens"
+    }
+  },
+  "pages": [
+    {
+      "page": "Recursos",
+      "pageId": "585a0d18-a204-8154-8009-19816b5ebe78",
+      "components": [
+        { "name": "Background", "path": "", "boardId": "3b52d389-618e-80af-8009-198365ea8644", "variants": { "Blur": ["No", "Yes"] }, "cells": 2 },
+        { "name": "Button Ornament", "path": "", "boardId": "3b52d389-618e-80af-8009-1983bc19abc3" },
+        { "name": "Icon", "path": "", "boardId": "3b52d389-618e-80af-8009-198406a2c881", "variants": { "Glyph": ["Send", "Story", "Schematic", "Close"] }, "cells": 4 },
+        { "name": "Logo", "path": "", "boardId": "3b52d389-618e-80af-8009-1982417963df" },
+        { "name": "Ribbon", "path": "", "boardId": "3b52d389-618e-80af-8009-1983aa793353", "variants": { "Size": ["Small", "Medium", "Large"] }, "cells": 3 },
+        { "name": "Side Art", "path": "", "boardId": "3b52d389-618e-80af-8009-198362e97bf3", "variants": { "Side": ["Ninquë", "Morqua"] }, "cells": 2 },
+        { "name": "Side Icon", "path": "", "boardId": "3b52d389-618e-80af-8009-1982edb7cd09", "variants": { "Side": ["Ninquë", "Morqua"] }, "cells": 2 },
+        { "name": "Switch", "path": "", "boardId": "3b52d389-618e-80af-8009-198460631470", "variants": { "Checked": ["True", "False"], "Disabled": ["False", "True"] }, "cells": 4 }
+      ]
+    },
+    {
+      "page": "Componentes",
+      "pageId": "3b52d389-618e-80af-8009-1981fe683d27",
+      "components": [
+        { "name": "Button", "path": "", "boardId": "3b52d389-618e-80af-8009-1986f517e9ea", "variants": { "Size": ["Large", "Small", "Fit"], "Hierarchy": ["Primary", "Ghost", "Dialog"], "Ornament": ["None", "Ribbons"], "State": ["Default", "Hover", "Pressed", "Focus", "Disabled"] }, "cells": 22 },
+        { "name": "Clock", "path": "", "boardId": "083f67e4-e125-8002-8009-19b08d06024c", "variants": { "State": ["Running", "Waiting", "Short"] }, "cells": 3 },
+        { "name": "Dialog Window", "path": "", "boardId": "063da280-cf97-80ee-8009-1a322eab91bc", "variants": { "Closable": ["False", "True"] }, "cells": 2, "annotation": "WindowDialog del tema por defecto de Godot: panel = rect del diálogo; title-bar se dibuja 20 px por encima. Closable: get_close_button(). Va de fondo (window), absoluto y con restricciones a los cuatro lados." },
+        { "name": "Glyph Button", "path": "", "boardId": "f62a2e37-c981-80d2-8009-198f5d814c29", "variants": { "Glyph": ["Less", "More"], "State": ["Default", "Hover", "Pressed", "Disabled"] }, "cells": 8 },
+        { "name": "Help Banner", "path": "", "boardId": "083f67e4-e125-8002-8009-19b3266a8d07" },
+        { "name": "Info Field", "path": "", "boardId": "f62a2e37-c981-80d2-8009-1999b50a1d92", "variants": { "Size": ["Small", "Large"] }, "cells": 2 },
+        { "name": "Language Switch", "path": "", "boardId": "083f67e4-e125-8002-8009-19e587eafb37", "variants": { "Language": ["ES", "EN"] }, "cells": 2, "annotation": "Solo en la portada. En Godot: dos Button planos de 44 × 40 y un Label «·». El idioma elegido va en color.text.accent y el otro en color.text.muted." },
+        { "name": "Move Entry", "path": "", "boardId": "083f67e4-e125-8002-8009-19b5396c454c", "variants": { "State": ["Closed", "Open"] }, "cells": 2 },
+        { "name": "Panel", "path": "", "boardId": "083f67e4-e125-8002-8009-19b6bad37af7", "variants": { "Fade": ["No", "Yes"] }, "cells": 2, "annotation": "background_inactive.tres: color.surface.panel + 2 px color.border.subtle." },
+        { "name": "Player Panel", "path": "", "boardId": "083f67e4-e125-8002-8009-19b03f8a486e", "variants": { "Side": ["Ninquë", "Morqua"], "Turn": ["Active", "Waiting"] }, "cells": 4 },
+        { "name": "Ribbon Title", "path": "", "boardId": "f62a2e37-c981-80d2-8009-19988038e607", "variants": { "Size": ["Small", "Medium"] }, "cells": 2 },
+        { "name": "Scroll Bar", "path": "", "boardId": "063da280-cf97-80ee-8009-1a3139a30a86", "annotation": "VScrollBar del tema por defecto: 12 px. grabber se coloca a mano; en Godot sale de value, page y max_value." },
+        { "name": "Seal", "path": "", "boardId": "083f67e4-e125-8002-8009-19b5c24cf648" },
+        { "name": "Send Button", "path": "", "boardId": "f62a2e37-c981-80d2-8009-1990fe557a6d", "variants": { "State": ["Default", "Hover", "Pressed"] }, "cells": 3 },
+        { "name": "Side Card", "path": "", "boardId": "083f67e4-e125-8002-8009-19b276fed2d7", "variants": { "Side": ["Ninquë", "Morqua"], "State": ["Default", "Hover", "Editing", "Seated"] }, "cells": 8 },
+        { "name": "Stepper Row", "path": "", "boardId": "083f67e4-e125-8002-8009-19b40d0e432a" },
+        { "name": "Switch Row", "path": "", "boardId": "083f67e4-e125-8002-8009-19b4425ba1ef", "variants": { "Checked": ["False", "True"], "Disabled": ["False", "True"] }, "cells": 4 },
+        { "name": "Text Area", "path": "", "boardId": "063da280-cf97-80ee-8009-1a313d039f7c", "annotation": "TextEdit del tema por defecto (708 × 300 en InsertMoves/List). Una línea cada 38 px. scroll-bar es su VScrollBar." },
+        { "name": "Text Field", "path": "", "boardId": "f62a2e37-c981-80d2-8009-1991d90d659a", "variants": { "Style": ["Light", "Dark"], "State": ["Placeholder", "Filled", "Focus"] }, "cells": 5 },
+        { "name": "Turn Bar", "path": "", "boardId": "083f67e4-e125-8002-8009-19b539a0ed92" },
+        { "name": "View Button", "path": "", "boardId": "f62a2e37-c981-80d2-8009-1990fe826ba1", "variants": { "View": ["Story", "Schematic"], "Selected": ["True", "False"] }, "cells": 4 }
+      ]
+    }
+  ],
+  "connected": [],
+  "counts": { "components": 29, "variantGroups": 21, "pages": 2 }
+}

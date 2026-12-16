@@ -1,0 +1,1302 @@
+{
+  "schema": "penpot-sync/report@1",
+  "mode": "sync",
+  "title": "Penpot Sync",
+  "name": "Cirya DS",
+  "generatedAt": "2026-12-16",
+  "files": [
+    {
+      "name": "Cirya DS",
+      "fileId": "585a0d18-a204-8154-8009-19816b5ebe77",
+      "exportedAt": "2026-12-16",
+      "penpotVersion": "2.20.1"
+    }
+  ],
+  "sources": {
+    "code": "tools/penpot/map.txt",
+    "config": "penpot-sync/penpot-sync.config.json"
+  },
+  "storybook": {
+    "detected": false,
+    "url": null,
+    "renderer": null
+  },
+  "theme": {
+    "modes": [
+      "default"
+    ],
+    "defaultMode": "default",
+    "unmapped": [
+      "success",
+      "warning",
+      "info"
+    ],
+    "source": "Cirya DS — tokens (primitives, semantic, view/story)"
+  },
+  "counts": {
+    "penpot": 29,
+    "both": 25,
+    "penpotOnly": 4,
+    "planned": 0,
+    "missing": 0,
+    "drift": 0,
+    "variantDiff": 1,
+    "codeOnly": 0,
+    "grouped": 0,
+    "rows": 29,
+    "variantGroups": 21,
+    "combinations": 90,
+    "families": 0,
+    "familyMembers": 0,
+    "pages": 2,
+    "hints": 0,
+    "withStories": 0,
+    "withoutStories": 29,
+    "penpotCombinations": 0,
+    "codeDecided": 0
+  },
+  "sections": [
+    {
+      "title": "Recursos",
+      "file": "Cirya DS",
+      "page": "Recursos",
+      "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=585a0d18-a204-8154-8009-19816b5ebe78&layout=tokens",
+      "rows": [
+        {
+          "name": "Background",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=585a0d18-a204-8154-8009-19816b5ebe78&layout=tokens&board-id=3b52d389-618e-80af-8009-198365ea8644",
+          "variants": {
+            "Blur": [
+              "No",
+              "Yes"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "penpot",
+          "drift": false,
+          "variantDiff": false,
+          "note": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes.",
+          "decidedIn": "config",
+          "matchedBy": null,
+          "cells": 2,
+          "hints": [],
+          "suggested": {
+            "name": "Background",
+            "props": [
+              {
+                "name": "blur",
+                "type": "boolean"
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [],
+          "stories": []
+        },
+        {
+          "name": "Button Ornament",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=585a0d18-a204-8154-8009-19816b5ebe78&layout=tokens&board-id=3b52d389-618e-80af-8009-1983bc19abc3",
+          "variants": null,
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": null,
+          "hints": [],
+          "suggested": {
+            "name": "ButtonOrnament",
+            "props": [],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Button Ornament",
+              "file": "client/assets/interface/ribbon-btn.svg",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Icon",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=585a0d18-a204-8154-8009-19816b5ebe78&layout=tokens&board-id=3b52d389-618e-80af-8009-198406a2c881",
+          "variants": {
+            "Glyph": [
+              "Send",
+              "Story",
+              "Schematic",
+              "Close"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {
+            "Glyph": [
+              "Story",
+              "Schematic"
+            ]
+          },
+          "status": "both",
+          "drift": false,
+          "variantDiff": true,
+          "note": "Story y Schematic llegan a Godot a través de View Button, que los tiñe; su dibujo no se sincroniza.",
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 4,
+          "hints": [],
+          "suggested": {
+            "name": "Icon",
+            "props": [
+              {
+                "name": "glyph",
+                "type": "enum",
+                "values": [
+                  "send",
+                  "story",
+                  "schematic",
+                  "close"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Icon",
+              "file": "client/assets/interface/send-up.svg",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Logo",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=585a0d18-a204-8154-8009-19816b5ebe78&layout=tokens&board-id=3b52d389-618e-80af-8009-1982417963df",
+          "variants": null,
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "penpot",
+          "drift": false,
+          "variantDiff": false,
+          "note": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes.",
+          "decidedIn": "config",
+          "matchedBy": null,
+          "cells": null,
+          "hints": [],
+          "suggested": {
+            "name": "Logo",
+            "props": [],
+            "cssStates": []
+          },
+          "code": [],
+          "stories": []
+        },
+        {
+          "name": "Ribbon",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=585a0d18-a204-8154-8009-19816b5ebe78&layout=tokens&board-id=3b52d389-618e-80af-8009-1983aa793353",
+          "variants": {
+            "Size": [
+              "Small",
+              "Medium",
+              "Large"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 3,
+          "hints": [],
+          "suggested": {
+            "name": "Ribbon",
+            "props": [
+              {
+                "name": "size",
+                "type": "enum",
+                "values": [
+                  "small",
+                  "medium",
+                  "large"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Ribbon",
+              "file": "client/assets/interface/ribbon-small.svg",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Side Art",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=585a0d18-a204-8154-8009-19816b5ebe78&layout=tokens&board-id=3b52d389-618e-80af-8009-198362e97bf3",
+          "variants": {
+            "Side": [
+              "Ninquë",
+              "Morqua"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "penpot",
+          "drift": false,
+          "variantDiff": false,
+          "note": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes.",
+          "decidedIn": "config",
+          "matchedBy": null,
+          "cells": 2,
+          "hints": [],
+          "suggested": {
+            "name": "SideArt",
+            "props": [
+              {
+                "name": "side",
+                "type": "enum",
+                "values": [
+                  "ninqu",
+                  "morqua"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [],
+          "stories": []
+        },
+        {
+          "name": "Side Icon",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=585a0d18-a204-8154-8009-19816b5ebe78&layout=tokens&board-id=3b52d389-618e-80af-8009-1982edb7cd09",
+          "variants": {
+            "Side": [
+              "Ninquë",
+              "Morqua"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "penpot",
+          "drift": false,
+          "variantDiff": false,
+          "note": "Imagen: el juego usa su propio PNG/SVG; sync.py no sigue imágenes.",
+          "decidedIn": "config",
+          "matchedBy": null,
+          "cells": 2,
+          "hints": [],
+          "suggested": {
+            "name": "SideIcon",
+            "props": [
+              {
+                "name": "side",
+                "type": "enum",
+                "values": [
+                  "ninqu",
+                  "morqua"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [],
+          "stories": []
+        },
+        {
+          "name": "Switch",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=585a0d18-a204-8154-8009-19816b5ebe78&layout=tokens&board-id=3b52d389-618e-80af-8009-198460631470",
+          "variants": {
+            "Checked": [
+              "True",
+              "False"
+            ],
+            "Disabled": [
+              "False",
+              "True"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 4,
+          "hints": [],
+          "suggested": {
+            "name": "Switch",
+            "props": [
+              {
+                "name": "checked",
+                "type": "boolean"
+              },
+              {
+                "name": "disabled",
+                "type": "boolean"
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Switch",
+              "file": "client/assets/interface/toggle-on.svg",
+              "line": null
+            }
+          ],
+          "stories": []
+        }
+      ]
+    },
+    {
+      "title": "Componentes",
+      "file": "Cirya DS",
+      "page": "Componentes",
+      "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens",
+      "rows": [
+        {
+          "name": "Button",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=3b52d389-618e-80af-8009-1986f517e9ea",
+          "variants": {
+            "Size": [
+              "Large",
+              "Small",
+              "Fit"
+            ],
+            "Hierarchy": [
+              "Primary",
+              "Ghost",
+              "Dialog"
+            ],
+            "Ornament": [
+              "None",
+              "Ribbons"
+            ],
+            "State": [
+              "Default",
+              "Hover",
+              "Pressed",
+              "Focus",
+              "Disabled"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 22,
+          "hints": [],
+          "suggested": {
+            "name": "Button",
+            "props": [
+              {
+                "name": "size",
+                "type": "enum",
+                "values": [
+                  "large",
+                  "small",
+                  "fit"
+                ]
+              },
+              {
+                "name": "hierarchy",
+                "type": "enum",
+                "values": [
+                  "primary",
+                  "ghost",
+                  "dialog"
+                ]
+              },
+              {
+                "name": "ornament",
+                "type": "enum",
+                "values": [
+                  "none",
+                  "ribbons"
+                ]
+              },
+              {
+                "name": "disabled",
+                "type": "boolean"
+              }
+            ],
+            "cssStates": [
+              "hover",
+              "pressed",
+              "focus"
+            ]
+          },
+          "code": [
+            {
+              "name": "Button",
+              "file": "client/assets/interface/ribbon_button_style.tres",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Clock",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=083f67e4-e125-8002-8009-19b08d06024c",
+          "variants": {
+            "State": [
+              "Running",
+              "Waiting",
+              "Short"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 3,
+          "hints": [],
+          "suggested": {
+            "name": "Clock",
+            "props": [
+              {
+                "name": "state",
+                "type": "enum",
+                "values": [
+                  "running",
+                  "waiting",
+                  "short"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Clock",
+              "file": "client/assets/interface/clock_running.tres",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Dialog Window",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=063da280-cf97-80ee-8009-1a322eab91bc",
+          "variants": {
+            "Closable": [
+              "False",
+              "True"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 2,
+          "hints": [],
+          "suggested": {
+            "name": "DialogWindow",
+            "props": [
+              {
+                "name": "closable",
+                "type": "boolean"
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Dialog Window",
+              "file": "client/assets/interface/dialog-window",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Glyph Button",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=f62a2e37-c981-80d2-8009-198f5d814c29",
+          "variants": {
+            "Glyph": [
+              "Less",
+              "More"
+            ],
+            "State": [
+              "Default",
+              "Hover",
+              "Pressed",
+              "Disabled"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 8,
+          "hints": [],
+          "suggested": {
+            "name": "GlyphButton",
+            "props": [
+              {
+                "name": "glyph",
+                "type": "enum",
+                "values": [
+                  "less",
+                  "more"
+                ]
+              },
+              {
+                "name": "disabled",
+                "type": "boolean"
+              }
+            ],
+            "cssStates": [
+              "hover",
+              "pressed"
+            ]
+          },
+          "code": [
+            {
+              "name": "Glyph Button",
+              "file": "client/assets/interface/glyph_button_style.tres",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Help Banner",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=083f67e4-e125-8002-8009-19b3266a8d07",
+          "variants": null,
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": null,
+          "hints": [],
+          "suggested": {
+            "name": "HelpBanner",
+            "props": [],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Help Banner",
+              "file": "client/UI.tscn",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Info Field",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=f62a2e37-c981-80d2-8009-1999b50a1d92",
+          "variants": {
+            "Size": [
+              "Small",
+              "Large"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 2,
+          "hints": [],
+          "suggested": {
+            "name": "InfoField",
+            "props": [
+              {
+                "name": "size",
+                "type": "enum",
+                "values": [
+                  "small",
+                  "large"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Info Field",
+              "file": "client/assets/interface/ribbon-small.svg",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Language Switch",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=083f67e4-e125-8002-8009-19e587eafb37",
+          "variants": {
+            "Language": [
+              "ES",
+              "EN"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 2,
+          "hints": [],
+          "suggested": {
+            "name": "LanguageSwitch",
+            "props": [
+              {
+                "name": "language",
+                "type": "enum",
+                "values": [
+                  "es",
+                  "en"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Language Switch",
+              "file": "client/menus/MainMenu.gd",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Move Entry",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=083f67e4-e125-8002-8009-19b5396c454c",
+          "variants": {
+            "State": [
+              "Closed",
+              "Open"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 2,
+          "hints": [],
+          "suggested": {
+            "name": "MoveEntry",
+            "props": [
+              {
+                "name": "state",
+                "type": "enum",
+                "values": [
+                  "closed",
+                  "open"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Move Entry",
+              "file": "client/assets/interface/ribbon-medium.svg",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Panel",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=083f67e4-e125-8002-8009-19b6bad37af7",
+          "variants": {
+            "Fade": [
+              "No",
+              "Yes"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 2,
+          "hints": [],
+          "suggested": {
+            "name": "Panel",
+            "props": [
+              {
+                "name": "fade",
+                "type": "boolean"
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Panel",
+              "file": "client/assets/interface/background_inactive.tres",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Player Panel",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=083f67e4-e125-8002-8009-19b03f8a486e",
+          "variants": {
+            "Side": [
+              "Ninquë",
+              "Morqua"
+            ],
+            "Turn": [
+              "Active",
+              "Waiting"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 4,
+          "hints": [],
+          "suggested": {
+            "name": "PlayerPanel",
+            "props": [
+              {
+                "name": "side",
+                "type": "enum",
+                "values": [
+                  "ninqu",
+                  "morqua"
+                ]
+              },
+              {
+                "name": "turn",
+                "type": "enum",
+                "values": [
+                  "active",
+                  "waiting"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Player Panel",
+              "file": "client/assets/interface/player_active.tres",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Ribbon Title",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=f62a2e37-c981-80d2-8009-19988038e607",
+          "variants": {
+            "Size": [
+              "Small",
+              "Medium"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 2,
+          "hints": [],
+          "suggested": {
+            "name": "RibbonTitle",
+            "props": [
+              {
+                "name": "size",
+                "type": "enum",
+                "values": [
+                  "small",
+                  "medium"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Ribbon Title",
+              "file": "client/UI.tscn",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Scroll Bar",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=063da280-cf97-80ee-8009-1a3139a30a86",
+          "variants": null,
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": null,
+          "hints": [],
+          "suggested": {
+            "name": "ScrollBar",
+            "props": [],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Scroll Bar",
+              "file": "client/assets/interface/dialog-scroll",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Seal",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=083f67e4-e125-8002-8009-19b5c24cf648",
+          "variants": null,
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": null,
+          "hints": [],
+          "suggested": {
+            "name": "Seal",
+            "props": [],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Seal",
+              "file": "client/UI.tscn",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Send Button",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=f62a2e37-c981-80d2-8009-1990fe557a6d",
+          "variants": {
+            "State": [
+              "Default",
+              "Hover",
+              "Pressed"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 3,
+          "hints": [],
+          "suggested": {
+            "name": "SendButton",
+            "props": [],
+            "cssStates": [
+              "hover",
+              "pressed"
+            ]
+          },
+          "code": [
+            {
+              "name": "Send Button",
+              "file": "client/assets/interface/send_button_style.tres",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Side Card",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=083f67e4-e125-8002-8009-19b276fed2d7",
+          "variants": {
+            "Side": [
+              "Ninquë",
+              "Morqua"
+            ],
+            "State": [
+              "Default",
+              "Hover",
+              "Editing",
+              "Seated"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 8,
+          "hints": [],
+          "suggested": {
+            "name": "SideCard",
+            "props": [
+              {
+                "name": "side",
+                "type": "enum",
+                "values": [
+                  "ninqu",
+                  "morqua"
+                ]
+              },
+              {
+                "name": "state",
+                "type": "enum",
+                "values": [
+                  "default",
+                  "hover",
+                  "editing",
+                  "seated"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Side Card",
+              "file": "client/menus/MainMenu.tscn",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Stepper Row",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=083f67e4-e125-8002-8009-19b40d0e432a",
+          "variants": null,
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": null,
+          "hints": [],
+          "suggested": {
+            "name": "StepperRow",
+            "props": [],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Stepper Row",
+              "file": "client/menus/MainMenu.tscn",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Switch Row",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=083f67e4-e125-8002-8009-19b4425ba1ef",
+          "variants": {
+            "Checked": [
+              "False",
+              "True"
+            ],
+            "Disabled": [
+              "False",
+              "True"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 4,
+          "hints": [],
+          "suggested": {
+            "name": "SwitchRow",
+            "props": [
+              {
+                "name": "checked",
+                "type": "boolean"
+              },
+              {
+                "name": "disabled",
+                "type": "boolean"
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Switch Row",
+              "file": "client/menus/MainMenu.tscn",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Text Area",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=063da280-cf97-80ee-8009-1a313d039f7c",
+          "variants": null,
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": null,
+          "hints": [],
+          "suggested": {
+            "name": "TextArea",
+            "props": [],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Text Area",
+              "file": "client/assets/interface/dialog_list.tres",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Text Field",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=f62a2e37-c981-80d2-8009-1991d90d659a",
+          "variants": {
+            "Style": [
+              "Light",
+              "Dark"
+            ],
+            "State": [
+              "Placeholder",
+              "Filled",
+              "Focus"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 5,
+          "hints": [],
+          "suggested": {
+            "name": "TextField",
+            "props": [
+              {
+                "name": "style",
+                "type": "enum",
+                "values": [
+                  "light",
+                  "dark"
+                ]
+              },
+              {
+                "name": "state",
+                "type": "enum",
+                "values": [
+                  "placeholder",
+                  "filled",
+                  "focus"
+                ]
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Text Field",
+              "file": "client/UI.tscn",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "Turn Bar",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=083f67e4-e125-8002-8009-19b539a0ed92",
+          "variants": null,
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": null,
+          "hints": [],
+          "suggested": {
+            "name": "TurnBar",
+            "props": [],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "Turn Bar",
+              "file": "client/UI.tscn",
+              "line": null
+            }
+          ],
+          "stories": []
+        },
+        {
+          "name": "View Button",
+          "kind": "component",
+          "url": "https://design.penpot.dev/?screen=workspace&team-id=585a0d18-a204-8154-8009-197fcb877180&file-id=585a0d18-a204-8154-8009-19816b5ebe77&page-id=3b52d389-618e-80af-8009-1981fe683d27&layout=tokens&board-id=f62a2e37-c981-80d2-8009-1990fe826ba1",
+          "variants": {
+            "View": [
+              "Story",
+              "Schematic"
+            ],
+            "Selected": [
+              "True",
+              "False"
+            ]
+          },
+          "codeVariants": {},
+          "missingVariants": {},
+          "status": "both",
+          "drift": false,
+          "variantDiff": false,
+          "note": null,
+          "decidedIn": null,
+          "matchedBy": "exact",
+          "cells": 4,
+          "hints": [],
+          "suggested": {
+            "name": "ViewButton",
+            "props": [
+              {
+                "name": "view",
+                "type": "enum",
+                "values": [
+                  "story",
+                  "schematic"
+                ]
+              },
+              {
+                "name": "selected",
+                "type": "boolean"
+              }
+            ],
+            "cssStates": []
+          },
+          "code": [
+            {
+              "name": "View Button",
+              "file": "client/UI.gd",
+              "line": null
+            }
+          ],
+          "stories": []
+        }
+      ]
+    }
+  ],
+  "codeOnly": [],
+  "tokens": null,
+  "unknown": [],
+  "heuristic": false,
+  "changes": null
+}

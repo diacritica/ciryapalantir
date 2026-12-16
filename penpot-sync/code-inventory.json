@@ -1,0 +1,579 @@
+{
+  "schema": "penpot-sync/code@1",
+  "root": "/home/diacritica/GIT/cirya-online",
+  "scope": [
+    "tools/penpot/map.txt"
+  ],
+  "frameworks": [
+    "godot"
+  ],
+  "storybook": null,
+  "components": [
+    {
+      "name": "Button",
+      "file": "client/assets/interface/ribbon_button_style.tres",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Size": [
+          "Large",
+          "Small",
+          "Fit"
+        ],
+        "Hierarchy": [
+          "Primary",
+          "Ghost",
+          "Dialog"
+        ],
+        "Ornament": [
+          "Ribbons",
+          "None"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Pressed",
+          "Focus",
+          "Disabled"
+        ]
+      },
+      "propNames": [
+        "Size",
+        "Hierarchy",
+        "Ornament",
+        "State"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/ribbon_button_style.tres",
+        "client/menus/MainMenu.tscn",
+        "client/UI.tscn",
+        "client/assets/interface/ribbon_button_style_hover.tres",
+        "client/assets/interface/ribbon_button_style_disabled.tres",
+        "client/assets/interface/button_style.tres",
+        "client/assets/interface/button_style_hover.tres",
+        "client/assets/interface/button_style_disabled.tres",
+        "client/assets/interface/small_button_style.tres",
+        "client/assets/interface/small_button_style_hover.tres",
+        "client/assets/interface/dialog-button",
+        "client/assets/interface/Theme.tres",
+        "client/assets/interface/dialog-button-hover",
+        "client/assets/interface/dialog-button-pressed",
+        "client/assets/interface/dialog-button-focus",
+        "client/assets/interface/dialog-button-disabled",
+        "client/assets/interface/ribbon-btn.svg"
+      ]
+    },
+    {
+      "name": "Button Ornament",
+      "file": "client/assets/interface/ribbon-btn.svg",
+      "line": null,
+      "framework": "godot",
+      "props": {},
+      "propNames": [],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/ribbon-btn.svg"
+      ]
+    },
+    {
+      "name": "Clock",
+      "file": "client/assets/interface/clock_running.tres",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "State": [
+          "Running",
+          "Waiting",
+          "Short"
+        ]
+      },
+      "propNames": [
+        "State"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/clock_running.tres",
+        "client/UI.gd",
+        "client/UI.tscn",
+        "client/assets/interface/clock_waiting.tres"
+      ]
+    },
+    {
+      "name": "Dialog Window",
+      "file": "client/assets/interface/dialog-window",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Closable": [
+          "True",
+          "False"
+        ]
+      },
+      "propNames": [
+        "Closable"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/dialog-window",
+        "client/assets/interface/dialog-window-schematic",
+        "client/assets/interface/Theme.tres",
+        "client/UI.gd",
+        "client/assets/interface/dialog-close.svg",
+        "client/assets/interface/dialog-close-schematic.svg"
+      ]
+    },
+    {
+      "name": "Glyph Button",
+      "file": "client/assets/interface/glyph_button_style.tres",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Glyph": [
+          "Less",
+          "More"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Pressed",
+          "Disabled"
+        ]
+      },
+      "propNames": [
+        "Glyph",
+        "State"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/glyph_button_style.tres",
+        "client/menus/MainMenu.tscn",
+        "client/assets/interface/glyph_button_style_hover.tres",
+        "client/assets/interface/glyph_button_style_disabled.tres"
+      ]
+    },
+    {
+      "name": "Help Banner",
+      "file": "client/UI.tscn",
+      "line": null,
+      "framework": "godot",
+      "props": {},
+      "propNames": [],
+      "passthrough": false,
+      "files": [
+        "client/UI.tscn",
+        "client/UI.gd"
+      ]
+    },
+    {
+      "name": "Icon",
+      "file": "client/assets/interface/send-up.svg",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Glyph": [
+          "Send",
+          "Close"
+        ]
+      },
+      "propNames": [
+        "Glyph"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/send-up.svg",
+        "client/assets/interface/dialog-close.svg",
+        "client/assets/interface/dialog-close-schematic.svg"
+      ]
+    },
+    {
+      "name": "Info Field",
+      "file": "client/assets/interface/ribbon-small.svg",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Size": [
+          "Small",
+          "Large"
+        ]
+      },
+      "propNames": [
+        "Size"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/ribbon-small.svg",
+        "client/UI.tscn",
+        "client/assets/interface/ribbon-medium.svg",
+        "client/menus/MainMenu.tscn"
+      ]
+    },
+    {
+      "name": "Language Switch",
+      "file": "client/menus/MainMenu.gd",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Language": [
+          "ES",
+          "EN"
+        ]
+      },
+      "propNames": [
+        "Language"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/menus/MainMenu.gd",
+        "client/menus/MainMenu.tscn"
+      ]
+    },
+    {
+      "name": "Move Entry",
+      "file": "client/assets/interface/ribbon-medium.svg",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "State": [
+          "Open",
+          "Closed"
+        ]
+      },
+      "propNames": [
+        "State"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/ribbon-medium.svg",
+        "client/UI.tscn",
+        "client/assets/interface/background_inactive.tres",
+        "client/assets/interface/send_button_style.tres",
+        "client/assets/interface/send-up.svg"
+      ]
+    },
+    {
+      "name": "Panel",
+      "file": "client/assets/interface/background_inactive.tres",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Fade": [
+          "No",
+          "Yes"
+        ]
+      },
+      "propNames": [
+        "Fade"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/background_inactive.tres",
+        "client/assets/interface/panel_fade.tres"
+      ]
+    },
+    {
+      "name": "Player Panel",
+      "file": "client/assets/interface/player_active.tres",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Side": [
+          "Ninquë",
+          "Morqua"
+        ],
+        "Turn": [
+          "Active",
+          "Waiting"
+        ]
+      },
+      "propNames": [
+        "Side",
+        "Turn"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/player_active.tres",
+        "client/assets/interface/ribbon-btn.svg",
+        "client/assets/interface/player_waiting.tres",
+        "client/UI.tscn"
+      ]
+    },
+    {
+      "name": "Ribbon",
+      "file": "client/assets/interface/ribbon-small.svg",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Size": [
+          "Small",
+          "Medium",
+          "Large"
+        ]
+      },
+      "propNames": [
+        "Size"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/ribbon-small.svg",
+        "client/assets/interface/ribbon-medium.svg",
+        "client/assets/interface/ribbon-large.svg"
+      ]
+    },
+    {
+      "name": "Ribbon Title",
+      "file": "client/UI.tscn",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Size": [
+          "Small",
+          "Medium"
+        ]
+      },
+      "propNames": [
+        "Size"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/UI.tscn",
+        "client/assets/interface/ribbon-small.svg",
+        "client/assets/interface/ribbon-medium.svg"
+      ]
+    },
+    {
+      "name": "Scroll Bar",
+      "file": "client/assets/interface/dialog-scroll",
+      "line": null,
+      "framework": "godot",
+      "props": {},
+      "propNames": [],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/dialog-scroll",
+        "client/assets/interface/dialog-scroll-grabber"
+      ]
+    },
+    {
+      "name": "Seal",
+      "file": "client/UI.tscn",
+      "line": null,
+      "framework": "godot",
+      "props": {},
+      "propNames": [],
+      "passthrough": false,
+      "files": [
+        "client/UI.tscn"
+      ]
+    },
+    {
+      "name": "Send Button",
+      "file": "client/assets/interface/send_button_style.tres",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "State": [
+          "Default",
+          "Hover",
+          "Pressed"
+        ]
+      },
+      "propNames": [
+        "State"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/send_button_style.tres",
+        "client/assets/interface/send_button_style_hover.tres",
+        "client/assets/interface/send-up.svg"
+      ]
+    },
+    {
+      "name": "Side Card",
+      "file": "client/menus/MainMenu.tscn",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Side": [
+          "Ninquë",
+          "Morqua"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Editing",
+          "Seated"
+        ]
+      },
+      "propNames": [
+        "Side",
+        "State"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/menus/MainMenu.tscn",
+        "client/assets/interface/small_button_style.tres"
+      ]
+    },
+    {
+      "name": "Stepper Row",
+      "file": "client/menus/MainMenu.tscn",
+      "line": null,
+      "framework": "godot",
+      "props": {},
+      "propNames": [],
+      "passthrough": false,
+      "files": [
+        "client/menus/MainMenu.tscn",
+        "client/assets/interface/glyph_button_style.tres"
+      ]
+    },
+    {
+      "name": "Switch",
+      "file": "client/assets/interface/toggle-on.svg",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Checked": [
+          "True",
+          "False"
+        ],
+        "Disabled": [
+          "False",
+          "True"
+        ]
+      },
+      "propNames": [
+        "Checked",
+        "Disabled"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/toggle-on.svg",
+        "client/assets/interface/toggle-off.svg",
+        "client/assets/interface/toggle-on-disabled.svg",
+        "client/assets/interface/toggle-disabled.svg"
+      ]
+    },
+    {
+      "name": "Switch Row",
+      "file": "client/menus/MainMenu.tscn",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Checked": [
+          "True",
+          "False"
+        ],
+        "Disabled": [
+          "False",
+          "True"
+        ]
+      },
+      "propNames": [
+        "Checked",
+        "Disabled"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/menus/MainMenu.tscn",
+        "client/assets/interface/toggle-on.svg",
+        "client/assets/interface/toggle-off.svg",
+        "client/assets/interface/toggle-on-disabled.svg",
+        "client/assets/interface/toggle-disabled.svg"
+      ]
+    },
+    {
+      "name": "Text Area",
+      "file": "client/assets/interface/dialog_list.tres",
+      "line": null,
+      "framework": "godot",
+      "props": {},
+      "propNames": [],
+      "passthrough": false,
+      "files": [
+        "client/assets/interface/dialog_list.tres",
+        "client/assets/interface/Theme.tres",
+        "client/assets/interface/dialog-scroll",
+        "client/assets/interface/dialog-scroll-grabber"
+      ]
+    },
+    {
+      "name": "Text Field",
+      "file": "client/UI.tscn",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "Style": [
+          "Dark",
+          "Light"
+        ],
+        "State": [
+          "Filled",
+          "Placeholder",
+          "Focus"
+        ]
+      },
+      "propNames": [
+        "Style",
+        "State"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/UI.tscn",
+        "client/menus/MainMenu.tscn"
+      ]
+    },
+    {
+      "name": "Turn Bar",
+      "file": "client/UI.tscn",
+      "line": null,
+      "framework": "godot",
+      "props": {},
+      "propNames": [],
+      "passthrough": false,
+      "files": [
+        "client/UI.tscn",
+        "client/assets/interface/ribbon_button_style.tres",
+        "client/assets/interface/ribbon-btn.svg"
+      ]
+    },
+    {
+      "name": "View Button",
+      "file": "client/UI.gd",
+      "line": null,
+      "framework": "godot",
+      "props": {
+        "View": [
+          "Story",
+          "Schematic"
+        ],
+        "Selected": [
+          "True",
+          "False"
+        ]
+      },
+      "propNames": [
+        "View",
+        "Selected"
+      ],
+      "passthrough": false,
+      "files": [
+        "client/UI.gd",
+        "client/assets/interface/view-story.svg",
+        "client/assets/interface/view-schematic.svg"
+      ]
+    }
+  ],
+  "stories": [],
+  "notes": [
+    "Read from tools/penpot/map.txt, not by the scanner: a component is in code when map.txt places it in the client, and its props are the variants map.txt follows."
+  ],
+  "counts": {
+    "files": 1,
+    "components": 25,
+    "stories": 0,
+    "storiesWithMapping": 0
+  },
+  "heuristic": false
+}
