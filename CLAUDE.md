@@ -45,6 +45,17 @@ Si cambia lo que es legal, se regeneran las partidas del bot con `client/tests/d
 Las piezas falsas de los tests (`client/tests/fakes/Piece.gd`) tienen que comportarse como las de la escena
 (`client/units/Unit.gd`): una hallacirya también está de pie (`block`), pero no es una tampa.
 
+## Penpot y Godot
+
+Las pantallas se diseñan en el archivo Cirya DS de Penpot; `tools/penpot` lleva lo que hay allí al cliente.
+
+1. **Penpot es la fuente de verdad de los diseños** y Godot se adapta a él. Godot puede hacer algo distinto mientras
+   se experimenta (las pantallas de torneo del organizador y del jugador están fusionadas en `client/tournament/`
+   porque así se pidió), pero lo que se consolida se consolida primero en Penpot.
+2. **Tokens, componentes y variantes donde aportan**: cuando algo se repite, tiene estados o da significado a un valor.
+   No se hace un componente ni una variante porque sí.
+3. **Primero Penpot, luego Godot**: una pantalla se monta y se revisa en Penpot, y después se ve funcionando en Godot.
+
 ## Godot
 
 - El binario de Godot 3.5.3 va en la variable `GODOT`; en el PC de siempre es
