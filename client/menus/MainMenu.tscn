@@ -350,6 +350,22 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="TournamentButton" type="Button" parent="Welcome"]
+margin_left = 290.0
+margin_top = 812.0
+margin_right = 540.0
+margin_bottom = 862.0
+mouse_default_cursor_shape = 2
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_styles/hover = ExtResource( 32 )
+custom_styles/pressed = ExtResource( 32 )
+custom_styles/focus = ExtResource( 32 )
+custom_styles/normal = ExtResource( 32 )
+enabled_focus_mode = 0
+text = "Torneo (prueba)"
+
 [node name="Language" type="Control" parent="Welcome"]
 anchor_left = 1.0
 anchor_right = 1.0
@@ -1090,4 +1106,5 @@ valign = 1
 [connection signal="pressed" from="Welcome/Panel/JoinGameButton" to="." method="_on_JoinGameButton_pressed"]
 [connection signal="pressed" from="Welcome/Panel/SandboxButton" to="." method="_on_SandboxButton_pressed"]
 [connection signal="pressed" from="Welcome/Panel/DemoButton" to="." method="_on_DemoButton_pressed"]
+[connection signal="pressed" from="Welcome/TournamentButton" to="." method="_on_TournamentButton_pressed"]
 [connection signal="pressed" from="JoinGame/Panel/JoinGameButton2" to="." method="_on_JoinGameCode_pressed"]

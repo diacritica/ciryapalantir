@@ -1,0 +1,21 @@
+{
+    "name": "Torneo de Invierno",
+    "rounds": 5,
+    "minutes": 10,
+    "round": 3,
+    "me": "nauta",
+    "games": [
+        [1, 1, "ventisca", "rocío", "1–0"], [1, 2, "sauce", "nauta", "0–1"], [1, 3, "faro", "cierzo", "1–0"],
+        [1, 4, "penumbra", "marea", "0–1"], [1, 5, "brisa", "astrolabio", "1–0"], [1, 6, "vela", "coral", "0–1"],
+        [1, 7, "ancla", "duna", "½–½"], [1, 8, "musgo", "lucero", "½–½"], [1, 9, "bruma", "tormenta", "1–0"],
+        [1, 10, "nácar", "escarcha", "0–1"], [1, 11, "garza", "orilla", "1–0"], [1, 12, "polaris", "alcor", "0–1"],
+        [2, 1, "nauta", "ventisca", "1–0"], [2, 2, "marea", "faro", "0–1"], [2, 3, "coral", "brisa", "1–0"],
+        [2, 4, "escarcha", "bruma", "0–1"], [2, 5, "alcor", "garza", "½–½"], [2, 6, "lucero", "ancla", "0–1"],
+        [2, 7, "duna", "musgo", "1–0"], [2, 8, "rocío", "sauce", "1–0"], [2, 9, "cierzo", "penumbra", "1–0"],
+        [2, 10, "astrolabio", "vela", "1–0"], [2, 11, "tormenta", "nácar", "0–1"], [2, 12, "orilla", "polaris", "0–1"],
+        [3, 1, "faro", "nauta", "live 23"], [3, 2, "bruma", "coral", "live 31"], [3, 3, "garza", "ancla", "live 17"],
+        [3, 4, "duna", "alcor", "live 26"], [3, 5, "ventisca", "marea", "0–1"], [3, 6, "brisa", "escarcha", "live 12"],
+        [3, 7, "cierzo", "rocío", "1–0"], [3, 8, "nácar", "astrolabio", "live 20"], [3, 9, "polaris", "lucero", "live 9"],
+        [3, 10, "sauce", "musgo", "waiting"], [3, 11, "vela", "penumbra", "0–1"], [3, 12, "orilla", "tormenta", "0–1"]
+    ]
+}

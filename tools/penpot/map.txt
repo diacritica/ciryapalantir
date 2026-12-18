@@ -23,19 +23,19 @@
 
 [Button Large/Primary/Ribbons/Default]
 .      style       assets/interface/ribbon_button_style.tres
-label  text        menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm
+label  text        menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back
 [Button Large/Primary/Ribbons/Hover]
 .      style       assets/interface/ribbon_button_style_hover.tres
-label  text:hover  menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm
+label  text:hover  menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back
 [Button Large/Primary/Ribbons/Pressed]
 .      style       assets/interface/ribbon_button_style_hover.tres
-label  text:pressed  menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm
+label  text:pressed  menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back
 [Button Large/Primary/Ribbons/Focus]
 .      style       assets/interface/ribbon_button_style.tres
 label  text        menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm
 [Button Large/Primary/Ribbons/Disabled]
 .      style       assets/interface/ribbon_button_style_disabled.tres
-label  text:disabled  menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm
+label  text:disabled  menus/MainMenu.tscn#Welcome/Panel/NewGameButton menus/MainMenu.tscn#Welcome/Panel/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back
 
 [Button Large/Primary/None/Default]
 .      style       assets/interface/button_style.tres
@@ -51,7 +51,7 @@ label  text:pressed  menus/MainMenu.tscn#Welcome/Panel/SandboxButton menus/MainM
 label  text        menus/MainMenu.tscn#Welcome/Panel/SandboxButton menus/MainMenu.tscn#Welcome/Panel/DemoButton
 [Button Large/Primary/None/Disabled]
 .      style       assets/interface/button_style_disabled.tres
-label  text:disabled  menus/MainMenu.tscn#Welcome/Panel/SandboxButton menus/MainMenu.tscn#Welcome/Panel/DemoButton
+label  text:disabled  menus/MainMenu.tscn#Welcome/Panel/SandboxButton menus/MainMenu.tscn#Welcome/Panel/DemoButton tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Footer/Next
 
 [Button Small/Primary/None/Default]
 .      style       assets/interface/small_button_style.tres
@@ -71,9 +71,9 @@ label  text:disabled  menus/MainMenu.tscn#CreateGame/Panel/Start menus/MainMenu.
 
 [Button Large/Ghost/None/Default]
 .      style       UI.tscn#TurnPanel/Undo:custom_styles/normal
-label  text        UI.tscn#TurnPanel/Undo
-label  text:hover  UI.tscn#TurnPanel/Undo
-label  text:pressed  UI.tscn#TurnPanel/Undo
+label  text        UI.tscn#TurnPanel/Undo menus/MainMenu.tscn#Welcome/TournamentButton
+label  text:hover  UI.tscn#TurnPanel/Undo menus/MainMenu.tscn#Welcome/TournamentButton
+label  text:pressed  UI.tscn#TurnPanel/Undo menus/MainMenu.tscn#Welcome/TournamentButton
 [Button Large/Ghost/None/Disabled]
 label  text:disabled  UI.tscn#TurnPanel/Undo
 
@@ -165,7 +165,7 @@ Ribbon Title/ribbon/ribbon  fill  assets/interface/ribbon-medium.svg#path894
 Ribbon Title/label  text  menus/MainMenu.tscn#CreateGame/Panel/Share/Label menus/MainMenu.tscn#CreateGame/Panel/Code/Label menus/MainMenu.tscn#CreateGame/Panel/Choose/Label menus/MainMenu.tscn#JoinGame/Panel/Code/Label
 value  text        menus/MainMenu.tscn#CreateGame/Panel/Share/URL menus/MainMenu.tscn#CreateGame/Panel/Code/CodeLabel
 [Ribbon Title Small | Ribbon Title Medium]
-label  text        UI.tscn#Moves/Title/Label2
+label  text        UI.tscn#Moves/Title/Label2 tournament/Tournament.tscn#Player/Mine/Margin/Box/NowRibbon/Label tournament/Tournament.tscn#Player/Mine/Margin/Box/GamesRibbon/Label
 [Ribbon Title Small]
 ribbon/ribbon  fill  assets/interface/ribbon-small.svg#path896
 [Ribbon Title Medium]
@@ -384,6 +384,109 @@ cross  shape@schematic  assets/interface/dialog-close-schematic.svg#cross
 [Icon Story | Icon Schematic]
 *      ignore
 
+// ---- The tournament: a test of screens designed in Penpot (the page
+// Exploración · Torneo), with the components of its DRAFT folder
+
+[Status Live]
+dot    fill        tournament/styles/status_live_dot.tres#bg_color
+label  fill        tournament/Status.gd#LIVE_TEXT
+[Status Done]
+dot    fill        tournament/styles/status_done_dot.tres#bg_color
+label  fill        tournament/Status.gd#DONE_TEXT
+[Status Waiting]
+dot    stroke      tournament/styles/status_waiting_dot.tres#border_color
+dot    width       tournament/Status.gd#WAITING_DOT_EDGE
+label  fill        tournament/Status.gd#WAITING_TEXT
+[Status Live | Status Done | Status Waiting]
+label  size        tournament/Status.tscn#Label:custom_fonts/font
+
+[Round Step Done/True | Round Step Done/False]
+diamond  style     tournament/styles/round_done.tres
+number   fill      tournament/RoundStep.gd#DONE_NUMBER
+[Round Step Live/True | Round Step Live/False]
+diamond  style     tournament/styles/round_live.tres
+number   fill      tournament/RoundStep.gd#LIVE_NUMBER
+[Round Step Upcoming/True | Round Step Upcoming/False]
+diamond  style     tournament/styles/round_upcoming.tres
+number   fill      tournament/RoundStep.gd#UPCOMING_NUMBER
+[Round Step Done/True | Round Step Done/False | Round Step Live/True | Round Step Live/False | Round Step Upcoming/True | Round Step Upcoming/False]
+number   size      tournament/RoundStep.tscn#Number:custom_fonts/font
+[Round Step Done/True | Round Step Live/True | Round Step Upcoming/True]
+selected  fill     tournament/RoundStep.tscn#Selected:color
+// Only the round on show has its bar: RoundStep.gd hides the others
+[Round Step Done/False | Round Step Live/False | Round Step Upcoming/False]
+selected  ignore
+
+[Pairing Row Live/None | Pairing Row Live/Hover | Pairing Row Live/Mine | Pairing Row Done/None | Pairing Row Done/Hover | Pairing Row Done/Mine | Pairing Row Waiting/None | Pairing Row Waiting/Hover | Pairing Row Waiting/Mine]
+table/table    text   tournament/PairingRow.tscn#Cells/Table
+white/name     text   tournament/PairingRow.tscn#Cells/White/Name
+white/points   text   tournament/PairingRow.tscn#Cells/White/Points
+black/name     text   tournament/PairingRow.tscn#Cells/Black/Name
+black/points   text   tournament/PairingRow.tscn#Cells/Black/Points
+result/result  size   tournament/PairingRow.tscn#Cells/Result:custom_fonts/font
+divider        fill   tournament/PairingRow.tscn#Divider:color
+[Pairing Row Live/None | Pairing Row Done/None | Pairing Row Waiting/None]
+.              style  tournament/styles/pairing_row.tres
+[Pairing Row Live/Hover | Pairing Row Live/Mine | Pairing Row Done/Hover | Pairing Row Done/Mine | Pairing Row Waiting/Hover | Pairing Row Waiting/Mine]
+.              style  tournament/styles/pairing_row_active.tres
+[Pairing Row Live/Mine | Pairing Row Done/Mine | Pairing Row Waiting/Mine]
+mine           fill   tournament/PairingRow.tscn#Mine:color
+[Pairing Row Live/None | Pairing Row Live/Hover | Pairing Row Live/Mine | Pairing Row Waiting/None | Pairing Row Waiting/Hover | Pairing Row Waiting/Mine]
+result/result  fill   tournament/PairingRow.gd#RESULT_PENDING
+[Pairing Row Done/None | Pairing Row Done/Hover | Pairing Row Done/Mine]
+result/result  fill   tournament/PairingRow.gd#RESULT_OVER
+[Pairing Row Live/None | Pairing Row Live/Hover | Pairing Row Live/Mine]
+status/moves   text   tournament/PairingRow.tscn#Cells/Status/Box/Moves
+[Pairing Row Live/None | Pairing Row Live/Hover | Pairing Row Live/Mine | Pairing Row Done/None | Pairing Row Done/Hover | Pairing Row Done/Mine]
+action/action  text   tournament/PairingRow.tscn#Cells/Action/Button
+action/action  text:hover  tournament/PairingRow.tscn#Cells/Action/Button
+action/action  text:pressed  tournament/PairingRow.tscn#Cells/Action/Button
+// What PairingRow.gd hides: the moves of a game that is not being played, and
+// the action of a game still to start
+[Pairing Row Done/None | Pairing Row Done/Hover | Pairing Row Done/Mine | Pairing Row Waiting/None | Pairing Row Waiting/Hover | Pairing Row Waiting/Mine]
+status/moves   ignore
+[Pairing Row Waiting/None | Pairing Row Waiting/Hover | Pairing Row Waiting/Mine]
+action/action  ignore
+// The copy of Status follows its own component
+[Pairing Row*]
+status/status/dot    ignore
+status/status/label  ignore
+
+[Standing Row None | Standing Row Mine]
+rank/rank          text   tournament/StandingRow.tscn#Cells/Rank
+name/name          text   tournament/StandingRow.tscn#Cells/Name
+points/points      text   tournament/StandingRow.tscn#Cells/Points
+tiebreak/tiebreak  text   tournament/StandingRow.tscn#Cells/Tiebreak
+[Standing Row None]
+.      style       tournament/styles/standing_row.tres
+[Standing Row Mine]
+.      style       tournament/styles/standing_row_mine.tres
+mine   fill        tournament/StandingRow.tscn#Mine:color
+
+[Game Row Win | Game Row Draw | Game Row Loss]
+round/round    text   tournament/GameRow.tscn#Cells/Round
+opponent/name  text   tournament/GameRow.tscn#Cells/Opponent/Name
+result/score   text   tournament/GameRow.tscn#Cells/Result/Score
+result/word    size   tournament/GameRow.tscn#Cells/Result/Word:custom_fonts/font
+action/action  text   tournament/GameRow.tscn#Cells/Action/Button
+action/action  text:hover  tournament/GameRow.tscn#Cells/Action/Button
+action/action  text:pressed  tournament/GameRow.tscn#Cells/Action/Button
+divider        fill   tournament/GameRow.tscn#Divider:color
+[Game Row Win]
+result/word    fill   tournament/GameRow.gd#WIN
+[Game Row Draw]
+result/word    fill   tournament/GameRow.gd#DRAW
+[Game Row Loss]
+result/word    fill   tournament/GameRow.gd#LOSS
+
+[Tab True]
+label     fill     tournament/Tab.gd#SELECTED_TEXT
+selected  fill     tournament/Tab.tscn#Box/Bar:color
+[Tab False]
+label     fill     tournament/Tab.gd#OTHER_TEXT
+[Tab True | Tab False]
+label     size     tournament/Tab.tscn#Box/Label:custom_fonts/font
+
 // ---- Texts and colours that are in no component
 
 // This placeholder has the letter of the field, not the one of the component
@@ -406,3 +509,18 @@ type.control.option  size  menus/MainMenu.tscn#CreateGame/Panel/LocalBot:custom_
 color.scene.schematic.bg  fill  table/SchematicView.gd#SCHEMATIC_BACKGROUND
 color.scene.schematic.table  fill  table/SchematicView.gd#SCHEMATIC_TABLE
 color.scene.schematic.tray  fill  table/SchematicView.gd#SCHEMATIC_TRAY
+
+// The screen of the tournament: its own words and the lines between rounds
+color.text.parchment  fill  tournament/Tournament.tscn#Title:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Header/Title:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Header/Title:custom_colors/font_color
+color.text.muted  fill  tournament/Tournament.tscn#Facts:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Header/RoundsLabel:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Header/Summary:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Footer/Note:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Header/After:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Footer/Note:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Header/After:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Points/Caption:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Rank/Caption:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Now/Box/State/Moves:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Now/Box/Side/Label:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Later/Label:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Header/RoundsLabel:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Footer/Note:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/Table:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/White/Label:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/Black/Label:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/State/Label:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/Table:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/White/Label:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/Black/Label:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/State/Label:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Rank:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Player:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Points:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Tiebreak:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Rank:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Player:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Points:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Tiebreak:custom_colors/font_color
+color.text.accent  fill  tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Points/Value:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Rank/Value:custom_colors/font_color tournament/Tournament.tscn#Views/Back:custom_colors/font_color tournament/Tournament.tscn#Views/Back:custom_colors/font_color_hover tournament/Tournament.tscn#Views/Back:custom_colors/font_color_pressed
+color.text.default  fill  tournament/Tournament.tscn#Player/Mine/Margin/Box/Now/Box/Game:custom_colors/font_color
+color.border.accent  fill  tournament/Tournament.gd#LINK_PLAYED
+color.border.subtle  fill  tournament/Tournament.gd#LINK_AHEAD
+// Each typography of the tournament has a font of its own
+type.display.quote  size  tournament/type/display_quote.tres
+type.display.clock  size  tournament/type/display_clock.tres
+type.control.default  size  tournament/type/control_default.tres
+type.control.option  size  tournament/type/control_option.tres
+type.label.tag  size  tournament/type/label_tag.tres
+type.ui.caption  size  tournament/type/ui_caption.tres
