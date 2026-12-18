@@ -210,6 +210,12 @@ func send_join_player(player, color, name):
     config.save(_config_path())
     ws_send_message({"type": "JoinGame", "params": {"player": player, "color": color, "name": name}})
 
+# Leaves the seat before the game starts, so someone else can take it
+func send_leave_game(player):
+    config.set_value("seats", context.room_id, 0)
+    config.save(_config_path())
+    ws_send_message({"type": "LeaveGame", "params": {"player": player}})
+
 # Only what changes: {"clock": seconds} or {"hennethAnnun": true}
 func send_change_config(changes):
     ws_send_message({"type": "ChangeConfig", "params": changes})

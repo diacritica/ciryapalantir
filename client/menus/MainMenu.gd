@@ -1,7 +1,7 @@
 extends Control
 
-# The first screen: create a room, join one with its code, or open the sandbox
-# or the demo.
+# The first screen: create a room, join one with its code, open the sandbox
+# or the demo, or start a tournament.
 # In a room each player picks a colour and a name, and the game starts when
 # both are ready. Before that the clock and the Henneth Annûn rule are chosen
 # by whoever sits first: the second one sees them and cannot change them.
@@ -9,10 +9,14 @@ extends Control
 # a nossë, almost as in Tak, and typing it again brings it back.
 # Once seated, the card of the other colour turns the bot of this client on
 # and off for that seat; with it on, Comenzar sits it and the game starts.
-# The language is chosen in the first screen only, so a game opens in it
+# The language is chosen in the first screen only, so a game opens in it.
+# Escape goes back to the first screen from the others, leaving the seat and
+# the room when there was one.
 
 # The seconds for each player that the server takes, 0 for no clock
 const CLOCKS = [0, 180, 300, 600, 900]
+# The ones of a tournament, whose games always have a clock
+const TOURNAMENT_CLOCKS = [180, 300, 420, 600, 900]
 const TAK_CODE = "T4K"
 const BOT_NAME = "Bot local"
 
@@ -24,9 +28,9 @@ const LANGUAGE_OTHER = Color(0.631373, 0.631373, 0.631373)
 onready var Server = get_node("/root/Server")
 onready var Match = get_node("/root/Match")
 onready var Settings = get_node("/root/Settings")
-onready var WhiteButton = $CreateGame/Panel/WhiteButton
-onready var BlackButton = $CreateGame/Panel/BlackButton
-onready var Config = $CreateGame/Panel/Config
+onready var WhiteButton = $CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton
+onready var BlackButton = $CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton
+onready var Config = $CreateGame/Panel/Margin/Form/Config
 
 # The configuration of the room as the server has it, and the seats taken
 var config = {"clock": 300, "hennethAnnun": false, "tak": false, "size": 5}
@@ -36,6 +40,8 @@ var typed = ""
 # The bot of this client chosen for the other seat, and whether it was sent
 var local_bot = false
 var bot_started = false
+# The clocks of the rounds and of the final of a new tournament
+var tournament_clocks = {"Rounds": 300, "Final": 420}
 
 func _ready():
     Server.connect("user_logged", self, "_on_user_logged")
@@ -45,9 +51,13 @@ func _ready():
     Config.get_node("Clock/Less").connect("pressed", self, "_change_clock", [-1])
     Config.get_node("Clock/More").connect("pressed", self, "_change_clock", [1])
     Config.get_node("HennethAnnun").connect("toggled", self, "_on_henneth_annun_toggled")
-    $CreateGame/Panel/Start.connect("pressed", self, "_on_start_pressed")
+    $CreateGame/Panel/Margin/Form/Seats/Cards/Start.connect("pressed", self, "_on_start_pressed")
     $Welcome/Language/Spanish.connect("pressed", self, "_choose_language", [Settings.SPANISH])
     $Welcome/Language/English.connect("pressed", self, "_choose_language", [Settings.ENGLISH])
+    for part in tournament_clocks:
+        _tournament_clock(part).get_node("Less").connect("pressed", self, "_change_tournament_clock", [part, -1])
+        _tournament_clock(part).get_node("More").connect("pressed", self, "_change_tournament_clock", [part, 1])
+    _show_tournament_clocks()
     _show_language()
     _show_config()
 
@@ -75,8 +85,8 @@ func _paint_language(button, chosen):
         button.set("custom_colors/" + state, LANGUAGE_CHOSEN if chosen else LANGUAGE_OTHER)
 
 func _on_user_logged():
-    $Welcome/Panel/NewGameButton.disabled = false
-    $Welcome/Panel/JoinGameButton.disabled = false
+    $Welcome/Panel/Margin/Form/NewGameButton.disabled = false
+    $Welcome/Panel/Margin/Form/More/JoinGameButton.disabled = false
 
 func _on_NewGameButton_pressed():
     Server.connect("room_created", self, "_enter_room", [], CONNECT_ONESHOT)
@@ -89,7 +99,7 @@ func _on_JoinGameButton_pressed():
 func _on_JoinGameCode_pressed():
     $JoinGame.visible = false
     # Codes are uppercase: typed in lowercase they would open another, empty room
-    _enter_room($JoinGame/Panel/Code/InputCode.text.strip_edges().to_upper())
+    _enter_room($JoinGame/Panel/Margin/Form/CodeSection/InputCode.text.strip_edges().to_upper())
 
 func _on_SandboxButton_pressed():
     Match.start_sandbox()
@@ -99,9 +109,47 @@ func _on_DemoButton_pressed():
     Match.start_demo()
     get_tree().change_scene("res://Game.tscn")
 
-# The screens of a tournament, designed in Penpot: a test, with games of its own
+# A new tournament, as designed in Penpot. Nothing in it works yet: Crear
+# torneo goes nowhere, and Escape goes back to the first screen.
 func _on_TournamentButton_pressed():
-    get_tree().change_scene("res://tournament/Tournament.tscn")
+    _leave_welcome()
+    $CreateTournament.visible = true
+
+func _tournament_clock(part):
+    return get_node("CreateTournament/Panel/Margin/Form/%sSection/Rows/Clock" % part)
+
+func _change_tournament_clock(part, step):
+    var index = TOURNAMENT_CLOCKS.find(tournament_clocks[part])
+    tournament_clocks[part] = TOURNAMENT_CLOCKS[clamp(index + step, 0, TOURNAMENT_CLOCKS.size() - 1)]
+    _show_tournament_clocks()
+
+func _show_tournament_clocks():
+    for part in tournament_clocks:
+        var clock = _tournament_clock(part)
+        var index = TOURNAMENT_CLOCKS.find(tournament_clocks[part])
+        clock.get_node("Value").text = "%d min" % (tournament_clocks[part] / 60)
+        clock.get_node("Less").disabled = index <= 0
+        clock.get_node("More").disabled = index >= TOURNAMENT_CLOCKS.size() - 1
+
+# Before the fields, which would keep Escape
+func _input(event):
+    if !event.is_action_pressed("ui_cancel") or $Welcome.visible or $Loading.visible:
+        return
+    get_tree().set_input_as_handled()
+    _back_to_welcome()
+
+# The first screen again, as it opens: the seat taken is left, so the room
+# does not keep it, and the connection to the room is closed
+func _back_to_welcome():
+    set_process_input(false)
+    if $CreateGame.visible and seats.has(Match.player):
+        Server.send_leave_game(Match.player)
+        # The message goes out before the connection closes
+        yield(get_tree().create_timer(0.2), "timeout")
+    if $CreateGame.visible:
+        Server.leave_room()
+    Match.player = 0
+    get_tree().reload_current_scene()
 
 func _enter_room(code):
     Match.sandbox = false
@@ -109,7 +157,7 @@ func _enter_room(code):
     seats = {}
     # The seat taken here before, to play it again when the game has started
     Match.player = Server.seat_in(code)
-    $CreateGame/Panel/Code/CodeLabel.text = code
+    $CreateGame/Panel/Margin/Form/Code/CodeLabel.text = code
     _leave_welcome()
     $CreateGame.visible = true
     Server.join_room(code)
@@ -219,8 +267,8 @@ func _toggle_local_bot():
 # The label under the card of the bot, and the button to start above the
 # options of the game
 func _show_local_bot():
-    var label = $CreateGame/Panel/LocalBot
-    var start = $CreateGame/Panel/Start
+    var label = $CreateGame/Panel/Margin/Form/Seats/Cards/LocalBot
+    var start = $CreateGame/Panel/Margin/Form/Seats/Cards/Start
     label.visible = local_bot
     start.visible = local_bot
     start.disabled = bot_started

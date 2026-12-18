@@ -285,7 +285,7 @@ func _from_the_menu():
     yield(self, "idle_frame")
     check("no demo in the menu", !state.demo)
 
-    current_scene.get_node("Welcome/Panel/DemoButton").emit_signal("pressed")
+    current_scene.get_node("Welcome/Panel/Margin/Form/More/Extras/DemoButton").emit_signal("pressed")
     yield(self, "idle_frame")
     yield(self, "idle_frame")
     check("the demo button opens the demo", state.demo and current_scene.has_node("Board"))

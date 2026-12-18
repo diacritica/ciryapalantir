@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=2]
+[gd_scene load_steps=57 format=2]
 
 [ext_resource path="res://assets/interface/cirya-start.png" type="Texture" id=1]
 [ext_resource path="res://assets/interface/logo.png" type="Texture" id=2]
@@ -31,7 +31,7 @@
 [ext_resource path="res://assets/interface/small_button_style.tres" type="StyleBox" id=30]
 [ext_resource path="res://assets/interface/small_button_style_hover.tres" type="StyleBox" id=31]
 [ext_resource path="res://assets/interface/flat_button.tres" type="StyleBox" id=32]
-
+[ext_resource path="res://ui/ImagePicker.tscn" type="PackedScene" id=33]
 [sub_resource type="Shader" id=1]
 code = "shader_type canvas_item;
 
@@ -128,8 +128,18 @@ size = 14
 font_data = ExtResource( 10 )
 
 [sub_resource type="StyleBoxFlat" id=11]
-content_margin_left = 8.0
-bg_color = Color( 1, 1, 1, 1 )
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color( 0.058824, 0.039216, 0.019608, 0.92 )
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color( 1, 0.690196, 0.258824, 1 )
 
 [sub_resource type="DynamicFont" id=17]
 size = 20
@@ -150,8 +160,18 @@ font_data = ExtResource( 15 )
 font_data = ExtResource( 10 )
 
 [sub_resource type="StyleBoxFlat" id=13]
-content_margin_left = 8.0
-bg_color = Color( 1, 1, 1, 1 )
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color( 0.058824, 0.039216, 0.019608, 0.92 )
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color( 1, 0.690196, 0.258824, 1 )
 
 [sub_resource type="DynamicFont" id=15]
 size = 48
@@ -208,23 +228,33 @@ __meta__ = {
 position = Vector2( 422.737, 265.345 )
 texture = ExtResource( 2 )
 
-[node name="Panel" type="Panel" parent="Welcome"]
+[node name="Panel" type="PanelContainer" parent="Welcome"]
 material = ExtResource( 3 )
 margin_left = 163.0
 margin_top = 301.0
+margin_bottom = 301.0
 margin_right = 667.0
-margin_bottom = 799.0
 custom_styles/panel = ExtResource( 23 )
 __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
-[node name="NewGameButton" type="Button" parent="Welcome/Panel"]
-margin_left = 134.539
-margin_top = 248.5
-margin_right = 384.539
-margin_bottom = 298.5
+[node name="Margin" type="MarginContainer" parent="Welcome/Panel"]
+mouse_filter = 2
+custom_constants/margin_top = 249
+custom_constants/margin_bottom = 18
+custom_constants/margin_left = 16
+
+[node name="Form" type="VBoxContainer" parent="Welcome/Panel/Margin"]
+mouse_filter = 2
+custom_constants/separation = 48
+
+[node name="NewGameButton" type="Button" parent="Welcome/Panel/Margin/Form"]
+margin_right = 250.0
+margin_bottom = 50.0
+rect_min_size = Vector2( 250, 50 )
+size_flags_horizontal = 4
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
@@ -237,7 +267,7 @@ custom_styles/normal = ExtResource( 24 )
 disabled = true
 text = "Nuevo Juego"
 
-[node name="TextureRect" type="TextureRect" parent="Welcome/Panel/NewGameButton"]
+[node name="TextureRect" type="TextureRect" parent="Welcome/Panel/Margin/Form/NewGameButton"]
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
@@ -250,7 +280,7 @@ texture = ExtResource( 8 )
 expand = true
 stretch_mode = 1
 
-[node name="TextureRect2" type="TextureRect" parent="Welcome/Panel/NewGameButton"]
+[node name="TextureRect2" type="TextureRect" parent="Welcome/Panel/Margin/Form/NewGameButton"]
 anchor_top = 0.5
 anchor_bottom = 0.5
 margin_left = -40.0
@@ -262,11 +292,16 @@ expand = true
 stretch_mode = 1
 flip_h = true
 
-[node name="JoinGameButton" type="Button" parent="Welcome/Panel"]
-margin_left = 134.539
-margin_top = 346.5
-margin_right = 384.539
-margin_bottom = 396.5
+[node name="More" type="VBoxContainer" parent="Welcome/Panel/Margin/Form"]
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 33
+
+[node name="JoinGameButton" type="Button" parent="Welcome/Panel/Margin/Form/More"]
+margin_right = 250.0
+margin_bottom = 50.0
+rect_min_size = Vector2( 250, 50 )
+size_flags_horizontal = 4
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
@@ -279,7 +314,7 @@ custom_styles/normal = ExtResource( 24 )
 disabled = true
 text = "Unirse al Juego"
 
-[node name="TextureRect" type="TextureRect" parent="Welcome/Panel/JoinGameButton"]
+[node name="TextureRect" type="TextureRect" parent="Welcome/Panel/Margin/Form/More/JoinGameButton"]
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
@@ -292,7 +327,7 @@ texture = ExtResource( 8 )
 expand = true
 stretch_mode = 1
 
-[node name="TextureRect2" type="TextureRect" parent="Welcome/Panel/JoinGameButton"]
+[node name="TextureRect2" type="TextureRect" parent="Welcome/Panel/Margin/Form/More/JoinGameButton"]
 anchor_top = 0.5
 anchor_bottom = 0.5
 margin_left = -40.0
@@ -304,11 +339,16 @@ expand = true
 stretch_mode = 1
 flip_h = true
 
-[node name="SandboxButton" type="Button" parent="Welcome/Panel"]
-margin_left = 134.539
-margin_top = 429.5
-margin_right = 252.539
-margin_bottom = 479.5
+[node name="Extras" type="HBoxContainer" parent="Welcome/Panel/Margin/Form/More"]
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 14
+
+[node name="SandboxButton" type="Button" parent="Welcome/Panel/Margin/Form/More/Extras"]
+margin_right = 118.0
+margin_bottom = 50.0
+rect_min_size = Vector2( 118, 50 )
+size_flags_horizontal = 4
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
@@ -320,11 +360,11 @@ custom_styles/disabled = ExtResource( 12 )
 custom_styles/normal = ExtResource( 6 )
 text = "Sandbox"
 
-[node name="DemoButton" type="Button" parent="Welcome/Panel"]
-margin_left = 266.539
-margin_top = 429.5
-margin_right = 384.539
-margin_bottom = 479.5
+[node name="DemoButton" type="Button" parent="Welcome/Panel/Margin/Form/More/Extras"]
+margin_right = 118.0
+margin_bottom = 50.0
+rect_min_size = Vector2( 118, 50 )
+size_flags_horizontal = 4
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
@@ -351,20 +391,28 @@ __meta__ = {
 }
 
 [node name="TournamentButton" type="Button" parent="Welcome"]
-margin_left = 290.0
-margin_top = 812.0
-margin_right = 540.0
-margin_bottom = 862.0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -176.0
+margin_top = -75.0
+margin_right = -40.0
+margin_bottom = -40.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
+custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_styles/hover = ExtResource( 32 )
-custom_styles/pressed = ExtResource( 32 )
-custom_styles/focus = ExtResource( 32 )
-custom_styles/normal = ExtResource( 32 )
+custom_fonts/font = SubResource( 10 )
+custom_styles/hover = ExtResource( 31 )
+custom_styles/pressed = ExtResource( 31 )
+custom_styles/focus = ExtResource( 31 )
+custom_styles/disabled = ExtResource( 30 )
+custom_styles/normal = ExtResource( 30 )
 enabled_focus_mode = 0
-text = "Torneo (prueba)"
+text = "Modo Torneo"
 
 [node name="Language" type="Control" parent="Welcome"]
 anchor_left = 1.0
@@ -417,7 +465,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Panel" type="Panel" parent="CreateGame"]
+[node name="Panel" type="PanelContainer" parent="CreateGame"]
 material = ExtResource( 3 )
 anchor_left = 0.5
 anchor_top = 0.5
@@ -425,8 +473,8 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 margin_left = -250.0
 margin_top = -380.5
+margin_bottom = -380.5
 margin_right = 250.0
-margin_bottom = 460.5
 custom_styles/panel = ExtResource( 23 )
 __meta__ = {
 "_edit_lock_": true,
@@ -441,20 +489,47 @@ __meta__ = {
 "_edit_lock_": true
 }
 
-[node name="Share" type="TextureRect" parent="CreateGame/Panel"]
-anchor_left = 0.5
-anchor_right = 0.5
-margin_left = -224.317
-margin_top = 109.108
-margin_right = 226.683
-margin_bottom = 140.108
+[node name="Margin" type="MarginContainer" parent="CreateGame/Panel"]
+mouse_filter = 2
+custom_constants/margin_top = 109
+custom_constants/margin_bottom = 53
+
+[node name="Form" type="VBoxContainer" parent="CreateGame/Panel/Margin"]
+mouse_filter = 2
+custom_constants/separation = 29
+
+[node name="Share" type="VBoxContainer" parent="CreateGame/Panel/Margin/Form"]
+margin_right = 451.0
+rect_min_size = Vector2( 451, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 4
+
+[node name="Code" type="VBoxContainer" parent="CreateGame/Panel/Margin/Form"]
+margin_right = 451.0
+rect_min_size = Vector2( 451, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 4
+
+[node name="Seats" type="VBoxContainer" parent="CreateGame/Panel/Margin/Form"]
+margin_right = 451.0
+rect_min_size = Vector2( 451, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 31
+
+[node name="Ribbon" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Share"]
+margin_right = 451.0
+margin_bottom = 31.0
+rect_min_size = Vector2( 451, 31 )
 texture = ExtResource( 18 )
 expand = true
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Label" type="Label" parent="CreateGame/Panel/Share"]
+[node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Share/Ribbon"]
 margin_left = -25.6833
 margin_top = -2.43964
 margin_right = 474.317
@@ -468,12 +543,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="URL" type="Label" parent="CreateGame/Panel/Share"]
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-margin_top = 19.0
-margin_bottom = 53.0
+[node name="URL" type="Label" parent="CreateGame/Panel/Margin/Form/Share"]
 custom_colors/font_color = Color( 1, 1, 1, 1 )
 text = "play.cirya.me"
 align = 1
@@ -481,20 +551,17 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Code" type="TextureRect" parent="CreateGame/Panel"]
-anchor_left = 0.5
-anchor_right = 0.5
-margin_left = -224.317
-margin_top = 206.689
-margin_right = 226.683
-margin_bottom = 237.689
+[node name="Ribbon" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Code"]
+margin_right = 451.0
+margin_bottom = 31.0
+rect_min_size = Vector2( 451, 31 )
 texture = ExtResource( 18 )
 expand = true
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Label" type="Label" parent="CreateGame/Panel/Code"]
+[node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Code/Ribbon"]
 margin_left = -25.6833
 margin_top = -2.43964
 margin_right = 474.317
@@ -508,12 +575,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="CodeLabel" type="Label" parent="CreateGame/Panel/Code"]
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-margin_top = 19.0
-margin_bottom = 53.0
+[node name="CodeLabel" type="Label" parent="CreateGame/Panel/Margin/Form/Code"]
 custom_colors/font_color = Color( 1, 1, 1, 1 )
 text = "?????"
 align = 1
@@ -521,20 +583,18 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Choose" type="TextureRect" parent="CreateGame/Panel"]
-anchor_left = 0.5
-anchor_right = 0.5
-margin_left = -224.317
-margin_top = 303.689
-margin_right = 226.683
-margin_bottom = 334.689
+[node name="Choose" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Seats"]
+margin_right = 451.0
+margin_bottom = 31.0
+rect_min_size = Vector2( 451, 31 )
+size_flags_horizontal = 4
 texture = ExtResource( 18 )
 expand = true
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Label" type="Label" parent="CreateGame/Panel/Choose"]
+[node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Choose"]
 margin_left = -25.6833
 margin_top = -2.43964
 margin_right = 474.317
@@ -548,11 +608,17 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="WhiteButton" type="Button" parent="CreateGame/Panel"]
+[node name="Cards" type="Control" parent="CreateGame/Panel/Margin/Form/Seats"]
+margin_right = 500.0
+margin_bottom = 296.0
+rect_min_size = Vector2( 500, 296 )
+mouse_filter = 2
+
+[node name="WhiteButton" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards"]
 margin_left = 96.0
-margin_top = 365.0
+margin_top = 0.0
 margin_right = 237.0
-margin_bottom = 565.0
+margin_bottom = 200.0
 custom_styles/hover = SubResource( 5 )
 custom_styles/pressed = SubResource( 6 )
 custom_styles/focus = SubResource( 6 )
@@ -563,7 +629,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Image" type="TextureRect" parent="CreateGame/Panel/WhiteButton"]
+[node name="Image" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton"]
 anchor_left = 0.5
 anchor_right = 0.5
 margin_left = -60.0
@@ -577,7 +643,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Icon" type="TextureRect" parent="CreateGame/Panel/WhiteButton"]
+[node name="Icon" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton"]
 anchor_left = 0.5
 anchor_right = 0.5
 margin_left = -25.0
@@ -591,7 +657,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Label" type="Label" parent="CreateGame/Panel/WhiteButton"]
+[node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton"]
 anchor_left = 0.5
 anchor_right = 0.5
 margin_left = -70.5
@@ -604,7 +670,7 @@ text = "Ninquë"
 align = 1
 valign = 1
 
-[node name="Edit" type="Control" parent="CreateGame/Panel/WhiteButton"]
+[node name="Edit" type="Control" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton"]
 visible = false
 anchor_top = 1.0
 anchor_right = 1.0
@@ -614,7 +680,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="PlayButton" type="Button" parent="CreateGame/Panel/WhiteButton/Edit"]
+[node name="PlayButton" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit"]
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -635,7 +701,7 @@ custom_styles/disabled = ExtResource( 30 )
 custom_styles/normal = ExtResource( 30 )
 text = "Jugar"
 
-[node name="InputName" type="LineEdit" parent="CreateGame/Panel/WhiteButton/Edit"]
+[node name="InputName" type="LineEdit" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit"]
 anchor_left = 0.5
 anchor_right = 0.5
 margin_left = -60.0
@@ -643,22 +709,23 @@ margin_top = 10.0
 margin_right = 60.0
 margin_bottom = 54.0
 custom_colors/font_color_selected = Color( 0, 0, 0, 1 )
-custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
 custom_fonts/font = SubResource( 12 )
 custom_styles/normal = SubResource( 11 )
 placeholder_text = "Tu Nombre"
+placeholder_alpha = 0.4
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Display" type="Control" parent="CreateGame/Panel/WhiteButton"]
+[node name="Display" type="Control" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton"]
 visible = false
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 margin_top = -61.0
 
-[node name="Label" type="Label" parent="CreateGame/Panel/WhiteButton/Display"]
+[node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Display"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 margin_bottom = -23.0
@@ -670,11 +737,11 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="BlackButton" type="Button" parent="CreateGame/Panel"]
+[node name="BlackButton" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards"]
 margin_left = 259.975
-margin_top = 365.0
+margin_top = 0.0
 margin_right = 400.975
-margin_bottom = 565.0
+margin_bottom = 200.0
 custom_styles/hover = SubResource( 21 )
 custom_styles/pressed = SubResource( 22 )
 custom_styles/focus = SubResource( 22 )
@@ -685,7 +752,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Image" type="TextureRect" parent="CreateGame/Panel/BlackButton"]
+[node name="Image" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton"]
 anchor_left = 0.5
 anchor_right = 0.5
 margin_left = -60.0
@@ -699,7 +766,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Icon" type="TextureRect" parent="CreateGame/Panel/BlackButton"]
+[node name="Icon" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton"]
 anchor_left = 0.5
 anchor_right = 0.5
 margin_left = -25.0
@@ -713,7 +780,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Label" type="Label" parent="CreateGame/Panel/BlackButton"]
+[node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton"]
 anchor_left = 0.5
 anchor_right = 0.5
 margin_left = -70.5
@@ -726,7 +793,7 @@ text = "Morqua"
 align = 1
 valign = 1
 
-[node name="Edit" type="Control" parent="CreateGame/Panel/BlackButton"]
+[node name="Edit" type="Control" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton"]
 visible = false
 anchor_top = 1.0
 anchor_right = 1.0
@@ -736,7 +803,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="PlayButton" type="Button" parent="CreateGame/Panel/BlackButton/Edit"]
+[node name="PlayButton" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit"]
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -757,7 +824,7 @@ custom_styles/disabled = ExtResource( 30 )
 custom_styles/normal = ExtResource( 30 )
 text = "Jugar"
 
-[node name="InputName" type="LineEdit" parent="CreateGame/Panel/BlackButton/Edit"]
+[node name="InputName" type="LineEdit" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit"]
 anchor_left = 0.5
 anchor_right = 0.5
 margin_left = -60.0
@@ -765,22 +832,23 @@ margin_top = 10.0
 margin_right = 60.0
 margin_bottom = 54.0
 custom_colors/font_color_selected = Color( 0, 0, 0, 1 )
-custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
 custom_fonts/font = SubResource( 12 )
 custom_styles/normal = SubResource( 11 )
 placeholder_text = "Tu Nombre"
+placeholder_alpha = 0.4
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Display" type="Control" parent="CreateGame/Panel/BlackButton"]
+[node name="Display" type="Control" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton"]
 visible = false
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 margin_top = -61.0
 
-[node name="Label" type="Label" parent="CreateGame/Panel/BlackButton/Display"]
+[node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Display"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 margin_bottom = -23.0
@@ -792,24 +860,24 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="LocalBot" type="Label" parent="CreateGame/Panel"]
+[node name="LocalBot" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Cards"]
 visible = false
 margin_right = 141.0
-margin_bottom = 30.0
+margin_bottom = -335.0
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
 custom_fonts/font = SubResource( 17 )
 text = "◆ Bot local ◆"
 align = 1
 valign = 1
 
-[node name="Start" type="Button" parent="CreateGame/Panel"]
+[node name="Start" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards"]
 visible = false
 anchor_left = 0.5
 anchor_right = 0.5
 margin_left = -60.0
-margin_top = 628.0
+margin_top = 263.0
 margin_right = 60.0
-margin_bottom = 663.0
+margin_bottom = 298.0
 focus_mode = 0
 custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
@@ -824,19 +892,20 @@ custom_styles/normal = ExtResource( 30 )
 enabled_focus_mode = 0
 text = "Comenzar"
 
-[node name="Config" type="Control" parent="CreateGame/Panel"]
-margin_left = 40.0
-margin_top = 690.0
-margin_right = 460.0
-margin_bottom = 800.0
+[node name="Config" type="VBoxContainer" parent="CreateGame/Panel/Margin/Form"]
+size_flags_horizontal = 4
+margin_right = 420.0
+rect_min_size = Vector2( 420, 0 )
+custom_constants/separation = 14
 mouse_filter = 2
 
-[node name="Clock" type="Control" parent="CreateGame/Panel/Config"]
-anchor_right = 1.0
+[node name="Clock" type="Control" parent="CreateGame/Panel/Margin/Form/Config"]
+margin_right = 420.0
 margin_bottom = 42.0
+rect_min_size = Vector2( 420, 42 )
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CreateGame/Panel/Config/Clock"]
+[node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Config/Clock"]
 margin_right = 220.0
 margin_bottom = 42.0
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
@@ -844,7 +913,7 @@ custom_fonts/font = SubResource( 17 )
 text = "Tiempo por jugador"
 valign = 1
 
-[node name="Less" type="Button" parent="CreateGame/Panel/Config/Clock"]
+[node name="Less" type="Button" parent="CreateGame/Panel/Margin/Form/Config/Clock"]
 margin_left = 248.0
 margin_top = 2.0
 margin_right = 286.0
@@ -862,7 +931,7 @@ custom_styles/normal = ExtResource( 27 )
 enabled_focus_mode = 0
 text = "‹"
 
-[node name="Value" type="Label" parent="CreateGame/Panel/Config/Clock"]
+[node name="Value" type="Label" parent="CreateGame/Panel/Margin/Form/Config/Clock"]
 margin_left = 290.0
 margin_right = 378.0
 margin_bottom = 38.0
@@ -872,7 +941,7 @@ text = "5 min"
 align = 1
 valign = 1
 
-[node name="More" type="Button" parent="CreateGame/Panel/Config/Clock"]
+[node name="More" type="Button" parent="CreateGame/Panel/Margin/Form/Config/Clock"]
 margin_left = 382.0
 margin_top = 2.0
 margin_right = 420.0
@@ -890,10 +959,10 @@ custom_styles/normal = ExtResource( 27 )
 enabled_focus_mode = 0
 text = "›"
 
-[node name="HennethAnnun" type="CheckButton" parent="CreateGame/Panel/Config"]
-anchor_right = 1.0
-margin_top = 56.0
-margin_bottom = 98.0
+[node name="HennethAnnun" type="CheckButton" parent="CreateGame/Panel/Margin/Form/Config"]
+margin_right = 420.0
+margin_bottom = 42.0
+rect_min_size = Vector2( 420, 42 )
 hint_tooltip = "La Hallacirya solo puede ponerse en juego en el turno 9+7 (16) de Morqua y en el siguiente (17) de Ninquë, salvo que jugarla provoque la derrota instantánea de quien la juega"
 focus_mode = 0
 custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
@@ -915,11 +984,11 @@ custom_styles/normal = SubResource( 20 )
 enabled_focus_mode = 0
 text = "Regla Henneth Annûn"
 
-[node name="Tak" type="Label" parent="CreateGame/Panel/Config"]
+[node name="Tak" type="Label" parent="CreateGame/Panel/Margin/Form/Config"]
+margin_right = 420.0
+margin_bottom = 30.0
+rect_min_size = Vector2( 420, 30 )
 visible = false
-anchor_right = 1.0
-margin_top = 102.0
-margin_bottom = 132.0
 hint_tooltip = "Variante T4K: sin límite de altura del nossë, casi como en Tak. Se quita tecleando otra vez T4K"
 mouse_filter = 0
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
@@ -937,7 +1006,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Panel" type="Panel" parent="JoinGame"]
+[node name="Panel" type="PanelContainer" parent="JoinGame"]
 material = ExtResource( 3 )
 anchor_left = 0.5
 anchor_top = 0.5
@@ -945,6 +1014,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 margin_left = -250.0
 margin_top = -380.0
+margin_bottom = -380.0
 margin_right = 250.0
 custom_styles/panel = ExtResource( 23 )
 __meta__ = {
@@ -959,20 +1029,34 @@ __meta__ = {
 "_edit_lock_": true
 }
 
-[node name="Code" type="TextureRect" parent="JoinGame/Panel"]
-anchor_left = 0.5
-anchor_right = 0.5
-margin_left = -224.317
-margin_top = 109.108
-margin_right = 226.683
-margin_bottom = 140.108
+[node name="Margin" type="MarginContainer" parent="JoinGame/Panel"]
+mouse_filter = 2
+custom_constants/margin_top = 109
+custom_constants/margin_bottom = 62
+
+[node name="Form" type="VBoxContainer" parent="JoinGame/Panel/Margin"]
+mouse_filter = 2
+custom_constants/separation = 63
+
+[node name="CodeSection" type="VBoxContainer" parent="JoinGame/Panel/Margin/Form"]
+margin_right = 451.0
+rect_min_size = Vector2( 451, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 21
+
+[node name="Code" type="TextureRect" parent="JoinGame/Panel/Margin/Form/CodeSection"]
+margin_right = 451.0
+margin_bottom = 31.0
+rect_min_size = Vector2( 451, 31 )
+size_flags_horizontal = 4
 texture = ExtResource( 18 )
 expand = true
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Label" type="Label" parent="JoinGame/Panel/Code"]
+[node name="Label" type="Label" parent="JoinGame/Panel/Margin/Form/CodeSection/Code"]
 margin_left = -25.6833
 margin_top = -2.43964
 margin_right = 474.317
@@ -986,24 +1070,22 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="InputCode" type="LineEdit" parent="JoinGame/Panel/Code"]
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-margin_left = 56.0
-margin_top = 36.5
-margin_right = -53.0
-margin_bottom = 80.5
-custom_colors/font_color = Color( 0, 0, 0, 1 )
+[node name="InputCode" type="LineEdit" parent="JoinGame/Panel/Margin/Form/CodeSection"]
+margin_right = 342.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 342, 44 )
+size_flags_horizontal = 4
+custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
 custom_fonts/font = SubResource( 14 )
 custom_styles/normal = SubResource( 13 )
 placeholder_text = "Introduce un código válido..."
+placeholder_alpha = 0.4
 
-[node name="JoinGameButton2" type="Button" parent="JoinGame/Panel"]
-margin_left = 123.737
-margin_top = 267.689
-margin_right = 373.737
-margin_bottom = 317.689
+[node name="JoinGameButton2" type="Button" parent="JoinGame/Panel/Margin/Form"]
+margin_right = 250.0
+margin_bottom = 50.0
+rect_min_size = Vector2( 250, 50 )
+size_flags_horizontal = 4
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
 custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
@@ -1018,7 +1100,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="TextureRect" type="TextureRect" parent="JoinGame/Panel/JoinGameButton2"]
+[node name="TextureRect" type="TextureRect" parent="JoinGame/Panel/Margin/Form/JoinGameButton2"]
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
@@ -1031,7 +1113,397 @@ texture = ExtResource( 8 )
 expand = true
 stretch_mode = 1
 
-[node name="TextureRect2" type="TextureRect" parent="JoinGame/Panel/JoinGameButton2"]
+[node name="TextureRect2" type="TextureRect" parent="JoinGame/Panel/Margin/Form/JoinGameButton2"]
+anchor_top = 0.5
+anchor_bottom = 0.5
+margin_left = -40.0
+margin_top = -32.0
+margin_right = 9.0
+margin_bottom = 32.0
+texture = ExtResource( 8 )
+expand = true
+stretch_mode = 1
+flip_h = true
+
+[node name="CreateTournament" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Panel" type="PanelContainer" parent="CreateTournament"]
+material = ExtResource( 3 )
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -250.0
+margin_top = -380.0
+margin_right = 250.0
+margin_bottom = 405.0
+mouse_filter = 2
+custom_styles/panel = ExtResource( 23 )
+
+[node name="Logo" type="Sprite" parent="CreateTournament/Panel"]
+position = Vector2( 250.327, -7.99998 )
+scale = Vector2( 0.645642, 0.645642 )
+texture = ExtResource( 2 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Margin" type="MarginContainer" parent="CreateTournament/Panel"]
+margin_right = 500.0
+margin_bottom = 785.0
+mouse_filter = 2
+custom_constants/margin_top = 109
+custom_constants/margin_bottom = 30
+
+[node name="Form" type="VBoxContainer" parent="CreateTournament/Panel/Margin"]
+margin_right = 500.0
+rect_min_size = Vector2( 500, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 22
+
+[node name="NameSection" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form"]
+margin_right = 451.0
+rect_min_size = Vector2( 451, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 12
+
+[node name="Ribbon" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/NameSection"]
+margin_right = 451.0
+margin_bottom = 31.0
+rect_min_size = Vector2( 451, 31 )
+mouse_filter = 2
+size_flags_horizontal = 4
+texture = ExtResource( 18 )
+expand = true
+
+[node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/NameSection/Ribbon"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 4 )
+text = "Nombre del torneo"
+align = 1
+valign = 1
+
+[node name="Input" type="LineEdit" parent="CreateTournament/Panel/Margin/Form/NameSection"]
+margin_right = 342.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 342, 44 )
+size_flags_horizontal = 4
+custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
+custom_fonts/font = SubResource( 12 )
+custom_styles/normal = SubResource( 13 )
+placeholder_text = "Ponle nombre al torneo…"
+placeholder_alpha = 0.4
+
+[node name="ImageSection" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form"]
+margin_right = 451.0
+rect_min_size = Vector2( 451, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 12
+
+[node name="Ribbon" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/ImageSection"]
+margin_right = 451.0
+margin_bottom = 31.0
+rect_min_size = Vector2( 451, 31 )
+mouse_filter = 2
+size_flags_horizontal = 4
+texture = ExtResource( 18 )
+expand = true
+
+[node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/ImageSection/Ribbon"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 4 )
+text = "Imagen del torneo"
+align = 1
+valign = 1
+
+[node name="ImagePicker" parent="CreateTournament/Panel/Margin/Form/ImageSection" instance=ExtResource( 33 )]
+margin_right = 359.0
+rect_min_size = Vector2( 359, 96 )
+size_flags_horizontal = 4
+
+[node name="RoundsSection" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form"]
+margin_right = 451.0
+rect_min_size = Vector2( 451, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 12
+
+[node name="Ribbon" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/RoundsSection"]
+margin_right = 451.0
+margin_bottom = 31.0
+rect_min_size = Vector2( 451, 31 )
+mouse_filter = 2
+size_flags_horizontal = 4
+texture = ExtResource( 18 )
+expand = true
+
+[node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/RoundsSection/Ribbon"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 4 )
+text = "Todas las rondas"
+align = 1
+valign = 1
+
+[node name="Rows" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/RoundsSection"]
+margin_right = 420.0
+rect_min_size = Vector2( 420, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 10
+
+[node name="Clock" type="Control" parent="CreateTournament/Panel/Margin/Form/RoundsSection/Rows"]
+margin_right = 420.0
+margin_bottom = 42.0
+rect_min_size = Vector2( 420, 42 )
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock"]
+margin_right = 220.0
+margin_bottom = 42.0
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 17 )
+text = "Tiempo por jugador"
+valign = 1
+
+[node name="Less" type="Button" parent="CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock"]
+margin_left = 248.0
+margin_top = 2.0
+margin_right = 286.0
+margin_bottom = 40.0
+focus_mode = 0
+custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 19 )
+custom_styles/hover = ExtResource( 28 )
+custom_styles/pressed = ExtResource( 28 )
+custom_styles/disabled = ExtResource( 29 )
+custom_styles/normal = ExtResource( 27 )
+enabled_focus_mode = 0
+text = "‹"
+
+[node name="Value" type="Label" parent="CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock"]
+margin_left = 290.0
+margin_right = 378.0
+margin_bottom = 38.0
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 18 )
+text = "5 min"
+align = 1
+valign = 1
+
+[node name="More" type="Button" parent="CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock"]
+margin_left = 382.0
+margin_top = 2.0
+margin_right = 420.0
+margin_bottom = 40.0
+focus_mode = 0
+custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 19 )
+custom_styles/hover = ExtResource( 28 )
+custom_styles/pressed = ExtResource( 28 )
+custom_styles/disabled = ExtResource( 29 )
+custom_styles/normal = ExtResource( 27 )
+enabled_focus_mode = 0
+text = "›"
+
+[node name="HennethAnnun" type="CheckButton" parent="CreateTournament/Panel/Margin/Form/RoundsSection/Rows"]
+margin_right = 420.0
+margin_bottom = 42.0
+rect_min_size = Vector2( 420, 42 )
+hint_tooltip = "La Hallacirya solo puede ponerse en juego en el turno 9+7 (16) de Morqua y en el siguiente (17) de Ninquë, salvo que jugarla provoque la derrota instantánea de quien la juega"
+focus_mode = 0
+custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
+custom_colors/font_color_hover_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 17 )
+custom_icons/off = ExtResource( 19 )
+custom_icons/on_disabled = ExtResource( 22 )
+custom_icons/on = ExtResource( 20 )
+custom_icons/off_disabled = ExtResource( 21 )
+custom_styles/hover = SubResource( 20 )
+custom_styles/pressed = SubResource( 20 )
+custom_styles/focus = SubResource( 20 )
+custom_styles/disabled = SubResource( 20 )
+custom_styles/hover_pressed = SubResource( 20 )
+custom_styles/normal = SubResource( 20 )
+enabled_focus_mode = 0
+text = "Regla Henneth Annûn"
+
+[node name="FinalSection" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form"]
+margin_right = 451.0
+rect_min_size = Vector2( 451, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 12
+
+[node name="Ribbon" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/FinalSection"]
+margin_right = 451.0
+margin_bottom = 31.0
+rect_min_size = Vector2( 451, 31 )
+mouse_filter = 2
+size_flags_horizontal = 4
+texture = ExtResource( 18 )
+expand = true
+
+[node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/FinalSection/Ribbon"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 4 )
+text = "La final"
+align = 1
+valign = 1
+
+[node name="Rows" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/FinalSection"]
+margin_right = 420.0
+rect_min_size = Vector2( 420, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 10
+
+[node name="Clock" type="Control" parent="CreateTournament/Panel/Margin/Form/FinalSection/Rows"]
+margin_right = 420.0
+margin_bottom = 42.0
+rect_min_size = Vector2( 420, 42 )
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock"]
+margin_right = 220.0
+margin_bottom = 42.0
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 17 )
+text = "Tiempo por jugador"
+valign = 1
+
+[node name="Less" type="Button" parent="CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock"]
+margin_left = 248.0
+margin_top = 2.0
+margin_right = 286.0
+margin_bottom = 40.0
+focus_mode = 0
+custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 19 )
+custom_styles/hover = ExtResource( 28 )
+custom_styles/pressed = ExtResource( 28 )
+custom_styles/disabled = ExtResource( 29 )
+custom_styles/normal = ExtResource( 27 )
+enabled_focus_mode = 0
+text = "‹"
+
+[node name="Value" type="Label" parent="CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock"]
+margin_left = 290.0
+margin_right = 378.0
+margin_bottom = 38.0
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 18 )
+text = "7 min"
+align = 1
+valign = 1
+
+[node name="More" type="Button" parent="CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock"]
+margin_left = 382.0
+margin_top = 2.0
+margin_right = 420.0
+margin_bottom = 40.0
+focus_mode = 0
+custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 19 )
+custom_styles/hover = ExtResource( 28 )
+custom_styles/pressed = ExtResource( 28 )
+custom_styles/disabled = ExtResource( 29 )
+custom_styles/normal = ExtResource( 27 )
+enabled_focus_mode = 0
+text = "›"
+
+[node name="HennethAnnun" type="CheckButton" parent="CreateTournament/Panel/Margin/Form/FinalSection/Rows"]
+margin_right = 420.0
+margin_bottom = 42.0
+rect_min_size = Vector2( 420, 42 )
+hint_tooltip = "La Hallacirya solo puede ponerse en juego en el turno 9+7 (16) de Morqua y en el siguiente (17) de Ninquë, salvo que jugarla provoque la derrota instantánea de quien la juega"
+focus_mode = 0
+custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
+custom_colors/font_color_hover_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 17 )
+custom_icons/off = ExtResource( 19 )
+custom_icons/on_disabled = ExtResource( 22 )
+custom_icons/on = ExtResource( 20 )
+custom_icons/off_disabled = ExtResource( 21 )
+custom_styles/hover = SubResource( 20 )
+custom_styles/pressed = SubResource( 20 )
+custom_styles/focus = SubResource( 20 )
+custom_styles/disabled = SubResource( 20 )
+custom_styles/hover_pressed = SubResource( 20 )
+custom_styles/normal = SubResource( 20 )
+enabled_focus_mode = 0
+text = "Regla Henneth Annûn"
+
+[node name="CreateMargin" type="MarginContainer" parent="CreateTournament/Panel/Margin/Form"]
+margin_right = 500.0
+mouse_filter = 2
+custom_constants/margin_top = 8
+
+[node name="Create" type="Button" parent="CreateTournament/Panel/Margin/Form/CreateMargin"]
+margin_right = 250.0
+margin_bottom = 50.0
+rect_min_size = Vector2( 250, 50 )
+size_flags_horizontal = 4
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
+custom_styles/hover = ExtResource( 25 )
+custom_styles/pressed = ExtResource( 25 )
+custom_styles/focus = ExtResource( 24 )
+custom_styles/disabled = ExtResource( 26 )
+custom_styles/normal = ExtResource( 24 )
+text = "Crear torneo"
+
+[node name="TextureRect" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/CreateMargin/Create"]
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+margin_left = -7.99997
+margin_top = -32.0
+margin_right = 41.0
+margin_bottom = 32.0
+texture = ExtResource( 8 )
+expand = true
+stretch_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/CreateMargin/Create"]
 anchor_top = 0.5
 anchor_bottom = 0.5
 margin_left = -40.0
@@ -1066,7 +1538,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Panel" type="Panel" parent="Loading"]
+[node name="Panel" type="PanelContainer" parent="Loading"]
 material = ExtResource( 3 )
 anchor_left = 0.5
 anchor_top = 0.5
@@ -1074,37 +1546,38 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 margin_left = -373.5
 margin_top = -112.5
+margin_bottom = -112.5
 margin_right = 373.5
-margin_bottom = 112.5
 custom_styles/panel = ExtResource( 23 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Label" type="Label" parent="Loading/Panel"]
-anchor_right = 1.0
-margin_top = 61.0
-margin_bottom = 127.0
+[node name="Margin" type="MarginContainer" parent="Loading/Panel"]
+mouse_filter = 2
+custom_constants/margin_top = 61
+custom_constants/margin_bottom = 49
+
+[node name="Form" type="VBoxContainer" parent="Loading/Panel/Margin"]
+mouse_filter = 2
+custom_constants/separation = 15
+
+[node name="Label" type="Label" parent="Loading/Panel/Margin/Form"]
 custom_fonts/font = SubResource( 15 )
 text = "«Yanta i tyalië na yanta i cuivië»"
 align = 1
 valign = 1
 
-[node name="Label2" type="Label" parent="Loading/Panel"]
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-margin_top = -83.0
-margin_bottom = -49.0
+[node name="Label2" type="Label" parent="Loading/Panel/Margin/Form"]
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
 custom_fonts/font = SubResource( 16 )
 text = "(Q. «alargar el juego es alargar la vida/el despertar»)"
 align = 1
 valign = 1
 
-[connection signal="pressed" from="Welcome/Panel/NewGameButton" to="." method="_on_NewGameButton_pressed"]
-[connection signal="pressed" from="Welcome/Panel/JoinGameButton" to="." method="_on_JoinGameButton_pressed"]
-[connection signal="pressed" from="Welcome/Panel/SandboxButton" to="." method="_on_SandboxButton_pressed"]
-[connection signal="pressed" from="Welcome/Panel/DemoButton" to="." method="_on_DemoButton_pressed"]
+[connection signal="pressed" from="Welcome/Panel/Margin/Form/NewGameButton" to="." method="_on_NewGameButton_pressed"]
+[connection signal="pressed" from="Welcome/Panel/Margin/Form/More/JoinGameButton" to="." method="_on_JoinGameButton_pressed"]
+[connection signal="pressed" from="Welcome/Panel/Margin/Form/More/Extras/SandboxButton" to="." method="_on_SandboxButton_pressed"]
+[connection signal="pressed" from="Welcome/Panel/Margin/Form/More/Extras/DemoButton" to="." method="_on_DemoButton_pressed"]
 [connection signal="pressed" from="Welcome/TournamentButton" to="." method="_on_TournamentButton_pressed"]
-[connection signal="pressed" from="JoinGame/Panel/JoinGameButton2" to="." method="_on_JoinGameCode_pressed"]
+[connection signal="pressed" from="JoinGame/Panel/Margin/Form/JoinGameButton2" to="." method="_on_JoinGameCode_pressed"]

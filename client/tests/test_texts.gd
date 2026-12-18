@@ -13,7 +13,7 @@ const SCENES = ["res://UI.tscn", "res://menus/MainMenu.tscn"]
 const FOLDERS = ["res://", "res://core", "res://menus", "res://table", "res://ui"]
 # Names, numbers, words of the game and what is the same in both languages
 const SAME = [
-    "Sandbox", "Demo", "Ninquë", "Morqua", "Username", "User", "ES", "EN", "·", "‹", "›", "5 min", "5:00",
+    "Sandbox", "Demo", "Ninquë", "Morqua", "Username", "User", "ES", "EN", "·", "‹", "›", "5 min", "7 min", "5:00",
     "?????", "play.cirya.me", "c3, Tb2, 3a1>12…", "◆ Henneth Annûn ◆", "◆ T4K ◆",
     "«Yanta i tyalië na yanta i cuivië»", "Made with LOVE and Open Source | Visit cirya.me",
 ]

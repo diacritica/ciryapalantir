@@ -686,6 +686,46 @@
     "width": "border.icon"
    }
   },
+  "Image Picker Empty": {
+   "frame": {
+    "fill": "color.surface.card",
+    "radius": "radius.field",
+    "stroke": "color.border.field",
+    "width": 1
+   },
+   "frame/glyph": {
+    "fill": "color.text.accent",
+    "font": "type.control.glyph"
+   },
+   "hint/action": {
+    "fill": "color.text.default",
+    "font": "type.label.tag"
+   },
+   "hint/size": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption"
+   }
+  },
+  "Image Picker Filled": {
+   "frame": {
+    "radius": "radius.field",
+    "stroke": "color.border.field",
+    "width": 1
+   },
+   "frame/glyph": {
+    "fill": "color.text.accent",
+    "font": "type.control.glyph",
+    "hidden": true
+   },
+   "hint/action": {
+    "fill": "color.text.default",
+    "font": "type.label.tag"
+   },
+   "hint/size": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption"
+   }
+  },
   "Info Field Large": {
    "Ribbon Title/label": {
     "fill": "color.text.accent",
@@ -1551,10 +1591,13 @@
     "width": "border.panel"
    },
    "name-field": {
-    "fill": "color.surface.field-light"
+    "fill": "#0f0a05/0.92",
+    "radius": "radius.field",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
    },
    "name-field/placeholder": {
-    "fill": "color.text.on-light-placeholder",
+    "fill": "#ffebc7/0.4",
     "font": "type.ui.caption"
    },
    "play": {
@@ -1615,10 +1658,13 @@
     "width": "border.panel"
    },
    "name-field": {
-    "fill": "color.surface.field-light"
+    "fill": "#0f0a05/0.92",
+    "radius": "radius.field",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
    },
    "name-field/placeholder": {
-    "fill": "color.text.on-light-placeholder",
+    "fill": "#ffebc7/0.4",
     "font": "type.ui.caption"
    },
    "play": {
@@ -1911,7 +1957,31 @@
     "font": "type.dialog.list"
    }
   },
-  "Text Field Dark/Filled": {
+  "Text Field Menu/Filled": {
+   ".": {
+    "fill": "#0f0a05/0.92",
+    "radius": "radius.field",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "value": {
+    "fill": "#ffebc7",
+    "font": "type.ui.caption"
+   }
+  },
+  "Text Field Menu/Placeholder": {
+   ".": {
+    "fill": "#0f0a05/0.92",
+    "radius": "radius.field",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "placeholder": {
+    "fill": "#ffebc7/0.4",
+    "font": "type.ui.caption"
+   }
+  },
+  "Text Field Move/Filled": {
    ".": {
     "fill": "color.surface.field",
     "radius": "radius.field",
@@ -1923,7 +1993,7 @@
     "font": "type.field.move"
    }
   },
-  "Text Field Dark/Focus": {
+  "Text Field Move/Focus": {
    ".": {
     "fill": "color.surface.field",
     "radius": "radius.field",
@@ -1938,7 +2008,7 @@
     "font": "type.field.move"
    }
   },
-  "Text Field Dark/Placeholder": {
+  "Text Field Move/Placeholder": {
    ".": {
     "fill": "color.surface.field",
     "radius": "radius.field",
@@ -1948,24 +2018,6 @@
    "placeholder": {
     "fill": "color.text.placeholder",
     "font": "type.field.move"
-   }
-  },
-  "Text Field Light/Filled": {
-   ".": {
-    "fill": "color.surface.field-light"
-   },
-   "value": {
-    "fill": "color.text.on-light",
-    "font": "type.ui.caption"
-   }
-  },
-  "Text Field Light/Placeholder": {
-   ".": {
-    "fill": "color.surface.field-light"
-   },
-   "placeholder": {
-    "fill": "color.text.on-light-placeholder",
-    "font": "type.ui.caption"
    }
   },
   "Turn Bar": {
@@ -2793,6 +2845,22 @@
    36,
    36
   ],
+  "Image Picker Empty": [
+   359,
+   96,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Image Picker Filled": [
+   359,
+   96,
+   0,
+   0,
+   0,
+   0
+  ],
   "Info Field Large": [
    451,
    68,
@@ -3241,45 +3309,45 @@
    708,
    300
   ],
-  "Text Field Dark/Filled": [
-   472,
-   48,
-   0,
-   14,
-   0,
-   14
-  ],
-  "Text Field Dark/Focus": [
-   472,
-   48,
-   0,
-   14,
-   0,
-   14
-  ],
-  "Text Field Dark/Placeholder": [
-   472,
-   48,
-   0,
-   14,
-   0,
-   14
-  ],
-  "Text Field Light/Filled": [
+  "Text Field Menu/Filled": [
    120,
    44,
    0,
-   8,
+   14,
    0,
-   8
+   14
   ],
-  "Text Field Light/Placeholder": [
+  "Text Field Menu/Placeholder": [
    120,
    44,
    0,
-   8,
+   14,
    0,
-   8
+   14
+  ],
+  "Text Field Move/Filled": [
+   472,
+   48,
+   0,
+   14,
+   0,
+   14
+  ],
+  "Text Field Move/Focus": [
+   472,
+   48,
+   0,
+   14,
+   0,
+   14
+  ],
+  "Text Field Move/Placeholder": [
+   472,
+   48,
+   0,
+   14,
+   0,
+   14
   ],
   "Turn Bar": [
    691,

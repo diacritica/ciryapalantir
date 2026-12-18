@@ -36,7 +36,7 @@ func _choose():
     menu._enter_room(room)
     yield(_until("the status", "_has_status"), "completed")
 
-    var config = menu.get_node("CreateGame/Panel/Config")
+    var config = menu.get_node("CreateGame/Panel/Margin/Form/Config")
     var value = config.get_node("Clock/Value")
     var rule = config.get_node("HennethAnnun")
     check("five minutes by default", value.text == "5 min")

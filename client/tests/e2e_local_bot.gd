@@ -39,7 +39,7 @@ func _play():
     menu._enter_room(_argument("--room="))
     yield(_until("the status", "_has_status"), "completed")
 
-    var panel = menu.get_node("CreateGame/Panel")
+    var panel = menu.get_node("CreateGame/Panel/Margin/Form/Seats/Cards")
     var white = panel.get_node("WhiteButton")
     var black = panel.get_node("BlackButton")
     check("no bot before sitting", !panel.get_node("LocalBot").visible and !panel.get_node("Start").visible)
