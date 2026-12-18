@@ -52,6 +52,8 @@ Las piezas falsas de los tests (`client/tests/fakes/Piece.gd`) tienen que compor
 - **Antes de lanzar Godot sin ventana, copia `client/project.godot`** y comprueba después que no ha cambiado: el editor
   a veces reescribe los autoloads.
 - Los `*.import` de los assets se commitean; la carpeta `.import/` no.
+- **Solo espacios, nunca tabuladores**, en todo lo de `client/` (scripts, escenas, recursos y configuración): cuatro
+  espacios por nivel, como el código de alrededor.
 
 ## Tests
 
