@@ -468,6 +468,81 @@
     "font": "type.control.default"
    }
   },
+  "Game Row Draw": {
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "opponent/name": {
+    "fill": "color.text.default",
+    "font": "type.control.option"
+   },
+   "result/score": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "result/word": {
+    "fill": "color.text.parchment",
+    "font": "type.control.option"
+   },
+   "round/round": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption"
+   }
+  },
+  "Game Row Loss": {
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "opponent/name": {
+    "fill": "color.text.default",
+    "font": "type.control.option"
+   },
+   "result/score": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "result/word": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "round/round": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption"
+   }
+  },
+  "Game Row Win": {
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "opponent/name": {
+    "fill": "color.text.default",
+    "font": "type.control.option"
+   },
+   "result/score": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "result/word": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "round/round": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption"
+   }
+  },
   "Glyph Button Less/Default": {
    ".": {
     "fill": "color.action.bg",
@@ -711,6 +786,441 @@
     "fill": "color.ornament.default"
    }
   },
+  "Pairing Row Done/Hover": {
+   ".": {
+    "fill": "color.surface.panel-active"
+   },
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "black/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "black/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "result/result": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "status/moves": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption",
+    "hidden": true
+   },
+   "status/status/dot": {
+    "fill": "color.text.muted"
+   },
+   "status/status/label": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "table/table": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "white/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "white/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Pairing Row Done/Mine": {
+   ".": {
+    "fill": "color.surface.panel-active"
+   },
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "black/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "black/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "mine": {
+    "fill": "color.border.accent"
+   },
+   "result/result": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "status/moves": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption",
+    "hidden": true
+   },
+   "status/status/dot": {
+    "fill": "color.text.muted"
+   },
+   "status/status/label": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "table/table": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "white/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "white/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Pairing Row Done/None": {
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "black/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "black/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "result/result": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "status/moves": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption",
+    "hidden": true
+   },
+   "status/status/dot": {
+    "fill": "color.text.muted"
+   },
+   "status/status/label": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "table/table": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "white/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "white/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Pairing Row Live/Hover": {
+   ".": {
+    "fill": "color.surface.panel-active"
+   },
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "black/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "black/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "result/result": {
+    "fill": "color.text.disabled",
+    "font": "type.control.default"
+   },
+   "status/moves": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption"
+   },
+   "status/status/dot": {
+    "fill": "color.status.live"
+   },
+   "status/status/label": {
+    "fill": "color.text.default",
+    "font": "type.label.tag"
+   },
+   "table/table": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "white/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "white/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Pairing Row Live/Mine": {
+   ".": {
+    "fill": "color.surface.panel-active"
+   },
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "black/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "black/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "mine": {
+    "fill": "color.border.accent"
+   },
+   "result/result": {
+    "fill": "color.text.disabled",
+    "font": "type.control.default"
+   },
+   "status/moves": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption"
+   },
+   "status/status/dot": {
+    "fill": "color.status.live"
+   },
+   "status/status/label": {
+    "fill": "color.text.default",
+    "font": "type.label.tag"
+   },
+   "table/table": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "white/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "white/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Pairing Row Live/None": {
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "black/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "black/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "result/result": {
+    "fill": "color.text.disabled",
+    "font": "type.control.default"
+   },
+   "status/moves": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption"
+   },
+   "status/status/dot": {
+    "fill": "color.status.live"
+   },
+   "status/status/label": {
+    "fill": "color.text.default",
+    "font": "type.label.tag"
+   },
+   "table/table": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "white/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "white/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Pairing Row Waiting/Hover": {
+   ".": {
+    "fill": "color.surface.panel-active"
+   },
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option",
+    "hidden": true
+   },
+   "black/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "black/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "result/result": {
+    "fill": "color.text.disabled",
+    "font": "type.control.default"
+   },
+   "status/moves": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption",
+    "hidden": true
+   },
+   "status/status/dot": {
+    "stroke": "color.text.placeholder",
+    "width": "border.control"
+   },
+   "status/status/label": {
+    "fill": "color.text.placeholder",
+    "font": "type.label.tag"
+   },
+   "table/table": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "white/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "white/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Pairing Row Waiting/Mine": {
+   ".": {
+    "fill": "color.surface.panel-active"
+   },
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option",
+    "hidden": true
+   },
+   "black/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "black/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "mine": {
+    "fill": "color.border.accent"
+   },
+   "result/result": {
+    "fill": "color.text.disabled",
+    "font": "type.control.default"
+   },
+   "status/moves": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption",
+    "hidden": true
+   },
+   "status/status/dot": {
+    "stroke": "color.text.placeholder",
+    "width": "border.control"
+   },
+   "status/status/label": {
+    "fill": "color.text.placeholder",
+    "font": "type.label.tag"
+   },
+   "table/table": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "white/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "white/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Pairing Row Waiting/None": {
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option",
+    "hidden": true
+   },
+   "black/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "black/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "result/result": {
+    "fill": "color.text.disabled",
+    "font": "type.control.default"
+   },
+   "status/moves": {
+    "fill": "color.text.muted",
+    "font": "type.ui.caption",
+    "hidden": true
+   },
+   "status/status/dot": {
+    "stroke": "color.text.placeholder",
+    "width": "border.control"
+   },
+   "status/status/label": {
+    "fill": "color.text.placeholder",
+    "font": "type.label.tag"
+   },
+   "table/table": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "white/name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "white/points": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
   "Panel No": {
    ".": {
     "fill": "color.surface.panel",
@@ -871,6 +1381,89 @@
    },
    "ribbon/ribbon": {
     "fill": "color.ornament.default"
+   }
+  },
+  "Round Step Done/False": {
+   "diamond": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "number": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   },
+   "selected": {
+    "fill": "color.border.accent",
+    "hidden": true
+   }
+  },
+  "Round Step Done/True": {
+   "diamond": {
+    "fill": "color.action.bg",
+    "stroke": "color.border.accent",
+    "width": "border.control"
+   },
+   "number": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   },
+   "selected": {
+    "fill": "color.border.accent"
+   }
+  },
+  "Round Step Live/False": {
+   "diamond": {
+    "fill": "color.ornament.accent"
+   },
+   "number": {
+    "fill": "color.text.on-light",
+    "font": "type.control.default"
+   },
+   "selected": {
+    "fill": "color.border.accent",
+    "hidden": true
+   }
+  },
+  "Round Step Live/True": {
+   "diamond": {
+    "fill": "color.ornament.accent"
+   },
+   "number": {
+    "fill": "color.text.on-light",
+    "font": "type.control.default"
+   },
+   "selected": {
+    "fill": "color.border.accent"
+   }
+  },
+  "Round Step Upcoming/False": {
+   "diamond": {
+    "fill": "color.surface.panel",
+    "stroke": "color.border.subtle",
+    "width": "border.control"
+   },
+   "number": {
+    "fill": "color.text.disabled",
+    "font": "type.control.default"
+   },
+   "selected": {
+    "fill": "color.border.accent",
+    "hidden": true
+   }
+  },
+  "Round Step Upcoming/True": {
+   "diamond": {
+    "fill": "color.surface.panel",
+    "stroke": "color.border.subtle",
+    "width": "border.control"
+   },
+   "number": {
+    "fill": "color.text.disabled",
+    "font": "type.control.default"
+   },
+   "selected": {
+    "fill": "color.border.accent"
    }
   },
   "Scroll Bar": {
@@ -1070,6 +1663,76 @@
   },
   "Side Icon Morqua": {},
   "Side Icon Ninquë": {},
+  "Standing Row Mine": {
+   ".": {
+    "fill": "color.surface.panel-active"
+   },
+   "mine": {
+    "fill": "color.border.accent"
+   },
+   "name/name": {
+    "fill": "color.text.default",
+    "font": "type.control.option"
+   },
+   "points/points": {
+    "fill": "color.text.default",
+    "font": "type.control.option"
+   },
+   "rank/rank": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "tiebreak/tiebreak": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Standing Row None": {
+   "name/name": {
+    "fill": "color.text.default",
+    "font": "type.control.option"
+   },
+   "points/points": {
+    "fill": "color.text.default",
+    "font": "type.control.option"
+   },
+   "rank/rank": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   },
+   "tiebreak/tiebreak": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Status Done": {
+   "dot": {
+    "fill": "color.text.muted"
+   },
+   "label": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Status Live": {
+   "dot": {
+    "fill": "color.status.live"
+   },
+   "label": {
+    "fill": "color.text.default",
+    "font": "type.label.tag"
+   }
+  },
+  "Status Waiting": {
+   "dot": {
+    "stroke": "color.text.placeholder",
+    "width": "border.control"
+   },
+   "label": {
+    "fill": "color.text.placeholder",
+    "font": "type.label.tag"
+   }
+  },
   "Stepper Row": {
    "label": {
     "fill": "color.text.accent",
@@ -1204,6 +1867,21 @@
     "radius": "radius.pill",
     "stroke": "color.toggle.line-disabled",
     "width": "border.panel"
+   }
+  },
+  "Tab False": {
+   "label": {
+    "fill": "color.text.muted",
+    "font": "type.control.default"
+   }
+  },
+  "Tab True": {
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.control.default"
+   },
+   "selected": {
+    "fill": "color.border.accent"
    }
   },
   "Text Area": {
@@ -1509,6 +2187,7 @@
     "color.scroll.track": "{color.iron.850}",
     "color.scroll.track-border": "{color.iron.950}",
     "color.selection": "{color.amber.a35}",
+    "color.status.live": "{color.vermilion.500}",
     "color.surface.card": "{color.black.a65}",
     "color.surface.field": "{color.ember.a92}",
     "color.surface.field-light": "{color.white.a100}",
@@ -2002,6 +2681,30 @@
    405,
    229
   ],
+  "Game Row Draw": [
+   496,
+   48,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Game Row Loss": [
+   496,
+   48,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Game Row Win": [
+   496,
+   48,
+   0,
+   16,
+   0,
+   16
+  ],
   "Glyph Button Less/Default": [
    38,
    38,
@@ -2142,6 +2845,78 @@
    0,
    0
   ],
+  "Pairing Row Done/Hover": [
+   1176,
+   56,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Pairing Row Done/Mine": [
+   1176,
+   56,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Pairing Row Done/None": [
+   1176,
+   56,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Pairing Row Live/Hover": [
+   1176,
+   56,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Pairing Row Live/Mine": [
+   1176,
+   56,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Pairing Row Live/None": [
+   1176,
+   56,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Pairing Row Waiting/Hover": [
+   1176,
+   56,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Pairing Row Waiting/Mine": [
+   1176,
+   56,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Pairing Row Waiting/None": [
+   1176,
+   56,
+   0,
+   16,
+   0,
+   16
+  ],
   "Panel No": [
    500,
    400
@@ -2209,6 +2984,30 @@
    0,
    0,
    0
+  ],
+  "Round Step Done/False": [
+   48,
+   58
+  ],
+  "Round Step Done/True": [
+   48,
+   58
+  ],
+  "Round Step Live/False": [
+   48,
+   58
+  ],
+  "Round Step Live/True": [
+   48,
+   58
+  ],
+  "Round Step Upcoming/False": [
+   48,
+   58
+  ],
+  "Round Step Upcoming/True": [
+   48,
+   58
   ],
   "Scroll Bar": [
    12,
@@ -2326,6 +3125,46 @@
    50,
    50
   ],
+  "Standing Row Mine": [
+   496,
+   40,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Standing Row None": [
+   496,
+   40,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Status Done": [
+   98,
+   24,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Status Live": [
+   81,
+   24,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Status Waiting": [
+   110,
+   24,
+   0,
+   0,
+   0,
+   0
+  ],
   "Stepper Row": [
    420,
    42,
@@ -2381,6 +3220,22 @@
   "Switch True/True": [
    52,
    28
+  ],
+  "Tab False": [
+   84,
+   47,
+   4,
+   8,
+   4,
+   8
+  ],
+  "Tab True": [
+   84,
+   47,
+   4,
+   8,
+   4,
+   8
   ],
   "Text Area": [
    708,
