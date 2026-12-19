@@ -1,11 +1,12 @@
 #!/bin/sh
 # Whole online games on this computer: the Go server, the bot playing black,
 # a headless client playing white through the game scene and a spectator
-# coming in through the menu. A second, scripted game breaks a nossë and ends
-# by Londë, a third one is configured in the menu first, a fourth one
-# reaches the turns of the hallaciryar with the Henneth Annûn rule, two more end with
-# the offer of a rematch, accepted and refused, and in the last ones two bots of the client
-# play each other. Set GODOT to the Godot 3.5 binary.
+# coming in through the menu. Another game ends when white resigns, a
+# scripted one breaks a nossë and ends by Londë, another is configured in the
+# menu first, another reaches the turns of the hallaciryar with the Henneth
+# Annûn rule, two more end with the offer of a rematch, accepted and refused,
+# and in the last ones two bots of the client play each other. Set GODOT to
+# the Godot 3.5 binary.
 
 cd "$(dirname "$0")/../.." || exit 1
 GODOT=${GODOT:-godot}
@@ -33,6 +34,13 @@ for script in e2e_player e2e_spectator; do
     echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
     echo "$output" | grep -q "SCRIPT ERROR" && status=1
 done
+
+# White gives up in the middle of a game
+ROOM=$(new_room)
+"$BIN/bot" -server "127.0.0.1:$PORT" -room "$ROOM" -delay 200ms > "$BIN/bot-resign.log" 2>&1 &
+output=$("$GODOT" --no-window --path client -s tests/e2e_resign.gd -- --server="127.0.0.1:$PORT" --profile=e2e_resign --room="$ROOM" 2>&1) || status=1
+echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
+echo "$output" | grep -q "SCRIPT ERROR" && status=1
 
 # The turns of black for the scripted game are in tests/e2e_nosse.gd
 ROOM=$(new_room)

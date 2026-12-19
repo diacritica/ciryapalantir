@@ -1430,6 +1430,36 @@
     "font": "type.label.tag"
    }
   },
+  "Resign Button Default": {
+   "flag/flag": {
+    "stroke": "color.text.muted",
+    "width": 1.5
+   },
+   "label": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   }
+  },
+  "Resign Button Hover": {
+   "flag/flag": {
+    "stroke": "color.text.danger",
+    "width": 1.5
+   },
+   "label": {
+    "fill": "color.text.danger",
+    "font": "type.label.tag"
+   }
+  },
+  "Resign Button Open": {
+   "flag/flag": {
+    "stroke": "color.text.accent",
+    "width": 1.5
+   },
+   "label": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
   "Ribbon Large": {
    "ribbon": {
     "fill": "color.ornament.default"
@@ -2190,6 +2220,12 @@
  },
  "design": "Cirya DS",
  "overrides": [
+  [
+   "Partida — Rendirse (confirmación)/resign-dialog/actions/resign/label",
+   "fill",
+   "color.text.danger",
+   "color.text.accent"
+  ],
   [
    "Menú — Sala del torneo (llena)/card/columns/info/format-section/format-rows/max-players/less",
    "fill",
@@ -3154,6 +3190,30 @@
    0,
    0,
    6
+  ],
+  "Resign Button Default": [
+   107,
+   32,
+   4,
+   8,
+   4,
+   4
+  ],
+  "Resign Button Hover": [
+   107,
+   32,
+   4,
+   8,
+   4,
+   4
+  ],
+  "Resign Button Open": [
+   107,
+   32,
+   4,
+   8,
+   4,
+   4
   ],
   "Ribbon Large": [
    401,

@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=2]
+[gd_scene load_steps=45 format=2]
 
 [ext_resource path="res://UI.gd" type="Script" id=1]
 [ext_resource path="res://assets/interface/logo.png" type="Texture" id=2]
@@ -26,6 +26,9 @@
 [ext_resource path="res://assets/interface/send_button_style_hover.tres" type="StyleBox" id=28]
 [ext_resource path="res://assets/interface/flat_button.tres" type="StyleBox" id=29]
 [ext_resource path="res://ui/Tooltips.gd" type="Script" id=30]
+[ext_resource path="res://ui/ResignButton.gd" type="Script" id=31]
+[ext_resource path="res://assets/interface/flag.svg" type="Texture" id=32]
+[ext_resource path="res://tournament/type/label_tag.tres" type="DynamicFont" id=33]
 
 [sub_resource type="DynamicFont" id=1]
 size = 18
@@ -101,6 +104,12 @@ font_data = ExtResource( 10 )
 [sub_resource type="DynamicFont" id=7]
 size = 18
 font_data = ExtResource( 5 )
+
+[sub_resource type="StyleBoxEmpty" id=15]
+content_margin_left = 4.0
+content_margin_right = 8.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
 
 [node name="UI" type="Control"]
 anchor_right = 1.0
@@ -363,6 +372,30 @@ context_menu_enabled = false
 virtual_keyboard_enabled = false
 deselect_on_focus_loss_enabled = false
 wrap_enabled = true
+
+[node name="Resign" type="Button" parent="."]
+visible = false
+margin_left = 39.0
+margin_top = 724.0
+margin_right = 146.0
+margin_bottom = 756.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+custom_colors/font_color_focus = Color( 1, 1, 1, 1 )
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_colors/font_color_hover = Color( 1, 1, 1, 1 )
+custom_colors/font_color_pressed = Color( 1, 1, 1, 1 )
+custom_constants/hseparation = 8
+custom_fonts/font = ExtResource( 33 )
+custom_styles/hover = SubResource( 15 )
+custom_styles/pressed = SubResource( 15 )
+custom_styles/focus = SubResource( 15 )
+custom_styles/disabled = SubResource( 15 )
+custom_styles/normal = SubResource( 15 )
+enabled_focus_mode = 0
+text = "Rendirse"
+icon = ExtResource( 32 )
+script = ExtResource( 31 )
 
 [node name="HelpPanel" type="Panel" parent="."]
 visible = false

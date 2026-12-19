@@ -532,11 +532,33 @@ action/action  text:pressed  tournament/EntrantRow.tscn#Cells/Action/Remove
 label  fill        assets/interface/Theme.tres#TooltipLabel/colors/font_color
 label  size        assets/interface/Theme.tres#TooltipLabel/fonts/font
 
+// ---- Resigning: the button under the moves takes the colour of its state as
+// a whole, text and flag; the flag is white in its SVG
+
+[Resign Button Default]
+flag/flag  stroke  ui/ResignButton.gd#NORMAL
+flag/flag  width   assets/interface/flag.svg#flag
+label      fill    ui/ResignButton.gd#NORMAL
+label      size    tournament/type/label_tag.tres
+[Resign Button Hover]
+flag/flag  stroke  ui/ResignButton.gd#HOVER
+flag/flag  width   assets/interface/flag.svg#flag
+label      fill    ui/ResignButton.gd#HOVER
+label      size    tournament/type/label_tag.tres
+[Resign Button Open]
+flag/flag  stroke  ui/ResignButton.gd#OPEN
+flag/flag  width   assets/interface/flag.svg#flag
+label      fill    ui/ResignButton.gd#OPEN
+label      size    tournament/type/label_tag.tres
+
 // ---- Texts and colours that are in no component
 
 // This placeholder has the letter of the field, not the one of the component
 [screens]
 Menú — Unirse/code-field/placeholder  ignore
+// The red of resigning in its dialog is the only Ghost button in red: it
+// takes the token below, and no variant of the component until another one is
+Partida — Rendirse (confirmación)/resign-dialog/actions/resign/label  ignore
 
 [token]
 color.text.default  fill  assets/interface/Theme.tres#Label/colors/font_color
@@ -569,3 +591,12 @@ type.control.default  size  tournament/type/control_default.tres
 type.control.option  size  tournament/type/control_option.tres
 type.label.tag  size  tournament/type/label_tag.tres
 type.ui.caption  size  tournament/type/ui_caption.tres
+
+// The dialog to resign, made in the screen and not a component
+color.surface.card  fill  ui/ResignDialog.tscn#Veil:color
+color.surface.field  fill  ui/styles/resign_dialog.tres#bg_color
+color.border.field  fill  ui/styles/resign_dialog.tres#border_color
+color.text.parchment  fill  ui/ResignDialog.tscn#Window/Box/Question:custom_colors/font_color
+color.text.muted  fill  ui/ResignDialog.tscn#Window/Box/Body:custom_colors/font_color
+color.text.accent  fill  ui/ResignDialog.tscn#Window/Box/Title/Label:custom_colors/font_color ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_hover ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_pressed ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_focus
+color.text.danger  fill  ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color_hover ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color_pressed ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color_focus

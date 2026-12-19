@@ -160,8 +160,9 @@ func _unhandled_input(event):
         sway.zoom_by(1 if event.button_index == BUTTON_WHEEL_UP else -1)
 
 func _input(event):
-    # The pieces of a list replayed move by the arrows
-    if has_node("Replay"):
+    # The pieces of a list replayed move by the arrows, and a question of a
+    # dialog comes before the table
+    if has_node("Replay") or $UI.blocks_table():
         return
 
     if event is InputEventMouseButton and event.button_index == BUTTON_LEFT:

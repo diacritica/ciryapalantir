@@ -16,6 +16,10 @@ const Rules = preload("res://core/Rules.gd")
 # FINISHED     the game is over
 enum Phase { WAITING, MY_TURN, SUBMITTED, OPPONENT, FINISHED }
 
+# The ways a game ends with no move that ends it: on time, given up, and a
+# game of a tournament that a player did not come to
+const WITHOUT_MOVE = ["TIME", "RESIGN", "FORFEIT"]
+
 signal phase_changed(phase)
 # Any turn played, to write it down
 signal turn_played(turn, notation)
@@ -241,6 +245,15 @@ func _take_clocks(received):
     clock_at = OS.get_ticks_msec()
 
 # Back to the menu: no game, no seat
+# A player gives up whenever the game is being played, whoever's turn it is.
+# Not in the sandbox nor in the demo, which no server follows
+func can_resign():
+    return player != 0 and !sandbox and !demo and phase in [Phase.MY_TURN, Phase.SUBMITTED, Phase.OPPONENT]
+
+func resign():
+    if can_resign():
+        Server.send_resign()
+
 func leave():
     sandbox = false
     demo = false
@@ -280,11 +293,12 @@ func _on_notification(message):
             _next(params.nextTurn, params.nextPlayer)
 
         # It comes instead of the Turn that ends the game, without the move:
-        # the move is the last one of the status. Lost on time, no move ended it
+        # the move is the last one of the status. Lost on time, given up or
+        # never played, no move ended it
         "GameFinished":
             var moves = message.get("status", {}).get("moves", [])
 
-            if moves and params.winCondition != "TIME":
+            if moves and !(params.winCondition in WITHOUT_MOVE):
                 _played(int(params.turn), current, moves.back())
 
             move = null
@@ -302,8 +316,9 @@ func _on_notification(message):
     if received.get("state", "NOT_STARTED") != "NOT_STARTED":
         status = received
         _take_clocks(received)
-        # A move sent too late is not played: the board goes back without a warning
-        var late = message.type == "GameFinished" and params.get("winCondition") == "TIME"
+        # A move sent too late, or half made when a player gave up, is not
+        # played: the board goes back without a warning
+        var late = message.type == "GameFinished" and params.get("winCondition") in ["TIME", "RESIGN"]
         emit_signal("status_received", status, message.type == "StatusResponse" or late)
 
 # The players swap their seats, so white plays black, and the board starts

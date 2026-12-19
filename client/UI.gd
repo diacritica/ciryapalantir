@@ -6,11 +6,13 @@ extends Control
 #
 #   ui/MoveEntry.gd       the field to write a move, a node of the scene
 #   ui/GameOverDialog.gd  the end of the game and the offer of a rematch
+#   ui/ResignButton.gd    the button to resign, and ui/ResignDialog the question
 #   ui/DemoPanel.gd       the panels in the demo and the replay of a list
 
 const DemoPanel = preload("res://ui/DemoPanel.gd")
 const Notation = preload("res://core/Notation.gd")
 const GameOverDialog = preload("res://ui/GameOverDialog.gd")
+const ResignDialog = preload("res://ui/ResignDialog.tscn")
 
 signal turn_confirmation(confirmed)
 # Settings.STORY or Settings.SCHEMATIC, chosen by its buttons
@@ -91,6 +93,7 @@ func _ready():
     Match.connect("status_received", self, "_show_rules")
     $TurnPanel/Confirm.connect("pressed", self, "_on_confirm_pressed")
     $TurnPanel/Undo.connect("pressed", self, "_on_undo_pressed")
+    $Resign.connect("pressed", self, "_ask_to_resign")
     # Invisible for now, in the bottom left corner
     $Exit.connect("pressed", self, "_ask_to_leave")
     # A player can be called as any text of the game
@@ -220,6 +223,11 @@ func _show_rules(_status = null, _catching_up = false):
 func _on_phase_changed(phase):
     $TurnPanel.visible = phase == Match.Phase.MY_TURN and !Match.demo
     $MoveEntry.show_for_turn(phase == Match.Phase.MY_TURN and !Match.demo and Match.player != 0)
+    $Resign.visible = Match.can_resign()
+
+    if !$Resign.visible and has_node("ResignDialog"):
+        $ResignDialog.queue_free()
+        $Resign.open = false
 
     # No turns in the demo
     if Match.demo:
@@ -339,14 +347,37 @@ func _unhandled_input(event):
     if event.is_action_pressed("ui_cancel"):
         _ask_to_leave()
     elif event is InputEventKey and event.pressed and !event.echo and event.scancode in [KEY_ENTER, KEY_KP_ENTER]:
-        if $TurnPanel.visible and !$TurnPanel/Confirm.disabled and !has_node("Leave") and !has_node("Renounce"):
+        if $TurnPanel.visible and !$TurnPanel/Confirm.disabled and !blocks_table():
             get_tree().set_input_as_handled()
             _on_confirm_pressed()
     elif event is InputEventMouseButton and event.pressed:
         $Moves/MovesText.release_focus()
 
+# A dialog asks something, and the table waits for the answer
+func blocks_table():
+    return has_node("Leave") or has_node("Renounce") or has_node("ResignDialog")
+
+func _ask_to_resign():
+    if has_node("ResignDialog") or !Match.can_resign():
+        return
+
+    var dialog = ResignDialog.instance()
+    dialog.name = "ResignDialog"
+    dialog.connect("answered", self, "_on_resign_answered")
+    add_child(dialog)
+    dialog.show_winner(Server.get_player_name("black" if Match.player == 1 else "white"))
+    # Lit over the veil, so it shows where the question comes from
+    move_child($Resign, get_child_count() - 1)
+    $Resign.open = true
+
+func _on_resign_answered(resign):
+    $Resign.open = false
+
+    if resign:
+        Match.resign()
+
 func _ask_to_leave():
-    if has_node("Leave"):
+    if has_node("Leave") or has_node("ResignDialog"):
         return
 
     var dialog = ConfirmationDialog.new()

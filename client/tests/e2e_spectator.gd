@@ -38,6 +38,7 @@ func _watch():
     check("as a spectator", state.player == 0)
     check("with the board of the server", state.status != null and Status.matches(state.status.board, state.board))
     check("and the moves", current_scene.get_node("UI/Moves/MovesText").get_line_count() == state.status.moves.size())
+    check("a spectator cannot resign", !current_scene.get_node("UI/Resign").visible)
 
     # A spectator moves the head around the board like a player
     var camera = current_scene.get_viewport().get_camera()

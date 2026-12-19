@@ -231,6 +231,10 @@ func swap_seat():
     config.set_value("seats", context.room_id, context.player)
     config.save(_config_path())
 
+# The player gives up the game, which the other one wins
+func send_resign():
+    ws_send_message({"type": "Resign", "params": {"player": context.player}})
+
 # The answer to the offer of a rematch when a game ends
 func send_rematch(accept):
     ws_send_message({"type": "Rematch", "params": {"player": context.player, "accept": accept}})

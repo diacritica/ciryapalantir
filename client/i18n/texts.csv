@@ -153,8 +153,14 @@ Eliminatoria,Knockout
 Organiza,Organizer
 Organizador,Organizer
 Pruebas,Testing
-Pierden los dos,Both lose
-por incomparecencia,by forfeit
 Modo bot,Bot mode
 Los bots se apuntan solos y juegan sus partidas,The bots join by themselves and play their games
 Organiza %s,Organized by %s
+Rendirse,Resign
+¿Quieres rendirte?,Do you want to resign?
+La partida termina ahora y gana %s.,The game ends now and %s wins.
+En un torneo cuenta como derrota.,In a tournament it counts as a defeat.
+Las negras se rinden: ganan las blancas,Black resigns: white wins
+Las blancas se rinden: ganan las negras,White resigns: black wins
+Pierden los dos,Both lose
+por incomparecencia,by forfeit

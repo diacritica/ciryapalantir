@@ -8,6 +8,8 @@ extends AcceptDialog
 
 const RESULTS = {"WIN_1": "Ganan las blancas", "WIN_2": "Ganan las negras", "DRAW": "Empate", "BOTH_LOST": "Pierden los dos"}
 const CONDITIONS = {"LONDI": "por Londë", "FLAT": "por recuento de ciryar", "TIME": "por tiempo", "FORFEIT": "por incomparecencia"}
+# Who gave up says it first
+const RESIGNED = {"WIN_1": "Las negras se rinden: ganan las blancas", "WIN_2": "Las blancas se rinden: ganan las negras"}
 # Milliseconds the server gives to accept a rematch
 const REMATCH_TIME = 30000
 
@@ -31,7 +33,9 @@ func _ready():
 func show_result(result, condition):
     result_text = tr(RESULTS.get(result, result))
 
-    if result != "DRAW":
+    if condition == "RESIGN" and RESIGNED.has(result):
+        result_text = tr(RESIGNED[result])
+    elif result != "DRAW":
         result_text += " " + tr(CONDITIONS.get(condition, ""))
 
     if Match.player == 0:
