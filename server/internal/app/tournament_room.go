@@ -42,6 +42,7 @@ type TournamentRoom struct {
 type gameResult struct {
 	round, table int
 	state        GameState
+	forfeit      bool
 }
 
 // TournamentView is the tournament as one client sees it
@@ -314,15 +315,18 @@ func (tr *TournamentRoom) onStart(c *Client) {
 }
 
 func (tr *TournamentRoom) onResult(result gameResult) {
-	outcome := map[GameState]tournament.Result{Win1: tournament.WhiteWins, Win2: tournament.BlackWins, Draw: tournament.Drawn}
-	progress, err := tr.t.Record(result.round, result.table, outcome[result.state])
+	outcome := map[GameState]tournament.Result{
+		Win1: tournament.WhiteWins, Win2: tournament.BlackWins, Draw: tournament.Drawn, BothLost: tournament.Nobody,
+	}
+	progress, err := tr.t.Record(result.round, result.table, outcome[result.state], result.forfeit)
 
 	if err != nil {
 		log.Printf("tournament %s: the result of round %d, table %d: %v", tr.code, result.round, result.table, err)
 		return
 	}
 
-	tr.broadcast(&Message{Type: GameResult, Params: Params{"round": result.round, "table": result.table, "result": outcome[result.state]}})
+	params := Params{"round": result.round, "table": result.table, "result": outcome[result.state], "forfeit": result.forfeit}
+	tr.broadcast(&Message{Type: GameResult, Params: params})
 	tr.play(progress)
 }
 
@@ -341,12 +345,12 @@ func (tr *TournamentRoom) play(progress tournament.Progress) {
 
 			game := NewFixedGame(
 				GameConfig{Ambient: "TAVERN", Pieces: "WOOD", Size: 5, Clock: clock, HennethAnnun: henneth},
-				tr.seat(g.White), tr.seat(g.Black),
+				tr.seat(g.White), tr.seat(g.Black), tr.store.readyTime,
 			)
 
 			round, table := g.Round, g.Table
-			room := tr.store.createGameRoom(game, func(state GameState) {
-				tr.report(gameResult{round: round, table: table, state: state})
+			room := tr.store.createGameRoom(game, func(state GameState, forfeit bool) {
+				tr.report(gameResult{round: round, table: table, state: state, forfeit: forfeit})
 			})
 
 			g.Room = string(room.Code())
@@ -355,8 +359,14 @@ func (tr *TournamentRoom) play(progress tournament.Progress) {
 		tr.broadcast(&Message{Type: RoundStarted, Params: Params{"round": progress.Started[0].Round}})
 	}
 
-	if progress.Champion != nil {
-		tr.broadcast(&Message{Type: TournamentFinished, Params: Params{"champion": *progress.Champion}})
+	if progress.Finished {
+		params := Params{"champion": nil}
+
+		if progress.Champion != nil {
+			params["champion"] = *progress.Champion
+		}
+
+		tr.broadcast(&Message{Type: TournamentFinished, Params: params})
 	}
 }
 

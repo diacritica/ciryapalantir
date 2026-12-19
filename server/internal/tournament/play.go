@@ -10,6 +10,8 @@ const (
 	WhiteWins Result = "WHITE"
 	BlackWins Result = "BLACK"
 	Drawn     Result = "DRAW"
+	// Neither player got ready: both lose
+	Nobody Result = "NOBODY"
 )
 
 // Game is a game of a round or the final. White plays Ninquë, player 1 of
@@ -21,16 +23,21 @@ type Game struct {
 	White  int    `json:"white"`
 	Black  int    `json:"black"`
 	Result Result `json:"result"`
+	// The game was not played: the loser, or both, never got ready for it
+	Forfeit bool `json:"forfeit,omitempty"`
 	// The room where it is played, which the server gives it
 	Room string `json:"room,omitempty"`
 }
 
-// Winner is the entrant who wins the game, or goes on in a knockout. A draw
-// goes to black, which in exchange has not started: so a knockout and the
-// final always have someone who goes on
+// Winner is the entrant who wins the game, or goes on in a knockout, and 0
+// when both lost. A draw goes to black, which in exchange has not started:
+// so a game that is played always has someone who goes on
 func (g *Game) Winner() int {
-	if g.Result == WhiteWins {
+	switch g.Result {
+	case WhiteWins:
 		return g.White
+	case Nobody:
+		return 0
 	}
 
 	return g.Black
@@ -42,7 +49,8 @@ type Round struct {
 	Games  []*Game `json:"games"`
 	// Who has no game in this round: in a Swiss tournament or a league with
 	// odd players, one; in the first round of a knockout, the best seeds
-	// when the players are not a power of two
+	// when the players are not a power of two; and later in a knockout,
+	// whoever should have met two players who both lost
 	Byes []int `json:"byes"`
 }
 
@@ -60,7 +68,9 @@ func (r *Round) over() bool {
 type Progress struct {
 	// The games that start now: those of the next round, or the final
 	Started []*Game
-	// The tournament is over, and this is its champion
+	// The tournament is over, and this is its champion: nil when the two
+	// players of the final, or the last ones of a knockout, all lost
+	Finished bool
 	Champion *Entrant
 }
 
@@ -89,14 +99,18 @@ func (t *Tournament) Start(user User) (Progress, error) {
 }
 
 // Record sets the result of a game that is being played, and plays what
-// comes after when it was the last one of its round
-func (t *Tournament) Record(round, table int, result Result) (Progress, error) {
+// comes after when it was the last one of its round. A forfeit is a game won
+// because the loser never got ready, and Nobody always is one
+func (t *Tournament) Record(round, table int, result Result, forfeit bool) (Progress, error) {
 	if t.state != Rounds && t.state != Final {
 		return Progress{}, refuse(CodeNotStarted, "no game is being played")
 	}
 
-	if result != WhiteWins && result != BlackWins && result != Drawn {
+	switch {
+	case result != WhiteWins && result != BlackWins && result != Drawn && result != Nobody:
 		return Progress{}, refuse(CodeBadRequest, "%q is not a result", result)
+	case result == Drawn && forfeit:
+		return Progress{}, refuse(CodeBadRequest, "a draw is never a forfeit")
 	}
 
 	g, ok := t.game(round, table)
@@ -105,25 +119,49 @@ func (t *Tournament) Record(round, table int, result Result) (Progress, error) {
 		return Progress{}, refuse(CodeNoGame, "there is no game %d of round %d being played", table, round)
 	}
 
-	g.Result = result
+	g.Result, g.Forfeit = result, forfeit || result == Nobody
 
 	if t.state == Final {
-		t.state = Finished
-		t.champion = t.entrant(g.Winner())
-		return Progress{Champion: t.champion}, nil
+		return t.finish(t.entrant(g.Winner())), nil
 	}
 
-	current := t.rounds[len(t.rounds)-1]
-
-	if !current.over() {
+	if !t.rounds[len(t.rounds)-1].over() {
 		return Progress{}, nil
 	}
 
-	if len(t.rounds) < t.format.Rounds {
-		return Progress{Started: t.nextRound()}, nil
-	}
+	return t.afterRound(), nil
+}
 
-	return Progress{Started: []*Game{t.startFinal()}}, nil
+// What follows a round that is over: the next one, the final, or the end of
+// a knockout that has run out of players
+func (t *Tournament) afterRound() Progress {
+	for {
+		if t.format.System == Knockout {
+			left := t.stillIn()
+
+			switch {
+			case len(left) == 0:
+				return t.finish(nil)
+			case len(left) == 1:
+				return t.finish(t.entrant(left[0]))
+			case len(left) == 2:
+				return Progress{Started: []*Game{t.startFinal()}}
+			}
+		} else if len(t.rounds) >= t.format.Rounds {
+			return Progress{Started: []*Game{t.startFinal()}}
+		}
+
+		// A round where everybody left rests is over as it starts
+		if games := t.nextRound(); len(games) > 0 {
+			return Progress{Started: games}
+		}
+	}
+}
+
+func (t *Tournament) finish(champion *Entrant) Progress {
+	t.state = Finished
+	t.champion = champion
+	return Progress{Finished: true, Champion: champion}
 }
 
 // The game being played in that round and table. The final is round 0

@@ -305,6 +305,7 @@ func (t *Tournament) knockoutRound(number int) ([]pair, []int) {
 		a, b := t.bracket[i], t.bracket[i+1]
 
 		switch {
+		case a == 0 && b == 0:
 		case a == 0:
 			byes = append(byes, b)
 		case b == 0:
@@ -344,9 +345,17 @@ func (t *Tournament) advance(slots []int) []int {
 	return next
 }
 
-// The two left after the last round of a knockout
+// Who is still in the knockout after its last round
 func (t *Tournament) stillIn() []int {
-	return t.advance(t.bracket)
+	var left []int
+
+	for _, id := range t.advance(t.bracket) {
+		if id != 0 {
+			left = append(left, id)
+		}
+	}
+
+	return left
 }
 
 // The players in the places of a bracket for the next power of two, with 0

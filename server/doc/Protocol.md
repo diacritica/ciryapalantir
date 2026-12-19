@@ -241,8 +241,6 @@ game for 30 seconds, until one of them says no. `accept` has to be true or false
 Nobody leaves the room when there is no rematch: the finished game stays there to look at. Every game that ends offers
 it again.
 
-## Notifications
-
 ### Error
 
 Only sent to the user whose request could not be done. Nothing changes in the room.
@@ -449,7 +447,7 @@ Sent to every user when a player answers the offer of a rematch, and when its ti
 }
 ```
 
-* `result`: `WIN_1`, `WIN_2` or `DRAW`.
+* `result`: `WIN_1`, `WIN_2`, `DRAW`, or `BOTH_LOST` in a game of a tournament.
 * `winCondition`:
   * `LONDI`: a player joined two opposite sides of the board with orthogonally adjacent squares topped by
     their ciryar or hallaciryar (tampar do not count). If a move completes both londi, the player who moved wins.
@@ -458,6 +456,8 @@ Sent to every user when a player answers the offer of a rematch, and when its ti
   * `TIME`: the clock of the loser reached 0, however the board was. The server sends it on its own when the clock runs
     out, or instead of the **Turn** of a move that came too late, which is not played. `turn` is then the turn that was
     not played, and the last of `moves` is not a move that ended the game.
+  * `FORFEIT`: a game of a tournament that the loser, or both, did not get ready for in time. It was never played:
+    there is no board, and `turn` is 0.
 
 # TOURNAMENT WEBSOCKET
 
@@ -476,6 +476,11 @@ players connect to `ws://IP:PORT/rooms/{room}`. Their seats are already theirs, 
 they send **SetReady** (and **JoinGame** with their seat, which changes nothing) and the game starts when both are
 ready. Nobody else can sit, the configuration cannot change and there is no rematch (`TOURNAMENT_GAME`). Anyone can
 connect to watch.
+
+From the moment the room is made, its players have **one minute** to be ready; `status.readyLeft` has the
+milliseconds left while they wait. When it runs out the game ends without being played and everybody in the room gets
+**GameFinished** with `winCondition` `FORFEIT`: whoever was ready wins (`WIN_1` or `WIN_2`), and when neither was, both
+lose (`BOTH_LOST`). A **SetReady** after that gets `GAME_FINISHED`.
 
 ## Tournament actions
 
@@ -570,11 +575,15 @@ Only the organizer, with at least 4 players. The players are the ones in the lob
 * `format.rounds`: in the lobby, the rounds it would have with the players there are.
 * `me`: the number of the client's player, `0` when it does not play. `organizer`: whether the client organizes.
 * `online`: the players with a client connected to the tournament now.
-* `result`: `""` while it is played, `WHITE`, `BLACK` or `DRAW`. A draw goes to black in a knockout and in the final.
+* `result`: `""` while it is played, `WHITE`, `BLACK`, `DRAW`, or `NOBODY` when neither player got ready and both
+  lost. A draw goes to black in a knockout and in the final. `forfeit` is there, `true`, when the game was not played
+  because the loser, or both, never got ready: a win by forfeit is a win, and `NOBODY` gives no points to either.
 * `standings`: by points (a win 1, a draw ½), then by tiebreak (Buchholz: the points of the opponents), then by seed.
   Only the rounds count.
 * `final`: once the rounds are over, the first two of the standings (the two left, in a knockout), and the first plays
-  white. `champion`: the number of its winner.
+  white. `champion`: the number of its winner, missing when nobody won it. A knockout where only one player is left
+  has that one as champion without a final, and one where nobody is left ends without champion. A player of a knockout
+  whose next opponent lost without playing goes on without playing either (it is in `byes`).
 
 ### EntrantJoined, EntrantLeft
 
@@ -594,11 +603,11 @@ A player connected to the tournament for the first time, or lost its last connec
 
 ### GameResult
 
-`params`: `round`, `table` and `result` of a game that has ended.
+`params`: `round`, `table`, `result` and `forfeit` of a game that has ended.
 
 ### TournamentFinished
 
-`params`: `champion` (`{ "id", "name" }`).
+`params`: `champion` (`{ "id", "name" }`), or `null` when nobody won the final.
 
 ### Error
 
@@ -652,6 +661,7 @@ When there is no entry for a row/column it means it's an empty position (so equi
 * TURN_1/TURN_2: Turn for the player 1/2 will reject movements given by the other player
 * WIN_1/WIN_2: Game finished won by the player 1/2
 * DRAW: Game finished with a draw
+* BOTH_LOST: Game of a tournament that neither player got ready for
 
 #### Examples
 

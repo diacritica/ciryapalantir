@@ -220,26 +220,26 @@ func TestStarting(t *testing.T) {
 func TestRecordingResults(t *testing.T) {
 	tournament := withPlayers(t, 4, Swiss)
 
-	_, err := tournament.Record(1, 1, WhiteWins)
+	_, err := tournament.Record(1, 1, WhiteWins, false)
 	assert.Equal(t, CodeNotStarted, code(t, err))
 
 	tournament.Start(organizer)
 
-	_, err = tournament.Record(1, 3, WhiteWins)
+	_, err = tournament.Record(1, 3, WhiteWins, false)
 	assert.Equal(t, CodeNoGame, code(t, err))
-	_, err = tournament.Record(2, 1, WhiteWins)
+	_, err = tournament.Record(2, 1, WhiteWins, false)
 	assert.Equal(t, CodeNoGame, code(t, err), "a round that has not started")
-	_, err = tournament.Record(1, 1, "WON")
+	_, err = tournament.Record(1, 1, "WON", false)
 	assert.Equal(t, CodeBadRequest, code(t, err))
 
-	progress, err := tournament.Record(1, 1, WhiteWins)
+	progress, err := tournament.Record(1, 1, WhiteWins, false)
 	require.NoError(t, err)
 	assert.Empty(t, progress.Started, "waiting for the other game")
 
-	_, err = tournament.Record(1, 1, BlackWins)
+	_, err = tournament.Record(1, 1, BlackWins, false)
 	assert.Equal(t, CodeNoGame, code(t, err), "a result is only given once")
 
-	progress, err = tournament.Record(1, 2, Drawn)
+	progress, err = tournament.Record(1, 2, Drawn, false)
 	require.NoError(t, err)
 	assert.Len(t, progress.Started, 2, "the second round starts")
 	assert.Equal(t, 2, progress.Started[0].Round)
@@ -262,10 +262,23 @@ func TestTheStatusIsACopy(t *testing.T) {
 // it starts, and gives the final
 func playAll(t *testing.T, tournament *Tournament, random *rand.Rand, check func(round Round)) *Game {
 	t.Helper()
+	final := playWith(t, tournament, func() (Result, bool) {
+		return []Result{WhiteWins, BlackWins, Drawn}[random.Intn(3)], false
+	}, check)
+	require.NotNil(t, final)
+	status := tournament.Status()
+	assert.Equal(t, final.Winner(), status.Champion)
+	return final
+}
+
+// Plays the whole tournament with the results given, checking each round
+// as it starts, and gives the final, if there was one
+func playWith(t *testing.T, tournament *Tournament, result func() (Result, bool), check func(round Round)) *Game {
+	t.Helper()
 	progress, err := tournament.Start(organizer)
 	require.NoError(t, err)
 
-	for progress.Champion == nil {
+	for !progress.Finished {
 		require.NotEmpty(t, progress.Started, "something has to be played")
 		status := tournament.Status()
 
@@ -276,8 +289,8 @@ func playAll(t *testing.T, tournament *Tournament, random *rand.Rand, check func
 		var next Progress
 
 		for _, g := range progress.Started {
-			result := []Result{WhiteWins, BlackWins, Drawn}[random.Intn(3)]
-			next, err = tournament.Record(g.Round, g.Table, result)
+			outcome, forfeit := result()
+			next, err = tournament.Record(g.Round, g.Table, outcome, forfeit)
 			require.NoError(t, err)
 		}
 
@@ -286,7 +299,13 @@ func playAll(t *testing.T, tournament *Tournament, random *rand.Rand, check func
 
 	status := tournament.Status()
 	assert.Equal(t, Finished, status.State)
-	assert.Equal(t, status.Final.Winner(), status.Champion)
+
+	if progress.Champion != nil {
+		assert.Equal(t, progress.Champion.ID, status.Champion)
+	} else {
+		assert.Zero(t, status.Champion)
+	}
+
 	return status.Final
 }
 
@@ -455,15 +474,15 @@ func TestADrawGoesToBlack(t *testing.T) {
 	progress, _ := tournament.Start(organizer)
 	first, second := progress.Started[0], progress.Started[1]
 
-	tournament.Record(1, first.Table, Drawn)
-	progress, _ = tournament.Record(1, second.Table, WhiteWins)
+	tournament.Record(1, first.Table, Drawn, false)
+	progress, _ = tournament.Record(1, second.Table, WhiteWins, false)
 
 	final := progress.Started[0]
 	assert.Equal(t, 0, final.Round)
 	assert.Equal(t, second.White, final.White, "the best seed left plays white")
 	assert.Equal(t, first.Black, final.Black)
 
-	progress, _ = tournament.Record(0, 1, Drawn)
+	progress, _ = tournament.Record(0, 1, Drawn, false)
 	assert.Equal(t, first.Black, progress.Champion.ID)
 }
 
@@ -490,12 +509,12 @@ func TestStandings(t *testing.T) {
 		return points
 	}
 
-	tournament.Record(1, g1.Table, WhiteWins)
+	tournament.Record(1, g1.Table, WhiteWins, false)
 	assert.Equal(t, 1.0, points()[g1.White])
 	assert.Equal(t, 0.0, points()[g1.Black])
 	assert.Equal(t, 1.0, points()[round.Byes[0]], "resting in a Swiss round is a point")
 
-	tournament.Record(1, g2.Table, Drawn)
+	tournament.Record(1, g2.Table, Drawn, false)
 	assert.Equal(t, 0.5, points()[g2.White])
 	assert.Equal(t, 0.5, points()[g2.Black])
 	standings := tournament.Standings()
@@ -507,4 +526,114 @@ func TestStandings(t *testing.T) {
 
 func abs(n int) int {
 	return max(n, -n)
+}
+
+// Games that nobody, or only one, got ready for, in every system and size:
+// every tournament still ends, and nobody who lost a knockout plays again
+func TestForfeits(t *testing.T) {
+	for _, system := range systems {
+		for players := 4; players <= 20; players++ {
+			random := rand.New(rand.NewSource(int64(players)))
+			tournament := withPlayers(t, players, system)
+
+			final := playWith(t, tournament, func() (Result, bool) {
+				switch random.Intn(5) {
+				case 0:
+					return Nobody, true
+				case 1:
+					return []Result{WhiteWins, BlackWins}[random.Intn(2)], true
+				}
+				return []Result{WhiteWins, BlackWins, Drawn}[random.Intn(3)], false
+			}, func(round Round) {
+				checkEveryoneOnce(t, tournament, round)
+
+				if system == Knockout {
+					out := knockedOut(tournament.Status().Rounds[:round.Number-1])
+
+					for _, g := range round.Games {
+						assert.False(t, out[g.White] || out[g.Black], "%s of %d: someone who is out plays", system, players)
+					}
+
+					for _, id := range round.Byes {
+						assert.False(t, out[id], "%s of %d: someone who is out goes on", system, players)
+					}
+				}
+			})
+
+			status := tournament.Status()
+
+			if final != nil {
+				assert.Equal(t, final.Winner(), status.Champion, "%s of %d", system, players)
+			}
+		}
+	}
+}
+
+func TestNobodyGetsReady(t *testing.T) {
+	tournament := withPlayers(t, 4, Swiss)
+	progress, _ := tournament.Start(organizer)
+	g := progress.Started[0]
+	tournament.Record(1, g.Table, Nobody, false)
+	game := tournament.Status().Rounds[0].Games[0]
+	assert.True(t, game.Forfeit, "nobody is always a forfeit")
+	assert.Zero(t, game.Winner())
+
+	for _, s := range tournament.Standings() {
+		if s.ID == g.White || s.ID == g.Black {
+			assert.Zero(t, s.Points, "both lose")
+			assert.Equal(t, 1, s.Played)
+		}
+	}
+
+	_, err := tournament.Record(1, progress.Started[1].Table, Drawn, true)
+	assert.Equal(t, CodeBadRequest, code(t, err), "a draw is never a forfeit")
+}
+
+// A knockout where the last ones all lose ends without a champion, and one
+// with a single player left has it as champion without a final
+func TestAKnockoutThatRunsOut(t *testing.T) {
+	tournament := withPlayers(t, 4, Knockout)
+	tournament.Start(organizer)
+	tournament.Record(1, 1, Nobody, true)
+	progress, err := tournament.Record(1, 2, Nobody, true)
+	require.NoError(t, err)
+	assert.True(t, progress.Finished)
+	assert.Nil(t, progress.Champion)
+	assert.Nil(t, tournament.Status().Final)
+
+	tournament = withPlayers(t, 4, Knockout)
+	started, _ := tournament.Start(organizer)
+	tournament.Record(1, 1, Nobody, true)
+	progress, _ = tournament.Record(1, 2, BlackWins, true)
+	assert.True(t, progress.Finished)
+	assert.Equal(t, started.Started[1].Black, progress.Champion.ID)
+
+	// Eight players: three games of the first round with nobody, so the one
+	// who won goes on alone and meets nobody until the final
+	tournament = withPlayers(t, 8, Knockout)
+	started, _ = tournament.Start(organizer)
+	for _, g := range started.Started[:3] {
+		tournament.Record(1, g.Table, Nobody, true)
+	}
+	progress, _ = tournament.Record(1, started.Started[3].Table, WhiteWins, false)
+	assert.True(t, progress.Finished, "only one is left")
+	assert.Equal(t, started.Started[3].White, progress.Champion.ID)
+}
+
+// Neither player of the final gets ready: the tournament has no champion
+func TestNobodyInTheFinal(t *testing.T) {
+	tournament := withPlayers(t, 4, League)
+	progress, _ := tournament.Start(organizer)
+
+	for tournament.State() == Rounds {
+		for _, g := range progress.Started {
+			progress, _ = tournament.Record(g.Round, g.Table, WhiteWins, false)
+		}
+	}
+
+	progress, err := tournament.Record(0, 1, Nobody, true)
+	require.NoError(t, err)
+	assert.True(t, progress.Finished)
+	assert.Nil(t, progress.Champion)
+	assert.Zero(t, tournament.Status().Champion)
 }

@@ -53,9 +53,9 @@ type Room struct {
 	// Closed when the room ends
 	done chan struct{}
 
-	// Told once, from the room goroutine, how its game ended. Only the
-	// games of a tournament have it
-	report   func(GameState)
+	// Told once, from the room goroutine, how its game ended and whether it
+	// was a forfeit. Only the games of a tournament have it
+	report   func(state GameState, forfeit bool)
 	reported bool
 }
 
@@ -68,7 +68,7 @@ func NewRoom(code ID) *Room {
 	return newRoom(code, NewGame(), nil)
 }
 
-func newRoom(code ID, game *Game, report func(GameState)) *Room {
+func newRoom(code ID, game *Game, report func(GameState, bool)) *Room {
 	r := &Room{
 		code:       code,
 		game:       game,
@@ -134,9 +134,9 @@ func (r *Room) EndIfEmptySince(since time.Time) bool {
 
 func (r *Room) run() {
 	// Fires when the running clock of the game reaches 0, or the time to
-	// accept a rematch passes
-	var clock *time.Timer
-	var timeout <-chan time.Time
+	// accept a rematch or to get ready passes. A game of a tournament waits
+	// for its players from the start, even if nobody ever comes
+	clock, timeout := r.arm(nil)
 
 	for {
 		select {
@@ -179,28 +179,38 @@ func (r *Room) run() {
 		// A move or the clock may have ended the game
 		if r.report != nil && !r.reported && r.game.Finished() {
 			r.reported = true
-			r.safely("report", func() { r.report(r.game.State()) })
+			r.safely("report", func() { r.report(r.game.State(), r.game.Forfeited()) })
 		}
 
 		// Only a message or the clock change the game, but setting the timer
 		// again after anything is simpler and cheap
-		if clock != nil {
-			clock.Stop()
-		}
-
-		clock, timeout = nil, nil
-
-		left, running := r.game.TimeLeft()
-
-		if rematch, open := r.game.RematchLeft(); open && (!running || rematch < left) {
-			left, running = rematch, true
-		}
-
-		if running {
-			clock = time.NewTimer(left)
-			timeout = clock.C
-		}
+		clock, timeout = r.arm(clock)
 	}
+}
+
+// Stops the timer there was and sets one for whatever of the game ends
+// first, if anything has to
+func (r *Room) arm(previous *time.Timer) (*time.Timer, <-chan time.Time) {
+	if previous != nil {
+		previous.Stop()
+	}
+
+	left, running := r.game.TimeLeft()
+
+	if rematch, open := r.game.RematchLeft(); open && (!running || rematch < left) {
+		left, running = rematch, true
+	}
+
+	if ready, waiting := r.game.ReadyLeft(); waiting && (!running || ready < left) {
+		left, running = ready, true
+	}
+
+	if !running {
+		return nil, nil
+	}
+
+	clock := time.NewTimer(left)
+	return clock, clock.C
 }
 
 // A bug in a handler must not take the room, or the server, down

@@ -13,7 +13,10 @@ import (
 //	NOT_STARTED → TURN_1 ⇄ TURN_2 → WIN_1, WIN_2 or DRAW
 //
 // Players sit and get ready while it has not started, and it starts when
-// both are ready.
+// both are ready. A game of a tournament gives them readyTime to do it: if
+// only one is ready by then, that one wins, and if neither is, both lose:
+//
+//	NOT_STARTED → WIN_1, WIN_2 or BOTH_LOST
 type GameState string
 
 const (
@@ -23,6 +26,7 @@ const (
 	Win1       GameState = "WIN_1"
 	Win2       GameState = "WIN_2"
 	Draw       GameState = "DRAW"
+	BothLost   GameState = "BOTH_LOST"
 )
 
 // ErrorCode is why the game refuses a request, sent back in an Error notification
@@ -75,7 +79,14 @@ type Game struct {
 	// A game of a tournament: the tournament chose its configuration and
 	// its players, who cannot change, and there is no rematch
 	fixed bool
+	// Until when the players of a game of a tournament can get ready, and
+	// whether the game ended because someone did not
+	readyUntil time.Time
+	forfeited  bool
 }
+
+// The time the players of a game of a tournament have to get ready
+const ReadyTime = time.Minute
 
 // A second of the clock. The tests make it shorter
 var clockUnit = time.Second
@@ -130,6 +141,8 @@ type GameStatus struct {
 	ClockRunning *int          `json:"clockRunning,omitempty"`
 	// Once the game is over, the rematch offered
 	Rematch *RematchStatus `json:"rematch,omitempty"`
+	// In a game of a tournament, the milliseconds left to get ready
+	ReadyLeft *int64 `json:"readyLeft,omitempty"`
 }
 
 // NewGame makes a game waiting for its players. The board comes when it starts
@@ -143,15 +156,53 @@ func NewGame() *Game {
 }
 
 // NewFixedGame makes a game of a tournament, for those two players with that
-// configuration. It starts when both are ready, as any other
-func NewFixedGame(config GameConfig, white, black Seat) *Game {
+// configuration. It starts when both are ready, as any other, and they have
+// that time to be
+func NewFixedGame(config GameConfig, white, black Seat, ready time.Duration) *Game {
 	g := NewGame()
 	g.config = config
 	white.Color, black.Color = "white", "black"
 	white.Ready, black.Ready = false, false
 	g.seats[1], g.seats[2] = white, black
 	g.fixed = true
+	g.readyUntil = g.now().Add(ready)
 	return g
+}
+
+// ReadyLeft tells how long the players of a game of a tournament still have
+// to get ready, and false when they do not have to
+func (g *Game) ReadyLeft() (time.Duration, bool) {
+	if !g.fixed || g.state != NotStarted {
+		return 0, false
+	}
+
+	return max(g.readyUntil.Sub(g.now()), 0), true
+}
+
+// ExpireReady ends a game of a tournament nobody started in time, and tells
+// whether it did now: who was ready wins, and with nobody ready both lose
+func (g *Game) ExpireReady() bool {
+	if left, waiting := g.ReadyLeft(); !waiting || left > 0 {
+		return false
+	}
+
+	switch {
+	case g.seats[1].Ready:
+		g.state = Win1
+	case g.seats[2].Ready:
+		g.state = Win2
+	default:
+		g.state = BothLost
+	}
+
+	g.forfeited = true
+	return true
+}
+
+// Forfeited tells whether the game ended because a player, or both, did not
+// get ready in time
+func (g *Game) Forfeited() bool {
+	return g.forfeited
 }
 
 func (g *Game) State() GameState {
@@ -179,13 +230,14 @@ func (g *Game) Started() bool {
 }
 
 func (g *Game) Finished() bool {
-	return g.state == Win1 || g.state == Win2 || g.state == Draw
+	return g.state == Win1 || g.state == Win2 || g.state == Draw || g.state == BothLost
 }
 
 func (g *Game) Status() GameStatus {
 	status := GameStatus{Config: g.config, Players: g.seats, State: g.state}
 
-	if g.Started() {
+	// A game of a tournament that ended because nobody started it has no board
+	if g.board != nil {
 		turn, player := g.turn, g.Player()
 		status.Moves = g.moves
 		status.Board = g.board.Data
@@ -203,6 +255,11 @@ func (g *Game) Status() GameStatus {
 	if g.rematch.state != "" {
 		rematch := g.rematchStatus()
 		status.Rematch = &rematch
+	}
+
+	if left, waiting := g.ReadyLeft(); waiting {
+		ms := left.Milliseconds()
+		status.ReadyLeft = &ms
 	}
 
 	return status
@@ -303,6 +360,10 @@ func (g *Game) Stand(user ID, player int) error {
 func (g *Game) SetReady(user ID, player int, ready bool) (started bool, err error) {
 	if err := g.checkOwner(user, player); err != nil {
 		return false, err
+	}
+
+	if g.forfeited {
+		return false, refusal{CodeGameFinished, "the time to get ready is over"}
 	}
 
 	if g.Started() {

@@ -18,10 +18,14 @@ type Store struct {
 	mu          sync.Mutex
 	rooms       map[ID]*Room
 	tournaments map[ID]*TournamentRoom
+
+	// The time the players of a game of a tournament have to get ready. It
+	// does not change once there are tournaments; the tests make it shorter
+	readyTime time.Duration
 }
 
 func NewStore() *Store {
-	return &Store{rooms: make(map[ID]*Room), tournaments: make(map[ID]*TournamentRoom)}
+	return &Store{rooms: make(map[ID]*Room), tournaments: make(map[ID]*TournamentRoom), readyTime: ReadyTime}
 }
 
 // Room returns the room with the given code, if there is one
@@ -39,7 +43,7 @@ func (s *Store) CreateRoom() *Room {
 }
 
 // Makes the room of a game of a tournament, which tells it how it ended
-func (s *Store) createGameRoom(game *Game, report func(GameState)) *Room {
+func (s *Store) createGameRoom(game *Game, report func(GameState, bool)) *Room {
 	return s.addRoom(func(code ID) *Room { return newRoom(code, game, report) })
 }
 

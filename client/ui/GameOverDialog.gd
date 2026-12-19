@@ -6,8 +6,8 @@ extends AcceptDialog
 # scrolled to see how the game went. UI adds it and takes "confirmed" back to
 # the menu
 
-const RESULTS = {"WIN_1": "Ganan las blancas", "WIN_2": "Ganan las negras", "DRAW": "Empate"}
-const CONDITIONS = {"LONDI": "por Londë", "FLAT": "por recuento de ciryar", "TIME": "por tiempo"}
+const RESULTS = {"WIN_1": "Ganan las blancas", "WIN_2": "Ganan las negras", "DRAW": "Empate", "BOTH_LOST": "Pierden los dos"}
+const CONDITIONS = {"LONDI": "por Londë", "FLAT": "por recuento de ciryar", "TIME": "por tiempo", "FORFEIT": "por incomparecencia"}
 # Milliseconds the server gives to accept a rematch
 const REMATCH_TIME = 30000
 

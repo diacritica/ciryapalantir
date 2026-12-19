@@ -10,6 +10,8 @@ const (
 	Flat  WinCondition = "FLAT"
 	// The clock of the loser ran out, however the board was
 	Time WinCondition = "TIME"
+	// The loser never got ready for a game of a tournament
+	Forfeit WinCondition = "FORFEIT"
 )
 
 // Result tells if a game is over, who won and how

@@ -12,6 +12,9 @@ import (
 // missing player, turn or move gets the answer of the game for a wrong one
 
 func (r *Room) dispatch(m *Message, c *Client) {
+	// The time to get ready may be over before its timer has fired
+	r.expireReady()
+
 	switch m.Type {
 	case GetStatus:
 		r.reply(c, statusResponse(r.game.Status()))
@@ -159,6 +162,15 @@ func (r *Room) onTimeout() {
 
 	if r.game.ExpireRematch() {
 		r.broadcast(rematchChanged(r.game.rematchStatus(), r.game.Status()))
+	}
+
+	r.expireReady()
+}
+
+// A game of a tournament whose players did not both get ready in time is over
+func (r *Room) expireReady() {
+	if r.game.ExpireReady() {
+		r.broadcast(gameFinished(r.game.State(), cirya.Forfeit, 0, r.game.Status()))
 	}
 }
 
