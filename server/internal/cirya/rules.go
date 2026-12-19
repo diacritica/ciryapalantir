@@ -12,6 +12,8 @@ const (
 	Time WinCondition = "TIME"
 	// The loser never got ready for a game of a tournament
 	Forfeit WinCondition = "FORFEIT"
+	// The loser gave up during the game
+	Resign WinCondition = "RESIGN"
 )
 
 // Result tells if a game is over, who won and how

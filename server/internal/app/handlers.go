@@ -30,6 +30,8 @@ func (r *Room) dispatch(m *Message, c *Client) {
 		r.onSubmitTurn(m, c)
 	case Rematch:
 		r.onRematch(m, c)
+	case Resign:
+		r.onResign(m, c)
 	default:
 		log.Printf("room %s: cannot handle %s", r.code, m.Type)
 	}
@@ -172,6 +174,18 @@ func (r *Room) expireReady() {
 	if r.game.ExpireReady() {
 		r.broadcast(gameFinished(r.game.State(), cirya.Forfeit, 0, r.game.Status()))
 	}
+}
+
+func (r *Room) onResign(m *Message, c *Client) {
+	player, _ := m.intParam("player")
+	turn, condition, err := r.game.Resign(c.user, player)
+
+	if err != nil {
+		r.refuse(c, err)
+		return
+	}
+
+	r.broadcast(gameFinished(r.game.State(), condition, turn, r.game.Status()))
 }
 
 func (r *Room) onRematch(m *Message, c *Client) {

@@ -450,6 +450,38 @@ func (g *Game) timeUp(player int) cirya.Result {
 	return cirya.Result{Over: true, Winner: 3 - player, Condition: cirya.Time}
 }
 
+// Resign ends the game, which the player gives to the other one. It is a
+// game lost like any other, in any game, with clock or without. A player
+// whose clock had already run out lost on time instead. Tells the turn
+// that was being played
+func (g *Game) Resign(user ID, player int) (turn int, condition cirya.WinCondition, err error) {
+	switch {
+	case !g.Started():
+		return 0, "", refusal{CodeGameNotStarted, "the game has not started yet"}
+	case g.Finished():
+		return 0, "", refusal{CodeGameFinished, "the game is over"}
+	}
+
+	if err := g.checkOwner(user, player); err != nil {
+		return 0, "", err
+	}
+
+	if g.running != 0 {
+		if left := g.left(g.running); left == 0 {
+			g.timeUp(g.running)
+			return g.turn, cirya.Time, nil
+		} else {
+			g.clocks[g.running] = left
+			g.running = 0
+		}
+	}
+
+	g.state = map[int]GameState{1: Win2, 2: Win1}[player]
+	g.condition = cirya.Resign
+	g.offerRematch()
+	return g.turn, cirya.Resign, nil
+}
+
 // Play makes the move of the player for the given turn. A move that breaks
 // the rules is a plain error and leaves the game as it was
 func (g *Game) Play(user ID, player, turn int, move string) (cirya.Result, error) {

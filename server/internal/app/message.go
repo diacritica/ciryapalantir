@@ -30,6 +30,7 @@ const (
 	SetReady     MessageType = "SetReady"
 	SubmitTurn   MessageType = "SubmitTurn"
 	Rematch      MessageType = "Rematch"
+	Resign       MessageType = "Resign"
 )
 
 // Notifications, sent by the server
@@ -71,7 +72,7 @@ const (
 )
 
 var actions = map[MessageType]bool{
-	GetStatus: true, ChangeConfig: true, JoinGame: true, LeaveGame: true, SetReady: true, SubmitTurn: true, Rematch: true,
+	GetStatus: true, ChangeConfig: true, JoinGame: true, LeaveGame: true, SetReady: true, SubmitTurn: true, Rematch: true, Resign: true,
 }
 
 var tournamentActions = map[MessageType]bool{

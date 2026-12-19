@@ -143,8 +143,8 @@ func restoreGame(r GameRecord, ready time.Duration) (*Game, error) {
 		return nil, fmt.Errorf("%s after %d moves", r.State, len(r.Moves))
 	}
 
-	// A game lost on time ends on the turn that was not played
-	if g.Finished() && r.Condition != cirya.Time {
+	// A game lost on time, or given up, ends on the turn that was not played
+	if g.Finished() && r.Condition != cirya.Time && r.Condition != cirya.Resign {
 		g.turn = len(r.Moves)
 	}
 

@@ -313,6 +313,26 @@ game for 30 seconds, until one of them says no. `accept` has to be true or false
 Nobody leaves the room when there is no rematch: the finished game stays there to look at. Every game that ends offers
 it again.
 
+### Resign
+
+```json
+{
+    "type": "Resign",
+    "params": {
+        "player": 1
+    }
+}
+```
+=> Will send a **GameFinished** to every user, with `winCondition` `RESIGN`
+
+The player gives up and the other one wins. It is a game lost like any other: in a tournament it counts as a defeat,
+`forfeit` false. It can be sent at any moment of a game that has started and has not ended, whoever's turn it is, with
+clock or without (**Error** `GAME_NOT_STARTED`, `GAME_FINISHED`). Only the owner of the seat resigns (**Error**
+`NOT_YOUR_SEAT`). The clocks stop where they were. When the clock of the player had already run out, the game is lost on
+time instead (`TIME`). As after any game, a rematch is offered outside tournaments.
+
+## Notifications
+
 ### Error
 
 Only sent to the user whose request could not be done. Nothing changes in the room.
@@ -528,6 +548,7 @@ Sent to every user when a player answers the offer of a rematch, and when its ti
   * `TIME`: the clock of the loser reached 0, however the board was. The server sends it on its own when the clock runs
     out, or instead of the **Turn** of a move that came too late, which is not played. `turn` is then the turn that was
     not played, and the last of `moves` is not a move that ended the game.
+  * `RESIGN`: the loser gave up with **Resign**. `turn` is the turn that was being played, which was not played.
   * `FORFEIT`: a game of a tournament that the loser, or both, did not get ready for in time. It was never played:
     there is no board, and `turn` is 0.
 
