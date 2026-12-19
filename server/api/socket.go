@@ -27,8 +27,40 @@ var upgrader = websocket.Upgrader{
 	CheckOrigin: func(r *http.Request) bool { return true },
 }
 
+// What a websocket connects to: a room or a tournament
+type channel interface {
+	Join(*app.Client) bool
+	Leave(*app.Client)
+	Receive(*app.Client, *app.Message)
+}
+
 // Connects the user of the cookie to a room made with PUT /rooms
 func (s *server) roomSocket(w http.ResponseWriter, r *http.Request) {
+	room, ok := s.store.Room(app.ID(mux.Vars(r)["code"]))
+
+	if !ok {
+		connectTo(w, r, nil, nil, "there is no room with that code")
+		return
+	}
+
+	connectTo(w, r, room, app.ParseMessage, "")
+}
+
+// Connects the user of the cookie to a tournament made with PUT /tournaments
+func (s *server) tournamentSocket(w http.ResponseWriter, r *http.Request) {
+	t, ok := s.store.Tournament(app.ID(mux.Vars(r)["code"]))
+
+	if !ok {
+		connectTo(w, r, nil, nil, "there is no tournament with that code")
+		return
+	}
+
+	connectTo(w, r, t, app.ParseTournamentMessage, "")
+}
+
+// Opens the websocket to the channel, or answers with an error when there
+// is none or the user has no cookie
+func connectTo(w http.ResponseWriter, r *http.Request, ch channel, parse func([]byte) (*app.Message, error), missing string) {
 	user, ok := userOf(r)
 
 	if !ok {
@@ -36,10 +68,8 @@ func (s *server) roomSocket(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	room, ok := s.store.Room(app.ID(mux.Vars(r)["code"]))
-
-	if !ok {
-		http.Error(w, "there is no room with that code", http.StatusNotFound)
+	if ch == nil {
+		http.Error(w, missing, http.StatusNotFound)
 		return
 	}
 
@@ -52,18 +82,18 @@ func (s *server) roomSocket(w http.ResponseWriter, r *http.Request) {
 
 	client := app.NewClient(user)
 
-	// The room ended just now, for lack of clients
-	if !room.Join(client) {
+	// It ended just now, for lack of clients
+	if !ch.Join(client) {
 		conn.Close()
 		return
 	}
 
 	go writeMessages(conn, client)
-	readMessages(conn, room, client)
+	readMessages(conn, ch, parse, client)
 }
 
-// Hands every message of the client to the room until the connection ends
-func readMessages(conn *websocket.Conn, room *app.Room, client *app.Client) {
+// Hands every message of the client to the channel until the connection ends
+func readMessages(conn *websocket.Conn, room channel, parse func([]byte) (*app.Message, error), client *app.Client) {
 	defer func() {
 		room.Leave(client)
 		conn.Close()
@@ -83,7 +113,7 @@ func readMessages(conn *websocket.Conn, room *app.Room, client *app.Client) {
 		}
 
 		conn.SetReadDeadline(time.Now().Add(pongWait))
-		message, err := app.ParseMessage(data)
+		message, err := parse(data)
 
 		if err != nil {
 			log.Print("ignoring a message: ", err)

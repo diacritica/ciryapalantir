@@ -29,6 +29,36 @@ Codes have 6 characters from `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (no 0/O or 1/I/L)
 
 Answers `OK` while the server is up.
 
+## Tournaments
+
+### PUT /tournaments
+
+Creates a tournament in its lobby, organized by the user of the `cirya-user` cookie (`403` without it). The body is
+what does not change once it is made; the format is chosen later, in the lobby, with **ChangeFormat**.
+
+```json
+{
+    "name": "Torneo de Invierno",
+    "organizer": "nauta",
+    "clocks": { "rounds": 300, "final": 420 },
+    "hennethAnnun": { "rounds": false, "final": true }
+}
+```
+
+* `name` and `organizer`: at most 32 characters each. The organizer is the name shown; who organizes does not play.
+* `clocks`: seconds for each player, in the games of the rounds and in the final: 180, 300, 420, 600 or 900.
+* `hennethAnnun`: the rule in the games of the rounds and in the final.
+
+A body that is not valid, has fields it does not know or is longer than 4096 bytes gets `400 Bad Request`.
+
+**Response**
+
+```json
+{ "id": "Q7XK2M" }
+```
+
+The code is shared with the players, who follow the tournament in its websocket, `ws://IP:PORT/tournaments/{code}`.
+
 # WEBSOCKET API
 
 After a room has been created the user can join the WS to send actions and receive notifications related to that room.
@@ -228,7 +258,7 @@ Only sent to the user whose request could not be done. Nothing changes in the ro
 ```
 
 Codes: `BAD_MESSAGE`, `SEAT_TAKEN`, `NOT_YOUR_SEAT`, `NOT_YOUR_TURN`, `STALE_TURN`,
-`GAME_NOT_STARTED`, `GAME_STARTED`, `GAME_FINISHED`, `CONFIG_LOCKED`, `NO_REMATCH`.
+`GAME_NOT_STARTED`, `GAME_STARTED`, `GAME_FINISHED`, `CONFIG_LOCKED`, `NO_REMATCH`, `TOURNAMENT_GAME`.
 
 ### InvalidTurn
 
@@ -428,6 +458,152 @@ Sent to every user when a player answers the offer of a rematch, and when its ti
   * `TIME`: the clock of the loser reached 0, however the board was. The server sends it on its own when the clock runs
     out, or instead of the **Turn** of a move that came too late, which is not played. `turn` is then the turn that was
     not played, and the last of `moves` is not a move that ended the game.
+
+# TOURNAMENT WEBSOCKET
+
+```
+ws://IP:PORT/tournaments/{code}
+```
+
+The `cirya-user` cookie has to be sent; a code that no tournament has gets `404 Not Found`. The organizer, the players
+and whoever wants to look connect here. A tournament ends when it has had no clients and no game has ended for an hour.
+
+Every notification but **Error** carries `tournament`: the whole tournament as that client sees it, see
+**TournamentStatus**. Notifications only say what happened; the client redraws from `tournament`.
+
+The games are played in rooms, with the protocol above: when a round starts each game has its `room`, and its two
+players connect to `ws://IP:PORT/rooms/{room}`. Their seats are already theirs, white in seat 1 and black in seat 2:
+they send **SetReady** (and **JoinGame** with their seat, which changes nothing) and the game starts when both are
+ready. Nobody else can sit, the configuration cannot change and there is no rematch (`TOURNAMENT_GAME`). Anyone can
+connect to watch.
+
+## Tournament actions
+
+### GetStatus
+
+=> Will send back a **TournamentStatus** to the User
+
+### JoinTournament
+
+Enters the user in the lobby, with a name of at most 32 characters. Joining again only changes the name.
+
+```json
+{ "type": "JoinTournament", "params": { "name": "faro" } }
+```
+
+=> Will send an **EntrantJoined** to everybody
+
+Refused with `TOURNAMENT_STARTED`, `TOURNAMENT_FULL`, `ORGANIZER_DOES_NOT_PLAY` or `BAD_MESSAGE`.
+
+### LeaveTournament
+
+Takes the user out of the lobby. => Will send an **EntrantLeft** to everybody
+
+### RemoveEntrant
+
+Only the organizer, in the lobby: takes a player out by its number.
+
+```json
+{ "type": "RemoveEntrant", "params": { "id": 3 } }
+```
+
+=> Will send an **EntrantLeft** to everybody
+
+### ChangeFormat
+
+Only the organizer, in the lobby. Any of the params:
+
+```json
+{ "type": "ChangeFormat", "params": { "system": "SWISS", "rounds": 4, "maxPlayers": 16 } }
+```
+
+* `system`: how the rounds before the final are paired.
+  * `SWISS`: players with the same points who have not met yet; with odd players, the last who has not rested rests,
+    which is a point. Recommended rounds: the halvings from the players to one (7 players, 3 rounds).
+  * `LEAGUE`: everybody plays everybody, `n - 1` rounds with even players and `n` with odd ones, where each one
+    rests once, which gives nothing.
+  * `KNOCKOUT`: by seed (the order they came in), so the two best can only meet in the final; when the players are not
+    a power of two the best seeds skip the first round. Rounds: the halvings minus one, until two are left.
+* `rounds`: only for `SWISS`, from 1 to `maxPlayers - 1`; `0` goes back to the recommended ones. When it starts, it
+  never has more rounds than players minus one.
+* `maxPlayers`: 4, 8, 16, 32 or 64, never below the players already in. 16 by default, with `SWISS`.
+
+=> Will send a **FormatChanged** to everybody
+
+### StartTournament
+
+Only the organizer, with at least 4 players. The players are the ones in the lobby, and the first round starts.
+
+=> Will send a **RoundStarted** to everybody
+
+## Tournament notifications
+
+### TournamentStatus
+
+```json
+{
+    "type": "TournamentStatus",
+    "tournament": {
+        "code": "Q7XK2M",
+        "state": "ROUNDS",
+        "config": { "name": "Torneo de Invierno", "organizer": "nauta", "clocks": { ... }, "hennethAnnun": { ... } },
+        "format": { "system": "SWISS", "rounds": 3, "maxPlayers": 8 },
+        "entrants": [ { "id": 1, "name": "faro" }, { "id": 2, "name": "bruma" }, ... ],
+        "online": [1, 2],
+        "me": 2,
+        "organizer": false,
+        "rounds": [
+            {
+                "number": 1,
+                "games": [ { "round": 1, "table": 1, "white": 1, "black": 2, "result": "WHITE", "room": "KM7Q2X" }, ... ],
+                "byes": [7]
+            }
+        ],
+        "standings": [ { "id": 1, "name": "faro", "points": 1, "tiebreak": 0, "played": 1 }, ... ],
+        "final": { "round": 0, "table": 1, "white": 1, "black": 4, "result": "", "room": "P3ZQ8M" },
+        "champion": 1
+    }
+}
+```
+
+* `state`: `LOBBY` → `ROUNDS` → `FINAL` → `FINISHED`.
+* `format.rounds`: in the lobby, the rounds it would have with the players there are.
+* `me`: the number of the client's player, `0` when it does not play. `organizer`: whether the client organizes.
+* `online`: the players with a client connected to the tournament now.
+* `result`: `""` while it is played, `WHITE`, `BLACK` or `DRAW`. A draw goes to black in a knockout and in the final.
+* `standings`: by points (a win 1, a draw ½), then by tiebreak (Buchholz: the points of the opponents), then by seed.
+  Only the rounds count.
+* `final`: once the rounds are over, the first two of the standings (the two left, in a knockout), and the first plays
+  white. `champion`: the number of its winner.
+
+### EntrantJoined, EntrantLeft
+
+`params`: `entrant` (`{ "id", "name" }`), and `rejoined` (only a new name) or `removed` (by the organizer).
+
+### PresenceChanged
+
+A player connected to the tournament for the first time, or lost its last connection: see `online`.
+
+### FormatChanged
+
+`params`: `format`.
+
+### RoundStarted
+
+`params`: `round`, its number, or `0` for the final. Its games, with their rooms, are in `tournament`.
+
+### GameResult
+
+`params`: `round`, `table` and `result` of a game that has ended.
+
+### TournamentFinished
+
+`params`: `champion` (`{ "id", "name" }`).
+
+### Error
+
+As in a room. Codes of a tournament: `BAD_MESSAGE`, `TOURNAMENT_STARTED`, `TOURNAMENT_FULL`,
+`ORGANIZER_DOES_NOT_PLAY`, `NOT_THE_ORGANIZER`, `NOT_ENTERED`, `TOO_FEW_PLAYERS`.
 
 ## Rules checked by the server
 

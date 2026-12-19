@@ -39,6 +39,7 @@ const (
 	CodeGameFinished   ErrorCode = "GAME_FINISHED"
 	CodeConfigLocked   ErrorCode = "CONFIG_LOCKED"
 	CodeNoRematch      ErrorCode = "NO_REMATCH"
+	CodeTournamentGame ErrorCode = "TOURNAMENT_GAME"
 )
 
 type refusal struct {
@@ -71,6 +72,9 @@ type Game struct {
 
 	// The rematch offered when the game ends, see rematch.go
 	rematch rematchOffer
+	// A game of a tournament: the tournament chose its configuration and
+	// its players, who cannot change, and there is no rematch
+	fixed bool
 }
 
 // A second of the clock. The tests make it shorter
@@ -138,6 +142,18 @@ func NewGame() *Game {
 	}
 }
 
+// NewFixedGame makes a game of a tournament, for those two players with that
+// configuration. It starts when both are ready, as any other
+func NewFixedGame(config GameConfig, white, black Seat) *Game {
+	g := NewGame()
+	g.config = config
+	white.Color, black.Color = "white", "black"
+	white.Ready, black.Ready = false, false
+	g.seats[1], g.seats[2] = white, black
+	g.fixed = true
+	return g
+}
+
 func (g *Game) State() GameState {
 	return g.state
 }
@@ -201,6 +217,10 @@ func (g *Game) ChangeConfig(user ID, change ConfigChange) (GameConfig, error) {
 		return g.config, refusal{CodeGameStarted, "the game has already started"}
 	}
 
+	if g.fixed {
+		return g.config, refusal{CodeTournamentGame, "the tournament chose the configuration"}
+	}
+
 	if len(g.seats) == 2 {
 		return g.config, refusal{CodeConfigLocked, "both players sit: the configuration cannot change"}
 	}
@@ -247,6 +267,8 @@ func (g *Game) Sit(user ID, player int, name, color string) (rejoined bool, err 
 	seat, taken := g.seats[player]
 
 	switch {
+	case g.fixed && seat.UserID == user:
+		return true, nil
 	case taken && seat.UserID != user:
 		return false, refusal{CodeSeatTaken, "this seat is taken by another user"}
 	case g.Started() && taken:
@@ -267,6 +289,10 @@ func (g *Game) Stand(user ID, player int) error {
 
 	if g.Started() {
 		return refusal{CodeGameStarted, "cannot leave a started game"}
+	}
+
+	if g.fixed {
+		return refusal{CodeTournamentGame, "the tournament chose the players"}
 	}
 
 	delete(g.seats, player)

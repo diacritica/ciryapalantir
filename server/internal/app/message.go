@@ -13,6 +13,8 @@ type Message struct {
 	Type   MessageType `json:"type,omitempty"`
 	Params Params      `json:"params,omitempty"`
 	Status *GameStatus `json:"status,omitempty"`
+	// In the messages of a tournament, the tournament as the client sees it
+	Tournament *TournamentView `json:"tournament,omitempty"`
 }
 
 type Params map[string]any
@@ -47,20 +49,54 @@ const (
 	Error          MessageType = "Error"
 )
 
+// Actions of the clients of a tournament, which also send GetStatus
+const (
+	JoinTournament  MessageType = "JoinTournament"
+	LeaveTournament MessageType = "LeaveTournament"
+	RemoveEntrant   MessageType = "RemoveEntrant"
+	ChangeFormat    MessageType = "ChangeFormat"
+	StartTournament MessageType = "StartTournament"
+)
+
+// Notifications of a tournament, which also sends Error
+const (
+	TournamentStatus   MessageType = "TournamentStatus"
+	EntrantJoined      MessageType = "EntrantJoined"
+	EntrantLeft        MessageType = "EntrantLeft"
+	PresenceChanged    MessageType = "PresenceChanged"
+	FormatChanged      MessageType = "FormatChanged"
+	RoundStarted       MessageType = "RoundStarted"
+	GameResult         MessageType = "GameResult"
+	TournamentFinished MessageType = "TournamentFinished"
+)
+
 var actions = map[MessageType]bool{
 	GetStatus: true, ChangeConfig: true, JoinGame: true, LeaveGame: true, SetReady: true, SubmitTurn: true, Rematch: true,
 }
 
-// ParseMessage reads an action sent by a client
+var tournamentActions = map[MessageType]bool{
+	GetStatus: true, JoinTournament: true, LeaveTournament: true, RemoveEntrant: true, ChangeFormat: true, StartTournament: true,
+}
+
+// ParseMessage reads an action sent by a client of a room
 func ParseMessage(data []byte) (*Message, error) {
+	return parseAction(data, actions)
+}
+
+// ParseTournamentMessage reads an action sent by a client of a tournament
+func ParseTournamentMessage(data []byte) (*Message, error) {
+	return parseAction(data, tournamentActions)
+}
+
+func parseAction(data []byte, allowed map[MessageType]bool) (*Message, error) {
 	var m Message
 
 	if err := json.Unmarshal(data, &m); err != nil {
 		return nil, err
 	}
 
-	if !actions[m.Type] {
-		return nil, fmt.Errorf("%q is not an action", m.Type)
+	if !allowed[m.Type] {
+		return nil, fmt.Errorf("%q is not an action here", m.Type)
 	}
 
 	return &m, nil

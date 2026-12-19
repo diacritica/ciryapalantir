@@ -52,6 +52,11 @@ type Room struct {
 	idle       chan idleQuery
 	// Closed when the room ends
 	done chan struct{}
+
+	// Told once, from the room goroutine, how its game ended. Only the
+	// games of a tournament have it
+	report   func(GameState)
+	reported bool
 }
 
 type idleQuery struct {
@@ -60,9 +65,14 @@ type idleQuery struct {
 }
 
 func NewRoom(code ID) *Room {
+	return newRoom(code, NewGame(), nil)
+}
+
+func newRoom(code ID, game *Game, report func(GameState)) *Room {
 	r := &Room{
 		code:       code,
-		game:       NewGame(),
+		game:       game,
+		report:     report,
 		clients:    make(map[*Client]bool),
 		emptySince: time.Now(),
 		register:   make(chan *Client),
@@ -164,6 +174,12 @@ func (r *Room) run() {
 
 		case <-timeout:
 			r.safely("clock", r.onTimeout)
+		}
+
+		// A move or the clock may have ended the game
+		if r.report != nil && !r.reported && r.game.Finished() {
+			r.reported = true
+			r.safely("report", func() { r.report(r.game.State()) })
 		}
 
 		// Only a message or the clock change the game, but setting the timer

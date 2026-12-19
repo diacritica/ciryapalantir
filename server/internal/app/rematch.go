@@ -37,6 +37,10 @@ type RematchStatus struct {
 }
 
 func (g *Game) offerRematch() {
+	if g.fixed {
+		return
+	}
+
 	g.rematch = rematchOffer{state: RematchOpen, until: g.now().Add(rematchTime), accepted: make(map[int]bool)}
 }
 

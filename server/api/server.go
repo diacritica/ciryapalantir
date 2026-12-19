@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"cirya.me/server/internal/app"
+	"cirya.me/server/internal/tournament"
 	"github.com/gorilla/mux"
 )
 
@@ -21,6 +22,8 @@ type server struct {
 //	PUT /users         the user of the cookie, created if needed
 //	PUT /rooms         a new room
 //	GET /rooms/{code}  the websocket of a room, see doc/Protocol.md
+//	PUT /tournaments         a new tournament, organized by the user of the cookie
+//	GET /tournaments/{code}  the websocket of a tournament
 func New(store *app.Store) http.Handler {
 	s := &server{store: store}
 	r := mux.NewRouter()
@@ -32,6 +35,8 @@ func New(store *app.Store) http.Handler {
 	r.HandleFunc("/users", cors(s.user)).Methods(http.MethodPut, http.MethodOptions)
 	r.HandleFunc("/rooms", cors(s.createRoom)).Methods(http.MethodPut, http.MethodOptions)
 	r.HandleFunc("/rooms/{code}", cors(s.roomSocket)).Methods(http.MethodGet, http.MethodOptions)
+	r.HandleFunc("/tournaments", cors(s.createTournament)).Methods(http.MethodPut, http.MethodOptions)
+	r.HandleFunc("/tournaments/{code}", cors(s.tournamentSocket)).Methods(http.MethodGet, http.MethodOptions)
 	r.Use(mux.CORSMethodMiddleware(r))
 
 	return r
@@ -57,6 +62,37 @@ func (s *server) user(w http.ResponseWriter, r *http.Request) {
 
 func (s *server) createRoom(w http.ResponseWriter, r *http.Request) {
 	writeID(w, s.store.CreateRoom().Code())
+}
+
+// The most a request to create a tournament can take
+const maxTournamentRequest = 4096
+
+// Creates a tournament with what its organizer chose: see doc/Protocol.md
+func (s *server) createTournament(w http.ResponseWriter, r *http.Request) {
+	user, ok := userOf(r)
+
+	if !ok {
+		http.Error(w, "the cirya-user cookie is missing", http.StatusForbidden)
+		return
+	}
+
+	var config tournament.Config
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxTournamentRequest))
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&config); err != nil {
+		http.Error(w, "the tournament is not valid JSON: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	t, err := s.store.CreateTournament(user, config)
+
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	writeID(w, t.Code())
 }
 
 func writeID(w http.ResponseWriter, id app.ID) {
