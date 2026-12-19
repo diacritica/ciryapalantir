@@ -409,6 +409,9 @@ func TestMalformedMoveKeepsServerAlive(t *testing.T) {
 	submit(white, 1, 1, "a1")
 	black.expect("Turn")
 	submit(black, 2, 2, "e5")
+
+	// White hears its own turn first, then the one of black
+	white.expect("Turn")
 	white.expect("Turn")
 
 	// One stone in a1 but asks to drop 9
