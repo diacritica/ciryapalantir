@@ -11,8 +11,8 @@ extends Control
 # and off for that seat; with it on, Comenzar sits it and the game starts.
 # The language is chosen in the first screen only, so a game opens in it.
 # Escape goes back to the first screen from the others, leaving the seat and
-# the room when there was one. Crear torneo opens the lobby of the tournament,
-# which has no server behind it yet.
+# the room when there was one. Modo Torneo makes a tournament on the server
+# and opens its lobby; Unirse a torneo enters one with its code and a name.
 
 # The seconds for each player that the server takes, 0 for no clock
 const CLOCKS = [0, 180, 300, 600, 900]
@@ -60,6 +60,17 @@ func _ready():
         _tournament_clock(part).get_node("More").connect("pressed", self, "_change_tournament_clock", [part, 1])
     _show_tournament_clocks()
     $CreateTournament/Panel/Margin/Form/CreateMargin/Create.connect("pressed", self, "_on_create_tournament_pressed")
+    $Welcome/JoinTournamentButton.connect("pressed", self, "_on_join_tournament_pressed")
+    for field in ["CodeSection/InputCode", "NameSection/InputName"]:
+        _join_form().get_node(field).connect("text_changed", self, "_on_join_tournament_typed")
+    _join_form().get_node("EnterButton").connect("pressed", self, "_on_enter_tournament_pressed")
+    Server.connect("tournament_created", self, "_on_tournament_created")
+    Server.connect("tournament_failed", self, "_on_tournament_failed")
+    Server.connect("tournament_message", self, "_on_tournament_message")
+    _on_join_tournament_typed()
+    # Tournaments are made and entered on the server, as the user
+    $CreateTournament/Panel/Margin/Form/CreateMargin/Create.disabled = true
+    $Welcome/JoinTournamentButton.disabled = true
     _show_language()
     _show_config()
 
@@ -89,6 +100,8 @@ func _paint_language(button, chosen):
 func _on_user_logged():
     $Welcome/Panel/Margin/Form/NewGameButton.disabled = false
     $Welcome/Panel/Margin/Form/More/JoinGameButton.disabled = false
+    $CreateTournament/Panel/Margin/Form/CreateMargin/Create.disabled = false
+    $Welcome/JoinTournamentButton.disabled = false
 
 func _on_NewGameButton_pressed():
     Server.connect("room_created", self, "_enter_room", [], CONNECT_ONESHOT)
@@ -111,8 +124,8 @@ func _on_DemoButton_pressed():
     Match.start_demo()
     get_tree().change_scene("res://Game.tscn")
 
-# A new tournament, as designed in Penpot. Nothing in it works yet: Crear
-# torneo goes nowhere, and Escape goes back to the first screen.
+# A new tournament, as designed in Penpot. It is made on the server with
+# Crear torneo, which waits for the user to be logged in
 func _on_TournamentButton_pressed():
     _leave_welcome()
     $CreateTournament.visible = true
@@ -133,20 +146,68 @@ func _show_tournament_clocks():
         clock.get_node("Less").disabled = index <= 0
         clock.get_node("More").disabled = index >= TOURNAMENT_CLOCKS.size() - 1
 
-# The lobby of the tournament, with what was chosen for it
+# The tournament with what was chosen for it, made on the server
 func _on_create_tournament_pressed():
     var form = $CreateTournament/Panel/Margin/Form
-    var rules = []
+    var rules = {}
     for part in ["Rounds", "Final"]:
-        rules.append(form.get_node("Columns/Right/%sSection/Rows/HennethAnnun" % part).pressed)
-    var clocks = [tournament_clocks.Rounds, tournament_clocks.Final]
+        rules[part.to_lower()] = form.get_node("Columns/Right/%sSection/Rows/HennethAnnun" % part).pressed
     var left = form.get_node("Columns/Left")
-    var name = left.get_node("NameSection/Input").text.strip_edges()
-    var organizer = left.get_node("OrganizerSection/Input").text.strip_edges()
-    var bots = form.get_node("Columns/Right/BotsSection/Rows/BotMode").pressed
-    $TournamentRoom.open(name, organizer, left.get_node("ImageSection/ImagePicker").image, clocks, rules, bots)
+    form.get_node("CreateMargin/Create").disabled = true
+    Server.create_tournament({
+        "name": left.get_node("NameSection/Input").text.strip_edges(),
+        "organizer": left.get_node("OrganizerSection/Input").text.strip_edges(),
+        "clocks": {"rounds": tournament_clocks.Rounds, "final": tournament_clocks.Final},
+        "hennethAnnun": rules,
+    })
+
+# Its lobby, with the image and the bots chosen for it
+func _on_tournament_created(code):
+    var form = $CreateTournament/Panel/Margin/Form
+    var image = form.get_node("Columns/Left/ImageSection/ImagePicker").image
+    $TournamentRoom.open_new(code, image, form.get_node("Columns/Right/BotsSection/Rows/BotMode").pressed)
     $CreateTournament.visible = false
     $TournamentRoom.visible = true
+
+func _join_form():
+    return $JoinTournament/Panel/Margin/Form
+
+func _on_join_tournament_pressed():
+    _leave_welcome()
+    $JoinTournament.visible = true
+    _join_form().get_node("CodeSection/InputCode").grab_focus()
+
+# Both the code and the name are needed to enter
+func _on_join_tournament_typed(_text = ""):
+    var filled = true
+    for field in ["CodeSection/InputCode", "NameSection/InputName"]:
+        filled = filled and _join_form().get_node(field).text.strip_edges() != ""
+    _join_form().get_node("EnterButton").disabled = !filled
+
+# The lobby opens when the tournament comes: until then the code may be one
+# that no tournament has
+func _on_enter_tournament_pressed():
+    # Codes are uppercase, as those of the rooms
+    var code = _join_form().get_node("CodeSection/InputCode").text.strip_edges().to_upper()
+    _join_form().get_node("EnterButton").disabled = true
+    $TournamentRoom.join(code, _join_form().get_node("NameSection/InputName").text.strip_edges())
+
+func _on_tournament_message(_message):
+    if $JoinTournament.visible:
+        $JoinTournament.visible = false
+        $TournamentRoom.visible = true
+
+# A code that no tournament has, or a server that does not answer: the code
+# is typed again
+func _on_tournament_failed():
+    $CreateTournament/Panel/Margin/Form/CreateMargin/Create.disabled = !Server.logged_in()
+
+    if $JoinTournament.visible:
+        var input = _join_form().get_node("CodeSection/InputCode")
+        input.text = ""
+        input.placeholder_text = tr("No hay ningún torneo con ese código")
+        input.grab_focus()
+        _on_join_tournament_typed()
 
 # Before the fields, which would keep Escape
 func _input(event):
@@ -165,6 +226,11 @@ func _back_to_welcome():
         yield(get_tree().create_timer(0.2), "timeout")
     if $CreateGame.visible:
         Server.leave_room()
+    if $TournamentRoom.visible or $JoinTournament.visible:
+        # It waits only when a player has to say it leaves
+        var leaving = $TournamentRoom.leave()
+        if leaving is GDScriptFunctionState:
+            yield(leaving, "completed")
     Match.player = 0
     get_tree().reload_current_scene()
 

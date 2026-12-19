@@ -1,7 +1,9 @@
 extends Node
 
-# The connection with the server: the user and the rooms over HTTP, and the
-# websocket of the room, which comes back by itself when it drops.
+# The connection with the server: the user, the rooms and the tournaments
+# over HTTP, and the websockets of the room and of the tournament, which come
+# back by themselves when they drop. A player of a tournament follows it while
+# playing its games, so the two are apart.
 #
 # The server is, in this order: --server=host:port on the command line, the
 # host of the page in a web build, the local server when running from the
@@ -16,6 +18,11 @@ signal connection_lost
 signal notification_received(message)
 signal room_created(id)
 signal user_logged
+signal tournament_created(code)
+# The tournament could not be made, or followed: no tournament has that code,
+# or the server did not answer
+signal tournament_failed
+signal tournament_message(message)
 
 const PUBLIC_SERVER = "play.cirya.me:3333"
 const LOCAL_SERVER = "127.0.0.1:3333"
@@ -28,12 +35,16 @@ var profile = "default"
 var config = ConfigFile.new()
 var ws = null
 var retries = 0
+# The websocket of the tournament followed, and whether it ever opened: one
+# that never did is a code that no tournament has
+var tournament_ws = null
+var tournament_retries = 0
+var tournament_opened = false
 # What this client knows of the session: the user, the room, the seat taken
 # and the names of the players by colour
 var context = {}
 
 func _ready():
-    set_process(false)
     _read_command_line()
     config.load(_config_path())
 
@@ -120,7 +131,6 @@ func leave_room():
         ws.disconnect_from_host()
 
     ws = null
-    set_process(false)
 
 # The seat this user took in a room, so it is taken again when coming back.
 # 0 when it never sat there
@@ -139,9 +149,6 @@ func _open_socket():
 
     if ws.connect_to_url(url, [], false, ["Cookie: cirya-user=%s" % context.user_id]) != OK:
         emit_signal("connection_error", "Cannot connect to %s" % url)
-        return
-
-    set_process(true)
 
 func _on_socket_open(_protocol = ""):
     retries = 0
@@ -150,8 +157,6 @@ func _on_socket_open(_protocol = ""):
 # The connection dropped: while the room is not left, it tries again. On
 # connecting, the server sends the status of the room
 func _on_socket_closed(_clean = false):
-    set_process(false)
-
     if !context.has("room_id"):
         return
 
@@ -177,7 +182,10 @@ func _on_data():
     emit_signal("notification_received", message)
 
 func _process(_delta):
-    ws.poll()
+    if ws:
+        ws.poll()
+    if tournament_ws:
+        tournament_ws.poll()
 
 func get_player_name(color):
     return context.get(color, "")
@@ -241,3 +249,130 @@ func send_rematch(accept):
 
 func send_set_ready(is_ready):
     ws_send_message({"type": "SetReady", "params": {"player": context.player, "ready": is_ready}})
+
+# ---- Tournaments
+
+# A request of its own, so that it never waits for another one. The callback
+# gets the code of the answer and its body as text
+func _request(path, method, body, target, callback):
+    var request = HTTPRequest.new()
+    add_child(request)
+    request.connect("request_completed", self, "_on_request", [request, target, callback])
+    var headers = ["Content-Type: application/json"]
+    if logged_in():
+        headers.append("Cookie: cirya-user=%s" % context.user_id)
+    request.request(_url(path), headers, false, method, JSON.print(body) if body != null else "")
+
+func _on_request(_result, response_code, _headers, body, request, target, callback):
+    request.queue_free()
+    target.call(callback, response_code, body.get_string_from_utf8())
+
+# A new tournament, organized by this user: the body of PUT /tournaments in
+# Protocol.md
+func create_tournament(body):
+    _request("/tournaments", HTTPClient.METHOD_PUT, body, self, "_on_tournament_request")
+
+func _on_tournament_request(response_code, body):
+    if response_code != 200:
+        push_error("cannot create a tournament: HTTP %d" % response_code)
+        emit_signal("tournament_failed")
+        return
+
+    emit_signal("tournament_created", JSON.parse(body).result["id"])
+
+# Follows a tournament: the server sends it whole at once, and again with
+# everything that happens to it
+func follow_tournament(code):
+    leave_tournament()
+    context["tournament_id"] = code
+    tournament_retries = 0
+    tournament_opened = false
+    _open_tournament_socket()
+
+func leave_tournament():
+    stop_tournament_bots()
+    context.erase("tournament_id")
+
+    # The old socket says nothing more, or its closing would count against
+    # the next tournament followed
+    if tournament_ws:
+        for signal_name in ["connection_closed", "connection_error", "connection_established", "data_received"]:
+            for connection in tournament_ws.get_signal_connection_list(signal_name):
+                tournament_ws.disconnect(signal_name, connection.target, connection.method)
+        tournament_ws.disconnect_from_host()
+
+    tournament_ws = null
+
+func get_tournament_code():
+    return context.get("tournament_id", "")
+
+func _open_tournament_socket():
+    tournament_ws = WebSocketClient.new()
+    tournament_ws.verify_ssl = false
+    tournament_ws.connect("connection_closed", self, "_on_tournament_closed")
+    tournament_ws.connect("connection_error", self, "_on_tournament_closed")
+    tournament_ws.connect("connection_established", self, "_on_tournament_open")
+    tournament_ws.connect("data_received", self, "_on_tournament_data")
+    var url = _url("/tournaments/" + context.tournament_id, true)
+
+    if tournament_ws.connect_to_url(url, [], false, ["Cookie: cirya-user=%s" % context.user_id]) != OK:
+        _on_tournament_closed()
+
+func _on_tournament_open(_protocol = ""):
+    tournament_opened = true
+    tournament_retries = 0
+
+# A socket that opened once comes back; one that never did had a code that
+# no tournament has, or no server behind
+func _on_tournament_closed(_clean = false):
+    if !context.has("tournament_id"):
+        return
+
+    # Once the socket is done with its signal, which it would be freed in
+    if !tournament_opened:
+        call_deferred("_fail_tournament")
+        return
+
+    var code = context.tournament_id
+    var delay = RETRY_DELAYS[min(tournament_retries, RETRY_DELAYS.size() - 1)]
+    tournament_retries += 1
+    yield(get_tree().create_timer(delay), "timeout")
+
+    if context.get("tournament_id", "") == code:
+        _open_tournament_socket()
+
+func _fail_tournament():
+    if !context.has("tournament_id"):
+        return
+
+    leave_tournament()
+    emit_signal("tournament_failed")
+
+func _on_tournament_data():
+    var message = JSON.parse(tournament_ws.get_peer(1).get_packet().get_string_from_utf8()).result
+    emit_signal("tournament_message", message)
+
+func send_tournament(type, params = {}):
+    if tournament_ws and tournament_ws.get_connection_status() == WebSocketClient.CONNECTION_CONNECTED:
+        tournament_ws.get_peer(1).put_packet(JSON.print({"type": type, "params": params}).to_utf8())
+
+# A bot of this client that enters the tournament as one more player, with a
+# user of its own, see TournamentBot.gd
+func start_tournament_bot(name):
+    if !has_node("TournamentBots"):
+        var bots = Node.new()
+        bots.name = "TournamentBots"
+        add_child(bots)
+
+    var bot = load("res://tournament/TournamentBot.gd").new()
+    $TournamentBots.add_child(bot)
+    bot.start(_url("/users"), _url("/tournaments/" + context.tournament_id, true), name)
+    return bot
+
+func stop_tournament_bots():
+    if has_node("TournamentBots"):
+        var bots = $TournamentBots
+        remove_child(bots)
+        for bot in bots.get_children():
+            bot.stop()
+        bots.queue_free()

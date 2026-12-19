@@ -3,7 +3,8 @@ extends SceneTree
 # Changes the language in the first screen: its texts and the clock of the
 # new game change at once, the one chosen shows in amber and is kept for the
 # next time, and the names of the players stay as they are. Then the clocks
-# of a new tournament, its lobby, and Escape back to the first screen. From the client
+# of a new tournament, its lobby as the server would show it to its organizer
+# and to a player, and Escape back to the first screen. From the client
 # folder:
 #
 #   godot --no-window --path . -s tests/smoke_menu.gd -- --profile=tests
@@ -63,50 +64,58 @@ func _play():
     check("each clock changes alone", rounds.get_node("Value").text == "3 min" and final.get_node("Value").text == "10 min")
     check("down to three minutes", rounds.get_node("Less").disabled and !rounds.get_node("More").disabled)
 
-    var form = "CreateTournament/Panel/Margin/Form/"
-    menu.get_node(form + "Columns/Left/OrganizerSection/Input").text = "nauta"
-    menu.get_node(form + "Columns/Right/BotsSection/Rows/BotMode").pressed = true
-    menu.get_node(form + "CreateMargin/Create").emit_signal("pressed")
+    # The lobby, with the tournament as the server would send it: e2e_tournament.gd
+    # plays it against the real one
     var lobby = menu.get_node("TournamentRoom")
+    menu.get_node("CreateTournament").visible = false
+    lobby.visible = true
+    lobby.code = "K7Q2MX"
     var rows = "Panel/Margin/Form/Columns/Info/FormatSection/Rows/"
     var rounds_value = lobby.get_node(rows + "Rounds/Value")
-    check("the lobby opens", lobby.visible and !menu.get_node("CreateTournament").visible)
-    check("with the clocks chosen", lobby.get_node("Panel/Margin/Form/Columns/Info/Header/Titles/Clocks").text == "Rondas de 3 min · Final de 10 min")
-    check("and a code of six", lobby.code.length() == 6)
+    var start = lobby.get_node("Panel/Margin/Form/Start")
+    lobby._on_tournament_message(_tournament("TournamentStatus", 0, "SWISS", 2, 16))
+    check("with the clocks of the tournament", lobby.get_node("Panel/Margin/Form/Columns/Info/Header/Titles/Clocks").text == "Rondas de 3 min · Final de 10 min")
     var organizer = lobby.get_node("Panel/Margin/Form/Columns/Info/Header/Titles/Organizer")
-    check("the organizer apart, not a player", organizer.text == "Organiza nauta" and lobby.players.empty())
-    check("waiting for the bots", !lobby.get_node("BotTimer").is_stopped())
-    check("nobody cannot start", lobby.get_node("Panel/Margin/Form/Start").disabled)
-    for i in 7:
-        lobby._bot_comes()
+    check("the organizer apart, not a player", organizer.text == "Organiza nauta" and lobby.entrants().empty())
+    check("nobody cannot start", start.visible and start.disabled)
+    lobby._on_tournament_message(_tournament("EntrantJoined", 7, "SWISS", 3, 16))
+    yield(self, "idle_frame")
     yield(self, "idle_frame")
     var scroll = lobby.get_node("Panel/Margin/Form/Columns/Players/Scroll")
     check("seven fit without scrolling", scroll.scroll_vertical == 0)
-    check("Swiss for seven in three rounds", lobby.players.size() == 7 and rounds_value.text == "3")
-    lobby.get_node(rows + "Pairing/More").emit_signal("pressed")
+    check("Swiss for seven in three rounds", rounds_value.text == "3" and lobby.get_node(rows + "../Hint").text == "Para 7 jugadores se recomiendan 3 rondas")
+    check("seven can start", !start.disabled)
+    lobby._on_tournament_message(_tournament("FormatChanged", 7, "LEAGUE", 7, 16))
     check("a league of seven has seven rounds that cannot change", rounds_value.text == "7" and lobby.get_node(rows + "Rounds/More").disabled)
-    lobby.get_node("Panel/Margin/Form/Columns/Players/Scroll/List").get_child(1).emit_signal("removed")
-    yield(self, "idle_frame")
-    check("one less, and five rounds", lobby.players.size() == 6 and rounds_value.text == "5")
-    lobby.get_node(rows + "Pairing/More").emit_signal("pressed")
-    check("a knockout of six: two rounds before the final", rounds_value.text == "2")
-    for i in 3:
-        lobby.get_node("Panel/Margin/Form/Columns/Players/Scroll/List").get_child(1).emit_signal("removed")
-        yield(self, "idle_frame")
-    check("three cannot start it", lobby.get_node("Panel/Margin/Form/Start").disabled)
-    while lobby.players.size() < lobby.max_players:
-        lobby._bot_comes()
+    lobby._on_tournament_message(_tournament("EntrantLeft", 3, "KNOCKOUT", 1, 16))
+    check("three cannot start it", start.disabled)
+    lobby._on_tournament_message(_tournament("EntrantJoined", 16, "KNOCKOUT", 3, 16))
     for i in 3:
         yield(self, "idle_frame")
     var bar = scroll.get_v_scrollbar()
     check("a full room scrolls down to the last who came", scroll.scroll_vertical > 0 and scroll.scroll_vertical >= bar.max_value - bar.page - 1)
+    check("and cannot have fewer places", lobby.get_node(rows + "MaxPlayers/Less").disabled)
+
+    # As the third player sees it
+    var seen = _tournament("TournamentStatus", 6, "SWISS", 3, 16)
+    seen.tournament.organizer = false
+    seen.tournament.me = 3
+    lobby._on_tournament_message(seen)
+    var marked = []
+    var list = lobby.get_node("Panel/Margin/Form/Columns/Players/Scroll/List")
+    for row in list.get_children():
+        if !row.is_queued_for_deletion() and row.emphasis == "Mine":
+            marked.append(row.get_node("Cells/Rank").text)
+    check("a player sees its row marked", marked == ["3"])
+    check("and waits without the controls", !start.visible and !lobby.get_node("Panel/Margin/Form/Columns/Info/FormatSection").visible and lobby.get_node("Panel/Margin/Form/Waiting").visible)
 
     var escape = InputEventAction.new()
     escape.action = "ui_cancel"
     escape.pressed = true
     Input.parse_input_event(escape)
     Input.flush_buffered_events()
-    yield(self, "idle_frame")
+    # A player says it leaves the lobby before going
+    yield(create_timer(0.5), "timeout")
     yield(self, "idle_frame")
     check("Escape goes back to the first screen", current_scene != menu and current_scene.get_node("Welcome").visible)
 
@@ -127,3 +136,19 @@ func _kept(server):
     var file = ConfigFile.new()
     file.load(server._config_path())
     return file.get_value("user", "language", "")
+
+# A message of the tournament with that many players, the first ones of the
+# bots, and that format, as its organizer gets it
+func _tournament(type, count, system, rounds, most):
+    var entrants = []
+    for i in count:
+        entrants.append({"id": i + 1, "name": menu.get_node("TournamentRoom").BOTS[i]})
+    var params = {}
+    if type == "EntrantJoined" and count > 0:
+        params = {"entrant": entrants[-1]}
+    return {"type": type, "params": params, "tournament": {
+        "code": "K7Q2MX", "state": "LOBBY",
+        "config": {"name": "", "organizer": "nauta", "clocks": {"rounds": 180, "final": 600}, "hennethAnnun": {"rounds": false, "final": true}},
+        "format": {"system": system, "rounds": rounds, "maxPlayers": most},
+        "entrants": entrants, "online": [], "me": 0, "organizer": true, "rounds": [], "standings": [],
+    }}

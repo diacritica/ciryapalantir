@@ -5,7 +5,8 @@
 # scripted one breaks a nossë and ends by Londë, another is configured in the
 # menu first, another reaches the turns of the hallaciryar with the Henneth
 # Annûn rule, two more end with the offer of a rematch, accepted and refused,
-# and in the last ones two bots of the client play each other. Set GODOT to
+# and in the last ones two bots of the client play each other. Between them,
+# the lobby of a tournament, for its organizer and for a player. Set GODOT to
 # the Godot 3.5 binary.
 
 cd "$(dirname "$0")/../.." || exit 1
@@ -39,6 +40,19 @@ done
 ROOM=$(new_room)
 "$BIN/bot" -server "127.0.0.1:$PORT" -room "$ROOM" -delay 200ms > "$BIN/bot-resign.log" 2>&1 &
 output=$("$GODOT" --no-window --path client -s tests/e2e_resign.gd -- --server="127.0.0.1:$PORT" --profile=e2e_resign --room="$ROOM" 2>&1) || status=1
+echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
+echo "$output" | grep -q "SCRIPT ERROR" && status=1
+
+# A tournament made from the menu, with the bots of the client, and another
+# one made here that a player enters with its code
+output=$("$GODOT" --no-window --path client -s tests/e2e_tournament.gd -- --server="127.0.0.1:$PORT" --profile=e2e_organizer 2>&1) || status=1
+echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
+echo "$output" | grep -q "SCRIPT ERROR" && status=1
+curl -s -c "$BIN/cookies" -X PUT "http://127.0.0.1:$PORT/users" > /dev/null
+CODE=$(curl -s -b "$BIN/cookies" -X PUT "http://127.0.0.1:$PORT/tournaments" \
+    -d '{"name": "E2E", "organizer": "e2e", "clocks": {"rounds": 300, "final": 420}, "hennethAnnun": {"rounds": false, "final": false}}' |
+    sed 's/.*"id":"\([^"]*\)".*/\1/')
+output=$("$GODOT" --no-window --path client -s tests/e2e_tournament.gd -- --server="127.0.0.1:$PORT" --profile=e2e_entrant --code="$CODE" 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 

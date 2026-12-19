@@ -8,6 +8,7 @@ const DemoPanel = preload("res://ui/DemoPanel.gd")
 const Settings = preload("res://Settings.gd")
 const MainMenu = preload("res://menus/MainMenu.gd")
 const Game = preload("res://Game.gd")
+const Lobby = preload("res://tournament/Lobby.gd")
 
 const SCENES = ["res://UI.tscn", "res://menus/MainMenu.tscn", "res://tournament/Lobby.tscn", "res://tournament/EntrantRow.tscn", "res://ui/ResignDialog.tscn"]
 const FOLDERS = ["res://", "res://core", "res://menus", "res://table", "res://ui", "res://tournament"]
@@ -63,7 +64,7 @@ func _english():
 # them, and the texts of the scenes
 func _shown():
     var shown = [MainMenu.BOT_NAME, Game.TAMPAR_FULL, DemoPanel.INSERT_TEXT, DemoPanel.STOP_TEXT, DemoPanel.REPLAY_KEYS, DemoPanel.DEMO_HELP]
-    shown += GameOverDialog.RESULTS.values() + GameOverDialog.CONDITIONS.values() + GameOverDialog.RESIGNED.values()
+    shown += GameOverDialog.RESULTS.values() + GameOverDialog.CONDITIONS.values() + GameOverDialog.RESIGNED.values() + Lobby.REFUSED.values()
 
     for folder in FOLDERS:
         for path in _scripts(folder):

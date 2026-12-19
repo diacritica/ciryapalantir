@@ -419,6 +419,30 @@ custom_styles/normal = ExtResource( 30 )
 enabled_focus_mode = 0
 text = "Modo Torneo"
 
+[node name="JoinTournamentButton" type="Button" parent="Welcome"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -328.0
+margin_top = -75.0
+margin_right = -192.0
+margin_bottom = -40.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 10 )
+custom_styles/hover = ExtResource( 31 )
+custom_styles/pressed = ExtResource( 31 )
+custom_styles/focus = ExtResource( 31 )
+custom_styles/disabled = ExtResource( 30 )
+custom_styles/normal = ExtResource( 30 )
+enabled_focus_mode = 0
+text = "Unirse a torneo"
+
 [node name="Language" type="Control" parent="Welcome"]
 anchor_left = 1.0
 anchor_right = 1.0
@@ -1119,6 +1143,179 @@ expand = true
 stretch_mode = 1
 
 [node name="TextureRect2" type="TextureRect" parent="JoinGame/Panel/Margin/Form/JoinGameButton2"]
+anchor_top = 0.5
+anchor_bottom = 0.5
+margin_left = -40.0
+margin_top = -32.0
+margin_right = 9.0
+margin_bottom = 32.0
+texture = ExtResource( 8 )
+expand = true
+stretch_mode = 1
+flip_h = true
+
+[node name="JoinTournament" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Panel" type="PanelContainer" parent="JoinTournament"]
+material = ExtResource( 3 )
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -250.0
+margin_top = -380.0
+margin_bottom = -380.0
+margin_right = 250.0
+custom_styles/panel = ExtResource( 23 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Logo" type="Sprite" parent="JoinTournament/Panel"]
+position = Vector2( 250.327, -7.99998 )
+scale = Vector2( 0.645642, 0.645642 )
+texture = ExtResource( 2 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Margin" type="MarginContainer" parent="JoinTournament/Panel"]
+mouse_filter = 2
+custom_constants/margin_top = 109
+custom_constants/margin_bottom = 62
+
+[node name="Form" type="VBoxContainer" parent="JoinTournament/Panel/Margin"]
+mouse_filter = 2
+custom_constants/separation = 63
+
+[node name="CodeSection" type="VBoxContainer" parent="JoinTournament/Panel/Margin/Form"]
+margin_right = 451.0
+rect_min_size = Vector2( 451, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 21
+
+[node name="Code" type="TextureRect" parent="JoinTournament/Panel/Margin/Form/CodeSection"]
+margin_right = 451.0
+margin_bottom = 31.0
+rect_min_size = Vector2( 451, 31 )
+size_flags_horizontal = 4
+texture = ExtResource( 18 )
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="JoinTournament/Panel/Margin/Form/CodeSection/Code"]
+margin_left = -25.6833
+margin_top = -2.43964
+margin_right = 474.317
+margin_bottom = 31.5604
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 4 )
+text = "Código del torneo"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="InputCode" type="LineEdit" parent="JoinTournament/Panel/Margin/Form/CodeSection"]
+margin_right = 342.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 342, 44 )
+size_flags_horizontal = 4
+custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
+custom_fonts/font = SubResource( 14 )
+custom_styles/normal = SubResource( 13 )
+placeholder_text = "Introduce el código del torneo..."
+max_length = 6
+placeholder_alpha = 0.4
+
+[node name="NameSection" type="VBoxContainer" parent="JoinTournament/Panel/Margin/Form"]
+margin_right = 451.0
+rect_min_size = Vector2( 451, 0 )
+mouse_filter = 2
+size_flags_horizontal = 4
+custom_constants/separation = 21
+
+[node name="Name" type="TextureRect" parent="JoinTournament/Panel/Margin/Form/NameSection"]
+margin_right = 451.0
+margin_bottom = 31.0
+rect_min_size = Vector2( 451, 31 )
+size_flags_horizontal = 4
+texture = ExtResource( 18 )
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="JoinTournament/Panel/Margin/Form/NameSection/Name"]
+margin_left = -25.6833
+margin_top = -2.43964
+margin_right = 474.317
+margin_bottom = 31.5604
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_fonts/font = SubResource( 4 )
+text = "Tu nombre"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="InputName" type="LineEdit" parent="JoinTournament/Panel/Margin/Form/NameSection"]
+margin_right = 342.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 342, 44 )
+size_flags_horizontal = 4
+custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
+custom_fonts/font = SubResource( 14 )
+custom_styles/normal = SubResource( 13 )
+placeholder_text = "Como te verán en el torneo..."
+max_length = 32
+placeholder_alpha = 0.4
+
+[node name="EnterButton" type="Button" parent="JoinTournament/Panel/Margin/Form"]
+margin_right = 250.0
+margin_bottom = 50.0
+rect_min_size = Vector2( 250, 50 )
+size_flags_horizontal = 4
+custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
+custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
+custom_styles/hover = ExtResource( 25 )
+custom_styles/pressed = ExtResource( 25 )
+custom_styles/focus = ExtResource( 24 )
+custom_styles/disabled = ExtResource( 26 )
+custom_styles/normal = ExtResource( 24 )
+text = "Entrar al torneo"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureRect" type="TextureRect" parent="JoinTournament/Panel/Margin/Form/EnterButton"]
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+margin_left = -7.99997
+margin_top = -32.0
+margin_right = 41.0
+margin_bottom = 32.0
+texture = ExtResource( 8 )
+expand = true
+stretch_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="JoinTournament/Panel/Margin/Form/EnterButton"]
 anchor_top = 0.5
 anchor_bottom = 0.5
 margin_left = -40.0

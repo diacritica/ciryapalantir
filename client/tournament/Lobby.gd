@@ -7,19 +7,20 @@ extends Control
 # The organizer chooses the format here, because only here is it known how
 # many will play: the pairings, the rounds and how many can come. Every
 # format ends in a final of one game, the first with Ninquë against the
-# second. The other players see the same without the controls, and wait.
-# There are no tournaments on the server yet: the code is made here. With the
-# bot mode, bots come in one after another, as people who got the code.
+# second. The other players see the same without the controls, and wait,
+# with their own row marked.
+# The tournament is the server's: each control sends what it asks for, and
+# the lobby shows what comes back. With the bot mode, bots of this client
+# come in one after another, as people who got the code, each with a user of
+# its own. Once the tournament starts the lobby only says so: the rounds come
+# later.
 
 const EntrantRow = preload("res://tournament/EntrantRow.tscn")
 
-# The letters of a code, without the ones that look like others (0 and O, 1,
-# I and L)
-const CODE_LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
-const CODE_LENGTH = 6
-const SWISS = "Suizo"
-const LEAGUE = "Liga"
-const KNOCKOUT = "Eliminatoria"
+# The systems of pairings as the server names them
+const SWISS = "SWISS"
+const LEAGUE = "LEAGUE"
+const KNOCKOUT = "KNOCKOUT"
 const PAIRINGS = [SWISS, LEAGUE, KNOCKOUT]
 const MAX_PLAYERS = [4, 8, 16, 32, 64]
 # Fewer than these are not a tournament
@@ -36,79 +37,138 @@ const BOT_DELAY = 1.5
 # Cirya DS, as the Disabled variant of Stepper Row
 const LABEL_COLOR = Color(1, 0.788235, 0.490196)
 const LABEL_DISABLED = Color(0.478431, 0.352941, 0.196078)
+# What a refused entry means for the one who wanted in
+const REFUSED = {
+    "TOURNAMENT_STARTED": "El torneo ya ha empezado: lo sigues sin jugar",
+    "TOURNAMENT_FULL": "El torneo está lleno: lo sigues sin jugar",
+}
 
+onready var Server = get_node("/root/Server")
 onready var Info = $Panel/Margin/Form/Columns/Info
 onready var Format = $Panel/Margin/Form/Columns/Info/FormatSection
 onready var Players = $Panel/Margin/Form/Columns/Players
 onready var Start = $Panel/Margin/Form/Start
 
-var organizer = true
-# Whether bots come in, and how many have come, the ones taken out too
-var bots = false
-var bots_come = 0
-var bot_delay = BOT_DELAY
+# The tournament as the server sent it last, {} until it comes
 var tournament = {}
 var code = ""
-var players = []
-var pairing = SWISS
-var rounds = 0
-var max_players = 16
-# Whether the organizer chose the rounds of a Swiss tournament, which
-# otherwise follow the players who come
-var rounds_chosen = false
+# The image chosen when creating it, which only its organizer has for now
+var image = null
+# The name to join with, "" for whoever only looks or organizes
+var join_name = ""
+var refused = ""
+# Whether bots come in, how many have been sent, and the names of those
+# sent that have not come in yet
+var bots = false
+var bots_come = 0
+var bots_on_the_way = []
+var bot_delay = BOT_DELAY
 
 func _ready():
     $BotTimer.connect("timeout", self, "_bot_comes")
+    Server.connect("tournament_message", self, "_on_tournament_message")
     for row in ["Pairing", "Rounds", "MaxPlayers"]:
         Format.get_node("Rows/%s/Less" % row).connect("pressed", self, "_step", [row, -1])
         Format.get_node("Rows/%s/More" % row).connect("pressed", self, "_step", [row, 1])
+    Start.connect("pressed", self, "_on_start_pressed")
 
-# Shows a tournament just created: its name, who organizes it, its image or
-# null, the clock and the Henneth Annûn rule of the rounds and of the final,
-# and whether bots come in
-func open(name, organizer_name, image, clocks, rules, with_bots):
-    var organizer_shown = organizer_name if organizer_name else tr("Organizador")
-    tournament = {"name": name, "organizer": organizer_shown, "image": image, "clocks": clocks, "rules": rules}
-    code = _new_code()
-    players = []
+# The tournament just created by this user, with its image or null, and
+# whether bots come in
+func open_new(tournament_code, picture, with_bots):
+    _open(tournament_code)
+    image = picture
     bots = with_bots
+
+# A tournament to play, entered with its code under that name
+func join(tournament_code, name):
+    _open(tournament_code)
+    join_name = name
+
+func _open(tournament_code):
+    code = tournament_code
+    tournament = {}
+    image = null
+    join_name = ""
+    refused = ""
+    bots = false
     bots_come = 0
+    bots_on_the_way = []
+    $BotTimer.stop()
+    Server.follow_tournament(code)
+
+# Out of the lobby: a player waiting in it leaves it too, so that the place is
+# free for someone else
+func leave():
+    $BotTimer.stop()
+
+    if is_player() and tournament.get("state", "") == "LOBBY":
+        Server.send_tournament("LeaveTournament")
+        # The message goes out before the connection closes
+        yield(get_tree().create_timer(0.2), "timeout")
+
+    Server.leave_tournament()
+
+func is_organizer():
+    return tournament.get("organizer", false)
+
+func is_player():
+    return int(tournament.get("me", 0)) != 0
+
+func entrants():
+    return tournament.get("entrants", [])
+
+func _on_tournament_message(message):
+    if message.type == "Error":
+        if REFUSED.has(message.params.get("code", "")):
+            refused = REFUSED[message.params.code]
+            join_name = ""
+            _show()
+        return
+
+    var first = tournament.empty()
+    tournament = message.tournament
+
+    # Coming in: once, as a player, unless it is the organizer's or one is
+    # already in it
+    if first and join_name and !is_organizer() and !is_player():
+        Server.send_tournament("JoinTournament", {"name": join_name})
+
+    if message.type == "EntrantJoined":
+        bots_on_the_way.erase(message.params.entrant.name)
+
     _wait_for_bot()
-    pairing = SWISS
-    max_players = 16
-    rounds_chosen = false
     _show()
 
-func _new_code():
-    randomize()
-    var letters = ""
+    if message.type == "EntrantJoined" and !message.params.get("rejoined", false):
+        _follow()
 
-    for i in CODE_LENGTH:
-        letters += CODE_LETTERS[randi() % CODE_LETTERS.length()]
-
-    return letters
-
-# ---- The format
+# ---- The format: what the organizer asks the server for
 
 func _step(row, step):
+    var format = tournament.format
+    var change = {}
+
     match row:
         "Pairing":
-            pairing = PAIRINGS[wrapi(PAIRINGS.find(pairing) + step, 0, PAIRINGS.size())]
-            rounds_chosen = false
+            var system = PAIRINGS[wrapi(PAIRINGS.find(format.system) + step, 0, PAIRINGS.size())]
+            change = {"system": system}
+            # A Swiss tournament starts again from the rounds recommended
+            if system == SWISS:
+                change["rounds"] = 0
         "Rounds":
-            rounds = int(clamp(rounds + step, 1, _most_rounds()))
-            rounds_chosen = true
+            change = {"rounds": int(clamp(int(format.rounds) + step, 1, _most_rounds()))}
         "MaxPlayers":
-            var index = int(clamp(MAX_PLAYERS.find(max_players) + step, 0, MAX_PLAYERS.size() - 1))
-            if MAX_PLAYERS[index] >= players.size():
-                max_players = MAX_PLAYERS[index]
-            _wait_for_bot()
-    _show()
+            var index = int(clamp(MAX_PLAYERS.find(int(format.maxPlayers)) + step, 0, MAX_PLAYERS.size() - 1))
+            if MAX_PLAYERS[index] < entrants().size():
+                return
+            change = {"maxPlayers": MAX_PLAYERS[index]}
+
+    Server.send_tournament("ChangeFormat", change)
 
 # The rounds before the final. In a Swiss tournament about the logarithm of
 # the players, so that one can be first alone; in a league one against each
 # of the others, and one more to rest when they are odd; in a knockout the
-# ones that halve the players until two are left
+# ones that halve the players until two are left. As the server has them
 func recommended_rounds(count, system):
     match system:
         LEAGUE:
@@ -120,43 +180,46 @@ func recommended_rounds(count, system):
 func _halvings(count):
     return int(ceil(log(max(count, 1)) / log(2)))
 
+# The server counts a lobby with fewer than four as four
 func _most_rounds():
-    return max(players.size() - 1, 1)
+    return max(max(entrants().size(), MIN_PLAYERS) - 1, 1)
 
 func _hint():
-    var count = players.size()
-    match pairing:
+    var count = entrants().size()
+    match tournament.format.system:
         LEAGUE:
             if count % 2:
                 return tr("Todos contra todos: con %d, cada uno descansa una ronda") % count
-            return tr("Todos contra todos: %d rondas") % rounds
+            return tr("Todos contra todos: %d rondas") % int(tournament.format.rounds)
         KNOCKOUT:
             return tr("Cada ronda deja fuera a la mitad, hasta la final")
     return tr("Para %d jugadores se recomiendan %d rondas") % [count, recommended_rounds(count, SWISS)]
 
+func _on_start_pressed():
+    Server.send_tournament("StartTournament")
+
 # ---- The players
 
-func _remove(index):
-    players.remove(index)
-    _wait_for_bot()
-    _show()
+func _remove(id):
+    Server.send_tournament("RemoveEntrant", {"id": id})
 
-# The next bot comes in a while, if there is room for it
+# The next bot is sent in a while, when there is room for it and the one
+# before has come in
 func _wait_for_bot():
-    if bots and players.size() < max_players and bots_come < BOTS.size():
+    var room = tournament.get("state", "") == "LOBBY" and entrants().size() + bots_on_the_way.size() < int(tournament.format.maxPlayers)
+
+    if bots and is_organizer() and room and bots_on_the_way.empty() and bots_come < BOTS.size():
         if $BotTimer.is_stopped():
             $BotTimer.start(bot_delay * rand_range(0.5, 1.5))
     else:
         $BotTimer.stop()
 
 func _bot_comes():
-    if players.size() >= max_players or bots_come >= BOTS.size():
+    if !bots or bots_come >= BOTS.size():
         return
-    players.append(BOTS[bots_come])
+    bots_on_the_way.append(BOTS[bots_come])
+    Server.start_tournament_bot(BOTS[bots_come])
     bots_come += 1
-    _wait_for_bot()
-    _show()
-    _follow()
 
 # Scrolls the list down to whoever has just come. The list knows its new
 # height once its rows are sorted, a frame later.
@@ -168,50 +231,62 @@ func _follow():
 # ---- Showing it all
 
 func _show():
-    if pairing != SWISS or !rounds_chosen:
-        rounds = recommended_rounds(players.size(), pairing)
-    # Swiss rounds the organizer chose, with fewer players now
-    elif rounds > _most_rounds():
-        rounds = _most_rounds()
+    if tournament.empty():
+        return
+
+    var config = tournament.config
+    var format = tournament.format
+    var organizer = is_organizer()
+    var lobby = tournament.state == "LOBBY"
+    var count = entrants().size()
+    var max_players = int(format.maxPlayers)
+    var rounds = int(format.rounds)
 
     var header = Info.get_node("Header")
-    header.get_node("Image/Picture").texture = tournament.image
+    header.get_node("Image/Picture").texture = image
     var titles = header.get_node("Titles")
-    titles.get_node("Name").text = tournament.name if tournament.name else tr("Torneo sin nombre")
-    titles.get_node("Organizer").text = tr("Organiza %s") % tournament.organizer
-    titles.get_node("Clocks").text = tr("Rondas de %d min · Final de %d min") % [tournament.clocks[0] / 60, tournament.clocks[1] / 60]
+    titles.get_node("Name").text = config.name if config.name else tr("Torneo sin nombre")
+    titles.get_node("Organizer").text = tr("Organiza %s") % (config.organizer if config.organizer else tr("Organizador"))
+    titles.get_node("Clocks").text = tr("Rondas de %d min · Final de %d min") % [int(config.clocks.rounds) / 60, int(config.clocks.final) / 60]
     titles.get_node("Rule").text = _rule()
-    titles.get_node("Format").visible = !organizer
+    titles.get_node("Format").visible = !organizer or !lobby
     titles.get_node("Format").text = tr("%s · %d rondas · hasta %d jugadores") % [_pairing_name(), rounds, max_players]
     Info.get_node("Code/Value").text = code
     Info.get_node("Share/Value").text = "play.cirya.me/t/" + code
 
-    Format.visible = organizer
+    Format.visible = organizer and lobby
     _show_row("Pairing", _pairing_name(), true, true)
-    var fixed = pairing != SWISS
+    var fixed = format.system != SWISS
     _show_row("Rounds", str(rounds), !fixed and rounds > 1, !fixed and rounds < _most_rounds())
     var index = MAX_PLAYERS.find(max_players)
-    _show_row("MaxPlayers", str(max_players), index > 0 and MAX_PLAYERS[index - 1] >= players.size(), index < MAX_PLAYERS.size() - 1)
+    _show_row("MaxPlayers", str(max_players), index > 0 and MAX_PLAYERS[index - 1] >= count, index < MAX_PLAYERS.size() - 1)
     Format.get_node("Rows/Rounds/Label").add_color_override("font_color", LABEL_DISABLED if fixed else LABEL_COLOR)
     Format.get_node("Hint").text = _hint()
 
-    Players.get_node("Ribbon/Label").text = tr("Jugadores · %d / %d") % [players.size(), max_players]
+    Players.get_node("Ribbon/Label").text = tr("Jugadores · %d / %d") % [count, max_players]
     var list = Players.get_node("Scroll/List")
     for row in list.get_children():
         list.remove_child(row)
         row.queue_free()
-    for i in players.size():
+    for i in count:
+        var entrant = entrants()[i]
         var row = EntrantRow.instance()
         list.add_child(row)
-        row.show_player(i + 1, players[i])
-        # Nobody here is the one who looks, who organizes and does not play
-        row.emphasis = "None"
-        row.removable = organizer
-        row.connect("removed", self, "_remove", [i])
+        row.show_player(i + 1, entrant.name)
+        row.emphasis = "Mine" if int(entrant.id) == int(tournament.get("me", 0)) else "None"
+        row.removable = organizer and lobby
+        row.connect("removed", self, "_remove", [int(entrant.id)])
 
-    Start.visible = organizer
-    Start.disabled = players.size() < MIN_PLAYERS
-    $Panel/Margin/Form/Waiting.visible = !organizer
+    Start.visible = organizer and lobby
+    Start.disabled = count < MIN_PLAYERS
+    var waiting = $Panel/Margin/Form/Waiting
+    waiting.visible = !organizer or !lobby
+    if refused:
+        waiting.text = tr(refused)
+    elif !lobby:
+        waiting.text = tr("El torneo ha empezado")
+    else:
+        waiting.text = tr("Esperando a que empiece el torneo…")
 
 func _show_row(row, value, less, more):
     var node = Format.get_node("Rows/" + row)
@@ -220,18 +295,18 @@ func _show_row(row, value, less, more):
     node.get_node("More").disabled = !more
 
 func _rule():
-    var rules = tournament.rules
-    if rules[0] and rules[1]:
+    var rules = tournament.config.hennethAnnun
+    if rules.rounds and rules.final:
         return tr("Henneth Annûn en todas las partidas")
-    if rules[1]:
+    if rules.final:
         return tr("Henneth Annûn solo en la final")
-    if rules[0]:
+    if rules.rounds:
         return tr("Henneth Annûn solo en las rondas")
     return tr("Sin Henneth Annûn")
 
 # The name of a system of pairings as it is shown
 func _pairing_name():
-    match pairing:
+    match tournament.format.system:
         LEAGUE:
             return tr("Liga")
         KNOCKOUT:
