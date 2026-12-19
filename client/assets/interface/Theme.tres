@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=13 format=2]
+[gd_resource type="Theme" load_steps=15 format=2]
 
 [ext_resource path="res://assets/interface/Alegreya-Regular.ttf" type="DynamicFontData" id=1]
 [ext_resource path="res://assets/interface/dialog_window.tres" type="StyleBox" id=2]
@@ -11,9 +11,14 @@
 [ext_resource path="res://assets/interface/dialog_list.tres" type="StyleBox" id=9]
 [ext_resource path="res://assets/interface/dialog_scroll.tres" type="StyleBox" id=10]
 [ext_resource path="res://assets/interface/dialog_scroll_grabber.tres" type="StyleBox" id=11]
+[ext_resource path="res://ui/styles/tooltip.tres" type="StyleBox" id=12]
 
 [sub_resource type="DynamicFont" id=1]
 size = 24
+font_data = ExtResource( 1 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 18
 font_data = ExtResource( 1 )
 
 [resource]
@@ -33,6 +38,10 @@ HScrollBar/styles/grabber_highlight = ExtResource( 11 )
 HScrollBar/styles/grabber_pressed = ExtResource( 11 )
 HScrollBar/styles/scroll = ExtResource( 10 )
 Label/colors/font_color = Color( 1, 1, 1, 1 )
+TooltipLabel/colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
+TooltipLabel/colors/font_color_shadow = Color( 0, 0, 0, 0 )
+TooltipLabel/fonts/font = SubResource( 2 )
+TooltipPanel/styles/panel = ExtResource( 12 )
 TextEdit/colors/font_color = Color( 0.878431, 0.878431, 0.878431, 1 )
 TextEdit/styles/normal = ExtResource( 9 )
 VScrollBar/styles/grabber = ExtResource( 11 )

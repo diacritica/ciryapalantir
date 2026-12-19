@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=2]
+[gd_scene load_steps=41 format=2]
 
 [ext_resource path="res://UI.gd" type="Script" id=1]
 [ext_resource path="res://assets/interface/logo.png" type="Texture" id=2]
@@ -25,6 +25,7 @@
 [ext_resource path="res://assets/interface/send_button_style.tres" type="StyleBox" id=27]
 [ext_resource path="res://assets/interface/send_button_style_hover.tres" type="StyleBox" id=28]
 [ext_resource path="res://assets/interface/flat_button.tres" type="StyleBox" id=29]
+[ext_resource path="res://ui/Tooltips.gd" type="Script" id=30]
 
 [sub_resource type="DynamicFont" id=1]
 size = 18
@@ -677,3 +678,6 @@ focus_mode = 0
 enabled_focus_mode = 0
 custom_styles/normal = ExtResource( 29 )
 flat = true
+
+[node name="Tooltips" type="Node" parent="."]
+script = ExtResource( 30 )
