@@ -126,3 +126,33 @@ En %s no hay %d piezas,%s does not have %d pieces
 Esas piezas de %s no se pueden mover ahora,Those pieces of %s cannot be moved now
 fuera del tablero,off the board
 No se puede soltar en %s,It cannot be dropped: %s
+Torneo sin nombre,Unnamed tournament
+Rondas de %d min · Final de %d min,Rounds of %d min · Final of %d min
+Henneth Annûn en todas las partidas,Henneth Annûn in every game
+Henneth Annûn solo en la final,Henneth Annûn in the final only
+Henneth Annûn solo en las rondas,Henneth Annûn in the rounds only
+Sin Henneth Annûn,No Henneth Annûn
+Final a una partida: 1.º (blancas) contra 2.º,Final in one game: 1st (white) against 2nd
+%s · %d rondas · hasta %d jugadores,%s · %d rounds · up to %d players
+Código del torneo,Tournament code
+Formato,Format
+Emparejamiento,Pairings
+Rondas,Rounds
+Máximo de jugadores,Maximum players
+Para %d jugadores se recomiendan %d rondas,"For %d players, %d rounds are advised"
+"Todos contra todos: con %d, cada uno descansa una ronda","Everyone against everyone: with %d, each one rests a round"
+Todos contra todos: %d rondas,Everyone against everyone: %d rounds
+"Cada ronda deja fuera a la mitad, hasta la final","Each round leaves half out, up to the final"
+Jugadores · %d / %d,Players · %d / %d
+Empezar torneo,Start tournament
+Esperando a que empiece el torneo…,Waiting for the tournament to start…
+Quitar,Remove
+Suizo,Swiss
+Liga,League
+Eliminatoria,Knockout
+Organiza,Organizer
+Organizador,Organizer
+Pruebas,Testing
+Modo bot,Bot mode
+Los bots se apuntan solos y juegan sus partidas,The bots join by themselves and play their games
+Organiza %s,Organized by %s

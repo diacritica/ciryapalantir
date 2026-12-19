@@ -9,8 +9,8 @@ const Settings = preload("res://Settings.gd")
 const MainMenu = preload("res://menus/MainMenu.gd")
 const Game = preload("res://Game.gd")
 
-const SCENES = ["res://UI.tscn", "res://menus/MainMenu.tscn"]
-const FOLDERS = ["res://", "res://core", "res://menus", "res://table", "res://ui"]
+const SCENES = ["res://UI.tscn", "res://menus/MainMenu.tscn", "res://tournament/Lobby.tscn", "res://tournament/EntrantRow.tscn"]
+const FOLDERS = ["res://", "res://core", "res://menus", "res://table", "res://ui", "res://tournament"]
 # Names, numbers, words of the game and what is the same in both languages
 const SAME = [
     "Sandbox", "Demo", "Ninquë", "Morqua", "Username", "User", "ES", "EN", "·", "‹", "›", "5 min", "7 min", "5:00",

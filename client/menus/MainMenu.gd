@@ -11,7 +11,8 @@ extends Control
 # and off for that seat; with it on, Comenzar sits it and the game starts.
 # The language is chosen in the first screen only, so a game opens in it.
 # Escape goes back to the first screen from the others, leaving the seat and
-# the room when there was one.
+# the room when there was one. Crear torneo opens the lobby of the tournament,
+# which has no server behind it yet.
 
 # The seconds for each player that the server takes, 0 for no clock
 const CLOCKS = [0, 180, 300, 600, 900]
@@ -58,6 +59,7 @@ func _ready():
         _tournament_clock(part).get_node("Less").connect("pressed", self, "_change_tournament_clock", [part, -1])
         _tournament_clock(part).get_node("More").connect("pressed", self, "_change_tournament_clock", [part, 1])
     _show_tournament_clocks()
+    $CreateTournament/Panel/Margin/Form/CreateMargin/Create.connect("pressed", self, "_on_create_tournament_pressed")
     _show_language()
     _show_config()
 
@@ -116,7 +118,7 @@ func _on_TournamentButton_pressed():
     $CreateTournament.visible = true
 
 func _tournament_clock(part):
-    return get_node("CreateTournament/Panel/Margin/Form/%sSection/Rows/Clock" % part)
+    return get_node("CreateTournament/Panel/Margin/Form/Columns/Right/%sSection/Rows/Clock" % part)
 
 func _change_tournament_clock(part, step):
     var index = TOURNAMENT_CLOCKS.find(tournament_clocks[part])
@@ -130,6 +132,21 @@ func _show_tournament_clocks():
         clock.get_node("Value").text = "%d min" % (tournament_clocks[part] / 60)
         clock.get_node("Less").disabled = index <= 0
         clock.get_node("More").disabled = index >= TOURNAMENT_CLOCKS.size() - 1
+
+# The lobby of the tournament, with what was chosen for it
+func _on_create_tournament_pressed():
+    var form = $CreateTournament/Panel/Margin/Form
+    var rules = []
+    for part in ["Rounds", "Final"]:
+        rules.append(form.get_node("Columns/Right/%sSection/Rows/HennethAnnun" % part).pressed)
+    var clocks = [tournament_clocks.Rounds, tournament_clocks.Final]
+    var left = form.get_node("Columns/Left")
+    var name = left.get_node("NameSection/Input").text.strip_edges()
+    var organizer = left.get_node("OrganizerSection/Input").text.strip_edges()
+    var bots = form.get_node("Columns/Right/BotsSection/Rows/BotMode").pressed
+    $TournamentRoom.open(name, organizer, left.get_node("ImageSection/ImagePicker").image, clocks, rules, bots)
+    $CreateTournament.visible = false
+    $TournamentRoom.visible = true
 
 # Before the fields, which would keep Escape
 func _input(event):

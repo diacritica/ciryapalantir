@@ -23,19 +23,19 @@
 
 [Button Large/Primary/Ribbons/Default]
 .      style       assets/interface/ribbon_button_style.tres
-label  text        menus/MainMenu.tscn#Welcome/Panel/Margin/Form/NewGameButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/CreateMargin/Create
+label  text        menus/MainMenu.tscn#Welcome/Panel/Margin/Form/NewGameButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/CreateMargin/Create tournament/Lobby.tscn#Panel/Margin/Form/Start
 [Button Large/Primary/Ribbons/Hover]
 .      style       assets/interface/ribbon_button_style_hover.tres
-label  text:hover  menus/MainMenu.tscn#Welcome/Panel/Margin/Form/NewGameButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/CreateMargin/Create
+label  text:hover  menus/MainMenu.tscn#Welcome/Panel/Margin/Form/NewGameButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/CreateMargin/Create tournament/Lobby.tscn#Panel/Margin/Form/Start
 [Button Large/Primary/Ribbons/Pressed]
 .      style       assets/interface/ribbon_button_style_hover.tres
-label  text:pressed  menus/MainMenu.tscn#Welcome/Panel/Margin/Form/NewGameButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/CreateMargin/Create
+label  text:pressed  menus/MainMenu.tscn#Welcome/Panel/Margin/Form/NewGameButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/CreateMargin/Create tournament/Lobby.tscn#Panel/Margin/Form/Start
 [Button Large/Primary/Ribbons/Focus]
 .      style       assets/interface/ribbon_button_style.tres
-label  text        menus/MainMenu.tscn#Welcome/Panel/Margin/Form/NewGameButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/JoinGameButton2 UI.tscn#TurnPanel/Confirm menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/CreateMargin/Create
+label  text        menus/MainMenu.tscn#Welcome/Panel/Margin/Form/NewGameButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/JoinGameButton2 UI.tscn#TurnPanel/Confirm menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/CreateMargin/Create tournament/Lobby.tscn#Panel/Margin/Form/Start
 [Button Large/Primary/Ribbons/Disabled]
 .      style       assets/interface/ribbon_button_style_disabled.tres
-label  text:disabled  menus/MainMenu.tscn#Welcome/Panel/Margin/Form/NewGameButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/CreateMargin/Create
+label  text:disabled  menus/MainMenu.tscn#Welcome/Panel/Margin/Form/NewGameButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/JoinGameButton menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/JoinGameButton2 UI.tscn#TurnPanel/Confirm tournament/Tournament.tscn#Player/Mine/Margin/Box/Back menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/CreateMargin/Create tournament/Lobby.tscn#Panel/Margin/Form/Start
 
 [Button Large/Primary/None/Default]
 .      style       assets/interface/button_style.tres
@@ -162,10 +162,10 @@ Ribbon Title/label  text  UI.tscn#CodePanel/ShareText/Label UI.tscn#CodePanel/Co
 value  text        UI.tscn#CodePanel/ShareText/Link UI.tscn#CodePanel/CodeText/Code
 [Info Field Large]
 Ribbon Title/ribbon/ribbon  fill  assets/interface/ribbon-medium.svg#path894
-Ribbon Title/label  text  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Share/Ribbon/Label menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Code/Ribbon/Label menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Choose/Label menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/Code/Label
-value  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Share/URL menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Code/CodeLabel
+Ribbon Title/label  text  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Share/Ribbon/Label menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Code/Ribbon/Label menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Choose/Label menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/Code/Label tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/Code/Ribbon/Label tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/Share/Ribbon/Label
+value  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Share/URL menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Code/CodeLabel tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/Code/Value tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/Share/Value
 [Ribbon Title Small | Ribbon Title Medium]
-label  text        UI.tscn#Moves/Title/Label2 tournament/Tournament.tscn#Player/Mine/Margin/Box/NowRibbon/Label tournament/Tournament.tscn#Player/Mine/Margin/Box/GamesRibbon/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/NameSection/Ribbon/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/ImageSection/Ribbon/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Ribbon/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Ribbon/Label
+label  text        UI.tscn#Moves/Title/Label2 tournament/Tournament.tscn#Player/Mine/Margin/Box/NowRibbon/Label tournament/Tournament.tscn#Player/Mine/Margin/Box/GamesRibbon/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Ribbon/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/ImageSection/Ribbon/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Ribbon/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Ribbon/Label tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Ribbon/Label tournament/Lobby.tscn#Panel/Margin/Form/Columns/Players/Ribbon/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Ribbon/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/BotsSection/Ribbon/Label
 [Ribbon Title Small]
 ribbon/ribbon  fill  assets/interface/ribbon-small.svg#path896
 [Ribbon Title Medium]
@@ -281,12 +281,12 @@ player-name  text  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/
 side   text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Label
 
 [Text Field Menu/Filled]
-.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:custom_styles/normal menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/InputName:custom_styles/normal menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:custom_styles/normal menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/NameSection/Input:custom_styles/normal
+.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:custom_styles/normal menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/InputName:custom_styles/normal menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:custom_styles/normal menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input:custom_styles/normal menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input:custom_styles/normal
 value  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/InputName
-value  fill        menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:custom_colors/font_color menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/NameSection/Input:custom_colors/font_color
+value  fill        menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:custom_colors/font_color menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input:custom_colors/font_color menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input:custom_colors/font_color
 [Text Field Menu/Placeholder]
 .      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:custom_styles/normal
-placeholder  alpha  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:placeholder_alpha menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/InputName:placeholder_alpha menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:placeholder_alpha menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/NameSection/Input:placeholder_alpha
+placeholder  alpha  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:placeholder_alpha menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/InputName:placeholder_alpha menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:placeholder_alpha menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input:placeholder_alpha menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input:placeholder_alpha
 placeholder  size  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:custom_fonts/font
 [Side Card Ninquë/Editing | Side Card Morqua/Editing]
 name-field  style  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:custom_styles/normal
@@ -297,23 +297,34 @@ play/label  text   menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/
 
 [Glyph Button Less/Default | Glyph Button More/Default]
 .      style       assets/interface/glyph_button_style.tres
-label  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/More
+label  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/More
 [Glyph Button Less/Hover | Glyph Button More/Hover]
 .      style       assets/interface/glyph_button_style_hover.tres
-label  text:hover  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/More
+label  text:hover  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/More
 [Glyph Button Less/Pressed | Glyph Button More/Pressed]
 .      style       assets/interface/glyph_button_style_hover.tres
-label  text:pressed  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/More
+label  text:pressed  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/More
 [Glyph Button Less/Disabled | Glyph Button More/Disabled]
 .      style       assets/interface/glyph_button_style_disabled.tres
-label  text:disabled  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/More
-[Stepper Row]
-label  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/Label
-value  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Value menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/Value menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/Value
+label  text:disabled  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Less menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/More
+[Stepper Row False]
+label  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/Label menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/Label tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/Label tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/Label tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/Label
+value  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Value menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/Value menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/Value tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/Value tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/Value tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/Value
 less   style       assets/interface/glyph_button_style.tres
-less/label  text   menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/Less
+less/label  text   menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/Less menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/Less tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/Less
 more   style       assets/interface/glyph_button_style.tres
-more/label  text   menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/Clock/More
+more/label  text   menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock/More menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Pairing/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/Rounds/More tournament/Lobby.tscn#Panel/Margin/Form/Columns/Info/FormatSection/Rows/MaxPlayers/More
+
+// A row that cannot change, such as the rounds of a league in the lobby of a
+// tournament: its buttons are the disabled glyph buttons, and the lobby dims
+// its label
+[Stepper Row True]
+less   style       assets/interface/glyph_button_style_disabled.tres
+more   style       assets/interface/glyph_button_style_disabled.tres
+label  fill        tournament/Lobby.gd#LABEL_DISABLED
+value  ignore
+less/label  ignore
+more/label  ignore
 
 [Switch True/False]
 track  shape       assets/interface/toggle-on.svg#track
@@ -328,17 +339,17 @@ knob   shape       assets/interface/toggle-on-disabled.svg#knob
 track  shape       assets/interface/toggle-disabled.svg#track
 knob   shape       assets/interface/toggle-disabled.svg#knob
 [Switch Row True/False]
-label  text:pressed  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/HennethAnnun
-label  text:hover_pressed  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/HennethAnnun
+label  text:pressed  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/BotsSection/Rows/BotMode
+label  text:hover_pressed  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/BotsSection/Rows/BotMode
 switch/track  shape  assets/interface/toggle-on.svg#track
 switch/knob  shape  assets/interface/toggle-on.svg#knob
 [Switch Row False/False]
-label  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/HennethAnnun
-label  text:hover  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/HennethAnnun
+label  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/BotsSection/Rows/BotMode
+label  text:hover  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/BotsSection/Rows/BotMode
 switch/track  shape  assets/interface/toggle-off.svg#track
 switch/knob  shape  assets/interface/toggle-off.svg#knob
 [Switch Row True/True | Switch Row False/True]
-label  text:disabled  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/RoundsSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/FinalSection/Rows/HennethAnnun
+label  text:disabled  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/HennethAnnun menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Right/BotsSection/Rows/BotMode
 [Switch Row True/True]
 switch/track  shape  assets/interface/toggle-on-disabled.svg#track
 switch/knob  shape  assets/interface/toggle-on-disabled.svg#knob
@@ -500,6 +511,26 @@ selected  fill     tournament/Tab.tscn#Box/Bar:color
 label     fill     tournament/Tab.gd#OTHER_TEXT
 [Tab True | Tab False]
 label     size     tournament/Tab.tscn#Box/Label:custom_fonts/font
+
+[Entrant Row None/False | Entrant Row Mine/False | Entrant Row None/True]
+rank/rank  text    tournament/EntrantRow.tscn#Cells/Rank
+name/name  text    tournament/EntrantRow.tscn#Cells/Name
+[Entrant Row None/False]
+.      style       tournament/styles/standing_row.tres
+[Entrant Row Mine/False]
+.      style       tournament/styles/standing_row_mine.tres
+mine   fill        tournament/EntrantRow.tscn#Mine:color
+[Entrant Row None/True]
+action/action  text  tournament/EntrantRow.tscn#Cells/Action/Remove
+action/action  text:hover  tournament/EntrantRow.tscn#Cells/Action/Remove
+action/action  text:pressed  tournament/EntrantRow.tscn#Cells/Action/Remove
+
+// Every tooltip: the panel in the theme, and its text broken in lines by
+// ui/Tooltips.gd with the font of type.label.tag
+[Tooltip]
+.      style       ui/styles/tooltip.tres
+label  fill        assets/interface/Theme.tres#TooltipLabel/colors/font_color
+label  size        assets/interface/Theme.tres#TooltipLabel/fonts/font
 
 // ---- Texts and colours that are in no component
 

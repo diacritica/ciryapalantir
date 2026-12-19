@@ -468,6 +468,46 @@
     "font": "type.control.default"
    }
   },
+  "Entrant Row Mine/False": {
+   ".": {
+    "fill": "color.surface.panel-active"
+   },
+   "mine": {
+    "fill": "color.border.accent"
+   },
+   "name/name": {
+    "fill": "color.text.default",
+    "font": "type.control.option"
+   },
+   "rank/rank": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   }
+  },
+  "Entrant Row None/False": {
+   "name/name": {
+    "fill": "color.text.default",
+    "font": "type.control.option"
+   },
+   "rank/rank": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   }
+  },
+  "Entrant Row None/True": {
+   "action/action": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "name/name": {
+    "fill": "color.text.default",
+    "font": "type.control.option"
+   },
+   "rank/rank": {
+    "fill": "color.text.muted",
+    "font": "type.control.option"
+   }
+  },
   "Game Row Draw": {
    "action/action": {
     "fill": "color.text.accent",
@@ -1779,7 +1819,7 @@
     "font": "type.label.tag"
    }
   },
-  "Stepper Row": {
+  "Stepper Row False": {
    "label": {
     "fill": "color.text.accent",
     "font": "type.control.option"
@@ -1800,6 +1840,34 @@
    },
    "more/label": {
     "fill": "color.text.accent",
+    "font": "type.control.glyph"
+   },
+   "value": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   }
+  },
+  "Stepper Row True": {
+   "label": {
+    "fill": "color.text.disabled",
+    "font": "type.control.option"
+   },
+   "less": {
+    "fill": "color.action.bg-disabled",
+    "stroke": "color.border.disabled",
+    "width": "border.control"
+   },
+   "less/label": {
+    "fill": "color.text.disabled",
+    "font": "type.control.glyph"
+   },
+   "more": {
+    "fill": "color.action.bg-disabled",
+    "stroke": "color.border.disabled",
+    "width": "border.control"
+   },
+   "more/label": {
+    "fill": "color.text.disabled",
     "font": "type.control.glyph"
    },
    "value": {
@@ -2020,6 +2088,25 @@
     "font": "type.field.move"
    }
   },
+  "Tooltip": {
+   ".": {
+    "fill": "color.surface.field",
+    "radius": "radius.field",
+    "shadow": {
+     "blur": 16,
+     "color": "#000000/0.6",
+     "spread": 0,
+     "x": 0,
+     "y": 4
+    },
+    "stroke": "color.border.field",
+    "width": 1
+   },
+   "label": {
+    "fill": "color.text.parchment",
+    "font": "type.label.tag"
+   }
+  },
   "Turn Bar": {
    ".": {
     "fill": "color.surface.overlay"
@@ -2102,7 +2189,26 @@
   }
  },
  "design": "Cirya DS",
- "overrides": [],
+ "overrides": [
+  [
+   "Menú — Sala del torneo (llena)/card/columns/info/format-section/format-rows/max-players/less",
+   "fill",
+   "color.action.bg-disabled",
+   "color.action.bg"
+  ],
+  [
+   "Menú — Sala del torneo (llena)/card/columns/info/format-section/format-rows/max-players/less",
+   "stroke",
+   "color.border.disabled",
+   "color.border.accent"
+  ],
+  [
+   "Menú — Sala del torneo (llena)/card/columns/info/format-section/format-rows/max-players/less/label",
+   "fill",
+   "color.text.disabled",
+   "color.text.accent"
+  ]
+ ],
  "sets": {
   "primitives": {
    "active": true,
@@ -2733,6 +2839,30 @@
    405,
    229
   ],
+  "Entrant Row Mine/False": [
+   451,
+   40,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Entrant Row None/False": [
+   451,
+   40,
+   0,
+   16,
+   0,
+   16
+  ],
+  "Entrant Row None/True": [
+   451,
+   40,
+   0,
+   16,
+   0,
+   16
+  ],
   "Game Row Draw": [
    496,
    48,
@@ -3233,7 +3363,15 @@
    0,
    0
   ],
-  "Stepper Row": [
+  "Stepper Row False": [
+   420,
+   42,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Stepper Row True": [
    420,
    42,
    0,
@@ -3347,6 +3485,14 @@
    0,
    14,
    0,
+   14
+  ],
+  "Tooltip": [
+   380,
+   118,
+   10,
+   14,
+   12,
    14
   ],
   "Turn Bar": [
