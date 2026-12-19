@@ -83,6 +83,8 @@ type Game struct {
 	// whether the game ended because someone did not
 	readyUntil time.Time
 	forfeited  bool
+	// How the game ended, once it has
+	condition cirya.WinCondition
 }
 
 // The time the players of a game of a tournament have to get ready
@@ -196,6 +198,7 @@ func (g *Game) ExpireReady() bool {
 	}
 
 	g.forfeited = true
+	g.condition = cirya.Forfeit
 	return true
 }
 
@@ -391,6 +394,7 @@ func (g *Game) start() {
 	g.board.Unlimited = g.config.Tak
 	g.clocks, g.running = nil, 0
 	g.rematch = rematchOffer{}
+	g.condition = ""
 
 	if g.config.Clock > 0 {
 		full := time.Duration(g.config.Clock) * clockUnit
@@ -433,6 +437,7 @@ func (g *Game) Timeout() (turn int, over bool) {
 func (g *Game) timeUp(player int) cirya.Result {
 	g.clocks[player] = 0
 	g.running = 0
+	g.condition = cirya.Time
 
 	if player == 1 {
 		g.state = Win2
@@ -521,6 +526,7 @@ func (g *Game) Play(user ID, player, turn int, move string) (cirya.Result, error
 	}
 
 	if result.Over {
+		g.condition = result.Condition
 		g.offerRematch()
 	}
 

@@ -95,8 +95,12 @@ func organize(t *testing.T, s *httptest.Server) (*organizer, string) {
 	require.Equal(t, http.StatusOK, code)
 	var answer map[string]string
 	json.Unmarshal([]byte(body), &answer)
+	return follow(t, s, answer["id"]), answer["id"]
+}
 
-	conn, _, err := websocket.DefaultDialer.Dial(wsURL(s, "/tournaments/"+answer["id"]), cookie("organizer"))
+// The organizer comes to its tournament
+func follow(t *testing.T, s *httptest.Server, code string) *organizer {
+	conn, _, err := websocket.DefaultDialer.Dial(wsURL(s, "/tournaments/"+code), cookie("organizer"))
 	require.NoError(t, err)
 	t.Cleanup(func() { conn.Close() })
 
@@ -116,7 +120,7 @@ func organize(t *testing.T, s *httptest.Server) (*organizer, string) {
 		}
 	}()
 
-	return o, answer["id"]
+	return o
 }
 
 func (o *organizer) send(kind string, params map[string]any) {

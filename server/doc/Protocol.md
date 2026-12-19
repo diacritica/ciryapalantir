@@ -59,6 +59,78 @@ A body that is not valid, has fields it does not know or is longer than 4096 byt
 
 The code is shared with the players, who follow the tournament in its websocket, `ws://IP:PORT/tournaments/{code}`.
 
+### PUT /tournaments/{code}/image
+
+The image of the tournament, from its organizer (`403` for anyone else, `404` when the tournament is not live). The
+body is the file, a PNG or a JPEG of at most 1024×1024 pixels and 2 MiB; anything else gets `400`. The server keeps
+its pixels as a PNG, and a new image replaces the one there was. The game is to send it at 512×512. **Response**: `204`.
+
+### GET /tournaments/{code}/image
+
+The image, a PNG, or `404` when the tournament has none. It stays once the tournament is over.
+
+## Archive
+
+The server keeps every room where someone sat and every tournament, with every move, in a SQLite file
+(`cirya-server -db`, `cirya.db` by default; `-db ""` keeps nothing, and then everything here answers `404`). When the
+server restarts, what had not ended comes back as it was: the lobbies, the rounds, the games halfway. The clock that
+was running counts again from the restart, the players of a game of a tournament that had not started have the whole
+minute again to get ready, and a rematch that was offered is no longer offered. A room or a tournament ends, as
+before, after a while without clients; it does not come back, but it can still be seen here.
+
+The users (the cookies) never come out of the server: the players are given by name.
+
+### GET /archive/tournaments
+
+The tournaments kept, from the last made.
+
+```json
+[
+    {
+        "code": "Q7XK2M",
+        "name": "Torneo de Invierno",
+        "organizer": "nauta",
+        "created": "2026-12-19T18:04:05.123Z",
+        "state": "FINISHED",
+        "players": 6,
+        "champion": "garza",
+        "image": true
+    }
+]
+```
+
+`champion` is missing until there is one.
+
+### GET /archive/tournaments/{code}
+
+The tournament as the `tournament` of its websocket (`state`, `config`, `format`, `entrants`, `rounds`, `standings`,
+`final`, `champion`), with `code`, `image` and every game played or being played, as **GET /archive/games**
+gives them. The `room` of each game of `rounds` and `final` is the `code` of its game. `404` when there is no such
+tournament.
+
+### GET /archive/games/{code}
+
+A game by the code of its room, `404` when there is none.
+
+```json
+{
+    "code": "KM7Q2X",
+    "tournament": "Q7XK2M",
+    "round": 2,
+    "table": 1,
+    "config": { "ambient": "TAVERN", "pieces": "WOOD", "size": 5, "clock": 300, "hennethAnnun": false, "tak": false },
+    "players": { "1": { "name": "garza", "color": "white", "ready": true }, "2": { "name": "duna", "color": "black", "ready": true } },
+    "state": "WIN_1",
+    "moves": ["a1", "e5", "c3"],
+    "winCondition": "LONDI"
+}
+```
+
+`tournament`, `round` and `table` are only there for a game of a tournament (`round` 0 is the final). `state` and
+`winCondition` are those of **GameFinished**; a game that has not ended has its turn as `state` and no
+`winCondition`. `forfeited`, `true`, is there when the game of a tournament was not played because a player, or both,
+did not get ready. The moves are in the notation of **SubmitTurn**, white first.
+
 # WEBSOCKET API
 
 After a room has been created the user can join the WS to send actions and receive notifications related to that room.

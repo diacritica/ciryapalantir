@@ -156,6 +156,11 @@ func (t *Tournament) Config() Config {
 	return t.config
 }
 
+// Organizer is the user who organizes the tournament
+func (t *Tournament) Organizer() User {
+	return t.organizer
+}
+
 // IsOrganizer tells whether the user organizes the tournament
 func (t *Tournament) IsOrganizer(user User) bool {
 	return user == t.organizer

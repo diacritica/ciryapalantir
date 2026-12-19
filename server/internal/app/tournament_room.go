@@ -23,6 +23,11 @@ type TournamentRoom struct {
 	code  ID
 	t     *tournament.Tournament
 	store *Store
+	// They never change, so anyone can read them
+	organizer ID
+	created   time.Time
+	// What was last kept, when the store has an archive
+	kept kept
 
 	// False once the tournament has dropped the client, until it leaves
 	clients map[*Client]bool
@@ -59,11 +64,14 @@ type TournamentView struct {
 // Results waiting for the tournament: more than the games of a round
 const resultsSize = 64
 
-func newTournamentRoom(code ID, t *tournament.Tournament, store *Store) *TournamentRoom {
-	tr := &TournamentRoom{
+// Makes a tournament. It runs once its goroutine starts
+func buildTournamentRoom(code ID, t *tournament.Tournament, store *Store, created time.Time) *TournamentRoom {
+	return &TournamentRoom{
 		code:       code,
 		t:          t,
 		store:      store,
+		organizer:  ID(t.Organizer()),
+		created:    created,
 		clients:    make(map[*Client]bool),
 		idleSince:  time.Now(),
 		register:   make(chan *Client),
@@ -73,10 +81,6 @@ func newTournamentRoom(code ID, t *tournament.Tournament, store *Store) *Tournam
 		idle:       make(chan idleQuery),
 		done:       make(chan struct{}),
 	}
-
-	go tr.run()
-
-	return tr
 }
 
 func (tr *TournamentRoom) Code() ID {
@@ -113,13 +117,18 @@ func (tr *TournamentRoom) Receive(c *Client, m *Message) {
 // EndIfEmptySince ends the tournament when it has had no clients and no
 // game has ended since then, and tells whether it did
 func (tr *TournamentRoom) EndIfEmptySince(since time.Time) bool {
-	q := idleQuery{since: since, answer: make(chan bool, 1)}
+	return ask(tr.idle, tr.done, idleQuery{since: since})
+}
 
-	select {
-	case tr.idle <- q:
-		return <-q.answer
-	case <-tr.done:
-		return true
+// Ends the tournament as a restart would, with whoever follows it
+func (tr *TournamentRoom) stop() {
+	ask(tr.idle, tr.done, idleQuery{stop: true})
+}
+
+// What the room of a game calls to tell how it ended
+func (tr *TournamentRoom) reporter(round, table int) func(GameState, bool) {
+	return func(state GameState, forfeit bool) {
+		tr.report(gameResult{round: round, table: table, state: state, forfeit: forfeit})
 	}
 }
 
@@ -133,6 +142,8 @@ func (tr *TournamentRoom) report(result gameResult) {
 }
 
 func (tr *TournamentRoom) run() {
+	tr.safely("keep", tr.keep)
+
 	for {
 		select {
 		case c := <-tr.register:
@@ -163,15 +174,54 @@ func (tr *TournamentRoom) run() {
 			tr.safely("result", func() { tr.onResult(result) })
 
 		case q := <-tr.idle:
-			if len(tr.clients) == 0 && !tr.idleSince.After(q.since) {
-				close(tr.done)
+			if q.stop || len(tr.clients) == 0 && !tr.idleSince.After(q.since) {
+				tr.end(q.stop)
 				q.answer <- true
 				return
 			}
 
 			q.answer <- false
 		}
+
+		tr.safely("keep", tr.keep)
 	}
+}
+
+// Keeps the tournament when it changed
+func (tr *TournamentRoom) keep() {
+	if tr.store.archive == nil {
+		return
+	}
+
+	record := TournamentRecord{Code: tr.code, Created: tr.created, Snapshot: tr.t.Snapshot()}
+
+	if !tr.kept.changed(record) {
+		return
+	}
+
+	if err := tr.store.archive.SaveTournament(record); err != nil {
+		log.Printf("tournament %s: cannot keep it: %v", tr.code, err)
+		tr.kept = kept{}
+	}
+}
+
+// The tournament ends: it drops its clients and, unless it only stops, it
+// is closed in the archive
+func (tr *TournamentRoom) end(stop bool) {
+	if !stop && tr.store.archive != nil {
+		if err := tr.store.archive.CloseTournament(tr.code); err != nil {
+			log.Printf("tournament %s: cannot close it: %v", tr.code, err)
+		}
+	}
+
+	for c, active := range tr.clients {
+		if active {
+			close(c.send)
+			tr.clients[c] = false
+		}
+	}
+
+	close(tr.done)
 }
 
 // A bug in a handler must not take the tournament, or the server, down
@@ -334,26 +384,9 @@ func (tr *TournamentRoom) onResult(result gameResult) {
 // tournament is over
 func (tr *TournamentRoom) play(progress tournament.Progress) {
 	if len(progress.Started) > 0 {
-		config := tr.t.Config()
-
 		for _, g := range progress.Started {
-			clock, henneth := config.Clocks.Rounds, config.HennethAnnun.Rounds
-
-			if g.Round == 0 {
-				clock, henneth = config.Clocks.Final, config.HennethAnnun.Final
-			}
-
-			game := NewFixedGame(
-				GameConfig{Ambient: "TAVERN", Pieces: "WOOD", Size: 5, Clock: clock, HennethAnnun: henneth},
-				tr.seat(g.White), tr.seat(g.Black), tr.store.readyTime,
-			)
-
-			round, table := g.Round, g.Table
-			room := tr.store.createGameRoom(game, func(state GameState, forfeit bool) {
-				tr.report(gameResult{round: round, table: table, state: state, forfeit: forfeit})
-			})
-
-			g.Room = string(room.Code())
+			game, keeping := tr.newGame(*g)
+			g.Room = string(tr.store.createGameRoom(game, keeping, tr.reporter(g.Round, g.Table)).Code())
 		}
 
 		tr.broadcast(&Message{Type: RoundStarted, Params: Params{"round": progress.Started[0].Round}})
@@ -367,6 +400,46 @@ func (tr *TournamentRoom) play(progress tournament.Progress) {
 		}
 
 		tr.broadcast(&Message{Type: TournamentFinished, Params: params})
+	}
+}
+
+// The game a room of the tournament plays, and how the room keeps it
+func (tr *TournamentRoom) newGame(g tournament.Game) (*Game, *roomKeeping) {
+	config := tr.t.Config()
+	clock, henneth := config.Clocks.Rounds, config.HennethAnnun.Rounds
+
+	if g.Round == 0 {
+		clock, henneth = config.Clocks.Final, config.HennethAnnun.Final
+	}
+
+	game := NewFixedGame(
+		GameConfig{Ambient: "TAVERN", Pieces: "WOOD", Size: 5, Clock: clock, HennethAnnun: henneth},
+		tr.seat(g.White), tr.seat(g.Black), tr.store.readyTime,
+	)
+
+	return game, &roomKeeping{tournament: tr.code, round: g.Round, table: g.Table}
+}
+
+// Makes again the rooms of the games being played that the archive did not
+// keep: the server stopped before they kept themselves. Only while the
+// store brings things back, before the tournament runs
+func (tr *TournamentRoom) remakeRooms() {
+	status := tr.t.Status()
+	games := []*tournament.Game{status.Final}
+
+	for _, round := range status.Rounds {
+		games = append(games, round.Games...)
+	}
+
+	for _, g := range games {
+		if g == nil || g.Result != "" || g.Room == "" {
+			continue
+		}
+
+		if _, there := tr.store.rooms[ID(g.Room)]; !there {
+			game, keeping := tr.newGame(*g)
+			tr.store.remakeGameRoom(ID(g.Room), game, keeping, tr.reporter(g.Round, g.Table))
+		}
 	}
 }
 

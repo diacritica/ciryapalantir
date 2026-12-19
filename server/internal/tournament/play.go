@@ -164,6 +164,30 @@ func (t *Tournament) finish(champion *Entrant) Progress {
 	return Progress{Finished: true, Champion: champion}
 }
 
+// GameAt is a copy of the game of that round and table, played or being
+// played. The final is round 0
+func (t *Tournament) GameAt(round, table int) (Game, bool) {
+	if round == 0 {
+		if t.final == nil || table != 1 {
+			return Game{}, false
+		}
+
+		return *t.final, true
+	}
+
+	if round < 1 || round > len(t.rounds) {
+		return Game{}, false
+	}
+
+	for _, g := range t.rounds[round-1].Games {
+		if g.Table == table {
+			return *g, true
+		}
+	}
+
+	return Game{}, false
+}
+
 // The game being played in that round and table. The final is round 0
 func (t *Tournament) game(round, table int) (*Game, bool) {
 	if round == 0 {

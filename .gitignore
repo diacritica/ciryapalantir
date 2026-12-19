@@ -3,3 +3,5 @@ server/cirya-server
 export/
 # Made from client/i18n/texts.csv when the editor imports the assets
 *.translation
+# The archive of a server run from here
+server/cirya.db*

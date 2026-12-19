@@ -49,7 +49,10 @@ type status struct {
 	Config struct {
 		Size int `json:"size"`
 	} `json:"config"`
-	Board map[string]map[string][]string `json:"board"`
+	Board  map[string]map[string][]string `json:"board"`
+	State  string                         `json:"state"`
+	Turn   int                            `json:"turn"`
+	Player int                            `json:"currentPlayer"`
 }
 
 // NewUser asks the server for a user, as the game does when it starts
@@ -138,6 +141,23 @@ func PlayGame(ctx context.Context, server, user, room string, seat int, options 
 	options.logf("%s: sitting in seat %d of room %s", options.Name, seat, room)
 	script, rematch := options.Moves, options.Rematch
 
+	play := func(turn int, s status) error {
+		move := firstEmpty(s)
+
+		if len(script) > 0 {
+			move, script = script[0], script[1:]
+		}
+
+		select {
+		case <-time.After(options.Delay):
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+
+		options.logf("%s: turn %d: %s", options.Name, turn, move)
+		return conn.send(message{Type: "SubmitTurn", Params: map[string]any{"player": seat, "turn": turn, "move": move}})
+	}
+
 	for {
 		m, err := conn.read(ctx)
 
@@ -146,32 +166,36 @@ func PlayGame(ctx context.Context, server, user, room string, seat int, options 
 		}
 
 		switch m.Type {
+		// The game as it is when the bot comes, which may be in its turn
+		// when it comes back to a game that had started
+		case "StatusResponse":
+			s := m.Status
+
+			switch {
+			case s == nil:
+			case s.Player == seat && (s.State == "TURN_1" || s.State == "TURN_2"):
+				if err := play(s.Turn, *s); err != nil {
+					return err
+				}
+			// It ended while the bot was away
+			case s.State != "NOT_STARTED" && s.State != "TURN_1" && s.State != "TURN_2" && !rematch:
+				return nil
+			}
+
 		case "StartGame", "Turn":
 			if m.Params["rematch"] == true {
 				seat, script = 3-seat, nil
 				options.logf("%s: rematch, playing in seat %d", options.Name, seat)
 			}
 
-			if next, _ := m.Params["nextPlayer"].(float64); int(next) != seat || m.Status == nil {
+			next, _ := m.Params["nextPlayer"].(float64)
+			turn, _ := m.Params["nextTurn"].(float64)
+
+			if int(next) != seat || m.Status == nil {
 				continue
 			}
 
-			move := firstEmpty(*m.Status)
-
-			if len(script) > 0 {
-				move, script = script[0], script[1:]
-			}
-
-			select {
-			case <-time.After(options.Delay):
-			case <-ctx.Done():
-				return ctx.Err()
-			}
-
-			options.logf("%s: turn %v: %s", options.Name, m.Params["nextTurn"], move)
-			turn := map[string]any{"player": seat, "turn": m.Params["nextTurn"], "move": move}
-
-			if err := conn.send(message{Type: "SubmitTurn", Params: turn}); err != nil {
+			if err := play(int(turn), *m.Status); err != nil {
 				return err
 			}
 

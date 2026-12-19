@@ -24,6 +24,11 @@ type server struct {
 //	GET /rooms/{code}  the websocket of a room, see doc/Protocol.md
 //	PUT /tournaments         a new tournament, organized by the user of the cookie
 //	GET /tournaments/{code}  the websocket of a tournament
+//	PUT /tournaments/{code}/image  the image of a tournament, from its organizer
+//	GET /tournaments/{code}/image  the image of a tournament, a PNG
+//	GET /archive/tournaments          the tournaments kept, from the last made
+//	GET /archive/tournaments/{code}   a tournament kept, with its games
+//	GET /archive/games/{code}         a game kept, by the code of its room
 func New(store *app.Store) http.Handler {
 	s := &server{store: store}
 	r := mux.NewRouter()
@@ -37,6 +42,11 @@ func New(store *app.Store) http.Handler {
 	r.HandleFunc("/rooms/{code}", cors(s.roomSocket)).Methods(http.MethodGet, http.MethodOptions)
 	r.HandleFunc("/tournaments", cors(s.createTournament)).Methods(http.MethodPut, http.MethodOptions)
 	r.HandleFunc("/tournaments/{code}", cors(s.tournamentSocket)).Methods(http.MethodGet, http.MethodOptions)
+	r.HandleFunc("/tournaments/{code}/image", cors(s.setImage)).Methods(http.MethodPut, http.MethodOptions)
+	r.HandleFunc("/tournaments/{code}/image", cors(s.image)).Methods(http.MethodGet)
+	r.HandleFunc("/archive/tournaments", cors(s.archivedTournaments)).Methods(http.MethodGet, http.MethodOptions)
+	r.HandleFunc("/archive/tournaments/{code}", cors(s.archivedTournament)).Methods(http.MethodGet, http.MethodOptions)
+	r.HandleFunc("/archive/games/{code}", cors(s.archivedGame)).Methods(http.MethodGet, http.MethodOptions)
 	r.Use(mux.CORSMethodMiddleware(r))
 
 	return r
@@ -96,6 +106,5 @@ func (s *server) createTournament(w http.ResponseWriter, r *http.Request) {
 }
 
 func writeID(w http.ResponseWriter, id app.ID) {
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]app.ID{"id": id})
+	writeJSON(w, map[string]app.ID{"id": id})
 }

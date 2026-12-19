@@ -57,22 +57,48 @@ type Room struct {
 	// was a forfeit. Only the games of a tournament have it
 	report   func(state GameState, forfeit bool)
 	reported bool
+
+	// Where the room is kept, nil for nowhere
+	archive Archive
+	keeping *roomKeeping
 }
 
+// What a room needs to keep itself: the tournament it belongs to, if any,
+// and what it last kept. Only used from the room goroutine
+type roomKeeping struct {
+	tournament   ID
+	round, table int
+	kept         kept
+}
+
+// A question to a room or a tournament: whether it has been idle since
+// then, so that it ends. One that is told to stop ends anyway, as in a
+// restart, and stays open in the archive
 type idleQuery struct {
 	since  time.Time
+	stop   bool
 	answer chan bool
 }
 
+// NewRoom makes a room that keeps nothing
 func NewRoom(code ID) *Room {
-	return newRoom(code, NewGame(), nil)
+	r := buildRoom(code, NewGame(), nil, nil, nil)
+	go r.run()
+	return r
 }
 
-func newRoom(code ID, game *Game, report func(GameState, bool)) *Room {
-	r := &Room{
+// Makes a room. It runs once its goroutine starts
+func buildRoom(code ID, game *Game, report func(GameState, bool), keeping *roomKeeping, archive Archive) *Room {
+	if archive == nil {
+		keeping = nil
+	}
+
+	return &Room{
 		code:       code,
 		game:       game,
 		report:     report,
+		archive:    archive,
+		keeping:    keeping,
 		clients:    make(map[*Client]bool),
 		emptySince: time.Now(),
 		register:   make(chan *Client),
@@ -81,10 +107,6 @@ func newRoom(code ID, game *Game, report func(GameState, bool)) *Room {
 		idle:       make(chan idleQuery),
 		done:       make(chan struct{}),
 	}
-
-	go r.run()
-
-	return r
 }
 
 func (r *Room) Code() ID {
@@ -122,12 +144,21 @@ func (r *Room) Receive(c *Client, m *Message) {
 // EndIfEmptySince ends the room when it has had no clients since then, and
 // tells whether it did
 func (r *Room) EndIfEmptySince(since time.Time) bool {
-	q := idleQuery{since: since, answer: make(chan bool, 1)}
+	return ask(r.idle, r.done, idleQuery{since: since})
+}
+
+// Ends the room as a restart would, with whoever is in it
+func (r *Room) stop() {
+	ask(r.idle, r.done, idleQuery{stop: true})
+}
+
+func ask(idle chan<- idleQuery, done <-chan struct{}, q idleQuery) bool {
+	q.answer = make(chan bool, 1)
 
 	select {
-	case r.idle <- q:
+	case idle <- q:
 		return <-q.answer
-	case <-r.done:
+	case <-done:
 		return true
 	}
 }
@@ -136,6 +167,7 @@ func (r *Room) run() {
 	// Fires when the running clock of the game reaches 0, or the time to
 	// accept a rematch or to get ready passes. A game of a tournament waits
 	// for its players from the start, even if nobody ever comes
+	r.settle()
 	clock, timeout := r.arm(nil)
 
 	for {
@@ -145,8 +177,8 @@ func (r *Room) run() {
 			r.safely("connect", func() { r.onConnect(c) })
 
 		case q := <-r.idle:
-			if len(r.clients) == 0 && !r.emptySince.After(q.since) {
-				close(r.done)
+			if q.stop || len(r.clients) == 0 && !r.emptySince.After(q.since) {
+				r.end(q.stop)
 				q.answer <- true
 				return
 			}
@@ -176,16 +208,66 @@ func (r *Room) run() {
 			r.safely("clock", r.onTimeout)
 		}
 
-		// A move or the clock may have ended the game
-		if r.report != nil && !r.reported && r.game.Finished() {
-			r.reported = true
-			r.safely("report", func() { r.report(r.game.State(), r.game.Forfeited()) })
-		}
+		r.settle()
 
 		// Only a message or the clock change the game, but setting the timer
 		// again after anything is simpler and cheap
 		clock, timeout = r.arm(clock)
 	}
+}
+
+// After whatever changed the game: tells the tournament once the game has
+// ended, and keeps the room
+func (r *Room) settle() {
+	if r.report != nil && !r.reported && r.game.Finished() {
+		r.reported = true
+		r.safely("report", func() { r.report(r.game.State(), r.game.Forfeited()) })
+	}
+
+	r.safely("keep", r.keep)
+}
+
+// Keeps the room when its game changed. A room nobody has sat in yet is
+// not worth keeping
+func (r *Room) keep() {
+	g := r.game
+
+	if r.keeping == nil || !g.fixed && g.state == NotStarted && len(g.seats) == 0 {
+		return
+	}
+
+	record := RoomRecord{
+		Code: r.code, Tournament: r.keeping.tournament, Round: r.keeping.round, Table: r.keeping.table,
+		Game: g.record(),
+	}
+
+	if !r.keeping.kept.changed(record) {
+		return
+	}
+
+	if err := r.archive.SaveRoom(record); err != nil {
+		log.Printf("room %s: cannot keep it: %v", r.code, err)
+		r.keeping.kept = kept{}
+	}
+}
+
+// The room ends: it drops its clients and, unless it only stops, it is
+// closed in the archive
+func (r *Room) end(stop bool) {
+	if !stop && r.keeping != nil {
+		if err := r.archive.CloseRoom(r.code); err != nil {
+			log.Printf("room %s: cannot close it: %v", r.code, err)
+		}
+	}
+
+	for c, active := range r.clients {
+		if active {
+			close(c.send)
+			r.clients[c] = false
+		}
+	}
+
+	close(r.done)
 }
 
 // Stops the timer there was and sets one for whatever of the game ends

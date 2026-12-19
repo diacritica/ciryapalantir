@@ -14,7 +14,7 @@ BIN=$(mktemp -d)
 status=0
 
 (cd server && go build -o "$BIN/server" ./cmd/cirya-server && go build -o "$BIN/bot" ./cmd/cirya-bot) || exit 1
-"$BIN/server" -p "$PORT" > "$BIN/server.log" 2>&1 &
+"$BIN/server" -p "$PORT" -db "$BIN/cirya.db" > "$BIN/server.log" 2>&1 &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null; rm -rf "$BIN"' EXIT
 sleep 1
