@@ -3,18 +3,25 @@ extends Node
 # A bot of the organizer's client that enters a tournament as one more
 # player: it gets a user of its own from the server, which tells it apart
 # from the organizer and from the other bots, connects to the tournament and
-# joins it with its name. It does not play its games yet.
+# joins it with its name. Each game of its own it plays with a BotPlayer, the
+# bot of the rooms, which gets ready at once.
 
+const BotPlayer = preload("res://BotPlayer.gd")
 const RETRY_DELAY = 2
 
 var tournament_url
+# The websockets of the server, without a path, to make the url of a room
+var sockets
+# The rooms of the games it has played or plays
+var rooms = []
 var bot_name
 var user = ""
 var ws = null
 var stopped = false
 
-func start(users_url, url, name):
-    tournament_url = url
+func start(users_url, server_sockets, code, name):
+    sockets = server_sockets
+    tournament_url = "%s/tournaments/%s" % [sockets, code]
     bot_name = name
     var request = HTTPRequest.new()
     add_child(request)
@@ -67,9 +74,35 @@ func _retry(timer):
     if !stopped:
         _connect()
 
-# Nothing to do with what happens yet: the games come later
+# A round has started, or it came back to one: the game of its own that is
+# not over goes to a BotPlayer, once
 func _on_data():
-    ws.get_peer(1).get_packet()
+    var message = JSON.parse(ws.get_peer(1).get_packet().get_string_from_utf8()).result
+
+    if message.type == "Error" or !message.has("tournament"):
+        return
+
+    var tournament = message.tournament
+    var me = int(tournament.get("me", 0))
+    var games = []
+    for round_played in tournament.get("rounds", []):
+        games += round_played.games
+    if tournament.get("final"):
+        games.append(tournament.final)
+
+    for game in games:
+        var seat = 1 if int(game.white) == me else 2 if int(game.black) == me else 0
+        if me == 0 or seat == 0 or game.result != "" or !game.get("room") or game.room in rooms:
+            continue
+        rooms.append(game.room)
+        var player = BotPlayer.new()
+        add_child(player)
+        player.connect("finished", self, "_on_game_finished", [player])
+        player.start("%s/rooms/%s" % [sockets, game.room], ["Cookie: cirya-user=%s" % user], seat, bot_name)
+
+# Once the bot of the room has done with the end of its game
+func _on_game_finished(_params, player):
+    player.call_deferred("stop")
 
 func _process(_delta):
     if ws:

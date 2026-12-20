@@ -405,7 +405,7 @@ func start_tournament_bot(name):
 
     var bot = load("res://tournament/TournamentBot.gd").new()
     $TournamentBots.add_child(bot)
-    bot.start(_url("/users"), _url("/tournaments/" + context.tournament_id, true), name)
+    bot.start(_url("/users"), _url("", true), context.tournament_id, name)
     return bot
 
 func stop_tournament_bots():
