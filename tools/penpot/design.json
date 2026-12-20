@@ -2302,6 +2302,7 @@
     "color.iron.950": "#1E1E23",
     "color.iron.a40": "rgba(77, 75, 89, 0.4)",
     "color.mist.a20": "rgba(230, 230, 230, 0.2)",
+    "color.navy.700": "#143C64",
     "color.night.900": "#080808",
     "color.night.950": "#0A0A0A",
     "color.night.a92": "rgba(10, 10, 10, 0.92)",
@@ -2367,7 +2368,7 @@
     "border.ornament": "{border.1-25}",
     "border.panel": "{border.2}",
     "border.text-outline": "{border.2}",
-    "color.action.bg": "{color.rust.700}",
+    "color.action.bg": "{color.navy.700}",
     "color.action.bg-disabled": "{color.ash.a39}",
     "color.action.bg-hover": "{color.black.a100}",
     "color.border.accent": "{color.amber.500}",
@@ -2462,7 +2463,7 @@
     "size.card.width": "141",
     "size.clock.width": "140",
     "size.dialog.close": "18",
-    "size.dialog.title-bar": "20",
+    "size.dialog.title-bar": "40",
     "size.field.height": "48",
     "size.field.light.height": "44",
     "size.icon.side": "50",
@@ -2884,11 +2885,19 @@
   ],
   "Dialog Window False": [
    405,
-   229
+   229,
+   0,
+   0,
+   0,
+   0
   ],
   "Dialog Window True": [
    405,
-   229
+   229,
+   0,
+   0,
+   0,
+   0
   ],
   "Entrant Row Mine/False": [
    451,
@@ -3524,7 +3533,11 @@
   ],
   "Text Area": [
    708,
-   300
+   300,
+   10,
+   0,
+   0,
+   10
   ],
   "Text Field Menu/Filled": [
    120,
