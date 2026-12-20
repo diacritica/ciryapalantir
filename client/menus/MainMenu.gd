@@ -165,6 +165,8 @@ func _on_create_tournament_pressed():
 func _on_tournament_created(code):
     var form = $CreateTournament/Panel/Margin/Form
     var image = form.get_node("Columns/Left/ImageSection/ImagePicker").image
+    if image:
+        Server.set_tournament_image(code, image)
     $TournamentRoom.open_new(code, image, form.get_node("Columns/Right/BotsSection/Rows/BotMode").pressed)
     $CreateTournament.visible = false
     $TournamentRoom.visible = true

@@ -25,6 +25,8 @@ signal tournament_failed
 signal tournament_message(message)
 
 const PUBLIC_SERVER = "play.cirya.me:3333"
+# The side of the image of a tournament, in pixels
+const TOURNAMENT_IMAGE = 512
 const LOCAL_SERVER = "127.0.0.1:3333"
 # Seconds between attempts to reconnect, the last one repeated
 const RETRY_DELAYS = [1, 2, 4, 8, 10]
@@ -252,20 +254,29 @@ func send_set_ready(is_ready):
 
 # ---- Tournaments
 
-# A request of its own, so that it never waits for another one. The callback
-# gets the code of the answer and its body as text
+# A request of its own, so that it never waits for another one, with a body
+# in JSON. The callback gets the code of the answer and its body as text
 func _request(path, method, body, target, callback):
+    var bytes = JSON.print(body).to_utf8() if body != null else PoolByteArray()
+    _send_request(path, method, "application/json", bytes, target, callback, true)
+
+# The same with the bytes of a file, whose answer is kept as bytes
+func _request_bytes(path, method, type, bytes, target, callback):
+    _send_request(path, method, type, bytes, target, callback, false)
+
+func _send_request(path, method, type, bytes, target, callback, as_text):
     var request = HTTPRequest.new()
     add_child(request)
-    request.connect("request_completed", self, "_on_request", [request, target, callback])
-    var headers = ["Content-Type: application/json"]
+    request.connect("request_completed", self, "_on_request", [request, target, callback, as_text])
+    var headers = ["Content-Type: " + type]
     if logged_in():
         headers.append("Cookie: cirya-user=%s" % context.user_id)
-    request.request(_url(path), headers, false, method, JSON.print(body) if body != null else "")
+    request.request_raw(_url(path), headers, false, method, bytes)
 
-func _on_request(_result, response_code, _headers, body, request, target, callback):
+func _on_request(_result, response_code, _headers, body, request, target, callback, as_text):
     request.queue_free()
-    target.call(callback, response_code, body.get_string_from_utf8())
+    if is_instance_valid(target):
+        target.call(callback, response_code, body.get_string_from_utf8() if as_text else body)
 
 # A new tournament, organized by this user: the body of PUT /tournaments in
 # Protocol.md
@@ -279,6 +290,24 @@ func _on_tournament_request(response_code, body):
         return
 
     emit_signal("tournament_created", JSON.parse(body).result["id"])
+
+# The image of a tournament this user organizes, as the frame of the picker
+# shows it: the square in the middle, at 512 × 512 as the server expects
+func set_tournament_image(code, texture):
+    var picture = texture.get_data()
+    var side = min(picture.get_width(), picture.get_height())
+    var square = picture.get_rect(Rect2((picture.get_width() - side) / 2, (picture.get_height() - side) / 2, side, side))
+    square.resize(TOURNAMENT_IMAGE, TOURNAMENT_IMAGE, Image.INTERPOLATE_CUBIC)
+    _request_bytes("/tournaments/%s/image" % code, HTTPClient.METHOD_PUT, "image/png", square.save_png_to_buffer(), self, "_on_image_sent")
+
+func _on_image_sent(response_code, _body):
+    if response_code != 204:
+        push_error("cannot keep the image of the tournament: HTTP %d" % response_code)
+
+# The image of a tournament: the callback gets the code of the answer, 404
+# while it has none, and the bytes of the PNG
+func get_tournament_image(code, target, callback):
+    _request_bytes("/tournaments/%s/image" % code, HTTPClient.METHOD_GET, "image/png", PoolByteArray(), target, callback)
 
 # Follows a tournament: the server sends it whole at once, and again with
 # everything that happens to it

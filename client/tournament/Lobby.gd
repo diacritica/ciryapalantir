@@ -52,8 +52,11 @@ onready var Start = $Panel/Margin/Form/Start
 # The tournament as the server sent it last, {} until it comes
 var tournament = {}
 var code = ""
-# The image chosen when creating it, which only its organizer has for now
+# The image of the tournament: the one chosen when creating it, or the one
+# the server has, asked again now and then while there is none
+const IMAGE_ASKED_EVERY = 5000
 var image = null
+var image_asked = -IMAGE_ASKED_EVERY
 # The name to join with, "" for whoever only looks or organizes
 var join_name = ""
 var refused = ""
@@ -88,6 +91,7 @@ func _open(tournament_code):
     code = tournament_code
     tournament = {}
     image = null
+    image_asked = -IMAGE_ASKED_EVERY
     join_name = ""
     refused = ""
     bots = false
@@ -137,6 +141,7 @@ func _on_tournament_message(message):
         bots_on_the_way.erase(message.params.entrant.name)
 
     _wait_for_bot()
+    _ask_for_image()
     _show()
 
     if message.type == "EntrantJoined" and !message.params.get("rejoined", false):
@@ -194,6 +199,25 @@ func _hint():
         KNOCKOUT:
             return tr("Cada ronda deja fuera a la mitad, hasta la final")
     return tr("Para %d jugadores se recomiendan %d rondas") % [count, recommended_rounds(count, SWISS)]
+
+# The organizer may give it an image after the others came in: they ask
+# for it again with what happens in the tournament, now and then
+func _ask_for_image():
+    if image or OS.get_ticks_msec() - image_asked < IMAGE_ASKED_EVERY:
+        return
+
+    image_asked = OS.get_ticks_msec()
+    Server.get_tournament_image(code, self, "_on_image")
+
+func _on_image(response_code, bytes):
+    var picture = Image.new()
+
+    if response_code != 200 or picture.load_png_from_buffer(bytes) != OK:
+        return
+
+    image = ImageTexture.new()
+    image.create_from_image(picture)
+    _show()
 
 func _on_start_pressed():
     Server.send_tournament("StartTournament")
