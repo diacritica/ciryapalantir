@@ -12,10 +12,12 @@ extends Control
 # The tournament is the server's: each control sends what it asks for, and
 # the lobby shows what comes back. With the bot mode, bots of this client
 # come in one after another, as people who got the code, each with a user of
-# its own. Once the tournament starts the lobby only says so: the rounds come
+# its own. Once the tournament starts the lobby only says so, and a player
+# with a game is asked to get ready for it, see ReadyDialog: the rounds come
 # later.
 
 const EntrantRow = preload("res://tournament/EntrantRow.tscn")
+const ReadyDialog = preload("res://ui/ReadyDialog.tscn")
 
 # The systems of pairings as the server names them
 const SWISS = "SWISS"
@@ -44,6 +46,7 @@ const REFUSED = {
 }
 
 onready var Server = get_node("/root/Server")
+onready var Match = get_node("/root/Match")
 onready var Info = $Panel/Margin/Form/Columns/Info
 onready var Format = $Panel/Margin/Form/Columns/Info/FormatSection
 onready var Players = $Panel/Margin/Form/Columns/Players
@@ -66,6 +69,8 @@ var bots = false
 var bots_come = 0
 var bots_on_the_way = []
 var bot_delay = BOT_DELAY
+# The room of the game this player was last asked to get ready for
+var ready_room = ""
 
 func _ready():
     $BotTimer.connect("timeout", self, "_bot_comes")
@@ -143,6 +148,7 @@ func _on_tournament_message(message):
     _wait_for_bot()
     _ask_for_image()
     _show()
+    _get_ready()
 
     if message.type == "EntrantJoined" and !message.params.get("rejoined", false):
         _follow()
@@ -218,6 +224,55 @@ func _on_image(response_code, bytes):
     image = ImageTexture.new()
     image.create_from_image(picture)
     _show()
+
+# ---- The games
+
+# The game of this player that is still to be played, with its room, or null
+func my_game():
+    var me = int(tournament.get("me", 0))
+    var games = []
+    for round_played in tournament.get("rounds", []):
+        games += round_played.games
+    if tournament.get("final"):
+        games.append(tournament.final)
+
+    for game in games:
+        if me != 0 and me in [int(game.white), int(game.black)] and game.result == "" and game.get("room"):
+            return game
+
+    return null
+
+# A new game for this player: it connects to its room, where its seat is,
+# and says it is ready in the dialog, once for each game
+func _get_ready():
+    var game = my_game()
+
+    if game == null or game.room == ready_room:
+        return
+
+    ready_room = game.room
+    var seat = 1 if int(game.white) == int(tournament.me) else 2
+    Match.sandbox = false
+    Match.demo = false
+    Match.player = seat
+    Server.take_seat(game.room, seat)
+    Server.join_room(game.room)
+
+    var dialog = ReadyDialog.instance()
+    dialog.name = "ReadyDialog"
+    add_child(dialog)
+    dialog.open(int(game.round), int(game.table), seat, _name_of(game.white), _name_of(game.black))
+    dialog.connect("expired", self, "_on_ready_expired")
+
+func _name_of(id):
+    for entrant in entrants():
+        if int(entrant.id) == int(id):
+            return entrant.name
+    return ""
+
+# The minute ran out: the game is over, and so is its room
+func _on_ready_expired():
+    Server.leave_room()
 
 func _on_start_pressed():
     Server.send_tournament("StartTournament")

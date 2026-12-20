@@ -150,6 +150,10 @@ time   text        UI.tscn#WhiteTurn/Clock/Time UI.tscn#BlackTurn/Clock/Time
 time   fill        UI.gd#CLOCK_SHORT
 time   size        UI.tscn#WhiteTurn/Clock/Time:custom_fonts/font UI.tscn#BlackTurn/Clock/Time:custom_fonts/font
 
+// The window of every modal: the one to resign and the one to get ready
+[Modal Window]
+.      style       ui/styles/modal_window.tres
+
 [Panel No]
 .      style       assets/interface/background_inactive.tres
 // Godot fades it with opacity_gradient.tres: only its solid end is taken
@@ -592,11 +596,10 @@ type.control.option  size  tournament/type/control_option.tres
 type.label.tag  size  tournament/type/label_tag.tres
 type.ui.caption  size  tournament/type/ui_caption.tres
 
-// The dialog to resign, made in the screen and not a component
-color.surface.card  fill  ui/ResignDialog.tscn#Veil:color
-color.surface.field  fill  ui/styles/resign_dialog.tres#bg_color
-color.border.field  fill  ui/styles/resign_dialog.tres#border_color
-color.text.parchment  fill  ui/ResignDialog.tscn#Window/Box/Question:custom_colors/font_color
-color.text.muted  fill  ui/ResignDialog.tscn#Window/Box/Body:custom_colors/font_color
-color.text.accent  fill  ui/ResignDialog.tscn#Window/Box/Title/Label:custom_colors/font_color ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_hover ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_pressed ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_focus
+// The dialogs to resign and to get ready: the window is Modal Window, the
+// rest is made in the screens
+color.surface.card  fill  ui/ResignDialog.tscn#Veil:color ui/ReadyDialog.tscn#Veil:color
+color.text.parchment  fill  ui/ResignDialog.tscn#Window/Box/Question:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Question:custom_colors/font_color
+color.text.muted  fill  ui/ResignDialog.tscn#Window/Box/Body:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Body:custom_colors/font_color
+color.text.accent  fill  ui/ResignDialog.tscn#Window/Box/Title/Label:custom_colors/font_color ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_hover ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_pressed ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_focus ui/ReadyDialog.tscn#Window/Box/Title/Label:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_hover ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_pressed ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_focus
 color.text.danger  fill  ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color_hover ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color_pressed ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color_focus

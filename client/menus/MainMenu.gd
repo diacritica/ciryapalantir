@@ -215,6 +215,10 @@ func _on_tournament_failed():
 func _input(event):
     if !event.is_action_pressed("ui_cancel") or $Welcome.visible or $Loading.visible:
         return
+    # Getting ready for a game of a tournament cannot be left
+    if $TournamentRoom.has_node("ReadyDialog"):
+        get_tree().set_input_as_handled()
+        return
     get_tree().set_input_as_handled()
     _back_to_welcome()
 
@@ -282,7 +286,9 @@ func _on_notification_received(message):
 
             _show_config()
 
-            if message.status.state != "NOT_STARTED":
+            # A game of a tournament that ended because nobody started it has
+            # no board, and nothing to show
+            if message.status.state != "NOT_STARTED" and message.status.get("board"):
                 get_tree().change_scene("res://Game.tscn")
 
         "StartGame":

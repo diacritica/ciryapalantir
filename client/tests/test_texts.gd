@@ -10,7 +10,7 @@ const MainMenu = preload("res://menus/MainMenu.gd")
 const Game = preload("res://Game.gd")
 const Lobby = preload("res://tournament/Lobby.gd")
 
-const SCENES = ["res://UI.tscn", "res://menus/MainMenu.tscn", "res://tournament/Lobby.tscn", "res://tournament/EntrantRow.tscn", "res://ui/ResignDialog.tscn"]
+const SCENES = ["res://UI.tscn", "res://menus/MainMenu.tscn", "res://tournament/Lobby.tscn", "res://tournament/EntrantRow.tscn", "res://ui/ResignDialog.tscn", "res://ui/ReadyDialog.tscn"]
 const FOLDERS = ["res://", "res://core", "res://menus", "res://table", "res://ui", "res://tournament"]
 # Names, numbers, words of the game and what is the same in both languages
 const SAME = [

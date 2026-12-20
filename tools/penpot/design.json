@@ -821,6 +821,21 @@
    }
   },
   "Logo": {},
+  "Modal Window": {
+   ".": {
+    "fill": "color.surface.field",
+    "radius": 3,
+    "shadow": {
+     "blur": 24,
+     "color": "#000000/0.6",
+     "spread": 0,
+     "x": 0,
+     "y": 8
+    },
+    "stroke": "color.border.field",
+    "width": 1
+   }
+  },
   "Move Entry Closed": {
    "handle/label": {
     "fill": "color.text.accent",
@@ -3062,6 +3077,10 @@
   "Logo": [
    376,
    170
+  ],
+  "Modal Window": [
+   652,
+   296
   ],
   "Move Entry Closed": [
    560,

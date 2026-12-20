@@ -134,6 +134,16 @@ func leave_room():
 
     ws = null
 
+# The seat of a game of a tournament, which is the player's from the start:
+# it is not asked for, only kept. A room of an earlier game is left
+func take_seat(code, player):
+    if context.has("room_id") and context.room_id != code:
+        leave_room()
+
+    context["player"] = player
+    context["color"] = "white" if player == 1 else "black"
+    keep("seats", code, player)
+
 # The seat this user took in a room, so it is taken again when coming back.
 # 0 when it never sat there
 func seat_in(code):

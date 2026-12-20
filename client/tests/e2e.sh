@@ -6,7 +6,8 @@
 # menu first, another reaches the turns of the hallaciryar with the Henneth
 # Annûn rule, two more end with the offer of a rematch, accepted and refused,
 # and in the last ones two bots of the client play each other. Between them,
-# the lobby of a tournament, for its organizer and for a player. Set GODOT to
+# the lobby of a tournament, for its organizer and for a player, and a player
+# who gets ready for its first game. Set GODOT to
 # the Godot 3.5 binary.
 
 cd "$(dirname "$0")/../.." || exit 1
@@ -55,6 +56,20 @@ CODE=$(curl -s -b "$BIN/cookies" -X PUT "http://127.0.0.1:$PORT/tournaments" \
 output=$("$GODOT" --no-window --path client -s tests/e2e_tournament.gd -- --server="127.0.0.1:$PORT" --profile=e2e_entrant --code="$CODE" 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
+
+# A player gets ready for the first game of a tournament: an organizer
+# starts it in the background once the player and three bots are in
+rm -f "$BIN/code"
+"$GODOT" --no-window --path client -s tests/e2e_ready.gd -- --server="127.0.0.1:$PORT" --profile=e2e_host --code-file="$BIN/code" --players=4 > "$BIN/host.log" 2>&1 &
+HOST=$!
+for i in $(seq 60); do [ -s "$BIN/code" ] && break; sleep 0.5; done
+"$BIN/bot" -server "127.0.0.1:$PORT" -tournament "$(cat "$BIN/code")" -bots 3 > "$BIN/bot-tournament.log" 2>&1 &
+output=$("$GODOT" --no-window --path client -s tests/e2e_ready.gd -- --server="127.0.0.1:$PORT" --profile=e2e_ready --code="$(cat "$BIN/code")" 2>&1) || status=1
+echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
+echo "$output" | grep -q "SCRIPT ERROR" && status=1
+wait $HOST || status=1
+grep -E "FAIL|SCRIPT ERROR|e2e" "$BIN/host.log"
+grep -q "SCRIPT ERROR" "$BIN/host.log" && status=1
 
 # The turns of black for the scripted game are in tests/e2e_nosse.gd
 ROOM=$(new_room)

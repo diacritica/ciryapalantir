@@ -173,3 +173,10 @@ No hay ningún torneo con ese código,No tournament has that code
 El torneo ha empezado,The tournament has started
 El torneo ya ha empezado: lo sigues sin jugar,The tournament has already started: you follow it without playing
 El torneo está lleno: lo sigues sin jugar,The tournament is full: you follow it without playing
+Tu partida está lista,Your game is ready
+Final,Final
+Ronda %d · Mesa %d,Round %d · Table %d
+Estoy listo,I am ready
+Esperando a %s…,Waiting for %s…
+"Si no estás listo cuando llegue a cero, pierdes la partida.","If you are not ready when it reaches zero, you lose the game."
+"Si no lo está ninguno de los dos, pierden los dos.","If neither of you is, you both lose."
