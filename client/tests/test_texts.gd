@@ -13,6 +13,7 @@ const Tournament = preload("res://tournament/Tournament.gd")
 const PairingRow = preload("res://tournament/PairingRow.gd")
 const TournamentStatus = preload("res://tournament/Status.gd")
 const GameRow = preload("res://tournament/GameRow.gd")
+const Bracket = preload("res://core/Bracket.gd")
 
 const SCENES = ["res://UI.tscn", "res://menus/MainMenu.tscn", "res://tournament/Lobby.tscn", "res://tournament/EntrantRow.tscn", "res://ui/Dialog.tscn", "res://ui/ReadyDialog.tscn", "res://ui/TournamentOverDialog.tscn", "res://ui/TournamentReview.tscn", "res://tournament/Tournament.tscn"]
 const FOLDERS = ["res://", "res://core", "res://menus", "res://table", "res://ui", "res://tournament"]
@@ -69,7 +70,7 @@ func _english():
 func _shown():
     var shown = [MainMenu.BOT_NAME, Game.TAMPAR_FULL, DemoPanel.INSERT_TEXT, DemoPanel.STOP_TEXT, DemoPanel.REPLAY_KEYS, DemoPanel.DEMO_HELP]
     shown += GameOverDialog.RESULTS.values() + GameOverDialog.CONDITIONS.values() + GameOverDialog.RESIGNED.values() + Lobby.REFUSED.values()
-    for text in Tournament.SYSTEMS.values() + PairingRow.ACTIONS.values() + TournamentStatus.WORDS.values() + GameRow.WORDS.values():
+    for text in Tournament.SYSTEMS.values() + PairingRow.ACTIONS.values() + TournamentStatus.WORDS.values() + GameRow.WORDS.values() + Bracket.COLUMN_NAMES.values():
         if text:
             shown.append(text)
 

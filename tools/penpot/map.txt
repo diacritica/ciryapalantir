@@ -526,6 +526,35 @@ flag/flag  width   assets/interface/flag.svg#flag
 label      fill    ui/ResignButton.gd#OPEN
 label      size    tournament/type/label_tag.tres
 
+[Bracket Match Done/None | Bracket Match Upcoming/None]
+.              style  tournament/styles/bracket_match.tres
+[Bracket Match Live/None]
+.              style  tournament/styles/bracket_match_live.tres
+[Bracket Match Done/Hover]
+.              style  tournament/styles/bracket_match_hover.tres
+[Bracket Match Live/Hover]
+.              style  tournament/styles/bracket_match_live_hover.tres
+[Bracket Match Done/None]
+white/name     fill   tournament/BracketMatch.gd#WINNER
+white/name     size   tournament/type/label_tag.tres
+black/name     fill   tournament/BracketMatch.gd#LOSER
+white/mark     fill   tournament/BracketMatch.tscn#White/Mark/Diamond:color tournament/BracketMatch.tscn#Black/Mark/Diamond:color
+divider        fill   tournament/BracketMatch.tscn#Divider:color
+[Bracket Match Live/None]
+white/name     fill   tournament/BracketMatch.gd#PLAYING
+white/live     fill   tournament/styles/status_live_dot.tres#bg_color
+[Bracket Match Upcoming/None]
+white/name     fill   tournament/BracketMatch.gd#WAITING
+// The same match in its other states: BracketMatch.gd shows the diamond of
+// whoever goes on and the dot of a match in play, and paints the names
+[Bracket Match*]
+white/mark     ignore
+black/mark     ignore
+white/live     ignore
+white/name     ignore
+black/name     ignore
+divider        ignore
+
 // ---- Texts and colours that are in no component
 
 // This placeholder has the letter of the field, not the one of the component
@@ -536,6 +565,13 @@ Menú — Unirse/code-field/placeholder  ignore
 // of the component until another one is
 Partida — Rendirse (confirmación)/resign-dialog/actions/resign/label  ignore
 Partida — Renunciar a la Hallacirya/renounce-dialog/actions/renounce/label  ignore
+// A knockout gives no points, and who goes through a game is known only when
+// it ends: Tournament.gd hides the points and BracketMatch.gd paints the winner
+Torneo — Organizador (eliminatoria)/pairings/*  ignore
+Torneo — Organizador (eliminatoria)/bracket/*  ignore
+Torneo — Organizador (eliminatoria de 16)/pairings/*  ignore
+Torneo — Organizador (eliminatoria de 16)/bracket-scroll/*  ignore
+Torneo — Jugador (eliminatoria)/bracket/*  ignore
 
 [token]
 color.text.default  fill  assets/interface/Theme.tres#Label/colors/font_color

@@ -712,7 +712,7 @@ def sync(check):
                     client.note("%s changes with the view, and Godot only has the one of the story" % where)
 
     for path, key, copy, main in data["overrides"]:
-        if ("screens", path) in ignored:
+        if any(path == one or (one.endswith("*") and path.startswith(one[:-1])) for component, one in ignored if component == "screens"):
             continue
         client.note("«%s» has its own %s on the screen, %s instead of %s: change the component for Godot to see it" % (path, key, copy, main))
 

@@ -4,7 +4,9 @@ extends Control
 # Pantallas of Cirya DS (Torneo — Organizador and Torneo — Jugador): what the
 # organizer sees, the pairings of each round and the standings, and what a
 # player sees, its points and place, its game now, its games and the
-# pairings. The tournament followed comes from the server as it goes, and
+# pairings. A knockout has no standings: the bracket takes their place, and a
+# player sees its wins and how far it has got (the screens Torneo —
+# Organizador (eliminatoria) and Torneo — Jugador (eliminatoria)). The tournament followed comes from the server as it goes, and
 # the lobby opens this once it starts: the organizer and whoever only follows
 # it get the first view, a player the second. Observar watches a game being
 # played, Repetir reviews one over and a player goes back to its own; its
@@ -19,6 +21,7 @@ const StandingRow = preload("res://tournament/StandingRow.tscn")
 const GameRow = preload("res://tournament/GameRow.tscn")
 const RoundStep = preload("res://tournament/RoundStep.tscn")
 const TournamentGames = preload("res://core/TournamentGames.gd")
+const Bracket = preload("res://core/Bracket.gd")
 
 const ICONS = {
     "Ninquë": preload("res://assets/interface/white-icon.png"),
@@ -65,6 +68,11 @@ var shown = {}
 var opening = ""
 # The room of the last game this player was asked to get ready for
 var ready_room = ""
+# The bracket of a knockout, from Bracket.build, empty for the other systems
+var columns = []
+# The note under each tab of the player: the pairings and the standings or
+# the bracket
+var notes = {true: "", false: ""}
 
 
 func _ready():
@@ -75,6 +83,8 @@ func _ready():
     pairings.get_node("Header/TabsMargin/Tabs/Pairings").connect("pressed", self, "_show_tab", [true])
     pairings.get_node("Header/TabsMargin/Tabs/Standings").connect("pressed", self, "_show_tab", [false])
     mine.get_node("Back").connect("pressed", self, "_watch_mine")
+    for view in [standings.get_node("Bracket/View"), pairings.get_node("Bracket/View")]:
+        view.connect("chosen", self, "_watch_game")
     Server.connect("tournament_message", self, "_on_tournament_message")
     Server.connect("notification_received", self, "_on_notification")
     # Names of players are not translated
@@ -94,6 +104,7 @@ func _ready():
 func _load():
     games = []
     players = []
+    columns = []
     if live:
         _from_server(Server.tournament)
         return
@@ -145,6 +156,8 @@ func _from_server(data):
     for round_data in data.get("rounds", []):
         for id in round_data.get("byes", []):
             tournament.byes.append({"round": int(round_data.number), "name": TournamentGames.name_of(data, id)})
+    if Bracket.is_knockout(data):
+        columns = Bracket.build(data)
     for one in TournamentGames.games(data):
         var number = int(one.round) if int(one.round) > 0 else rounds + 1
         games.append({
@@ -266,8 +279,37 @@ func _show():
     standings.get_node("Header/After").text = after
     mine.get_node("Header/After").text = after
     standings.get_node("Footer/Note").text = tr("%d jugadores · desliza para ver el resto") % players.size()
+    notes[false] = ""
+    _show_bracket()
     if tournament.me != "":
         _fill_mine()
+    _show_tab(pairings.get_node("Pairings").visible)
+
+
+# A knockout puts its bracket where the standings are, for the organizer and
+# in the second tab of the player
+func _show_bracket():
+    var knockout = !columns.empty()
+    for box in [standings, pairings.get_node("Standings")]:
+        box.get_node("Captions").visible = !knockout
+        box.get_node("Scroll").visible = !knockout
+    standings.get_node("Bracket").visible = knockout
+    standings.get_node("Header/Title").text = tr("Cuadro") if knockout else tr("Clasificación")
+    pairings.get_node("Header/TabsMargin/Tabs/Standings").text = tr("Cuadro") if knockout else tr("Clasificación")
+    if !knockout:
+        return
+
+    var names = {}
+    for entrant in Server.tournament.get("entrants", []):
+        names[int(entrant.id)] = entrant.name
+    var view = standings.get_node("Bracket/View")
+    view.show_bracket(columns, names)
+    pairings.get_node("Bracket/View").show_bracket(columns, names)
+    standings.get_node("Header/After").text = tr("de %s a la final") % tr(Bracket.column_name(columns[0])).to_lower() if columns.size() > 1 else ""
+    var rule = tr("Pasa quien gana; si empatan, pasa Morqua.")
+    var wide = view.rect_min_size.x > standings.get_node("Bracket").rect_min_size.x
+    standings.get_node("Footer/Note").text = tr("Desliza el cuadro para ver hasta la final.") if wide else rule
+    notes[false] = rule
 
 
 func _on_tournament_message(message):
@@ -321,7 +363,10 @@ func _show_round(panel, round_number, for_player):
         row.state = game.state
         row.emphasis = "Mine" if is_mine else "None"
         rows.add_child(row)
-        row.show_game(game.table, game.white, half(points.get(game.white, 0.0)), game.black, half(points.get(game.black, 0.0)), game.result, game.moves)
+        var knockout = !columns.empty()
+        var white_points = "" if knockout else half(points.get(game.white, 0.0))
+        var black_points = "" if knockout else half(points.get(game.black, 0.0))
+        row.show_game(game.table, game.white, white_points, game.black, black_points, game.result, game.moves)
         if is_mine and game.state == "Live":
             row.name_action(tr("Volver"))
         row.connect("chosen", self, "_watch", [game])
@@ -329,7 +374,9 @@ func _show_round(panel, round_number, for_player):
 
     if for_player:
         var next = tr("Cuando acabe la ronda %d verás aquí tu cruce de la ronda %d.") % [tournament.round, tournament.round + 1]
-        panel.get_node("Footer/Note").text = next if tournament.round < tournament.rounds else ""
+        notes[true] = next if tournament.round < tournament.rounds else ""
+        if panel.get_node("Pairings").visible:
+            panel.get_node("Footer/Note").text = notes[true]
         return
     var parts = []
     if counts.Live:
@@ -409,15 +456,20 @@ func _fill_mine():
     mine.get_node("Figures/Points/Caption").text = tr("punto") if place.points == 1 else tr("puntos")
     mine.get_node("Figures/Rank/Value").text = "%d.º" % place.rank
     mine.get_node("Figures/Rank/Caption").text = (tr("de %d, empatado") if tied > 1 else tr("de %d")) % players.size()
+    var reach = _my_reach()
+    if reach:
+        _show_reach(reach)
 
     var final = tournament.round > tournament.rounds
     mine.get_node("NowRibbon/Label").text = tr("Ahora · final") if final else tr("Ahora · ronda %d") % tournament.round
-    var game = my_game_now()
+    # Out of a knockout, its last game is no longer the one that matters
+    var out = reach != null and !reach.still_in
+    var game = null if out else my_game_now()
     mine.get_node("Now/Box/State").visible = game != null
     mine.get_node("Now/Box/Side").visible = game != null
     mine.get_node("Back").visible = game != null and game.state == "Live"
     if game == null:
-        mine.get_node("Now/Box/Game").text = tr("No juegas esta ronda")
+        mine.get_node("Now/Box/Game").text = tr("Has quedado fuera del torneo") if out else tr("No juegas esta ronda")
     else:
         var other = game.black if game.white == me else game.white
         var side = "Ninquë" if game.white == me else "Morqua"
@@ -451,7 +503,37 @@ func _fill_mine():
         note = tr("La ronda %s aparecerá aquí al jugarse.") % words[0]
     elif later.size() > 1:
         note = tr("Las rondas %s y %s aparecerán aquí al jugarse.") % [", ".join(words.slice(0, words.size() - 2)), words[-1]]
+    if reach:
+        note = ""
+        # Still in, before the final: the next match shows once this one ends
+        if reach.still_in and reach.column < columns.size() - 1:
+            note = tr("Si ganas, la final aparecerá aquí.") if reach.column == columns.size() - 2 else tr("Si ganas, tu siguiente cruce aparecerá aquí.")
     mine.get_node("Later/Label").text = note
+
+
+# How far the player has got in a knockout, null in the other systems
+func _my_reach():
+    if columns.empty():
+        return null
+    return Bracket.reach_of(columns, int(Server.tournament.get("me", 0)))
+
+
+# A knockout counts the games won, and says how far the player has got: the
+# round it plays or waits for, the one it fell in, or that it won it all
+func _show_reach(reach):
+    var wins = Bracket.wins_of(columns, int(Server.tournament.get("me", 0)))
+    mine.get_node("Figures/Points/Value").text = str(wins)
+    mine.get_node("Figures/Points/Caption").text = tr("partida ganada") if wins == 1 else tr("partidas ganadas")
+    var round_name = tr(Bracket.column_name(columns[reach.column]))
+    if reach.champion:
+        mine.get_node("Figures/Rank/Value").text = tr("Campeón")
+        mine.get_node("Figures/Rank/Caption").text = tr("del torneo")
+    elif reach.still_in:
+        mine.get_node("Figures/Rank/Value").text = round_name
+        mine.get_node("Figures/Rank/Caption").text = tr("sigues en el torneo")
+    else:
+        mine.get_node("Figures/Rank/Value").text = tr("Fuera")
+        mine.get_node("Figures/Rank/Caption").text = tr("en %s") % round_name.to_lower()
 
 
 # ---- Moving around
@@ -465,12 +547,22 @@ func _show_view(for_organizer):
 
 func _show_tab(show_pairings):
     pairings.get_node("Pairings").visible = show_pairings
-    pairings.get_node("Standings").visible = not show_pairings
+    pairings.get_node("Standings").visible = not show_pairings and columns.empty()
+    pairings.get_node("Bracket").visible = not show_pairings and !columns.empty()
+    pairings.get_node("Footer/Note").text = notes[show_pairings]
     pairings.get_node("Header/TabsMargin/Tabs/Pairings").selected = show_pairings
     pairings.get_node("Header/TabsMargin/Tabs/Standings").selected = not show_pairings
     # The rounds belong to the pairings
     pairings.get_node("Header/Rounds").visible = show_pairings
     pairings.get_node("Header/RoundsLabel").visible = show_pairings
+
+
+# A match of the bracket: its game, in the shape of the pairings
+func _watch_game(one):
+    for game in games:
+        if game.room != "" and game.room == one.get("room", ""):
+            _watch(game)
+            return
 
 
 func _watch_mine():

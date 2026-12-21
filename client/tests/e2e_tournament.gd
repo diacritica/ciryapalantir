@@ -6,7 +6,9 @@ extends SceneTree
 # next bot, and the tournament starts. Then the screens of the tournament
 # under way take the place of the lobby: it watches a game being played, goes
 # back, sees the second round come with the standings of the first, and
-# replays a game of the first round. With --code it is a player: a code that
+# replays a game of the first round. With --knockout the tournament is a
+# knockout instead of a league, followed to its champion in the bracket. With
+# --code it is a player: a code that
 # no tournament has is typed again, the right one opens the lobby with its
 # own row marked, and Escape leaves it. tests/e2e.sh starts the server and
 # makes the tournament of the player.
@@ -20,6 +22,8 @@ var server
 var menu
 var lobby
 var failures = 0
+# Whether the organizer makes a knockout, and not a league
+var knockout = false
 
 func _initialize():
     TranslationServer.set_locale("es")
@@ -42,13 +46,14 @@ func _play():
         yield(server, "user_logged")
 
     var code = _argument("--code=")
+    knockout = "--knockout" in OS.get_cmdline_args()
 
     if code:
         yield(_play_as_player(code), "completed")
     else:
         yield(_organize(), "completed")
 
-    print("e2e tournament (%s): %d failures" % ["player" if code else "organizer", failures])
+    print("e2e tournament (%s): %d failures" % ["player" if code else "knockout" if knockout else "organizer", failures])
     quit(1 if failures else 0)
 
 func _organize():
@@ -79,6 +84,10 @@ func _organize():
     lobby.get_node(rows + "Pairing/More").emit_signal("pressed")
     yield(_until("a league", funcref(self, "_format_is"), ["system", "LEAGUE"]), "completed")
     check("of eight has seven rounds that cannot change", lobby.get_node(rows + "Rounds/Value").text == "7" and lobby.get_node(rows + "Rounds/More").disabled)
+    if knockout:
+        lobby.get_node(rows + "Pairing/More").emit_signal("pressed")
+        yield(_until("a knockout", funcref(self, "_format_is"), ["system", "KNOCKOUT"]), "completed")
+        check("of eight has two rounds before the final", lobby.get_node(rows + "Rounds/Value").text == "2")
 
     var second = lobby.entrants()[1].name
     lobby.get_node("Panel/Margin/Form/Columns/Players/Scroll/List").get_child(1).emit_signal("removed")
@@ -89,7 +98,7 @@ func _organize():
     yield(_until("the tournament starts", funcref(self, "_started")), "completed")
     yield(_until("its screens open", funcref(self, "_in_tournament")), "completed")
     if _in_tournament():
-        yield(_follow(), "completed")
+        yield(_follow_knockout() if knockout else _follow(), "completed")
 
 # The organizer follows the tournament: the pairings and the standings, a
 # game watched, the next round, and a game replayed
@@ -133,6 +142,42 @@ func _follow():
     var ui = current_scene.get_node("UI")
     check("from its start", current_scene.has_node("Replay") and current_scene.get_node("Replay").index == 0)
     check("under the bar of the tournament", ui.has_node("TournamentReview") and "ronda 1" in ui.get_node("TournamentReview/Bar/Row/Text").text)
+
+# The organizer follows a knockout of eight in its bracket, from the quarters
+# to the champion
+func _follow_knockout():
+    var screen = current_scene
+    var standings = screen.standings
+    check("the bracket where the standings are", standings.get_node("Bracket").visible and !standings.get_node("Scroll").visible)
+    check("from the quarters to the final", standings.get_node("Header/After").text == "de cuartos a la final")
+    check("four tables in play, without points", screen.organizer.get_node("Rows").get_child_count() == 4 and screen.organizer.get_node("Rows").get_child(0).get_node("Cells/White/Points").text == "")
+    check("two rounds and the final", _steps(screen.organizer).size() == 3)
+    var cards = _cards(standings.get_node("Bracket/View"))
+    check("seven matches, the quarters in play", cards.size() == 7 and cards[0].state == "Live" and cards[6].state == "Upcoming")
+
+    yield(_until("the knockout ends", funcref(self, "_finished"), [], ROUND_PATIENCE * 3), "completed")
+    if !_finished() or !is_instance_valid(screen):
+        return
+    yield(self, "idle_frame")
+    var champion = ""
+    for entrant in server.tournament.entrants:
+        if int(entrant.id) == int(server.tournament.get("champion", 0)):
+            champion = entrant.name
+    cards = _cards(standings.get_node("Bracket/View"))
+    var final = cards[6]
+    var winner = final.get_node("White/Name").text if final.get_node("White/Mark").visible else final.get_node("Black/Name").text
+    check("the final is over", final.state == "Done")
+    check("and its winner is the champion", champion != "" and winner == champion)
+    check("whom the organizer is told of", screen.organizer.get_node("Footer/Note").text == "El torneo ha terminado: gana %s." % champion)
+func _cards(view):
+    var cards = []
+    for child in view.get_children():
+        if child.has_method("show_match"):
+            cards.append(child)
+    return cards
+
+func _finished():
+    return server.tournament.get("state", "") == "FINISHED"
 
 func _steps(box):
     var steps = []

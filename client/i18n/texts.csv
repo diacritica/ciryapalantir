@@ -248,3 +248,24 @@ Volver a la partida,Back to the game
 %d en juego,%d playing
 %d terminadas,%d over
 %d por empezar,%d to start
+Cuadro,Bracket
+Semifinal,Semifinal
+Cuartos,Quarterfinals
+Octavos,Round of 16
+Dieciseisavos,Round of 32
+Treintaidosavos,Round of 64
+por decidir,to be decided
+sin rival,no opponent
+de %s a la final,from the %s to the final
+"Pasa quien gana; si empatan, pasa Morqua.","The winner goes through; on a draw, Morqua does."
+Desliza el cuadro para ver hasta la final.,Scroll the bracket to see up to the final.
+partida ganada,game won
+partidas ganadas,games won
+sigues en el torneo,you are still in
+Campeón,Champion
+del torneo,of the tournament
+Fuera,Out
+en %s,in the %s
+Has quedado fuera del torneo,You are out of the tournament
+"Si ganas, la final aparecerá aquí.","If you win, the final will show here."
+"Si ganas, tu siguiente cruce aparecerá aquí.","If you win, your next match will show here."

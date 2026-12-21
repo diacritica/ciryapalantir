@@ -19,6 +19,7 @@
 [ext_resource path="res://assets/interface/ribbon_button_style_hover.tres" type="StyleBox" id=19]
 [ext_resource path="res://assets/interface/ribbon_button_style_disabled.tres" type="StyleBox" id=20]
 [ext_resource path="res://assets/interface/ribbon-btn.svg" type="Texture" id=21]
+[ext_resource path="res://tournament/BracketView.gd" type="Script" id=22]
 
 [node name="Tournament" type="Control"]
 anchor_right = 1.0
@@ -343,6 +344,15 @@ scroll_horizontal_enabled = false
 [node name="List" type="VBoxContainer" parent="Organizer/Standings/Margin/Box/Scroll"]
 mouse_filter = 2
 custom_constants/separation = 0
+
+[node name="Bracket" type="ScrollContainer" parent="Organizer/Standings/Margin/Box"]
+visible = false
+rect_min_size = Vector2( 496, 700 )
+size_flags_horizontal = 0
+
+[node name="View" type="Control" parent="Organizer/Standings/Margin/Box/Bracket"]
+mouse_filter = 2
+script = ExtResource( 22 )
 
 [node name="Fill" type="Control" parent="Organizer/Standings/Margin/Box"]
 rect_min_size = Vector2( 0, 0 )
@@ -808,6 +818,18 @@ scroll_horizontal_enabled = false
 [node name="List" type="VBoxContainer" parent="Player/Pairings/Margin/Box/Standings/Scroll"]
 mouse_filter = 2
 custom_constants/separation = 0
+
+[node name="Bracket" type="ScrollContainer" parent="Player/Pairings/Margin/Box"]
+visible = false
+rect_min_size = Vector2( 1176, 722 )
+size_flags_horizontal = 0
+
+[node name="View" type="Control" parent="Player/Pairings/Margin/Box/Bracket"]
+mouse_filter = 2
+script = ExtResource( 22 )
+match_width = 280
+gap = 168
+area_height = 708
 
 [node name="Fill" type="Control" parent="Player/Pairings/Margin/Box"]
 rect_min_size = Vector2( 0, 0 )

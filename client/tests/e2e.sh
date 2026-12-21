@@ -45,9 +45,13 @@ output=$("$GODOT" --no-window --path client -s tests/e2e_resign.gd -- --server="
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 
-# A tournament made from the menu, with the bots of the client, and another
-# one made here that a player enters with its code
+# A tournament made from the menu, with the bots of the client, a knockout
+# followed to its champion, and another one made here that a player enters
+# with its code
 output=$("$GODOT" --no-window --path client -s tests/e2e_tournament.gd -- --server="127.0.0.1:$PORT" --profile=e2e_organizer 2>&1) || status=1
+echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
+echo "$output" | grep -q "SCRIPT ERROR" && status=1
+output=$("$GODOT" --no-window --path client -s tests/e2e_tournament.gd -- --server="127.0.0.1:$PORT" --profile=e2e_organizer --knockout 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 curl -s -c "$BIN/cookies" -X PUT "http://127.0.0.1:$PORT/users" > /dev/null
