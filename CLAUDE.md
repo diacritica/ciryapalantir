@@ -107,3 +107,13 @@ $GODOT --no-window --path . --export "HTML5" /media/DYSON/C/static/index.html
 ```
 
 El servidor lo compila y lo despliega Pablo; si lo pide, se compila en `/media/DYSON/C/cirya-server`.
+
+"Pushea cliente web" quiere decir subir la exportación web, y solo cuando Pablo lo dice:
+
+```sh
+rsync -av --delete --chmod=D755,F644 /media/DYSON/C/static/ core@cirya.me:static/
+```
+
+nginx sirve `~/static` en https://play.cirya.me y pasa al servidor (`127.0.0.1:3333`) las rutas `/check`, `/users`,
+`/rooms`, `/tournaments` y `/archive`; el cliente web se conecta al mismo sitio del que se carga. El `--chmod` hace falta
+porque nginx no lee los ficheros tal como salen de la exportación.
