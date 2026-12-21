@@ -73,6 +73,11 @@ var columns = []
 # The note under each tab of the player: the pairings and the standings or
 # the bracket
 var notes = {true: "", false: ""}
+# How the final was won, a key of FinalResult.WON_BY, as the archive keeps its
+# game, and the room it was asked for
+var final_how = ""
+var final_asked = ""
+var final_asked_again = false
 
 
 func _ready():
@@ -372,6 +377,8 @@ func _show_round(panel, round_number, for_player):
         row.connect("chosen", self, "_watch", [game])
         counts[game.state] += 1
 
+    _show_final(panel.get_node("Pairings/Final" if for_player else "Final"), round_number)
+
     if for_player:
         var next = tr("Cuando acabe la ronda %d verás aquí tu cruce de la ronda %d.") % [tournament.round, tournament.round + 1]
         notes[true] = next if tournament.round < tournament.rounds else ""
@@ -382,7 +389,7 @@ func _show_round(panel, round_number, for_player):
     if counts.Live:
         parts.append(tr("%d en juego") % counts.Live)
     if counts.Done:
-        parts.append(tr("%d terminadas") % counts.Done)
+        parts.append((tr("%d terminada") if counts.Done == 1 else tr("%d terminadas")) % counts.Done)
     if counts.Waiting:
         parts.append(tr("%d por empezar") % counts.Waiting)
     panel.get_node("Header/Summary").text = " · ".join(parts)
@@ -392,6 +399,40 @@ func _show_round(panel, round_number, for_player):
         if game.state != "Done":
             still += 1
     panel.get_node("Footer/Note").text = _what_comes(still)
+
+
+# The final under its row, once the tournament is over and the final is on
+# show. How it was won is in the archive of its game, unless its result says
+# it
+func _show_final(block, round_number):
+    var data = Server.tournament if live else {}
+    var final = data.get("final")
+    block.visible = data.get("state", "") == "FINISHED" and final != null and round_number > tournament.rounds
+    if !block.visible:
+        return
+
+    var result = final.get("result", "")
+    var winner = 1 if result == "WHITE" else 2 if result in ["BLACK", "DRAW"] else 0
+    var how = "FORFEIT" if final.get("forfeit", false) else "DRAW" if result == "DRAW" else final_how
+    if how == "" and winner and final.get("room", "") != final_asked:
+        final_asked = final.get("room", "")
+        Server.get_archived_game(final_asked, self, "_on_final_archived")
+    block.show_final(TournamentGames.name_of(data, final.white), TournamentGames.name_of(data, final.black), RESULTS.get(result, ""), winner, how)
+
+
+# The game of the final as the archive keeps it. It is kept as it ends, so
+# it may come just before the condition does: it is asked again once
+func _on_final_archived(code, body):
+    var game = JSON.parse(body).result if code == 200 else null
+    var condition = game.get("winCondition", "") if game is Dictionary else ""
+    if condition == "" and code == 200 and !final_asked_again:
+        final_asked_again = true
+        yield(get_tree().create_timer(1.0), "timeout")
+        Server.get_archived_game(final_asked, self, "_on_final_archived")
+        return
+    final_how = condition
+    if final_how != "":
+        _show()
 
 
 # What the organizer waits for, live

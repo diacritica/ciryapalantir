@@ -169,6 +169,14 @@ func _follow_knockout():
     check("the final is over", final.state == "Done")
     check("and its winner is the champion", champion != "" and winner == champion)
     check("whom the organizer is told of", screen.organizer.get_node("Footer/Note").text == "El torneo ha terminado: gana %s." % champion)
+    var block = screen.organizer.get_node("Final")
+    yield(_until("the final shows how it was won", funcref(self, "_won_by_shown"), [block]), "completed")
+    var shown = block.get_node("White") if block.get_node("White/Condition").visible else block.get_node("Black")
+    check("under the champion", shown.get_node("Name").text == champion and shown.get_node("Condition").text.begins_with("por "))
+
+func _won_by_shown(block):
+    return is_instance_valid(block) and block.visible and (block.get_node("White/Condition").visible or block.get_node("Black/Condition").visible)
+
 func _cards(view):
     var cards = []
     for child in view.get_children():

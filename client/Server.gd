@@ -325,6 +325,12 @@ func _on_image_sent(response_code, _body):
 func get_tournament_image(code, target, callback):
     _request_bytes("/tournaments/%s/image" % code, HTTPClient.METHOD_GET, "image/png", PoolByteArray(), target, callback)
 
+# A game the server keeps, by the code of its room: the callback gets the code
+# of the answer, 404 for one not kept, and its body, GameArchive in
+# Protocol.md
+func get_archived_game(code, target, callback):
+    _request("/archive/games/%s" % code, HTTPClient.METHOD_GET, null, target, callback)
+
 # Follows a tournament: the server sends it whole at once, and again with
 # everything that happens to it
 func follow_tournament(code):

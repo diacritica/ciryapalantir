@@ -2,8 +2,9 @@ extends SceneTree
 
 # Opens the screens of a knockout under way, as the server would send it, and
 # goes through them: the pairings of the semifinals without points, the
-# bracket where the standings are, and what a player still in sees. Then a
-# knockout of sixteen, whose bracket is wider than its panel and scrolls.
+# bracket where the standings are, and what a player still in sees. Then the
+# knockout over, with the final under its row, and a knockout of sixteen,
+# whose bracket is wider than its panel and scrolls.
 # From the client folder:
 #
 #   godot --no-window --path . -s tests/smoke_knockout.gd
@@ -63,6 +64,7 @@ func _play():
     screen = current_scene
     _organizer()
     yield(_player(), "completed")
+    yield(_over(), "completed")
     yield(_sixteen(), "completed")
 
     print("smoke: %d failures" % failures)
@@ -115,6 +117,43 @@ func _player():
     screen.pairings.get_node("Header/TabsMargin/Tabs/Pairings").emit_signal("pressed")
     yield(self, "idle_frame")
     check("back to the pairings", screen.pairings.get_node("Pairings").visible and !screen.pairings.get_node("Bracket").visible)
+
+# The semifinals over and the final drawn: Morqua takes it, and the
+# tournament ends. The final shows under its row, the champion with its
+# golden edge and how it won
+func _over():
+    var data = _eight()
+    data.rounds[1].games[0].result = "BLACK"
+    data.rounds[1].games[1].result = "WHITE"
+    data.final = {"round": 0, "table": 1, "white": 2, "black": 4, "result": "DRAW", "room": "FINAL1"}
+    data.state = "FINISHED"
+    data.champion = 4
+    screen.Server.tournament = data
+    screen._on_tournament_message(data)
+    screen._show_view(true)
+    yield(self, "idle_frame")
+    var final = screen.organizer.get_node("Final")
+    check("the final under its row", final.visible and screen.organizer.get_node("Rows").get_child_count() == 1)
+    check("bruma and alcor at the same height", final.get_node("White/Name").text == "bruma" and final.get_node("Black/Name").text == "alcor" and final.get_node("White").rect_position.y == final.get_node("Black").rect_position.y)
+    check("the score between them", final.get_node("Score").text == "½–½")
+    check("alcor won it on the draw", final.get_node("Black/Condition").visible and final.get_node("Black/Condition").text == "por empate" and !final.get_node("White/Condition").visible)
+    check("with the golden edge", final.get_node("Black").get_stylebox("panel").border_width_top == 2 and final.get_node("White").get_stylebox("panel").border_width_top == 1)
+    check("the summary of one game", screen.organizer.get_node("Header/Summary").text == "1 terminada")
+    check("and the player sees it too", screen.pairings.get_node("Pairings/Final").visible)
+
+    # A final won on the board: how comes from the archive of its game
+    data.final.result = "WHITE"
+    data.champion = 2
+    screen._on_tournament_message(data)
+    screen._on_final_archived(200, JSON.print({"code": "FINAL1", "winCondition": "LONDI"}))
+    yield(self, "idle_frame")
+    final = screen.organizer.get_node("Final")
+    check("bruma won it by Londë", final.get_node("White/Condition").visible and final.get_node("White/Condition").text == "por Londë" and !final.get_node("Black/Condition").visible)
+
+    screen.organizer.get_node("Header/Rounds").get_child(0).emit_signal("pressed")
+    yield(self, "idle_frame")
+    check("not under another round", !final.visible)
+    screen._show_view(false)
 
 # Sixteen players, the first round in play: alcor lost to nauta
 func _sixteen():

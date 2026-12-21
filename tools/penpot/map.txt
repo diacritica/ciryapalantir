@@ -255,6 +255,14 @@ side   text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/
 player-name  text  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Display/Label
 [Side Card Morqua/Default | Side Card Morqua/Hover | Side Card Morqua/Editing | Side Card Morqua/Seated]
 side   text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Label
+// The players of a final once the tournament is over, and the one who won it
+[Side Card Ninquë/Seated | Side Card Morqua/Seated]
+.          style   tournament/styles/finalist.tres
+[Side Card Ninquë/Champion | Side Card Morqua/Champion]
+.          style   tournament/styles/finalist_champion.tres
+side       text    tournament/Finalist.tscn#Side
+player-name  text  tournament/Finalist.tscn#Name
+condition  text    tournament/Finalist.tscn#Condition
 
 [Text Field Menu/Filled]
 .      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:custom_styles/normal menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/InputName:custom_styles/normal menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:custom_styles/normal menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input:custom_styles/normal menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input:custom_styles/normal
@@ -572,6 +580,8 @@ Torneo — Organizador (eliminatoria)/bracket/*  ignore
 Torneo — Organizador (eliminatoria de 16)/pairings/*  ignore
 Torneo — Organizador (eliminatoria de 16)/bracket-scroll/*  ignore
 Torneo — Jugador (eliminatoria)/bracket/*  ignore
+Torneo — Organizador (eliminatoria terminada)/pairings/*  ignore
+Torneo — Organizador (eliminatoria terminada)/bracket/*  ignore
 
 [token]
 color.text.default  fill  assets/interface/Theme.tres#Label/colors/font_color

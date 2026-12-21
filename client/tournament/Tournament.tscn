@@ -20,6 +20,7 @@
 [ext_resource path="res://assets/interface/ribbon_button_style_disabled.tres" type="StyleBox" id=20]
 [ext_resource path="res://assets/interface/ribbon-btn.svg" type="Texture" id=21]
 [ext_resource path="res://tournament/BracketView.gd" type="Script" id=22]
+[ext_resource path="res://tournament/FinalResult.tscn" type="PackedScene" id=23]
 
 [node name="Tournament" type="Control"]
 anchor_right = 1.0
@@ -226,6 +227,9 @@ text = "Estado"
 [node name="Rows" type="VBoxContainer" parent="Organizer/Pairings/Margin/Box"]
 mouse_filter = 2
 custom_constants/separation = 0
+
+[node name="Final" parent="Organizer/Pairings/Margin/Box" instance=ExtResource( 23 )]
+visible = false
 
 [node name="Fill" type="Control" parent="Organizer/Pairings/Margin/Box"]
 rect_min_size = Vector2( 0, 0 )
@@ -769,6 +773,9 @@ text = "Estado"
 [node name="Rows" type="VBoxContainer" parent="Player/Pairings/Margin/Box/Pairings"]
 mouse_filter = 2
 custom_constants/separation = 0
+
+[node name="Final" parent="Player/Pairings/Margin/Box/Pairings" instance=ExtResource( 23 )]
+visible = false
 
 [node name="Standings" type="VBoxContainer" parent="Player/Pairings/Margin/Box"]
 mouse_filter = 2

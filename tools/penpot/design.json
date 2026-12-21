@@ -2,174 +2,150 @@
  "components": {
   "Background No": {},
   "Background Yes": {},
-  "Button Fit/Dialog/None/Default": {
+  "Bracket Match Done/Hover": {
    ".": {
-    "fill": {
-     "from": [
-      0.5,
-      0
-     ],
-     "gradient": [
-      [
-       "#413e49",
-       1,
-       0
-      ],
-      [
-       "#36343e",
-       1,
-       1
-      ]
-     ],
-     "to": [
-      0.5,
-      1
-     ]
-    },
-    "radius": "radius.dialog",
-    "shadow": "shadow.dialog-action",
-    "stroke": "color.dialog.action-border",
+    "fill": "color.surface.panel-active",
+    "stroke": "color.border.subtle",
     "width": "border.control"
    },
-   "label": {
-    "fill": "color.text.control",
-    "font": "type.control.default"
+   "black/mark": {
+    "fill": "color.ornament.accent",
+    "hidden": true
+   },
+   "black/name": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "white/live": {
+    "fill": "color.status.live",
+    "hidden": true
+   },
+   "white/mark": {
+    "fill": "color.ornament.accent"
+   },
+   "white/name": {
+    "fill": "color.text.parchment",
+    "font": "type.label.tag"
    }
   },
-  "Button Fit/Dialog/None/Disabled": {
+  "Bracket Match Done/None": {
    ".": {
-    "fill": {
-     "from": [
-      0.5,
-      0
-     ],
-     "gradient": [
-      [
-       "#434343",
-       1,
-       0
-      ],
-      [
-       "#393939",
-       1,
-       1
-      ]
-     ],
-     "to": [
-      0.5,
-      1
-     ]
-    },
-    "radius": "radius.dialog",
-    "shadow": "shadow.dialog-action",
-    "stroke": "color.dialog.action-border-disabled",
+    "fill": "color.surface.card",
+    "stroke": "color.border.subtle",
     "width": "border.control"
    },
-   "label": {
-    "fill": "color.text.disabled-faint",
-    "font": "type.control.default"
+   "black/mark": {
+    "fill": "color.ornament.accent",
+    "hidden": true
+   },
+   "black/name": {
+    "fill": "color.text.muted",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "white/live": {
+    "fill": "color.status.live",
+    "hidden": true
+   },
+   "white/mark": {
+    "fill": "color.ornament.accent"
+   },
+   "white/name": {
+    "fill": "color.text.parchment",
+    "font": "type.label.tag"
    }
   },
-  "Button Fit/Dialog/None/Focus": {
+  "Bracket Match Live/Hover": {
    ".": {
-    "fill": {
-     "from": [
-      0.5,
-      0
-     ],
-     "gradient": [
-      [
-       "#413e49",
-       1,
-       0
-      ],
-      [
-       "#36343e",
-       1,
-       1
-      ]
-     ],
-     "to": [
-      0.5,
-      1
-     ]
-    },
-    "radius": "radius.dialog",
-    "shadow": "shadow.dialog-action",
-    "stroke": "color.dialog.action-border-focus",
-    "width": "border.control"
+    "fill": "color.surface.panel-active",
+    "stroke": "color.border.accent",
+    "width": 1
    },
-   "label": {
-    "fill": "color.text.control",
-    "font": "type.control.default"
-   }
-  },
-  "Button Fit/Dialog/None/Hover": {
-   ".": {
-    "fill": {
-     "from": [
-      0.5,
-      0
-     ],
-     "gradient": [
-      [
-       "#484551",
-       1,
-       0
-      ],
-      [
-       "#423f4c",
-       1,
-       1
-      ]
-     ],
-     "to": [
-      0.5,
-      1
-     ]
-    },
-    "radius": "radius.dialog",
-    "shadow": "shadow.dialog-action",
-    "stroke": "color.dialog.action-border-hover",
-    "width": "border.control"
+   "black/mark": {
+    "fill": "color.ornament.accent",
+    "hidden": true
    },
-   "label": {
-    "fill": "color.text.control-hover",
-    "font": "type.control.default"
-   }
-  },
-  "Button Fit/Dialog/None/Pressed": {
-   ".": {
-    "fill": {
-     "from": [
-      0.5,
-      0
-     ],
-     "gradient": [
-      [
-       "#0b0a0c",
-       1,
-       0
-      ],
-      [
-       "#383740",
-       1,
-       1
-      ]
-     ],
-     "to": [
-      0.5,
-      1
-     ]
-    },
-    "radius": "radius.dialog",
-    "shadow": "shadow.dialog-action",
-    "stroke": "color.dialog.action-border",
-    "width": "border.control"
-   },
-   "label": {
+   "black/name": {
     "fill": "color.text.default",
-    "font": "type.control.default"
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "white/live": {
+    "fill": "color.status.live"
+   },
+   "white/mark": {
+    "fill": "color.ornament.accent",
+    "hidden": true
+   },
+   "white/name": {
+    "fill": "color.text.default",
+    "font": "type.label.tag"
+   }
+  },
+  "Bracket Match Live/None": {
+   ".": {
+    "fill": "color.surface.card",
+    "stroke": "color.border.accent",
+    "width": 1
+   },
+   "black/mark": {
+    "fill": "color.ornament.accent",
+    "hidden": true
+   },
+   "black/name": {
+    "fill": "color.text.default",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "white/live": {
+    "fill": "color.status.live"
+   },
+   "white/mark": {
+    "fill": "color.ornament.accent",
+    "hidden": true
+   },
+   "white/name": {
+    "fill": "color.text.default",
+    "font": "type.label.tag"
+   }
+  },
+  "Bracket Match Upcoming/None": {
+   ".": {
+    "fill": "color.surface.card",
+    "stroke": "color.border.subtle",
+    "width": "border.control"
+   },
+   "black/mark": {
+    "fill": "color.ornament.accent",
+    "hidden": true
+   },
+   "black/name": {
+    "fill": "color.text.placeholder",
+    "font": "type.label.tag"
+   },
+   "divider": {
+    "fill": "color.border.subtle"
+   },
+   "white/live": {
+    "fill": "color.status.live",
+    "hidden": true
+   },
+   "white/mark": {
+    "fill": "color.ornament.accent",
+    "hidden": true
+   },
+   "white/name": {
+    "fill": "color.text.placeholder",
+    "font": "type.label.tag"
    }
   },
   "Button Large/Ghost/None/Default": {
@@ -428,44 +404,19 @@
     "font": "type.display.clock"
    }
   },
-  "Dialog Window False": {
-   "panel": {
-    "fill": "color.action.bg",
-    "radius": "radius.dialog",
-    "shadow": "shadow.dialog",
-    "stroke": "color.dialog.border",
-    "width": "border.control"
-   },
-   "title-bar": {
-    "fill": "color.banner.bg",
-    "stroke": "color.dialog.title-border",
-    "width": "border.control"
-   },
-   "title-bar/title": {
-    "fill": "color.banner.fg",
-    "font": "type.control.default"
-   }
-  },
-  "Dialog Window True": {
-   "panel": {
-    "fill": "color.action.bg",
-    "radius": "radius.dialog",
-    "shadow": "shadow.dialog",
-    "stroke": "color.dialog.border",
-    "width": "border.control"
-   },
-   "title-bar": {
-    "fill": "color.banner.bg",
-    "stroke": "color.dialog.title-border",
-    "width": "border.control"
-   },
-   "title-bar/close/cross": {
-    "stroke": "color.dialog.close",
-    "width": "border.icon"
-   },
-   "title-bar/title": {
-    "fill": "color.banner.fg",
-    "font": "type.control.default"
+  "Dialog Window": {
+   ".": {
+    "fill": "color.surface.dialog",
+    "radius": "radius.0",
+    "shadow": {
+     "blur": 24,
+     "color": "#000000/0.6",
+     "spread": 0,
+     "x": 0,
+     "y": 8
+    },
+    "stroke": "color.border.subtle",
+    "width": "border.panel"
    }
   },
   "Entrant Row Mine/False": {
@@ -821,21 +772,6 @@
    }
   },
   "Logo": {},
-  "Modal Window": {
-   ".": {
-    "fill": "color.surface.field",
-    "radius": 3,
-    "shadow": {
-     "blur": 24,
-     "color": "#000000/0.6",
-     "spread": 0,
-     "x": 0,
-     "y": 8
-    },
-    "stroke": "color.border.field",
-    "width": 1
-   }
-  },
   "Move Entry Closed": {
    "handle/label": {
     "fill": "color.text.accent",
@@ -1658,6 +1594,25 @@
   },
   "Side Art Morqua": {},
   "Side Art Ninquë": {},
+  "Side Card Morqua/Champion": {
+   ".": {
+    "fill": "color.surface.card",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "condition": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
+   },
+   "player-name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
   "Side Card Morqua/Default": {
    ".": {
     "fill": "color.surface.card",
@@ -1715,6 +1670,25 @@
     "fill": "color.surface.card",
     "stroke": "color.border.subtle",
     "width": "border.control"
+   },
+   "player-name": {
+    "fill": "color.text.default",
+    "font": "type.control.default"
+   },
+   "side": {
+    "fill": "color.text.accent",
+    "font": "type.label.tag"
+   }
+  },
+  "Side Card Ninquë/Champion": {
+   ".": {
+    "fill": "color.surface.card",
+    "stroke": "color.border.accent",
+    "width": "border.panel"
+   },
+   "condition": {
+    "fill": "color.text.accent",
+    "font": "type.control.option"
    },
    "player-name": {
     "fill": "color.text.default",
@@ -2242,6 +2216,12 @@
    "color.text.accent"
   ],
   [
+   "Partida — Renunciar a la Hallacirya/renounce-dialog/actions/renounce/label",
+   "fill",
+   "color.text.danger",
+   "color.text.accent"
+  ],
+  [
    "Menú — Sala del torneo (llena)/card/columns/info/format-section/format-rows/max-players/less",
    "fill",
    "color.action.bg-disabled",
@@ -2258,6 +2238,408 @@
    "fill",
    "color.text.disabled",
    "color.text.accent"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/pairings/table-1/white/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/pairings/table-1/black/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/pairings/table-2/white/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/pairings/table-2/black/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/bracket/quarter-2/white/name",
+   "fill",
+   "color.text.muted",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/bracket/quarter-2/white/mark",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/bracket/quarter-2/black/name",
+   "fill",
+   "color.text.parchment",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/bracket/quarter-2/black/mark",
+   "hidden",
+   null,
+   true
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/bracket/quarter-4/white/name",
+   "fill",
+   "color.text.muted",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/bracket/quarter-4/white/mark",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/bracket/quarter-4/black/name",
+   "fill",
+   "color.text.parchment",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria)/bracket/quarter-4/black/mark",
+   "hidden",
+   null,
+   true
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/pairings/table-1/white/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/pairings/table-1/black/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-1/white/name",
+   "fill",
+   "#ffebc7",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-1/black/name",
+   "fill",
+   "#a1a1a1",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-2/white/name",
+   "fill",
+   "#a1a1a1",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-2/white/mark",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-2/black/name",
+   "fill",
+   "#ffebc7",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-2/black/mark",
+   "hidden",
+   null,
+   true
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-3/white/name",
+   "fill",
+   "#ffebc7",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-3/black/name",
+   "fill",
+   "#a1a1a1",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-4/white/name",
+   "fill",
+   "#a1a1a1",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-4/white/mark",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-4/black/name",
+   "fill",
+   "#ffebc7",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/quarter-4/black/mark",
+   "hidden",
+   null,
+   true
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/semifinal-1/white/name",
+   "fill",
+   "color.text.muted",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/semifinal-1/white/mark",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/semifinal-1/black/name",
+   "fill",
+   "color.text.parchment",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/semifinal-1/black/mark",
+   "hidden",
+   null,
+   true
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/semifinal-2/white/name",
+   "fill",
+   "#ffebc7",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/semifinal-2/black/name",
+   "fill",
+   "#a1a1a1",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/final/white/name",
+   "fill",
+   "color.text.muted",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/final/white/mark",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/final/black/name",
+   "fill",
+   "color.text.parchment",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria terminada)/bracket/final/black/mark",
+   "hidden",
+   null,
+   true
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-1/white/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-1/black/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-2/white/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-2/black/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-3/white/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-3/black/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-4/white/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-4/black/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-5/white/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-5/black/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-6/white/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-6/black/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-7/white/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-7/black/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-8/white/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/pairings/table-8/black/points",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/bracket-scroll/bracket/eighth-5/white/name",
+   "fill",
+   "color.text.muted",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/bracket-scroll/bracket/eighth-5/white/mark",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/bracket-scroll/bracket/eighth-5/black/name",
+   "fill",
+   "color.text.parchment",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/bracket-scroll/bracket/eighth-5/black/mark",
+   "hidden",
+   null,
+   true
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/bracket-scroll/bracket/quarter-2/white/name",
+   "fill",
+   "color.text.default",
+   "color.text.placeholder"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/bracket-scroll/bracket/quarter-3/white/name",
+   "fill",
+   "color.text.default",
+   "color.text.placeholder"
+  ],
+  [
+   "Torneo — Organizador (eliminatoria de 16)/bracket-scroll/bracket/quarter-4/white/name",
+   "fill",
+   "color.text.default",
+   "color.text.placeholder"
+  ],
+  [
+   "Torneo — Jugador (eliminatoria)/bracket/quarter-2/white/name",
+   "fill",
+   "color.text.muted",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Jugador (eliminatoria)/bracket/quarter-2/white/mark",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Jugador (eliminatoria)/bracket/quarter-2/black/name",
+   "fill",
+   "color.text.parchment",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Jugador (eliminatoria)/bracket/quarter-2/black/mark",
+   "hidden",
+   null,
+   true
+  ],
+  [
+   "Torneo — Jugador (eliminatoria)/bracket/quarter-4/white/name",
+   "fill",
+   "color.text.muted",
+   "color.text.parchment"
+  ],
+  [
+   "Torneo — Jugador (eliminatoria)/bracket/quarter-4/white/mark",
+   "hidden",
+   true,
+   null
+  ],
+  [
+   "Torneo — Jugador (eliminatoria)/bracket/quarter-4/black/name",
+   "fill",
+   "color.text.parchment",
+   "color.text.muted"
+  ],
+  [
+   "Torneo — Jugador (eliminatoria)/bracket/quarter-4/black/mark",
+   "hidden",
+   null,
+   true
   ]
  ],
  "sets": {
@@ -2281,6 +2663,7 @@
     "color.black.a65": "rgba(0, 0, 0, 0.65)",
     "color.black.a70": "rgba(0, 0, 0, 0.7)",
     "color.black.a80": "rgba(0, 0, 0, 0.8)",
+    "color.black.a92": "rgba(0, 0, 0, 0.92)",
     "color.bronze.400": "#B07A36",
     "color.bronze.500": "#996626",
     "color.bronze.600": "#7A5A32",
@@ -2375,15 +2758,9 @@
     "color.border.disabled": "{color.ash.900}",
     "color.border.field": "{color.bronze.500}",
     "color.border.subtle": "{color.rust.700}",
-    "color.dialog.action-border": "{color.iron.600}",
-    "color.dialog.action-border-disabled": "{color.grey.700}",
-    "color.dialog.action-border-focus": "{color.azure.a48}",
-    "color.dialog.action-border-hover": "{color.iron.500}",
-    "color.dialog.border": "{color.iron.700}",
-    "color.dialog.close": "{color.banner.fg}",
-    "color.dialog.field": "{color.iron.800}",
-    "color.dialog.field-border": "{color.iron.900}",
-    "color.dialog.title-border": "{color.iron.100}",
+    "color.dialog.close": "{color.parchment.100}",
+    "color.dialog.field": "{color.surface.card}",
+    "color.dialog.field-border": "{color.border.subtle}",
     "color.doc.canvas": "{color.slate.900}",
     "color.icon.chosen": "{color.amber.500}",
     "color.icon.other": "{color.grey.a70}",
@@ -2399,6 +2776,7 @@
     "color.selection": "{color.amber.a35}",
     "color.status.live": "{color.vermilion.500}",
     "color.surface.card": "{color.black.a65}",
+    "color.surface.dialog": "{color.black.a92}",
     "color.surface.field": "{color.ember.a92}",
     "color.surface.field-light": "{color.white.a100}",
     "color.surface.overlay": "{color.black.a40}",
@@ -2423,32 +2801,11 @@
     "color.toggle.track-off-disabled": "{color.umber.a60}",
     "color.toggle.track-on": "{color.rust.750}",
     "color.toggle.track-on-disabled": "{color.umber.800}",
-    "radius.dialog": "{radius.2}",
+    "radius.dialog": "{radius.0}",
     "radius.field": "{radius.3}",
     "radius.pill": "{radius.12-5}",
     "radius.surface": "{radius.0}",
-    "shadow.dialog": [
-     {
-      "blur": "3",
-      "color": "{color.black.a100}",
-      "inset": false,
-      "offsetX": "0",
-      "offsetY": "0",
-      "spread": "1"
-     }
-    ],
-    "shadow.dialog-action": [
-     {
-      "blur": "2",
-      "color": "{color.black.a40}",
-      "inset": false,
-      "offsetX": "0",
-      "offsetY": "0",
-      "spread": "1"
-     }
-    ],
     "size.art.side": "120",
-    "size.button.dialog.height": "40",
     "size.button.glyph": "38",
     "size.button.large.height": "50",
     "size.button.large.width": "250",
@@ -2462,8 +2819,6 @@
     "size.card.height.seated": "250",
     "size.card.width": "141",
     "size.clock.width": "140",
-    "size.dialog.close": "18",
-    "size.dialog.title-bar": "40",
     "size.field.height": "48",
     "size.field.light.height": "44",
     "size.icon.side": "50",
@@ -2476,9 +2831,6 @@
     "size.toggle.width": "52",
     "size.turn-ornament.height": "81",
     "size.turn-ornament.width": "58",
-    "spacing.dialog.gap": "{space.8}",
-    "spacing.dialog.inset": "{space.8}",
-    "spacing.dialog.separation": "{space.4}",
     "spacing.gap.field": "{space.8}",
     "spacing.gap.hud": "{space.20}",
     "spacing.gap.menu": "{space.48}",
@@ -2679,45 +3031,45 @@
    1920,
    1080
   ],
-  "Button Fit/Dialog/None/Default": [
-   100,
-   40,
+  "Bracket Match Done/Hover": [
+   144,
+   64,
    0,
-   6,
    0,
-   6
+   0,
+   0
   ],
-  "Button Fit/Dialog/None/Disabled": [
-   100,
-   40,
+  "Bracket Match Done/None": [
+   144,
+   64,
    0,
-   6,
    0,
-   6
+   0,
+   0
   ],
-  "Button Fit/Dialog/None/Focus": [
-   100,
-   40,
+  "Bracket Match Live/Hover": [
+   144,
+   64,
    0,
-   6,
    0,
-   6
+   0,
+   0
   ],
-  "Button Fit/Dialog/None/Hover": [
-   100,
-   40,
+  "Bracket Match Live/None": [
+   144,
+   64,
    0,
-   6,
    0,
-   6
+   0,
+   0
   ],
-  "Button Fit/Dialog/None/Pressed": [
-   100,
-   40,
+  "Bracket Match Upcoming/None": [
+   144,
+   64,
    0,
-   6,
    0,
-   6
+   0,
+   0
   ],
   "Button Large/Ghost/None/Default": [
    250,
@@ -2883,21 +3235,9 @@
    0,
    0
   ],
-  "Dialog Window False": [
-   405,
-   229,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Dialog Window True": [
-   405,
-   229,
-   0,
-   0,
-   0,
-   0
+  "Dialog Window": [
+   652,
+   296
   ],
   "Entrant Row Mine/False": [
    451,
@@ -3086,10 +3426,6 @@
   "Logo": [
    376,
    170
-  ],
-  "Modal Window": [
-   652,
-   296
   ],
   "Move Entry Closed": [
    560,
@@ -3339,6 +3675,14 @@
    120,
    120
   ],
+  "Side Card Morqua/Champion": [
+   141,
+   290,
+   12,
+   0,
+   0,
+   0
+  ],
   "Side Card Morqua/Default": [
    141,
    200,
@@ -3366,6 +3710,14 @@
   "Side Card Morqua/Seated": [
    141,
    250,
+   12,
+   0,
+   0,
+   0
+  ],
+  "Side Card Ninquë/Champion": [
+   141,
+   290,
    12,
    0,
    0,

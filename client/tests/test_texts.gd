@@ -14,8 +14,9 @@ const PairingRow = preload("res://tournament/PairingRow.gd")
 const TournamentStatus = preload("res://tournament/Status.gd")
 const GameRow = preload("res://tournament/GameRow.gd")
 const Bracket = preload("res://core/Bracket.gd")
+const FinalResult = preload("res://tournament/FinalResult.gd")
 
-const SCENES = ["res://UI.tscn", "res://menus/MainMenu.tscn", "res://tournament/Lobby.tscn", "res://tournament/EntrantRow.tscn", "res://ui/Dialog.tscn", "res://ui/ReadyDialog.tscn", "res://ui/TournamentOverDialog.tscn", "res://ui/TournamentReview.tscn", "res://tournament/Tournament.tscn"]
+const SCENES = ["res://UI.tscn", "res://menus/MainMenu.tscn", "res://tournament/Lobby.tscn", "res://tournament/EntrantRow.tscn", "res://ui/Dialog.tscn", "res://ui/ReadyDialog.tscn", "res://ui/TournamentOverDialog.tscn", "res://ui/TournamentReview.tscn", "res://tournament/Tournament.tscn", "res://tournament/FinalResult.tscn"]
 const FOLDERS = ["res://", "res://core", "res://menus", "res://table", "res://ui", "res://tournament"]
 # Names, numbers, words of the game and what is the same in both languages
 const SAME = [
@@ -70,7 +71,7 @@ func _english():
 func _shown():
     var shown = [MainMenu.BOT_NAME, Game.TAMPAR_FULL, DemoPanel.INSERT_TEXT, DemoPanel.STOP_TEXT, DemoPanel.REPLAY_KEYS, DemoPanel.DEMO_HELP]
     shown += GameOverDialog.RESULTS.values() + GameOverDialog.CONDITIONS.values() + GameOverDialog.RESIGNED.values() + Lobby.REFUSED.values()
-    for text in Tournament.SYSTEMS.values() + PairingRow.ACTIONS.values() + TournamentStatus.WORDS.values() + GameRow.WORDS.values() + Bracket.COLUMN_NAMES.values():
+    for text in Tournament.SYSTEMS.values() + PairingRow.ACTIONS.values() + TournamentStatus.WORDS.values() + GameRow.WORDS.values() + Bracket.COLUMN_NAMES.values() + FinalResult.WON_BY.values():
         if text:
             shown.append(text)
 
