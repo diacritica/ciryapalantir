@@ -16,7 +16,9 @@ extends Reference
 # hallacirya first is a sign of weakness, so it holds it back while the
 # opponent holds its own, and only brings it out first to win or not to lose.
 # Once the opponent has brought out its hallacirya, it is free to bring out
-# its own. With Henneth Annûn the rule says when each one comes out
+# its own. With Henneth Annûn the rule says when each one comes out, and in
+# its turn it has to come out: the bot only gives it up for ever when every
+# sat for it loses the game and another turn does not, or loses it later
 #
 # choose() returns the turn. With yield_every set and a tree to wait on, it
 # waits a frame every so many positions, so the game does not freeze while it
@@ -57,14 +59,57 @@ var out_of_time = false
 
 func choose(board):
     me = board.player()
-    nodes = 0
-    deadline = OS.get_ticks_msec() + time_limit
-    out_of_time = false
 
     if board.opening():
         return _opening(board)
 
     var moves = board.moves()
+
+    if !hallacirya_due(board):
+        var found = _best(board, moves)
+
+        if found is GDScriptFunctionState:
+            found = yield(found, "completed")
+
+        return found.move
+
+    var placements = []
+    var others = []
+
+    for move in moves:
+        if move.begins_with("H"):
+            placements.append(move)
+        else:
+            others.append(move)
+
+    var placed = _best(board, placements)
+
+    if placed is GDScriptFunctionState:
+        placed = yield(placed, "completed")
+
+    if placed.value > -WIN / 2 or others.empty():
+        return placed.move
+
+    var other = _best(board, others)
+
+    if other is GDScriptFunctionState:
+        other = yield(other, "completed")
+
+    # Lost either way, the turn that loses later: placing it is what loses
+    return other.move if other.value > placed.value else placed.move
+
+# With Henneth Annûn, this is the turn of the hallacirya of the player to
+# move, and it is still in its fleet
+func hallacirya_due(board):
+    var player = board.player()
+    return board.henneth_annun and board.turn == Rules.hallacirya_turn(player) and board.fleets[player].hallaciryar > 0
+
+# The best of those turns, deeper while there is time, and its value: WIN
+# or more for a won game, -WIN / 2 or less for one the search sees lost
+func _best(board, moves):
+    nodes = 0
+    deadline = OS.get_ticks_msec() + time_limit
+    out_of_time = false
 
     # A turn that ends the game won is played without thinking
     for move in moves:
@@ -73,10 +118,10 @@ func choose(board):
         board.undo()
 
         if result.over and result.winner == me:
-            return move
+            return {"move": move, "value": WIN}
 
     var ordered = _order(board, moves)
-    var best = ordered[0]
+    var best = {"move": ordered[0], "value": 0}
 
     for level in range(1, depth + 1):
         var found = _root(board, ordered, level)
@@ -87,7 +132,7 @@ func choose(board):
         if out_of_time and level > 1:
             break
 
-        best = found.move
+        best = {"move": found.move, "value": found.value}
         ordered = found.order
 
     return best
@@ -144,7 +189,7 @@ func _root(board, moves, level):
         if !order.has(move):
             order.append(move)
 
-    return {"move": best, "order": order}
+    return {"move": best, "order": order, "value": alpha}
 
 func _by_value(a, b):
     return a[0] > b[0]

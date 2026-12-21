@@ -77,6 +77,65 @@ func test_hallacirya_in_its_turn():
     var move = bot.choose(board)
     check_equal("%s is the hallacirya" % move, "H", move[0])
 
+# Three games of a tournament of bots, up to the 16th turn of black, when it
+# did not play its hallacirya: with every sat safe for it, with only one, and
+# with none
+const ALL_SAFE = "a1 a5 d5 e5 d5> c5 d5 b5 d4 c5> b4 c4 e4 c4> e4< Tc4 2d4+2 b5< a3 d1 b3 c1 Tb1 c2 b1> a4 b4< c4> c5 d4+ c3"
+const ONE_SAFE = "e5 e1 b1 d1 b5 b3 b2 b3- b1+ Tb3 d2 b3- d2- a1 d3 4b2>22 b3 c3 d3< a3 a5 a3> 2c3<2 Tb1 c5 2d2-2 c4 d4 e4 d4> 4b3>13"
+const NONE_SAFE = "e1 a1 a2 a5 b5 e4 a3 a5> a4 Ta5 c4 a5- c3 2a4-2 c2 c5 e3 e4- e5 b2 a2> d4 c4> d5 b1 d5> d5 c5> c4 2e3<11 c4-"
+
+func played(moves):
+    board = BotBoard.new(5)
+    board.henneth_annun = true
+    for move in moves.split(" "):
+        board.play(move)
+    return board
+
+# Whether the player to move can close a Londë, or win otherwise, at once
+func wins_at_once(position):
+    var player = position.player()
+    for move in position.moves():
+        position.play(move)
+        var result = position.result(player)
+        position.undo()
+        if result.over and result.winner == player:
+            return true
+    return false
+
+# The rule asks for the hallacirya in its turn, even when another turn looks
+# better, as the nossë that took three ciryar in that game
+func test_the_hallacirya_comes_out_in_its_turn():
+    played(ALL_SAFE)
+    var move = bot.choose(board)
+    check_equal("%s is the hallacirya" % move, "H", move[0])
+
+func test_on_the_only_sat_that_does_not_lose():
+    played(ONE_SAFE)
+    var move = bot.choose(board)
+    check_equal("%s is the hallacirya" % move, "H", move[0])
+    board.play(move)
+    check("%s does not give the opponent its Londë" % move, !wins_at_once(board))
+
+# Every sat for it lets the opponent close its Londë: the bot gives it up for
+# ever, with a turn that does not lose
+func test_given_up_only_when_it_loses():
+    played(NONE_SAFE)
+    check("every sat for the hallacirya loses", _every_placement_loses())
+    var move = bot.choose(board)
+    check("%s is not the hallacirya" % move, move[0] != "H")
+    board.play(move)
+    check("%s does not lose at once" % move, !wins_at_once(board))
+
+func _every_placement_loses():
+    for move in board.moves():
+        if move[0] == "H":
+            board.play(move)
+            var lost = wins_at_once(board)
+            board.undo()
+            if !lost:
+                return false
+    return true
+
 # The courtly way: the hallacirya stays in the fleet while the opponent keeps
 # its own, as in the game where it came out in the second turn of black
 func test_does_not_bring_out_the_hallacirya_first():
