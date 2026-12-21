@@ -33,8 +33,10 @@ No llegan:
 - Cada componente tiene su estilo en `client/assets/interface/`, aunque hoy algunos se vean iguales, porque en Penpot cambian por
   separado. Los estados presionado y con el ratón encima comparten estilo: si dejan de ser iguales, avisa. Los botones de los diálogos
   tienen uno para cada estado.
-- Los `dialog-*.svg` y `dialog_*.tres` de la ventana, los botones y la barra los dibuja `sync.py` enteros.
-- `Button` en `Theme.tres` es el botón de los diálogos. Cualquier otro botón lleva sus estilos, y los planos, `flat_button.tres`.
+- La barra de la lista (`dialog-scroll*.svg`) la dibuja `sync.py` entera. Los `dialog-window.svg` y `dialog-button*.svg` solo visten
+  la ventana de Godot para elegir una imagen, y ya no vienen de Penpot: los diálogos del juego son `ui/Dialog.tscn`
+  ([client/doc/penpot-dialogos.md](../../client/doc/penpot-dialogos.md)).
+- `Button` en `Theme.tres` es el botón de la ventana para elegir una imagen. Cualquier otro botón lleva sus estilos, y los planos, `flat_button.tres`.
 - `Panel` con degradado (Fade=Yes: los paneles del menú, de los movimientos y del código) lleva los colores a mano en Penpot, que no
   admite tokens en un degradado: no cambia con `color.surface.panel` ni con `color.border.subtle`.
 

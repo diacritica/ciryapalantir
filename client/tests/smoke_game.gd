@@ -34,7 +34,7 @@ func _play():
     yield(_head_sway(), "completed")
 
     yield(_sandbox(), "completed")
-    _online()
+    yield(_online(), "completed")
     yield(_stacks_shown(), "completed")
     _out_of_step()
     yield(_clocks(), "completed")
@@ -239,10 +239,15 @@ func _online():
     check("the winning move is shown", stack("e5").size() == 1)
     check("and written down", game.get_node("UI/Moves/MovesText").text.find("10. e5") != -1)
     var dialog = game_over_dialog()
-    check("the result is shown", dialog != null and dialog.visible and dialog.dialog_text.begins_with("Ganan las negras por recuento de ciryar\nHas perdido"))
+    check("the result is shown: " + (dialog.get_text() if dialog else ""), dialog != null and dialog.visible and dialog.get_text().begins_with("Has perdido\nGanan las negras por recuento de ciryar"))
+    yield(self, "idle_frame")
+    var window = dialog.get_node("Window")
     var screen = game.get_viewport().get_visible_rect()
-    check("in the middle of the screen", dialog.get_global_rect().get_center().distance_to(screen.get_center()) < 2)
-    check("with room for its text", dialog.rect_size.x >= dialog.get_label().get_combined_minimum_size().x)
+    # A little over the middle, as in Penpot
+    check("in the middle of the screen", window.get_global_rect().get_center().distance_to(screen.get_center() - Vector2(0, 40)) < 2)
+    check("with room for its text", window.rect_size.x >= dialog.get_node("Window/Box/Result").get_combined_minimum_size().x)
+    check("and the moves can still be scrolled", dialog.get_node("Veil").mouse_filter == Control.MOUSE_FILTER_IGNORE and dialog.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+    dialog.free()
 
 # A nossë of the opponent drops several pieces on an empty square at once:
 # they land in the order of the board, and a tampa stands on what is under
@@ -344,10 +349,10 @@ func _clocks():
     yield(self, "idle_frame")
     check("no move is played", ui.get_node("Moves/MovesText").get_line_count() == moves and game.rebuilds == rebuilds)
     check("white is at 0", white.get_node("Time").text == "0.0" and white.get_node("Time").get("custom_colors/font_color") == ui.CLOCK_SHORT)
-    var dialog = ui.get_children().back()
-    check("lost on time", dialog is AcceptDialog and dialog.dialog_text.begins_with("Ganan las negras por tiempo\nHas perdido"))
+    var dialog = ui.get_node_or_null("GameOver")
+    check("lost on time", dialog != null and dialog.get_text().begins_with("Has perdido\nGanan las negras por tiempo"))
 
-    if dialog is AcceptDialog:
+    if dialog:
         dialog.free()
 
 # A long list of moves stays in its frame and shows the last one, and a
@@ -407,8 +412,9 @@ func _long_game():
     var player = state.player
     state.player = 0
     ui._on_game_over("WIN_2", "LONDI")
-    var dialog = ui.get_children().back()
-    check("a spectator just enjoyed the game", dialog.dialog_text == "Ganan las negras por Londë\n¡Esperamos que hayas disfrutado de la partida!")
+    var dialog = ui.get_node("GameOver")
+    check("a spectator just enjoyed the game", dialog.get_text() == "Ganan las negras por Londë\n¡Esperamos que hayas disfrutado de la partida!")
+    check("and can only go back to the menu", dialog.get_node("Window/Box/Actions/Row").get_child_count() == 1 and dialog.get_action("Menu").has_node("RibbonLeft"))
     dialog.free()
     state.player = player
 
@@ -510,11 +516,11 @@ func _leave_from_the_corner():
 
     exit.emit_signal("pressed")
     var dialog = ui.get_node_or_null("Leave")
-    check("it asks first", dialog != null and dialog.visible and dialog.dialog_text.begins_with("¿Volver al menú de inicio?"))
+    check("it asks first", dialog != null and dialog.visible and dialog.get_text().begins_with("¿Volver al menú de inicio?"))
     exit.emit_signal("pressed")
     check("only once", ui.get_children().count(dialog) == 1 and _count_dialogs(ui, "Leave") == 1)
 
-    dialog.get_cancel().emit_signal("pressed")
+    dialog.get_action("Keep").emit_signal("pressed")
     yield(self, "idle_frame")
     yield(self, "idle_frame")
     check("staying closes it", !ui.has_node("Leave"))
@@ -531,7 +537,7 @@ func _count_dialogs(ui, prefix):
 
 func _back_to_menu():
     state._on_notification({"type": "GameFinished", "params": {"result": "WIN_1", "winCondition": "LONDI", "turn": 13.0}})
-    game_over_dialog().emit_signal("confirmed")
+    game_over_dialog().get_action("Menu").emit_signal("pressed")
     yield(self, "idle_frame")
     yield(self, "idle_frame")
 
@@ -546,9 +552,7 @@ func confirm_button():
     return game.get_node("UI/TurnPanel/Confirm")
 
 func game_over_dialog():
-    for child in game.get_node("UI").get_children():
-        if child is AcceptDialog:
-            return child
+    return game.get_node("UI").get_node_or_null("GameOver")
 
 func notify(type, params):
     state._on_notification({"type": type, "params": params})

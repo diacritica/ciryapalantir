@@ -1,97 +1,59 @@
-# Diálogos de Godot en Penpot (Cirya DS)
+# Los diálogos en Penpot (Cirya DS) y en Godot
 
 Fichero: Cirya DS, `585a0d18-a204-8154-8009-19816b5ebe77`, equipo «Cirya Palantír», en design.penpot.dev.
-Medidas sacadas ejecutando `GameOverDialog.gd` y `DemoPanel._ask_for_list()` en un
-proyecto mínimo aparte (1920 × 1080, `Theme.tres`); los colores de los botones y la lista,
-de las texturas del tema por defecto de Godot 3.5.3.
 
-La ventana, los botones, la lista y su barra vienen ya de Penpot, con `tools/penpot/sync.py`, y valen para todos los diálogos. Cómo se
-traen está en [tools/penpot/README.md](../../tools/penpot/README.md); esta nota explica cómo son los diálogos.
+Todos los diálogos del juego tienen la misma forma. En Godot son una sola escena, `ui/Dialog.tscn` con `ui/Dialog.gd`, y en Penpot se
+componen igual en cada pantalla. La ventana viene de Penpot con `tools/penpot/sync.py`, y también los colores de los textos y
+de los botones. Cómo se traen está en [tools/penpot/README.md](../../tools/penpot/README.md).
 
 ## Dónde está
 
 | Página | Qué |
 |---|---|
-| Pantallas | `Partida — Fin de la partida` (0, 3600) y `Demo — Insertar movimientos` (2040, 3600) |
-| Componentes | `Dialog Window` (Closable True/False), `Text Area`, `Scroll Bar`, y 5 variantes nuevas de `Button` (Size=Fit, Hierarchy=Dialog, State=Default/Hover/Pressed/Focus/Disabled) |
-| Recursos | `Icon`, variante Glyph=Close |
-| Fundamentos | muestras de los tokens semánticos nuevos (salvo las sombras) |
+| Componentes | `Dialog Window`, la ventana: fondo `color.surface.dialog`, borde `color.border.subtle` de `border.panel`, esquinas `radius.0` y sombra. También `Text Area` y `Scroll Bar` |
+| Pantallas | `Partida — Rendirse (confirmación)`, `Partida — Salir`, `Partida — Renunciar a la Hallacirya`, `Partida — Fin de la partida`, `Demo — Insertar movimientos`, `Demo — Cómo se juegan` y `Demo — Quién empieza` |
+| Fundamentos | la muestra de `color.surface.dialog` |
 
-## Capa de Penpot → nodo de Godot
+## La composición
 
-### game-over → `UI/GameOver` (AcceptDialog, ui/GameOverDialog.gd), rect 405 × 209
-
-| Penpot | Godot |
+| Penpot | Godot (`ui/Dialog.tscn`) |
 |---|---|
-| `window` / `panel` | stylebox `WindowDialog/panel` de `Theme.tres`: `dialog_window.tres`, que recorta `dialog-window.svg` |
-| `window` / `title-bar` | la parte de arriba de `dialog-window.svg` |
-| `window` / `title-bar` / `title` | `window_title`; `title_font`, `title_color`, `title_height` = 20 |
-| `label` | `get_label()`: `dialog_text`, cuatro líneas en un solo Label |
-| `buttons` | el HBoxContainer interno (`get_ok().get_parent()`) |
-| `buttons/rematch` | nodo `Rematch` |
-| `buttons/no-rematch` | nodo `NoRematch` |
-| `buttons/ok` | `get_ok()` |
+| el velo, `color.surface.card` | `Veil`. Para todo lo de detrás, salvo en el fin de la partida, que deja pasar el ratón para repasar los movimientos (`blocking`) |
+| el tablero `*-dialog`: columna, relleno 28/48/32/48, hueco 20 | `Window` (PanelContainer con `ui/styles/modal_window.tres`) y `Box` |
+| `window`, la copia de `Dialog Window`, absoluta y de borde a borde | el estilo de `Window` |
+| `title`, Ribbon Title Medium de 290 | `Title` y `Label`: `set_title()`. La cinta solo crece si el texto no cabe |
+| `question`, type.help 26, `color.text.parchment` | `Question`: `set_question()` |
+| `result`, type.label.tag, `color.text.parchment` | `Result`: `set_result()` |
+| `body`, type.label.tag, `color.text.muted` | `Body`: `set_body()` |
+| `list`, la copia de `Text Area` | `Content`: `add_content()`, con el TextEdit que pone `DemoPanel` |
+| `error`, `color.text.danger` | `Error`: `set_error()` |
+| `actions`: fila con hueco de 56 | `Actions/Row`: `set_actions([[nombre, texto, tipo], …])` |
+| Button Large/Ghost, de 250 | tipo `GHOST`, a partir de `Templates/Ghost` |
+| Button Large/Ghost con la etiqueta en `color.text.danger` | tipo `DANGER`, a partir de `Templates/Danger` |
+| Button Large/Primary/Ribbons, de 250 | tipo `PRIMARY`, a partir de `Templates/Primary`, con sus dos cintas |
 
-### insert-moves → `UI/InsertMoves` (ConfirmationDialog, ui/DemoPanel.gd `_ask_for_list`), rect 724 × 440
+Lo que no tiene texto no se ve. Las respuestas van de izquierda a derecha: primero las fantasma, luego la roja y por último la principal,
+que lleva el foco para que Enter la elija. Con tres respuestas, las fantasma se ajustan a su texto, como en Penpot. Cada respuesta
+avisa con `answered(nombre)` y cierra el diálogo, salvo las que están en `stays`. Escape da la respuesta de `cancel`. No hay cruz para
+cerrar.
 
-| Penpot | Godot |
-|---|---|
-| `window` / `title-bar` / `close` | `get_close_button()`, iconos `WindowDialog/close` y `close_highlight`: `dialog-close.svg` |
-| `column` | el VBoxContainer (sin nombre en el código) |
-| `column/about` | el Label de ayuda (sin nombre en el código) |
-| `column/list` | `List` (TextEdit, `rect_min_size` 460 × 300) |
-| `column/list/scroll-bar` | el VScrollBar interno del TextEdit |
-| `column/error` | `Error` (Label, color `CLOCK_SHORT` = color.text.danger). Su texto de ejemplo está oculto; el hueco de 34 px se ve |
-| `buttons/cancel`, `buttons/ok` | `get_cancel()`, `get_ok()` |
+## Cada diálogo
 
-## Tokens → tema de Godot
+| Pantalla | Nodo en `UI` | Respuestas |
+|---|---|---|
+| Partida — Rendirse (confirmación) | `ResignDialog` | `Resign` (roja), `Keep` (principal, Escape) |
+| Partida — Salir | `Leave` | `Leave`, `Keep` (principal, Escape) |
+| Partida — Renunciar a la Hallacirya | `Renounce` | `Renounce` (roja), `Back` (principal, Escape) |
+| Partida — Fin de la partida | `GameOver` (`ui/GameOverDialog.tscn`, que hereda de `Dialog.tscn`) | `Menu`, `NoRematch`, `Rematch` (principal) mientras dura la oferta; luego `Menu` sola y principal |
+| Demo — Insertar movimientos | `InsertMoves` | `Cancel` (Escape), `GoOn` (principal; se queda mientras la lista esté mal) |
+| Demo — Cómo se juegan | `HowToPlay` | `Cancel` (Escape), `Keep`, `Clean` (principal) |
+| Demo — Quién empieza | `WhoStarts` | `Cancel` (Escape), `Black`, `White` (principal) |
 
-| Token | Godot |
-|---|---|
-| color.text.default | `Label/font_color` |
-| color.text.control, -hover | `Button/font_color`, `font_color_hover`, `TextEdit/font_color` |
-| color.text.disabled-faint | `Button/font_color_disabled` |
-| color.action.bg | fondo del panel, en `dialog-window.svg` y `dialog-window-schematic.svg` |
-| color.banner.bg | fondo de la barra; cambia con la vista, uno en cada SVG |
-| color.banner.fg | `WindowDialog/title_color`: en `Theme.tres` el de la vista Historia, en `UI.gd` (`SCHEMATIC_DIALOG_TITLE`) el de la esquemática |
-| color.dialog.close | apunta a color.banner.fg: `dialog-close.svg` en la vista Historia y `dialog-close-schematic.svg` en la esquemática |
-| color.dialog.border, title-border | bordes del panel y de la barra, en los dos SVG |
-| color.dialog.action-border* | bordes de los `dialog-button*.svg`, uno por estado: `Button/styles` de `Theme.tres` |
-| color.dialog.field, field-border | `dialog_list.tres`: `TextEdit/styles/normal` de `Theme.tres` |
-| color.scroll.* | `dialog-scroll.svg` (track, track-border, edge) y `dialog-scroll-grabber.svg`: `VScrollBar` y `HScrollBar` de `Theme.tres` |
-| spacing.dialog.inset | `Dialogs/margin` = 8 |
-| spacing.dialog.gap | el hueco de 8 px entre el contenido y los botones, medido |
-| spacing.dialog.separation | `HBoxContainer/separation` y `VBoxContainer/separation` = 4 |
-| size.dialog.title-bar | `WindowDialog/title_height` = 20 |
-| type.dialog.text | Alegreya 24; 34 px de fuente + `Label/line_spacing` 3 = 37 |
-| type.dialog.list | Alegreya 24; 34 px de fuente + `TextEdit/line_spacing` 4 = 38 |
-| shadow.dialog | los primeros rectángulos de cada SVG de la ventana, uno por píxel de distancia |
-| shadow.dialog-action | lo mismo, en los `dialog-button*.svg` |
+`Torneo — Listo para jugar` y `Torneo — Fin de la partida` usan la misma ventana y la misma forma, pero tienen escenas propias
+(`ui/ReadyDialog.tscn` y `ui/TournamentOverDialog.tscn`) porque llevan jugadores, reloj o clasificación.
 
 ## Lo que no casa del todo
 
-- **La ventana.** Un StyleBoxFlat no puede pintar el panel y la barra, que tienen fondo y borde distintos, así que van en un SVG
-  cortado en nueve, que dibuja `sync.py`.
-- **La vista esquemática.** `UI.gd` pone otro tema, con `dialog_window_schematic.tres` y el título en blanco, como el tema
-  Esquemático de Penpot.
-- **Degradado de los botones.** Está puesto a mano en el componente, porque no puede ser un token.
-- **Foco de los botones.** Godot lo pinta encima del botón, así que de la variante Focus solo se trae el borde: el relleno es el de
-  Default.
-- **Barra de título.** Godot la dibuja fuera del rect, 20 px por encima (`expand_margin_top`). La letra mide 34 px y la barra 20,
-  así que la «p» se sale por abajo también en el juego.
-- **Tamaño de `window`.** Al cambiar el componente `Dialog Window`, Penpot puede devolver la ventana de las pantallas a su tamaño
-  original: se estira otra vez hasta cubrir el diálogo, con 20 px de más por arriba.
-- **Anchos.** Godot redondea el avance de cada letra: los textos largos le salen hasta 9 px más anchos. `game-over` mide 403 en
-  vez de 405; `insert-moves` mide 724, como en Godot, porque la lista está fija a 708.
-- **Altura del texto.** `label` lleva márgenes de -2 y -1 px para caer donde Godot; no tienen token.
-- **Ancho de la lista.** En Godot la lista toma el ancho del texto de ayuda; en Penpot es fijo.
-- **Scroll.** Posición y tamaño del `grabber` son un ejemplo (línea 7 de 26). En Godot salen de value, page y max_value.
-- **Centrado.** En Godot el diálogo se centra al cambiar el texto; en Penpot crece hacia la derecha.
-- **Foco.** El marco azul del foco existe en `Button`. En el TextEdit apenas se nota y no tiene variante.
-- **Icono de cerrar.** El token `size.dialog.close` existe, pero no está enlazado al icono, que mide 18 px a mano.
-- **HUD.** Las dos pantallas llevan solo el fondo y el diálogo, no los paneles de alrededor.
-
-## Inglés
-
-Cabe todo. Probado en una copia, ya borrada: `game-over` pasa a 427 (434 en Godot). `insert-moves` se queda en 724
-(598 en Godot), porque la lista es de ancho fijo.
+- **La sombra.** `modal_window.tres` lleva una sombra puesta a mano, parecida a la de Penpot. `sync.py` no la trae y avisa.
+- **La ventana para elegir una imagen.** Es un FileDialog de Godot, la única ventana suya que queda. La visten el `WindowDialog` y el
+  `Button` de `Theme.tres`, con los `dialog-window.svg` y `dialog-button*.svg` de siempre, que ya no tienen componente en Penpot.

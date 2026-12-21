@@ -24,8 +24,12 @@ const STOP_TEXT = "Terminar la reproducción"
 const REPLAY_KEYS = "→ avanza, ← retrocede"
 const DEMO_HELP = "Demo: mueve cualquier pieza a cualquier sat. Fuera del tablero vuelve a su bandeja. Con R se levanta una tampa"
 const INSERT_HOVER = Color(1, 1, 1)
+# The list of moves to paste, as the Text Area of Demo — Insertar movimientos
+const LIST_SIZE = Vector2(556, 300)
 
 const Notation = preload("res://core/Notation.gd")
+const Dialog = preload("res://ui/Dialog.gd")
+const DialogScene = preload("res://ui/Dialog.tscn")
 
 onready var Match = get_node("/root/Match")
 onready var ui = get_parent()
@@ -116,57 +120,48 @@ func _on_insert_pressed():
         _ask_for_list()
 
 func _ask_for_list():
-    var dialog = ConfirmationDialog.new()
-    dialog.name = "InsertMoves"
-    dialog.window_title = tr(INSERT_TEXT)
-    dialog.dialog_hide_on_ok = false
-    dialog.get_ok().text = tr("Seguir")
-    dialog.get_cancel().text = tr("Cancelar")
-
-    var column = VBoxContainer.new()
-    var about = Label.new()
-    about.text = tr("Pega la lista de movimientos, como se copia de una partida (1. c3, 2. a1…)")
+    var dialog = _dialog("InsertMoves")
+    dialog.set_body(tr("Pega la lista de movimientos, como se copia de una partida (1. c3, 2. a1…)"))
     var list = TextEdit.new()
     list.name = "List"
-    list.rect_min_size = Vector2(460, 300)
-    var error = Label.new()
-    error.name = "Error"
-    error.set("custom_colors/font_color", ui.CLOCK_SHORT)
-    column.add_child(about)
-    column.add_child(list)
-    column.add_child(error)
-    dialog.add_child(column)
-
-    dialog.connect("confirmed", self, "_on_list_confirmed", [dialog])
-    _popup(dialog)
+    list.rect_min_size = LIST_SIZE
+    dialog.add_content(list)
+    dialog.set_actions([["Cancel", tr("Cancelar"), Dialog.GHOST], ["GoOn", tr("Seguir"), Dialog.PRIMARY]])
+    # The list is checked first, and the dialog stays while it is wrong
+    dialog.stays = ["GoOn"]
+    dialog.connect("answered", self, "_on_list_answered", [dialog])
+    ui.add_child(dialog)
     list.grab_focus()
 
-func _on_list_confirmed(dialog):
+func _on_list_answered(action, dialog):
+    if action != "GoOn":
+        return
+
     var parsed = Notation.parse_list(dialog.find_node("List", true, false).text)
 
     if parsed.error:
-        dialog.find_node("Error", true, false).text = parsed.error
+        dialog.set_error(parsed.error)
         return
 
-    dialog.hide()
+    dialog.close()
     _ask_how(parsed.turns)
 
 func _ask_how(turns):
-    var dialog = ConfirmationDialog.new()
-    dialog.name = "HowToPlay"
-    dialog.window_title = tr(INSERT_TEXT)
-    dialog.dialog_text = tr("%d jugadas. ¿Cómo se juegan?") % turns.size()
-    dialog.dialog_text += "\n" + tr("Limpiar el tablero: todas las piezas vuelven a su bandeja y se juega desde la apertura.")
-    dialog.dialog_text += "\n" + tr("Respetar el tablero: se juega sobre la posición que hay ahora.")
-    dialog.get_ok().text = tr("Limpiar el tablero")
-    dialog.add_button(tr("Respetar el tablero"), false, "keep")
-    dialog.get_cancel().text = tr("Cancelar")
-    dialog.connect("confirmed", self, "emit_signal", ["replay_requested", turns, true, 1])
-    dialog.connect("custom_action", self, "_on_keep_the_board", [turns, dialog])
-    _popup(dialog)
+    var dialog = _dialog("HowToPlay")
+    dialog.set_question(tr("%d jugadas. ¿Cómo se juegan?") % turns.size())
+    dialog.set_body(tr("Limpiar el tablero: todas las piezas vuelven a su bandeja y se juega desde la apertura.") + "\n" + tr("Respetar el tablero: se juega sobre la posición que hay ahora."))
+    dialog.set_actions([["Cancel", tr("Cancelar"), Dialog.GHOST], ["Keep", tr("Respetar el tablero"), Dialog.GHOST], ["Clean", tr("Limpiar el tablero"), Dialog.PRIMARY]])
+    dialog.connect("answered", self, "_on_how_answered", [turns])
+    ui.add_child(dialog)
 
-func _on_keep_the_board(_action, turns, dialog):
-    dialog.hide()
+func _on_how_answered(action, turns):
+    match action:
+        "Clean":
+            emit_signal("replay_requested", turns, true, 1)
+        "Keep":
+            _keep_the_board(turns)
+
+func _keep_the_board(turns):
     var first = Notation.parse(turns[0])
     var owner = Match.board.owner(first.from) if first.has("from") and _on_board(first.from) else 0
 
@@ -174,29 +169,27 @@ func _on_keep_the_board(_action, turns, dialog):
         emit_signal("replay_requested", turns, false, owner)
         return
 
-    var who = ConfirmationDialog.new()
-    who.name = "WhoStarts"
-    who.window_title = tr(INSERT_TEXT)
-    who.dialog_text = tr("¿Quién hace la primera jugada, %s?") % turns[0]
-    who.get_ok().text = tr("Ninquë (blancas)")
-    who.add_button(tr("Morqua (negras)"), false, "black")
-    who.get_cancel().text = tr("Cancelar")
-    who.connect("confirmed", self, "emit_signal", ["replay_requested", turns, false, 1])
-    who.connect("custom_action", self, "_on_black_starts", [turns, who])
-    _popup(who)
+    var dialog = _dialog("WhoStarts")
+    dialog.set_question(tr("¿Quién hace la primera jugada, %s?") % turns[0])
+    dialog.set_actions([["Cancel", tr("Cancelar"), Dialog.GHOST], ["Black", tr("Morqua (negras)"), Dialog.GHOST], ["White", tr("Ninquë (blancas)"), Dialog.PRIMARY]])
+    dialog.connect("answered", self, "_on_who_answered", [turns])
+    ui.add_child(dialog)
 
-func _on_black_starts(_action, turns, dialog):
-    dialog.hide()
-    emit_signal("replay_requested", turns, false, 2)
+func _on_who_answered(action, turns):
+    if action != "Cancel":
+        emit_signal("replay_requested", turns, false, 1 if action == "White" else 2)
 
 func _on_board(square):
     return square.x >= 0 and square.y >= 0 and square.x < Match.board.size() and square.y < Match.board.size()
 
-# The dialogs go on UI, over everything, and go away once closed
-func _popup(dialog):
-    dialog.connect("popup_hide", dialog, "queue_free")
-    ui.add_child(dialog)
-    dialog.popup_centered()
+# The dialogs of the replay, as Demo — Insertar movimientos in Penpot: they
+# go on UI, over everything, and Escape cancels them
+func _dialog(name):
+    var dialog = DialogScene.instance()
+    dialog.name = name
+    dialog.set_title(tr(INSERT_TEXT))
+    dialog.cancel = "Cancel"
+    return dialog
 
 # The list grows the moves back, with the last turn played marked and the
 # one that cannot be played, if any, at its end

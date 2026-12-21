@@ -5,16 +5,18 @@ extends Control
 # turn. Some parts have scripts of their own:
 #
 #   ui/MoveEntry.gd       the field to write a move, a node of the scene
+#   ui/Dialog.gd          every question the game asks: to leave, to resign…
 #   ui/GameOverDialog.gd  the end of the game and the offer of a rematch
-#   ui/ResignButton.gd    the button to resign, and ui/ResignDialog the question
+#   ui/ResignButton.gd    the button to resign
 #   ui/DemoPanel.gd       the panels in the demo and the replay of a list
 #   ui/TournamentGame.gd  in a game of a tournament, its end, the review and
 #                         the next game
 
 const DemoPanel = preload("res://ui/DemoPanel.gd")
 const Notation = preload("res://core/Notation.gd")
-const GameOverDialog = preload("res://ui/GameOverDialog.gd")
-const ResignDialog = preload("res://ui/ResignDialog.tscn")
+const Dialog = preload("res://ui/Dialog.gd")
+const DialogScene = preload("res://ui/Dialog.tscn")
+const GameOverDialog = preload("res://ui/GameOverDialog.tscn")
 const TournamentGame = preload("res://ui/TournamentGame.gd")
 const TournamentGames = preload("res://core/TournamentGames.gd")
 
@@ -49,11 +51,6 @@ const SCHEMATIC_HELP_TEXT = Color(1, 1, 1)
 const SCHEMATIC_HELP_EDGE = Color(1, 0.690196, 0.258824)
 const SCHEMATIC_HELP_EDGE_WIDTH = 1
 const SCHEMATIC_HELP_OUTLINE = Color(0, 0, 0, 0)
-# The dialogs too have the bar of their title darker there, with its text as
-# the one of the help
-const SCHEMATIC_DIALOG = preload("res://assets/interface/dialog_window_schematic.tres")
-const SCHEMATIC_DIALOG_TITLE = Color(1, 1, 1)
-const SCHEMATIC_DIALOG_CLOSE = preload("res://assets/interface/dialog-close-schematic.svg")
 
 # Room under the seals of the rules in the panel of the code
 const SEAL_MARGIN = 10
@@ -75,9 +72,6 @@ var telling_too_tall = false
 # The look of the help in the story, and in the schematic view
 var story_help = {}
 var schematic_help = {}
-# The theme of the scene, and the same one with the dialogs of the schematic view
-var story_theme
-var schematic_theme
 # The bottom of the panel of the code before the seals of the rules
 var code_bottom = 0
 
@@ -181,9 +175,6 @@ func show_view():
 
     if story_help.empty():
         _make_help_looks()
-        _make_themes()
-
-    theme = schematic_theme if Settings.schematic() else story_theme
 
     var look = schematic_help if Settings.schematic() else story_help
     $HelpPanel.set("custom_styles/panel", look.panel)
@@ -205,14 +196,6 @@ func _make_help_looks():
         font.outline_size = 0
 
     schematic_help = {"panel": panel, "font": font, "color": SCHEMATIC_HELP_TEXT}
-
-func _make_themes():
-    story_theme = theme
-    schematic_theme = theme.duplicate()
-    schematic_theme.set_stylebox("panel", "WindowDialog", SCHEMATIC_DIALOG)
-    schematic_theme.set_color("title_color", "WindowDialog", SCHEMATIC_DIALOG_TITLE)
-    schematic_theme.set_icon("close", "WindowDialog", SCHEMATIC_DIALOG_CLOSE)
-    schematic_theme.set_icon("close_highlight", "WindowDialog", SCHEMATIC_DIALOG_CLOSE)
 
 # The seals of the Henneth Annûn rule and the variant T4K, one under the
 # other below the code, when the game has them; the panel grows for them
@@ -353,11 +336,15 @@ func _on_game_over(result, condition):
         $Tournament.game_over(result, condition)
         return
 
-    var dialog = GameOverDialog.new()
+    var dialog = GameOverDialog.instance()
     dialog.name = "GameOver"
-    dialog.connect("confirmed", self, "_back_to_menu")
+    dialog.connect("answered", self, "_on_game_over_answered")
     add_child(dialog)
     dialog.show_result(result, condition)
+
+func _on_game_over_answered(action):
+    if action == "Menu":
+        _back_to_menu()
 
 # Escape asks too, Enter confirms the turn like its button, and a click on
 # the table leaves the moves, so their selection does not keep the keys
@@ -379,45 +366,57 @@ func _ask_to_resign():
     if has_node("ResignDialog") or !Match.can_resign():
         return
 
-    var dialog = ResignDialog.instance()
+    # Going on playing is what Enter and Escape do, so that a key pressed in
+    # a hurry does not give the game away
+    var dialog = DialogScene.instance()
     dialog.name = "ResignDialog"
+    dialog.set_title(tr("Rendirse"))
+    dialog.set_question(tr("¿Quieres rendirte?"))
+    var winner = Server.get_player_name("black" if Match.player == 1 else "white")
+    dialog.set_body((tr("La partida termina ahora y gana %s.") % winner) + "\n" + tr("En un torneo cuenta como derrota."))
+    dialog.set_actions([["Resign", tr("Rendirse"), Dialog.DANGER], ["Keep", tr("Seguir jugando"), Dialog.PRIMARY]])
+    dialog.cancel = "Keep"
     dialog.connect("answered", self, "_on_resign_answered")
     add_child(dialog)
-    dialog.show_winner(Server.get_player_name("black" if Match.player == 1 else "white"))
     # Lit over the veil, so it shows where the question comes from
     move_child($Resign, get_child_count() - 1)
     $Resign.open = true
 
-func _on_resign_answered(resign):
+func _on_resign_answered(action):
     $Resign.open = false
 
-    if resign:
+    if action == "Resign":
         Match.resign()
 
 func _ask_to_leave():
     if has_node("Leave") or has_node("ResignDialog") or has_node("TournamentOver") or has_node("ReadyDialog"):
         return
 
-    var dialog = ConfirmationDialog.new()
-    dialog.name = "Leave"
-    dialog.window_title = tr("Salir de la partida")
-    dialog.dialog_text = tr("¿Volver al menú de inicio?")
+    var question = tr("¿Volver al menú de inicio?")
+    var body = ""
 
     if Match.sandbox:
-        dialog.dialog_text += "\n" + tr("La partida de sandbox se pierde.")
+        body = tr("La partida de sandbox se pierde.")
     elif Match.demo:
-        dialog.dialog_text += "\n" + tr("La posición de la demo se pierde.")
+        body = tr("La posición de la demo se pierde.")
     elif has_node("Tournament") and (Match.phase == Match.Phase.FINISHED or Match.player == 0):
-        dialog.dialog_text = tr("¿Volver al torneo?")
+        question = tr("¿Volver al torneo?")
     elif Match.player != 0 and Match.phase != Match.Phase.FINISHED:
-        dialog.dialog_text += "\n" + tr("Tu asiento te espera: entra con el código %s para seguir.") % Server.get_code()
+        body = tr("Tu asiento te espera: entra con el código %s para seguir.") % Server.get_code()
 
-    dialog.get_ok().text = tr("Salir")
-    dialog.get_cancel().text = tr("Seguir jugando")
-    dialog.connect("confirmed", self, "_back_to_menu")
-    dialog.connect("popup_hide", dialog, "queue_free")
+    var dialog = DialogScene.instance()
+    dialog.name = "Leave"
+    dialog.set_title(tr("Salir de la partida"))
+    dialog.set_question(question)
+    dialog.set_body(body)
+    dialog.set_actions([["Leave", tr("Salir"), Dialog.GHOST], ["Keep", tr("Seguir jugando"), Dialog.PRIMARY]])
+    dialog.cancel = "Keep"
+    dialog.connect("answered", self, "_on_leave_answered")
     add_child(dialog)
-    dialog.popup_centered()
+
+func _on_leave_answered(action):
+    if action == "Leave":
+        _back_to_menu()
 
 # The menu, or the tournament followed: its lobby, or its screens once it
 # started
@@ -455,16 +454,19 @@ func _ask_to_renounce():
     if has_node("Renounce"):
         return
 
-    var dialog = ConfirmationDialog.new()
+    var dialog = DialogScene.instance()
     dialog.name = "Renounce"
-    dialog.window_title = "Henneth Annûn"
-    dialog.dialog_text = tr("¿Renuncias para siempre a tu Hallacirya?") + "\n" + tr("Solo puede ponerse en juego en este turno.")
-    dialog.get_ok().text = tr("Renuncio")
-    dialog.get_cancel().text = tr("Volver al tablero")
-    dialog.connect("confirmed", self, "emit_signal", ["turn_confirmation", true])
-    dialog.connect("popup_hide", dialog, "queue_free")
+    dialog.set_title("Henneth Annûn")
+    dialog.set_question(tr("¿Renuncias para siempre a tu Hallacirya?"))
+    dialog.set_body(tr("Solo puede ponerse en juego en este turno."))
+    dialog.set_actions([["Renounce", tr("Renuncio"), Dialog.DANGER], ["Back", tr("Volver al tablero"), Dialog.PRIMARY]])
+    dialog.cancel = "Back"
+    dialog.connect("answered", self, "_on_renounce_answered")
     add_child(dialog)
-    dialog.popup_centered()
+
+func _on_renounce_answered(action):
+    if action == "Renounce":
+        emit_signal("turn_confirmation", true)
 
 func _on_undo_pressed():
     emit_signal("turn_confirmation", false)

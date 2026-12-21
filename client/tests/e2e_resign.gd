@@ -89,8 +89,8 @@ func _play():
     check("the button goes", !button.visible)
     check("the move half made is not on the board", Status.matches(state.status.board, state.board))
     var over = ui.get_node("GameOver")
-    check("the result says who gave up: " + over.dialog_text, over.dialog_text.begins_with(tr("Las blancas se rinden: ganan las negras")))
-    check("and that white lost", tr("Has perdido") in over.dialog_text)
+    check("the result says who gave up: " + over.get_text(), over.get_node("Window/Box/Result").text == tr("Las blancas se rinden: ganan las negras"))
+    check("and that white lost", over.get_node("Window/Box/Question").text == tr("Has perdido"))
     print("e2e resign: %d failures" % failures)
     quit(1 if failures else 0)
 

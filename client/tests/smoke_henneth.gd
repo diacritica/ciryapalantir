@@ -85,7 +85,7 @@ func _black_plays_it():
     ui._on_confirm_pressed()
     yield(self, "idle_frame")
     check("so it is asked first", ui.has_node("Renounce") and state.turn == 32)
-    ui.get_node("Renounce").get_cancel().emit_signal("pressed")
+    ui.get_node("Renounce").get_action("Back").emit_signal("pressed")
     yield(self, "idle_frame")
     check("going back to the board keeps the turn", state.turn == 32 and state.move_notation() == "c3")
 
@@ -104,7 +104,7 @@ func _white_gives_it_up():
     ui._on_confirm_pressed()
     yield(self, "idle_frame")
     check("is asked", ui.has_node("Renounce"))
-    ui.get_node("Renounce").get_ok().emit_signal("pressed")
+    ui.get_node("Renounce").get_action("Renounce").emit_signal("pressed")
     yield(self, "idle_frame")
     check("and played when it renounces", state.turn == 34)
 

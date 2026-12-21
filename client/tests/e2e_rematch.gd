@@ -58,11 +58,11 @@ func _play():
     var ui = game.get_node("UI")
     yield(_until("the offer of the bot", "_bot_accepted"), "completed")
     var dialog = ui.get_node("GameOver")
-    check("the other player wants another game", dialog.dialog_text.find("El otro jugador quiere otra partida") != -1)
-    check("with the buttons to answer", dialog.find_node("Rematch", true, false).visible and dialog.find_node("NoRematch", true, false).visible)
+    check("the other player wants another game", dialog.get_text().find("El otro jugador quiere otra partida") != -1)
+    check("with the buttons to answer", dialog.get_action("Rematch") != null and dialog.get_action("NoRematch") != null)
 
     if _argument("--answer=") == "yes":
-        dialog.emit_signal("custom_action", "rematch")
+        dialog.get_action("Rematch").emit_signal("pressed")
         yield(_until("the new game", "_new_scene", [game]), "completed")
         yield(self, "idle_frame")
         yield(self, "idle_frame")
@@ -76,10 +76,10 @@ func _play():
         check("on a new board", state.status.board.size() <= 1 and !game.get_node("UI").has_node("GameOver"))
         check("a new list of moves", game.get_node("UI/Moves/MovesText").get_line_count() == 1)
     else:
-        dialog.emit_signal("custom_action", "no_rematch")
+        dialog.get_action("NoRematch").emit_signal("pressed")
         yield(_until("the end of the offer", "_declined"), "completed")
-        check("there will be no new game", dialog.dialog_text.find("No habrá una nueva partida") != -1)
-        check("no more buttons to answer", !dialog.find_node("Rematch", true, false).visible)
+        check("there will be no new game", dialog.get_text().find("No habrá una nueva partida") != -1)
+        check("no more buttons to answer", dialog.get_action("Rematch") == null and dialog.get_action("NoRematch") == null and dialog.get_action("Menu") != null)
         check("the game stays there", state.phase == state.Phase.FINISHED and state.player == 1 and current_scene == game)
         check("and its moves", game.get_node("UI/Moves/MovesText").get_line_count() == 9)
 

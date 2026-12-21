@@ -136,18 +136,20 @@ func _replay():
     var dialog = ui.get_node("InsertMoves")
     var list = dialog.find_node("List", true, false)
 
+    check("as in Penpot, with a list as its Text Area", list.rect_min_size == Vector2(556, 300))
     list.text = "1. c3\n2. zz"
-    dialog.get_ok().emit_signal("pressed")
-    check("a list not understood is said", dialog.visible and dialog.find_node("Error", true, false).text == "No entiendo «zz»")
+    dialog.get_action("GoOn").emit_signal("pressed")
+    yield(self, "idle_frame")
+    check("a list not understood is said", ui.get_node_or_null("InsertMoves") == dialog and dialog.get_node("Window/Box/Error").visible and dialog.get_node("Window/Box/Error").text == "No entiendo «zz»")
 
     # White places a cirya of black on c3 and black one of white on a1; white
     # places on b2, black moves its cirya to c2, and white cannot move c3
     list.text = "1. c3\n2. a1\n3. b2\n4. c3-\n5. c3+"
-    dialog.get_ok().emit_signal("pressed")
+    dialog.get_action("GoOn").emit_signal("pressed")
     yield(self, "idle_frame")
     var how = ui.get_node("HowToPlay")
     check("then it asks how", how.visible)
-    how.get_ok().emit_signal("pressed")
+    how.get_action("Clean").emit_signal("pressed")
     yield(self, "idle_frame")
 
     var replay = game.get_node("Replay")
@@ -206,7 +208,7 @@ func _replay_on_the_board():
     yield(self, "idle_frame")
     var who = ui.get_node("WhoStarts")
     check("a placement asks who plays first", who.visible)
-    who.emit_signal("custom_action", "black")
+    who.get_action("Black").emit_signal("pressed")
     yield(self, "idle_frame")
     replay = game.get_node("Replay")
     check("black first, then white", replay.first_player == 2 and replay.player_of(1) == 1)
@@ -221,11 +223,11 @@ func _insert(text):
     yield(self, "idle_frame")
     var dialog = ui.get_node("InsertMoves")
     dialog.find_node("List", true, false).text = text
-    dialog.get_ok().emit_signal("pressed")
+    dialog.get_action("GoOn").emit_signal("pressed")
     yield(self, "idle_frame")
 
 func _keep_the_board(ui):
-    ui.get_node("HowToPlay").emit_signal("custom_action", "keep")
+    ui.get_node("HowToPlay").get_action("Keep").emit_signal("pressed")
 
 func _key(scancode):
     var event = InputEventKey.new()
@@ -279,7 +281,7 @@ func _lies_on(square):
 func _from_the_menu():
     var ui = game.get_node("UI")
     ui._ask_to_leave()
-    check("the position of the demo is lost", ui.get_node("Leave").dialog_text.find("demo") != -1)
+    check("the position of the demo is lost", ui.get_node("Leave").get_text().find("demo") != -1)
     ui._back_to_menu()
     yield(self, "idle_frame")
     yield(self, "idle_frame")

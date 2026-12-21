@@ -87,7 +87,7 @@ func _play():
     check("white won by Londë", finished.get("result") == "WIN_1" and finished.get("winCondition") == "LONDI")
     check("the board never went out of step", game.rebuilds == 0)
     check("the board is the one of the server", Status.matches(state.status.board, state.board))
-    check("the result is shown", game.get_node("UI").get_children().back() is AcceptDialog)
+    check("the result is shown", game.get_node("UI").has_node("GameOver"))
     print("e2e nossë: %d moves, %d failures" % [state.status.moves.size(), failures])
     quit(1 if failures else 0)
 

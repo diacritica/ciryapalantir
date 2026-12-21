@@ -77,40 +77,11 @@ label  text:pressed  UI.tscn#TurnPanel/Undo
 [Button Large/Ghost/None/Disabled]
 label  text:disabled  UI.tscn#TurnPanel/Undo
 
-// ---- The dialogs. Button in the theme is the one of the dialogs, the only
-// ones without styles of their own. Godot paints the focus over the button,
-// so only its edge is taken
-
-[Button Fit/Dialog/None/Default]
-.      box         assets/interface/dialog-button
-label  fill        assets/interface/Theme.tres#Button/colors/font_color
-label  size        assets/interface/Theme.tres#default_font
-[Button Fit/Dialog/None/Hover]
-.      box         assets/interface/dialog-button-hover
-label  fill        assets/interface/Theme.tres#Button/colors/font_color_hover
-label  size        assets/interface/Theme.tres#default_font
-[Button Fit/Dialog/None/Pressed]
-.      box         assets/interface/dialog-button-pressed
-label  fill        assets/interface/Theme.tres#Button/colors/font_color_pressed
-label  size        assets/interface/Theme.tres#default_font
-[Button Fit/Dialog/None/Focus]
-.      frame       assets/interface/dialog-button-focus
-label  fill        assets/interface/Theme.tres#Button/colors/font_color_focus
-label  size        assets/interface/Theme.tres#default_font
-[Button Fit/Dialog/None/Disabled]
-.      box         assets/interface/dialog-button-disabled
-label  fill        assets/interface/Theme.tres#Button/colors/font_color_disabled
-label  size        assets/interface/Theme.tres#default_font
-
-[Dialog Window True | Dialog Window False]
-panel  window      assets/interface/dialog-window
-panel  window@schematic  assets/interface/dialog-window-schematic
-title-bar/title  fill  assets/interface/Theme.tres#WindowDialog/colors/title_color
-title-bar/title  size  assets/interface/Theme.tres#default_font
-title-bar/title  fill@schematic  UI.gd#SCHEMATIC_DIALOG_TITLE
-[Dialog Window True]
-title-bar/close/cross  shape  assets/interface/dialog-close.svg#cross
-title-bar/close/cross  shape@schematic  assets/interface/dialog-close-schematic.svg#cross
+// ---- The dialogs. Every dialog of the game is ui/Dialog.tscn, whose window
+// is Dialog Window (below, with the panels) and whose texts and answers take
+// the tokens at the end. The Button and the WindowDialog of the theme only
+// dress the window to choose an image, which is Godot's own: they stay as
+// they are, and nothing in Penpot draws them any more
 
 [Text Area]
 .      style       assets/interface/dialog_list.tres
@@ -150,8 +121,9 @@ time   text        UI.tscn#WhiteTurn/Clock/Time UI.tscn#BlackTurn/Clock/Time
 time   fill        UI.gd#CLOCK_SHORT
 time   size        UI.tscn#WhiteTurn/Clock/Time:custom_fonts/font UI.tscn#BlackTurn/Clock/Time:custom_fonts/font
 
-// The window of every modal: the one to resign and the one to get ready
-[Modal Window]
+// The window of every dialog, and of the ones to get ready and of the end of
+// a tournament
+[Dialog Window]
 .      style       ui/styles/modal_window.tres
 
 [Panel No]
@@ -408,7 +380,6 @@ diamond  shape     assets/interface/send-up.svg#diamond
 arrow  shape       assets/interface/send-up.svg#arrow
 [Icon Close]
 cross  shape       assets/interface/dialog-close.svg#cross
-cross  shape@schematic  assets/interface/dialog-close-schematic.svg#cross
 // The buttons of the view tint them
 [Icon Story | Icon Schematic]
 *      ignore
@@ -560,9 +531,11 @@ label      size    tournament/type/label_tag.tres
 // This placeholder has the letter of the field, not the one of the component
 [screens]
 Menú — Unirse/code-field/placeholder  ignore
-// The red of resigning in its dialog is the only Ghost button in red: it
-// takes the token below, and no variant of the component until another one is
+// The red of what cannot be undone, in the dialogs to resign and to renounce,
+// is the only Ghost button in red: it takes the token below, and no variant
+// of the component until another one is
 Partida — Rendirse (confirmación)/resign-dialog/actions/resign/label  ignore
+Partida — Renunciar a la Hallacirya/renounce-dialog/actions/renounce/label  ignore
 
 [token]
 color.text.default  fill  assets/interface/Theme.tres#Label/colors/font_color
@@ -596,10 +569,10 @@ type.control.option  size  tournament/type/control_option.tres
 type.label.tag  size  tournament/type/label_tag.tres
 type.ui.caption  size  tournament/type/ui_caption.tres
 
-// The dialogs to resign and to get ready: the window is Modal Window, the
+// The dialogs, and the one to get ready: the window is Dialog Window, the
 // rest is made in the screens
-color.surface.card  fill  ui/ResignDialog.tscn#Veil:color ui/ReadyDialog.tscn#Veil:color
-color.text.parchment  fill  ui/ResignDialog.tscn#Window/Box/Question:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Question:custom_colors/font_color
-color.text.muted  fill  ui/ResignDialog.tscn#Window/Box/Body:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Body:custom_colors/font_color
-color.text.accent  fill  ui/ResignDialog.tscn#Window/Box/Title/Label:custom_colors/font_color ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_hover ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_pressed ui/ResignDialog.tscn#Window/Box/Actions/Row/Keep:custom_colors/font_color_focus ui/ReadyDialog.tscn#Window/Box/Title/Label:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_hover ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_pressed ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_focus
-color.text.danger  fill  ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color_hover ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color_pressed ui/ResignDialog.tscn#Window/Box/Actions/Row/Resign:custom_colors/font_color_focus
+color.surface.card  fill  ui/Dialog.tscn#Veil:color ui/ReadyDialog.tscn#Veil:color
+color.text.parchment  fill  ui/Dialog.tscn#Window/Box/Question:custom_colors/font_color ui/Dialog.tscn#Window/Box/Result:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Question:custom_colors/font_color
+color.text.muted  fill  ui/Dialog.tscn#Window/Box/Body:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Body:custom_colors/font_color
+color.text.accent  fill  ui/Dialog.tscn#Window/Box/Title/Label:custom_colors/font_color ui/Dialog.tscn#Templates/Ghost:custom_colors/font_color ui/Dialog.tscn#Templates/Ghost:custom_colors/font_color_hover ui/Dialog.tscn#Templates/Ghost:custom_colors/font_color_pressed ui/Dialog.tscn#Templates/Ghost:custom_colors/font_color_focus ui/Dialog.tscn#Templates/Primary:custom_colors/font_color ui/Dialog.tscn#Templates/Primary:custom_colors/font_color_hover ui/Dialog.tscn#Templates/Primary:custom_colors/font_color_pressed ui/Dialog.tscn#Templates/Primary:custom_colors/font_color_focus ui/ReadyDialog.tscn#Window/Box/Title/Label:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_hover ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_pressed ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_focus
+color.text.danger  fill  ui/Dialog.tscn#Window/Box/Error:custom_colors/font_color ui/Dialog.tscn#Templates/Danger:custom_colors/font_color ui/Dialog.tscn#Templates/Danger:custom_colors/font_color_hover ui/Dialog.tscn#Templates/Danger:custom_colors/font_color_pressed ui/Dialog.tscn#Templates/Danger:custom_colors/font_color_focus
