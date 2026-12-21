@@ -146,8 +146,9 @@ func _on_tournament_message(message):
     tournament = message.tournament
 
     # Coming in: once, as a player, unless it is the organizer's or one is
-    # already in it
-    if first and join_name and !is_organizer() and !is_player():
+    # already in it. Once started it can only be followed
+    var open = tournament.get("state", "LOBBY") == "LOBBY"
+    if first and open and join_name and !is_organizer() and !is_player():
         Server.send_tournament("JoinTournament", {"name": join_name})
 
     if message.type == "EntrantJoined":

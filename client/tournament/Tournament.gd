@@ -270,6 +270,9 @@ func last_over():
 func _show():
     $Title.text = tournament.name
     var system = tr(SYSTEMS.get(tournament.system, ""))
+    # The code lets anyone follow the tournament from the menu, not only
+    # the organizer and the players
+    $Code/Value.text = Server.get_tournament_code()
     $Facts.text = tr("%d jugadores · %s a %d rondas · rondas de %d min · final de %d min") % [players.size(), system, tournament.rounds, tournament.minutes, tournament.final_minutes]
     _show_round(organizer, shown.get(organizer, tournament.round), false)
     _show_round(pairings, shown.get(pairings, tournament.round), true)
