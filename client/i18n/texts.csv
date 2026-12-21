@@ -127,6 +127,7 @@ Esas piezas de %s no se pueden mover ahora,Those pieces of %s cannot be moved no
 fuera del tablero,off the board
 No se puede soltar en %s,It cannot be dropped: %s
 Torneo sin nombre,Unnamed tournament
+Torneo,Tournament
 Rondas de %d min · Final de %d min,Rounds of %d min · Final of %d min
 Henneth Annûn en todas las partidas,Henneth Annûn in every game
 Henneth Annûn solo en la final,Henneth Annûn in the final only
@@ -204,13 +205,12 @@ Cuando acabe la ronda %d verás aquí tu cruce de la ronda %d.,When round %d end
 "de %d, empatado","of %d, tied"
 de %d,of %d
 %d jugadores · desliza para ver el resto,%d players · scroll to see the rest
-%d jugadores · %s a %d rondas · %d minutos por jugador,%d players · %s of %d rounds · %d minutes per player
-sistema suizo,Swiss system
+%d jugadores · %s a %d rondas · rondas de %d min · final de %d min,%d players · %s of %d rounds · rounds of %d min · final of %d min
+suizo,Swiss
 liga,league
 eliminatoria,knockout
 El torneo ha terminado: gana %s.,The tournament is over: %s wins.
 El torneo ha terminado sin campeón.,The tournament is over without a champion.
-Emparejar ronda %d,Pair round %d
 Empieza la final,The final starts
 Empieza la ronda %d,Round %d starts
 En juego,Playing
@@ -225,7 +225,6 @@ jugada %d,turn %d
 Jugador,Player
 La final empieza cuando acaben las %d partidas que faltan.,The final starts when the %d games left end.
 La ronda %d empieza cuando acaben las %d partidas que faltan.,Round %d starts when the %d games left end.
-La ronda %d se empareja cuando acaben las %d partidas que faltan.,Round %d is paired when the %d games left end.
 La ronda %s aparecerá aquí al jugarse.,Round %s will show here once played.
 Las rondas %s y %s aparecerán aquí al jugarse.,Rounds %s and %s will show here once played.
 Mesa %d · contra %s,Table %d · against %s

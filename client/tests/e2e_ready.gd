@@ -2,8 +2,9 @@ extends SceneTree
 
 # A player of a tournament gets ready for its first game, against a real
 # server. With --host it is the organizer, in the background: it makes the
-# tournament, writes its code in --code-file, and starts it once --players
-# have come in, with an image that is not square. With --code it is the
+# tournament, under --name if given, writes its code in --code-file, and
+# starts it once --players have come in, with an image that is not square.
+# With --code it is the
 # player: it enters, gets the image as the server keeps it, and when the round
 # starts the screens of the tournament open, and the dialog to get ready over
 # them, with its round and table, the two players and the minute running out.
@@ -61,6 +62,7 @@ func _play():
 func _host():
     menu.get_node("Welcome/TournamentButton").emit_signal("pressed")
     menu.get_node("CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input").text = "e2e"
+    menu.get_node("CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input").text = _argument("--name=")
     var picture = Image.new()
     picture.create(96, 48, false, Image.FORMAT_RGB8)
     picture.fill(Color(0.8, 0.2, 0.1))

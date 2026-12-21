@@ -72,8 +72,12 @@ var telling_too_tall = false
 # The look of the help in the story, and in the schematic view
 var story_help = {}
 var schematic_help = {}
-# The bottom of the panel of the code before the seals of the rules
+# The bottom of the panel of the code before the seals of the rules, and the
+# top of the first seal
 var code_bottom = 0
+var seal_top = 0
+# The room that a name of a tournament in two lines takes in the panel
+var name_extra = 0
 
 func _ready():
     mouse_filter = MOUSE_FILTER_IGNORE
@@ -161,9 +165,46 @@ static func clock_text(milliseconds):
     return "%d:%02d" % [seconds / 60, seconds % 60]
 
 func _show_room():
-    $CodePanel/CodeText/Code.text = Server.get_code()
+    if is_tournament_game():
+        _show_tournament()
+    else:
+        $CodePanel/CodeText/Code.text = Server.get_code()
     $WhiteTurn/User.text = Server.get_player_name("white")
     $BlackTurn/User.text = Server.get_player_name("black")
+
+# In a game of a tournament the panel names the tournament and gives its code,
+# in place of the link and the code of the game, as in Torneo — Tu turno in
+# Penpot: with that code a player who loses the connection comes back to the
+# tournament, and to this game if it is still played. A long name takes two
+# lines, and what is under it goes down
+func _show_tournament():
+    var share = $CodePanel/ShareText
+    var code = $CodePanel/CodeText
+    var name_label = share.get_node("Link")
+
+    if code_bottom == 0:
+        code_bottom = $CodePanel.margin_bottom
+        seal_top = $CodePanel/HennethAnnun.margin_top
+
+    share.get_node("Label").text = tr("Torneo")
+    code.get_node("Label").text = tr("Código del torneo")
+    code.get_node("Code").text = Server.get_tournament_code()
+    # The name is the organizer's, not a text of the game
+    name_label.set_message_translation(false)
+    name_label.clip_text = false
+    name_label.autowrap = true
+    name_label.max_lines_visible = 2
+    var name = Server.tournament.get("config", {}).get("name", "")
+    name_label.text = name if name else tr("Torneo sin nombre")
+
+    var lines = min(name_label.get_line_count(), 2)
+    var extra = (lines - 1) * (name_label.get_line_height() + name_label.get_constant("line_spacing"))
+    var shift = extra - name_extra
+    name_extra = extra
+    name_label.margin_bottom += shift
+    code.margin_top += shift
+    code.margin_bottom += shift
+    _show_rules()
 
 func _choose_view(view):
     emit_signal("view_chosen", view)
@@ -202,10 +243,11 @@ func _make_help_looks():
 func _show_rules(_status = null, _catching_up = false):
     if code_bottom == 0:
         code_bottom = $CodePanel.margin_bottom
+        seal_top = $CodePanel/HennethAnnun.margin_top
 
     $CodePanel/HennethAnnun.visible = Match.henneth_annun()
     $CodePanel/Tak.visible = Match.tak()
-    var top = $CodePanel/HennethAnnun.margin_top
+    var top = seal_top + name_extra
     var seal_height = $CodePanel/HennethAnnun.rect_size.y
 
     for seal in [$CodePanel/HennethAnnun, $CodePanel/Tak]:
@@ -215,7 +257,7 @@ func _show_rules(_status = null, _catching_up = false):
             top += seal_height
 
     if !Match.demo:
-        $CodePanel.margin_bottom = max(code_bottom, $CodePanel.margin_top + top + SEAL_MARGIN)
+        $CodePanel.margin_bottom = max(code_bottom + name_extra, $CodePanel.margin_top + top + SEAL_MARGIN)
 
 func _on_phase_changed(phase):
     $TurnPanel.visible = phase == Match.Phase.MY_TURN and !Match.demo

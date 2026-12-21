@@ -99,7 +99,7 @@ func _follow():
     check("the view of the organizer", screen.live and screen.get_node("Organizer").visible and !screen.get_node("Views/Player").visible)
     check("four tables in play", box.get_node("Rows").get_child_count() == 4 and box.get_node("Rows").get_child(0).state == "Live")
     check("the eight players in the standings", screen.standings.get_node("Scroll/List").get_child_count() == 8)
-    check("seven rounds, the first in play", _steps(box).size() == 7 and _steps(box)[0].state == "Live")
+    check("seven rounds and the final, the first in play", _steps(box).size() == 8 and _steps(box)[0].state == "Live" and _steps(box)[7].state == "Upcoming")
 
     box.get_node("Rows").get_child(0).emit_signal("chosen")
     yield(_until("it watches the game", funcref(self, "_in_game")), "completed")

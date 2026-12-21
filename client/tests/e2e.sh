@@ -6,9 +6,10 @@
 # menu first, another reaches the turns of the hallaciryar with the Henneth
 # Annûn rule, two more end with the offer of a rematch, accepted and refused,
 # and in the last ones two bots of the client play each other. Between them,
-# the lobby of a tournament, for its organizer and for a player, and a player
-# who gets ready for its first game. Set GODOT to
-# the Godot 3.5 binary.
+# the lobby of a tournament, for its organizer and for a player, a player who
+# gets ready for its first game, and one who loses its game in the middle and
+# comes back to it with the code of the tournament. Set GODOT to the Godot 3.5
+# binary.
 
 cd "$(dirname "$0")/../.." || exit 1
 GODOT=${GODOT:-godot}
@@ -72,6 +73,22 @@ echo "$output" | grep -q "SCRIPT ERROR" && status=1
 wait $HOST || status=1
 grep -E "FAIL|SCRIPT ERROR|e2e" "$BIN/host.log"
 grep -q "SCRIPT ERROR" "$BIN/host.log" && status=1
+
+# A player loses its game in the middle, as when the window closes, and comes
+# back with the code of the tournament, to the same game
+rm -f "$BIN/code"
+"$GODOT" --no-window --path client -s tests/e2e_ready.gd -- --server="127.0.0.1:$PORT" --profile=e2e_host_return --code-file="$BIN/code" --players=4 --name="Torneo de Invierno del Palantir" > "$BIN/host-return.log" 2>&1 &
+HOST=$!
+for i in $(seq 60); do [ -s "$BIN/code" ] && break; sleep 0.5; done
+"$BIN/bot" -server "127.0.0.1:$PORT" -tournament "$(cat "$BIN/code")" -bots 3 -delay 200ms > "$BIN/bot-return.log" 2>&1 &
+for part in first second; do
+    output=$("$GODOT" --no-window --path client -s tests/e2e_return.gd -- --server="127.0.0.1:$PORT" --profile=e2e_return --part=$part --code="$(cat "$BIN/code")" --state-file="$BIN/return.json" 2>&1) || status=1
+    echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
+    echo "$output" | grep -q "SCRIPT ERROR" && status=1
+done
+wait $HOST || status=1
+grep -E "FAIL|SCRIPT ERROR|e2e" "$BIN/host-return.log"
+grep -q "SCRIPT ERROR" "$BIN/host-return.log" && status=1
 
 # The turns of black for the scripted game are in tests/e2e_nosse.gd
 ROOM=$(new_room)

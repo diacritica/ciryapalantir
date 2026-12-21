@@ -51,7 +51,7 @@ label  text:pressed  menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/Extras/S
 label  text        menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/Extras/SandboxButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/Extras/DemoButton
 [Button Large/Primary/None/Disabled]
 .      style       assets/interface/button_style_disabled.tres
-label  text:disabled  menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/Extras/SandboxButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/Extras/DemoButton tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Footer/Next
+label  text:disabled  menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/Extras/SandboxButton menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/Extras/DemoButton
 
 [Button Small/Primary/None/Default]
 .      style       assets/interface/small_button_style.tres

@@ -58,13 +58,13 @@ func _organizer():
     check("table 10 still to start, with nothing to do", rows[9].state == "Waiting" and not rows[9].get_node("Cells/Action/Button").visible)
     check("table 7 is over, 1–0", rows[6].state == "Done" and rows[6].get_node("Cells/Result").text == "1–0")
     check("the summary of the round", box.get_node("Header/Summary").text == "7 en juego · 4 terminadas · 1 por empezar")
-    check("the next round waits", box.get_node("Footer/Next").disabled)
-    check("for the 8 games left", "8 partidas" in box.get_node("Footer/Note").text)
+    check("the next round waits for the 8 games left", box.get_node("Footer/Note").text == "La ronda 4 empieza cuando acaben las 8 partidas que faltan.")
+    check("the facts say the clocks of the rounds and of the final", screen.get_node("Facts").text == "24 jugadores · suizo a 5 rondas · rondas de 5 min · final de 7 min")
     var steps = []
     for child in box.get_node("Header/Rounds").get_children():
         if child.has_method("set_state"):
             steps.append(child)
-    check("five rounds, the third in play and on show", steps.size() == 5 and steps[2].state == "Live" and steps[2].selected and steps[0].state == "Done" and steps[4].state == "Upcoming")
+    check("five rounds and the final, the third in play and on show", steps.size() == 6 and steps[2].state == "Live" and steps[2].selected and steps[0].state == "Done" and steps[4].state == "Upcoming" and steps[5].state == "Upcoming")
 
 # A click on the first round shows its pairings, all of them over
 func _first_round():
@@ -81,7 +81,7 @@ func _first_round():
     check("everybody came to it with 0", rows[0].get_node("Cells/White/Points").text == "0")
     check("with its two draws", rows[6].get_node("Cells/Result").text == "½–½" and rows[7].get_node("Cells/Result").text == "½–½")
     check("the summary says it", box.get_node("Header/Summary").text == "12 terminadas")
-    check("the next round still waits for the third", box.get_node("Footer/Next").disabled)
+    check("the next round still waits for the third", "ronda 4" in box.get_node("Footer/Note").text)
 
 # The player sees their own game marked and goes back to it from there
 func _player():

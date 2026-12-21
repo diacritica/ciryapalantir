@@ -1,16 +1,18 @@
 extends Control
 
 # The screens of a tournament under way, designed in Penpot on the page
-# Exploración · Torneo of Cirya DS: what the organizer sees, the pairings of
-# each round and the standings, and what a player sees, its points and place,
-# its game now, its games and the pairings. The tournament followed comes
-# from the server as it goes, and the lobby opens this once it starts: the
-# organizer and whoever only follows it get the first view, a player the
-# second. Observar watches a game being played, Repetir reviews one over and
-# a player goes back to its own; its next game asks it to get ready here, as
-# in the lobby. With no tournament followed it shows the third of the five
-# rounds of a Swiss tournament of 24, from tournament.json, to try the design,
-# and the tabs at the top right, which are not in Penpot, change the view.
+# Pantallas of Cirya DS (Torneo — Organizador and Torneo — Jugador): what the
+# organizer sees, the pairings of each round and the standings, and what a
+# player sees, its points and place, its game now, its games and the
+# pairings. The tournament followed comes from the server as it goes, and
+# the lobby opens this once it starts: the organizer and whoever only follows
+# it get the first view, a player the second. Observar watches a game being
+# played, Repetir reviews one over and a player goes back to its own; its
+# next game asks it to get ready here, as in the lobby. The server pairs each
+# round once the one before is over. With no tournament followed it shows
+# the third of the five rounds of a Swiss tournament of 24, from
+# tournament.json, to try the design, and the tabs at the top right, which
+# are not in Penpot, change the view.
 
 const PairingRow = preload("res://tournament/PairingRow.tscn")
 const StandingRow = preload("res://tournament/StandingRow.tscn")
@@ -32,7 +34,7 @@ const POINTS = {"1–0": [1.0, 0.0], "0–1": [0.0, 1.0], "½–½": [0.5, 0.5],
 const WIN_POINTS = {"SWISS": 2.0}
 # The results of the server as the pairings write them
 const RESULTS = {"WHITE": "1–0", "BLACK": "0–1", "DRAW": "½–½", "NOBODY": "0–0"}
-const SYSTEMS = {"SWISS": "sistema suizo", "LEAGUE": "liga", "KNOCKOUT": "eliminatoria"}
+const SYSTEMS = {"SWISS": "suizo", "LEAGUE": "liga", "KNOCKOUT": "eliminatoria"}
 
 # The line between two rounds, before a round played or in play, and before
 # one still to come
@@ -48,9 +50,10 @@ onready var pairings = $Player/Pairings/Margin/Box
 
 # Whether it shows the tournament followed, or the one of the file
 var live = false
-# The name, the rounds before the final, the minutes of a round, the round
-# in play, the name of the player who looks ("" for nobody) and the steps on
-# the line of rounds: the final is one more after the rounds
+# The name, the rounds before the final, the minutes of each player in a
+# game of the rounds and in the final, the round in play, the name of the
+# player who looks ("" for nobody) and the steps on the line of rounds: the
+# final is one more after the rounds
 var tournament
 # Each game: round, table, white, black, state (Live, Done or Waiting), the
 # result when it is over, the moves while it is played, and its room
@@ -98,7 +101,7 @@ func _load():
     file.open(DATA, File.READ)
     tournament = parse_json(file.get_as_text())
     file.close()
-    tournament.steps = tournament.rounds
+    tournament.steps = tournament.rounds + 1
     tournament.system = "SWISS"
     for one in tournament.games:
         games.append(_game(one))
@@ -130,9 +133,10 @@ func _from_server(data):
         "name": data.config.name if data.config.name else tr("Torneo sin nombre"),
         "rounds": rounds,
         "minutes": int(data.config.clocks.rounds) / 60,
+        "final_minutes": int(data.config.clocks.final) / 60,
         "me": TournamentGames.name_of(data, data.me) if int(data.get("me", 0)) else "",
         "system": data.format.system,
-        "steps": rounds + (1 if data.get("final") else 0),
+        "steps": rounds + 1,
         "round": 1,
         "byes": [],
     }
@@ -248,7 +252,7 @@ func last_over():
 func _show():
     $Title.text = tournament.name
     var system = tr(SYSTEMS.get(tournament.system, ""))
-    $Facts.text = tr("%d jugadores · %s a %d rondas · %d minutos por jugador") % [players.size(), system, tournament.rounds, tournament.minutes]
+    $Facts.text = tr("%d jugadores · %s a %d rondas · rondas de %d min · final de %d min") % [players.size(), system, tournament.rounds, tournament.minutes, tournament.final_minutes]
     _show_round(organizer, shown.get(organizer, tournament.round), false)
     _show_round(pairings, shown.get(pairings, tournament.round), true)
     for list in [standings.get_node("Scroll/List"), pairings.get_node("Standings/Scroll/List")]:
@@ -340,22 +344,13 @@ func _show_round(panel, round_number, for_player):
     for game in games_of(tournament.round):
         if game.state != "Done":
             still += 1
-    var next = panel.get_node("Footer/Next")
-    var note = panel.get_node("Footer/Note")
-    if live:
-        # The server pairs each round once the one before is over
-        next.visible = false
-        note.text = _what_comes(still)
-        return
-    next.text = tr("Emparejar ronda %d") % (tournament.round + 1)
-    next.disabled = still > 0
-    note.text = tr("La ronda %d se empareja cuando acaben las %d partidas que faltan.") % [tournament.round + 1, still] if still else ""
+    panel.get_node("Footer/Note").text = _what_comes(still)
 
 
 # What the organizer waits for, live
 func _what_comes(still):
-    var data = Server.tournament
-    if data.state == "FINISHED":
+    var data = Server.tournament if live else {}
+    if data.get("state", "") == "FINISHED":
         var champion = TournamentGames.name_of(data, data.get("champion", 0))
         return tr("El torneo ha terminado: gana %s.") % champion if champion else tr("El torneo ha terminado sin campeón.")
     if !still:

@@ -1,7 +1,8 @@
 {
     "name": "Torneo de Invierno",
     "rounds": 5,
-    "minutes": 10,
+    "minutes": 5,
+    "final_minutes": 7,
     "round": 3,
     "me": "nauta",
     "games": [
