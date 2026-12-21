@@ -137,7 +137,7 @@ func TestATournamentGameNobodyPlays(t *testing.T) {
 
 	for _, s := range view.Standings {
 		if s.ID == games[0].White {
-			assert.Equal(t, 1.0, s.Points, "a win by forfeit is a win")
+			assert.Equal(t, 2.0, s.Points, "a win by forfeit is a win, 2 points in a Swiss round")
 		} else {
 			assert.Zero(t, s.Points)
 		}

@@ -617,7 +617,7 @@ Only the organizer, in the lobby. Any of the params:
 
 * `system`: how the rounds before the final are paired.
   * `SWISS`: players with the same points who have not met yet; with odd players, the last who has not rested rests,
-    which is a point. Recommended rounds: the halvings from the players to one (7 players, 3 rounds).
+    which counts as a win. Recommended rounds: the halvings from the players to one (7 players, 3 rounds).
   * `LEAGUE`: everybody plays everybody, `n - 1` rounds with even players and `n` with odd ones, where each one
     rests once, which gives nothing.
   * `KNOCKOUT`: by seed (the order they came in), so the two best can only meet in the final; when the players are not
@@ -657,7 +657,7 @@ Only the organizer, with at least 4 players. The players are the ones in the lob
                 "byes": [7]
             }
         ],
-        "standings": [ { "id": 1, "name": "faro", "points": 1, "tiebreak": 0, "played": 1 }, ... ],
+        "standings": [ { "id": 1, "name": "faro", "points": 2, "tiebreak": 0, "played": 1 }, ... ],
         "final": { "round": 0, "table": 1, "white": 1, "black": 4, "result": "", "room": "P3ZQ8M" },
         "champion": 1
     }
@@ -671,8 +671,8 @@ Only the organizer, with at least 4 players. The players are the ones in the lob
 * `result`: `""` while it is played, `WHITE`, `BLACK`, `DRAW`, or `NOBODY` when neither player got ready and both
   lost. A draw goes to black in a knockout and in the final. `forfeit` is there, `true`, when the game was not played
   because the loser, or both, never got ready: a win by forfeit is a win, and `NOBODY` gives no points to either.
-* `standings`: by points (a win 1, a draw ½), then by tiebreak (Buchholz: the points of the opponents), then by seed.
-  Only the rounds count.
+* `standings`: by points, then by tiebreak (Buchholz: the points of the opponents), then by seed.
+  Only the rounds count. In `SWISS` a win is 2 points, a draw 1 and a loss 0; in `LEAGUE` a win is 1 and a draw ½.
 * `final`: once the rounds are over, the first two of the standings (the two left, in a knockout), and the first plays
   white. `champion`: the number of its winner, missing when nobody won it. A knockout where only one player is left
   has that one as champion without a final, and one where nobody is left ends without champion. A player of a knockout

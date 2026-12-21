@@ -26,11 +26,22 @@ type Standing struct {
 	Played   int     `json:"played"`
 }
 
+// What a win and a draw give. In a Swiss tournament a win is 2 points, a
+// draw 1 and a loss nothing, and so is the rest of a round, as a win. In a
+// league a win is a point and a draw half, and everyone rests the same, which
+// gives nothing
+func (t *Tournament) scoring() (win, draw float64) {
+	if t.format.System == Swiss {
+		return 2, 1
+	}
+
+	return 1, 0.5
+}
+
 // Standings are the players by points, then by tiebreak, then by seed. Only
-// the rounds count, not the final. A win is a point and a draw half; the
-// rest of a Swiss round is a point too, while in a league everyone rests the
-// same and it gives nothing
+// the rounds count, not the final
 func (t *Tournament) Standings() []Standing {
+	win, draw := t.scoring()
 	points := make(map[int]float64)
 	played := make(map[int]int)
 	opponents := make(map[int][]int)
@@ -47,19 +58,19 @@ func (t *Tournament) Standings() []Standing {
 
 		switch g.Result {
 		case WhiteWins:
-			points[g.White]++
+			points[g.White] += win
 		case BlackWins:
-			points[g.Black]++
+			points[g.Black] += win
 		case Drawn:
-			points[g.White] += 0.5
-			points[g.Black] += 0.5
+			points[g.White] += draw
+			points[g.Black] += draw
 		}
 	}
 
 	if t.format.System == Swiss {
 		for _, r := range t.rounds {
 			for _, id := range r.Byes {
-				points[id]++
+				points[id] += win
 			}
 		}
 	}

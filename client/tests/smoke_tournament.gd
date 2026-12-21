@@ -34,15 +34,16 @@ func _play():
     quit(1 if failures else 0)
 
 # The points the players bring to the third round, and the standings after
-# the second one, with Buchholz breaking the ties
+# the second one, with Buchholz breaking the ties. It is a Swiss tournament:
+# a win is 2 points and a draw 1
 func _numbers():
     check("halves are written as the pairings write them", screen.half(0.0) == "0" and screen.half(0.5) == "½" and screen.half(1.5) == "1½" and screen.half(2.0) == "2")
     var points = screen.points_before(3)
-    check("faro and nauta come to the third round with 2", points["faro"] == 2.0 and points["nauta"] == 2.0)
-    check("garza with 1½", points["garza"] == 1.5)
+    check("faro and nauta come to the third round with 4", points["faro"] == 4.0 and points["nauta"] == 4.0)
+    check("garza with 3", points["garza"] == 3.0)
     var order = screen.standings_after(2)
     check("24 players in the standings", order.size() == 24)
-    check("faro leads with 2 and a Buchholz of 2", order[0].name == "faro" and order[0].points == 2.0 and order[0].tiebreak == 2.0)
+    check("faro leads with 4 and a Buchholz of 4", order[0].name == "faro" and order[0].points == 4.0 and order[0].tiebreak == 4.0)
     check("bruma, coral and nauta share the second place", order[1].rank == 2 and order[2].rank == 2 and order[3].rank == 2 and order[3].name == "nauta")
     check("alcor is fifth, after the three of them", order[4].name == "alcor" and order[4].rank == 5)
     check("penumbra is last", order[23].name == "penumbra" and order[23].rank == 24)
@@ -88,7 +89,7 @@ func _player():
     yield(self, "idle_frame")
     check("the view of the player", screen.get_node("Player").visible and not screen.get_node("Organizer").visible)
     var mine = screen.mine
-    check("2 points, second of 24 and tied", mine.get_node("Figures/Points/Value").text == "2" and mine.get_node("Figures/Rank/Value").text == "2.º" and "empatado" in mine.get_node("Figures/Rank/Caption").text)
+    check("4 points, second of 24 and tied", mine.get_node("Figures/Points/Value").text == "4" and mine.get_node("Figures/Rank/Value").text == "2.º" and "empatado" in mine.get_node("Figures/Rank/Caption").text)
     check("now at table 1 against faro", mine.get_node("Now/Box/Game").text == "Mesa 1 · contra faro")
     check("with Morqua", mine.get_node("Now/Box/Side/Label").text == "Juegas con Morqua")
     var games = mine.get_node("Games").get_children()

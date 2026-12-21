@@ -24,8 +24,12 @@ const ICONS = {
 }
 
 const DATA = "res://tournament/tournament.json"
-# What each result gives to the player with Ninquë and to the one with Morqua
+# What each result gives to the player with Ninquë and to the one with
+# Morqua, in wins: a draw is half of one
 const POINTS = {"1–0": [1.0, 0.0], "0–1": [0.0, 1.0], "½–½": [0.5, 0.5], "0–0": [0.0, 0.0]}
+# The points of a win: 2 in a Swiss tournament, where a draw is 1 and resting
+# a round is a win, and 1 in the others, as the server counts them
+const WIN_POINTS = {"SWISS": 2.0}
 # The results of the server as the pairings write them
 const RESULTS = {"WHITE": "1–0", "BLACK": "0–1", "DRAW": "½–½", "NOBODY": "0–0"}
 const SYSTEMS = {"SWISS": "sistema suizo", "LEAGUE": "liga", "KNOCKOUT": "eliminatoria"}
@@ -130,9 +134,13 @@ func _from_server(data):
         "system": data.format.system,
         "steps": rounds + (1 if data.get("final") else 0),
         "round": 1,
+        "byes": [],
     }
     for entrant in data.entrants:
         players.append(entrant.name)
+    for round_data in data.get("rounds", []):
+        for id in round_data.get("byes", []):
+            tournament.byes.append({"round": int(round_data.number), "name": TournamentGames.name_of(data, id)})
     for one in TournamentGames.games(data):
         var number = int(one.round) if int(one.round) > 0 else rounds + 1
         games.append({
@@ -146,15 +154,21 @@ func _from_server(data):
 
 # ---- The numbers
 
-# The points of each player from the games over before that round
+# The points of each player from the games over before that round, and from
+# the rounds it rested in a Swiss tournament
 func points_before(round_number):
+    var win = WIN_POINTS.get(tournament.system, 1.0)
     var points = {}
     for name in players:
         points[name] = 0.0
     for game in games:
         if game.round < round_number and game.round <= tournament.rounds and game.state == "Done":
-            points[game.white] += POINTS[game.result][0]
-            points[game.black] += POINTS[game.result][1]
+            points[game.white] += POINTS[game.result][0] * win
+            points[game.black] += POINTS[game.result][1] * win
+    if tournament.system == "SWISS":
+        for bye in tournament.get("byes", []):
+            if bye.round < round_number and points.has(bye.name):
+                points[bye.name] += win
     return points
 
 

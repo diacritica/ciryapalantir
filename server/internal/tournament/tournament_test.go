@@ -510,18 +510,37 @@ func TestStandings(t *testing.T) {
 	}
 
 	tournament.Record(1, g1.Table, WhiteWins, false)
-	assert.Equal(t, 1.0, points()[g1.White])
+	assert.Equal(t, 2.0, points()[g1.White], "a win in a Swiss round is 2 points")
 	assert.Equal(t, 0.0, points()[g1.Black])
-	assert.Equal(t, 1.0, points()[round.Byes[0]], "resting in a Swiss round is a point")
+	assert.Equal(t, 2.0, points()[round.Byes[0]], "resting in a Swiss round is a win")
 
 	tournament.Record(1, g2.Table, Drawn, false)
-	assert.Equal(t, 0.5, points()[g2.White])
-	assert.Equal(t, 0.5, points()[g2.Black])
+	assert.Equal(t, 1.0, points()[g2.White], "and a draw 1")
+	assert.Equal(t, 1.0, points()[g2.Black])
 	standings := tournament.Standings()
 
 	for i := 1; i < len(standings); i++ {
 		assert.GreaterOrEqual(t, standings[i-1].Points, standings[i].Points)
 	}
+}
+
+// A league keeps a point for a win and half for a draw
+func TestLeagueStandings(t *testing.T) {
+	tournament := withPlayers(t, 4, League)
+	progress, _ := tournament.Start(organizer)
+	g1, g2 := progress.Started[0], progress.Started[1]
+	tournament.Record(1, g1.Table, BlackWins, false)
+	tournament.Record(1, g2.Table, Drawn, false)
+
+	points := make(map[int]float64)
+	for _, s := range tournament.Standings() {
+		points[s.ID] = s.Points
+	}
+
+	assert.Equal(t, 1.0, points[g1.Black])
+	assert.Equal(t, 0.0, points[g1.White])
+	assert.Equal(t, 0.5, points[g2.White])
+	assert.Equal(t, 0.5, points[g2.Black])
 }
 
 func abs(n int) int {
