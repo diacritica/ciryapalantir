@@ -8,7 +8,7 @@ extends "res://ui/Dialog.gd"
 # menu
 
 const RESULTS = {"WIN_1": "Ganan las blancas", "WIN_2": "Ganan las negras", "DRAW": "Empate", "BOTH_LOST": "Pierden los dos"}
-const CONDITIONS = {"LONDI": "por Londë", "FLAT": "por recuento de ciryar", "TIME": "por tiempo", "FORFEIT": "por incomparecencia"}
+const CONDITIONS = {"LONDI": "por Londë", "FLAT": "por Quildëar", "TIME": "por tiempo", "FORFEIT": "por incomparecencia"}
 # Who gave up says it first
 const RESIGNED = {"WIN_1": "Las negras se rinden: ganan las blancas", "WIN_2": "Las blancas se rinden: ganan las negras"}
 # Milliseconds the server gives to accept a rematch

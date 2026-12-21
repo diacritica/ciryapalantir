@@ -239,7 +239,7 @@ func _online():
     check("the winning move is shown", stack("e5").size() == 1)
     check("and written down", game.get_node("UI/Moves/MovesText").text.find("10. e5") != -1)
     var dialog = game_over_dialog()
-    check("the result is shown: " + (dialog.get_text() if dialog else ""), dialog != null and dialog.visible and dialog.get_text().begins_with("Has perdido\nGanan las negras por recuento de ciryar"))
+    check("the result is shown: " + (dialog.get_text() if dialog else ""), dialog != null and dialog.visible and dialog.get_text().begins_with("Has perdido\nGanan las negras por Quildëar"))
     yield(self, "idle_frame")
     var window = dialog.get_node("Window")
     var screen = game.get_viewport().get_visible_rect()
