@@ -8,6 +8,9 @@ extends Node
 
 const BotPlayer = preload("res://BotPlayer.gd")
 const RETRY_DELAY = 2
+# The seconds it thinks before each turn, chosen for each game between these
+const THINK_LEAST = 1.0
+const THINK_MOST = 2.5
 
 var tournament_url
 # The websockets of the server, without a path, to make the url of a room
@@ -18,6 +21,8 @@ var bot_name
 var user = ""
 var ws = null
 var stopped = false
+# The least and the most it thinks: the tests make it quicker
+var think = Vector2(THINK_LEAST, THINK_MOST)
 
 func start(users_url, server_sockets, code, name):
     sockets = server_sockets
@@ -98,6 +103,8 @@ func _on_data():
         var player = BotPlayer.new()
         add_child(player)
         player.connect("finished", self, "_on_game_finished", [player])
+        # Slower than the bot of the rooms, so that its games can be watched
+        player.delay = rand_range(think.x, think.y)
         player.start("%s/rooms/%s" % [sockets, game.room], ["Cookie: cirya-user=%s" % user], seat, bot_name)
 
 # Once the bot of the room has done with the end of its game

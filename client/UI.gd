@@ -8,11 +8,15 @@ extends Control
 #   ui/GameOverDialog.gd  the end of the game and the offer of a rematch
 #   ui/ResignButton.gd    the button to resign, and ui/ResignDialog the question
 #   ui/DemoPanel.gd       the panels in the demo and the replay of a list
+#   ui/TournamentGame.gd  in a game of a tournament, its end, the review and
+#                         the next game
 
 const DemoPanel = preload("res://ui/DemoPanel.gd")
 const Notation = preload("res://core/Notation.gd")
 const GameOverDialog = preload("res://ui/GameOverDialog.gd")
 const ResignDialog = preload("res://ui/ResignDialog.tscn")
+const TournamentGame = preload("res://ui/TournamentGame.gd")
+const TournamentGames = preload("res://core/TournamentGames.gd")
 
 signal turn_confirmation(confirmed)
 # Settings.STORY or Settings.SCHEMATIC, chosen by its buttons
@@ -116,6 +120,16 @@ func _ready():
         var demo = DemoPanel.new()
         demo.name = "Demo"
         add_child(demo)
+
+    if is_tournament_game():
+        var tournament = TournamentGame.new()
+        tournament.name = "Tournament"
+        add_child(tournament)
+
+# A game of the tournament followed, played or watched by this client
+func is_tournament_game():
+    var online = !Match.sandbox and !Match.demo
+    return online and Server.get_tournament_code() != "" and TournamentGames.game_in(Server.tournament, Server.get_code()) != null
 
 # The clocks count down every frame between the messages of the server
 func _process(_delta):
@@ -335,6 +349,10 @@ func _on_notification(message):
             _show_room()
 
 func _on_game_over(result, condition):
+    if has_node("Tournament"):
+        $Tournament.game_over(result, condition)
+        return
+
     var dialog = GameOverDialog.new()
     dialog.name = "GameOver"
     dialog.connect("confirmed", self, "_back_to_menu")
@@ -355,7 +373,7 @@ func _unhandled_input(event):
 
 # A dialog asks something, and the table waits for the answer
 func blocks_table():
-    return has_node("Leave") or has_node("Renounce") or has_node("ResignDialog")
+    return has_node("Leave") or has_node("Renounce") or has_node("ResignDialog") or has_node("TournamentOver") or has_node("ReadyDialog")
 
 func _ask_to_resign():
     if has_node("ResignDialog") or !Match.can_resign():
@@ -377,7 +395,7 @@ func _on_resign_answered(resign):
         Match.resign()
 
 func _ask_to_leave():
-    if has_node("Leave") or has_node("ResignDialog"):
+    if has_node("Leave") or has_node("ResignDialog") or has_node("TournamentOver") or has_node("ReadyDialog"):
         return
 
     var dialog = ConfirmationDialog.new()
@@ -389,6 +407,8 @@ func _ask_to_leave():
         dialog.dialog_text += "\n" + tr("La partida de sandbox se pierde.")
     elif Match.demo:
         dialog.dialog_text += "\n" + tr("La posición de la demo se pierde.")
+    elif has_node("Tournament") and (Match.phase == Match.Phase.FINISHED or Match.player == 0):
+        dialog.dialog_text = tr("¿Volver al torneo?")
     elif Match.player != 0 and Match.phase != Match.Phase.FINISHED:
         dialog.dialog_text += "\n" + tr("Tu asiento te espera: entra con el código %s para seguir.") % Server.get_code()
 
@@ -399,11 +419,14 @@ func _ask_to_leave():
     add_child(dialog)
     dialog.popup_centered()
 
+# The menu, or the tournament followed: its lobby, or its screens once it
+# started
 func _back_to_menu():
     Match.leave()
     Settings.view = Settings.STORY
     Server.leave_room()
-    get_tree().change_scene("res://menus/MainMenu.tscn")
+    var started = Server.get_tournament_code() != "" and Server.tournament.get("state", "LOBBY") != "LOBBY"
+    get_tree().change_scene("res://tournament/Tournament.tscn" if started else "res://menus/MainMenu.tscn")
 
 # Enter on the empty field of the written move, as the button
 func _on_confirm_requested():

@@ -12,6 +12,7 @@ extends Control
 signal expired
 
 const UI = preload("res://UI.gd")
+const TournamentGames = preload("res://core/TournamentGames.gd")
 const PLAYER_READY = preload("res://assets/interface/player_active.tres")
 const PLAYER_WAITING = preload("res://assets/interface/player_waiting.tres")
 const ICONS = {1: preload("res://assets/interface/white-icon.png"), 2: preload("res://assets/interface/black-icon.png")}
@@ -40,6 +41,24 @@ func _ready():
     Ready.connect("pressed", self, "_on_ready_pressed")
     Ready.grab_focus()
     _show()
+
+# Calls this player to its game of the tournament: it takes its seat in the
+# room, connects to it, and opens the dialog over that node, which it returns
+static func call_to(parent, tournament, game):
+    var server = parent.get_node("/root/Server")
+    var match_state = parent.get_node("/root/Match")
+    var seat = TournamentGames.seat_in(tournament, game)
+    match_state.sandbox = false
+    match_state.demo = false
+    match_state.player = seat
+    server.take_seat(game.room, seat)
+    server.join_room(game.room)
+
+    var dialog = load("res://ui/ReadyDialog.tscn").instance()
+    dialog.name = "ReadyDialog"
+    parent.add_child(dialog)
+    dialog.open(int(game.round), int(game.table), seat, TournamentGames.name_of(tournament, game.white), TournamentGames.name_of(tournament, game.black))
+    return dialog
 
 # The game of round, or 0 for the final, and table, where this player has
 # that seat against the other one

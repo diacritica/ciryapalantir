@@ -42,6 +42,12 @@ var retries = 0
 var tournament_ws = null
 var tournament_retries = 0
 var tournament_opened = false
+# The tournament followed as the server sent it last, {} until it comes: the
+# game of a tournament reads it, once the lobby that showed it is gone
+var tournament = {}
+# The least and the most the bots of a tournament think, in seconds, when the
+# tests want them quicker; null for the usual
+var tournament_bot_think = null
 # What this client knows of the session: the user, the room, the seat taken
 # and the names of the players by colour
 var context = {}
@@ -331,6 +337,7 @@ func follow_tournament(code):
 func leave_tournament():
     stop_tournament_bots()
     context.erase("tournament_id")
+    tournament = {}
 
     # The old socket says nothing more, or its closing would count against
     # the next tournament followed
@@ -389,6 +396,8 @@ func _fail_tournament():
 
 func _on_tournament_data():
     var message = JSON.parse(tournament_ws.get_peer(1).get_packet().get_string_from_utf8()).result
+    if message.has("tournament"):
+        tournament = message.tournament
     emit_signal("tournament_message", message)
 
 func send_tournament(type, params = {}):
@@ -404,6 +413,8 @@ func start_tournament_bot(name):
         add_child(bots)
 
     var bot = load("res://tournament/TournamentBot.gd").new()
+    if tournament_bot_think:
+        bot.think = tournament_bot_think
     $TournamentBots.add_child(bot)
     bot.start(_url("/users"), _url("", true), context.tournament_id, name)
     return bot

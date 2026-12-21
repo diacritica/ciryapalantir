@@ -3,13 +3,18 @@ extends SceneTree
 # A tournament against a real server, through the menu. Without --code it is
 # its organizer: it makes it with the bot mode on, the bots of the client come
 # in, the format changes on the server, a player taken out is replaced by the
-# next bot, and the tournament starts. With --code it is a player: a code that
+# next bot, and the tournament starts. Then the screens of the tournament
+# under way take the place of the lobby: it watches a game being played, goes
+# back, sees the second round come with the standings of the first, and
+# replays a game of the first round. With --code it is a player: a code that
 # no tournament has is typed again, the right one opens the lobby with its
 # own row marked, and Escape leaves it. tests/e2e.sh starts the server and
 # makes the tournament of the player.
 
 # The seconds that anything has to come from the server
 const PATIENCE = 20
+# The seconds a round of quick bots has to end
+const ROUND_PATIENCE = 120
 
 var server
 var menu
@@ -47,6 +52,8 @@ func _play():
     quit(1 if failures else 0)
 
 func _organize():
+    # Bots that think a little, so that a round ends in a few seconds
+    server.tournament_bot_think = Vector2(0.1, 0.3)
     menu.get_node("Welcome/TournamentButton").emit_signal("pressed")
     var form = "CreateTournament/Panel/Margin/Form/"
     menu.get_node(form + "Columns/Left/NameSection/Input").text = "Torneo E2E"
@@ -80,8 +87,68 @@ func _organize():
 
     lobby.get_node("Panel/Margin/Form/Start").emit_signal("pressed")
     yield(_until("the tournament starts", funcref(self, "_started")), "completed")
-    check("the lobby says so", lobby.get_node("Panel/Margin/Form/Waiting").visible and lobby.get_node("Panel/Margin/Form/Waiting").text == "El torneo ha empezado")
-    check("and cannot change any more", !lobby.get_node("Panel/Margin/Form/Columns/Info/FormatSection").visible and !lobby.get_node("Panel/Margin/Form/Start").visible)
+    yield(_until("its screens open", funcref(self, "_in_tournament")), "completed")
+    if _in_tournament():
+        yield(_follow(), "completed")
+
+# The organizer follows the tournament: the pairings and the standings, a
+# game watched, the next round, and a game replayed
+func _follow():
+    var screen = current_scene
+    var box = screen.organizer
+    check("the view of the organizer", screen.live and screen.get_node("Organizer").visible and !screen.get_node("Views/Player").visible)
+    check("four tables in play", box.get_node("Rows").get_child_count() == 4 and box.get_node("Rows").get_child(0).state == "Live")
+    check("the eight players in the standings", screen.standings.get_node("Scroll/List").get_child_count() == 8)
+    check("seven rounds, the first in play", _steps(box).size() == 7 and _steps(box)[0].state == "Live")
+
+    box.get_node("Rows").get_child(0).emit_signal("chosen")
+    yield(_until("it watches the game", funcref(self, "_in_game")), "completed")
+    if !_in_game():
+        return
+    check("as a spectator of the tournament", get_root().get_node("Match").player == 0 and current_scene.get_node("UI").has_node("Tournament"))
+    current_scene.get_node("UI")._back_to_menu()
+    yield(_until("and goes back to the tournament", funcref(self, "_in_tournament")), "completed")
+    if !_in_tournament():
+        return
+
+    screen = current_scene
+    box = screen.organizer
+    yield(_until("the second round comes", funcref(self, "_round_at_least"), [screen, 2], ROUND_PATIENCE), "completed")
+    check("after the first", _steps(box)[0].state == "Done" and _steps(box)[1].state != "Upcoming")
+    var points = 0.0
+    for one in screen.standings_after(1):
+        points += one.points
+    check("whose four games gave their points", points >= 4.0)
+    check("with the standings after it", screen.standings.get_node("Header/After").text.begins_with("tras la ronda "))
+
+    _steps(box)[0].emit_signal("pressed")
+    yield(self, "idle_frame")
+    var row = box.get_node("Rows").get_child(0)
+    check("its games are over", row.state == "Done" and row.get_node("Cells/Action/Button").text == "Repetir")
+    row.emit_signal("chosen")
+    yield(_until("it replays the game", funcref(self, "_in_game")), "completed")
+    if !_in_game():
+        return
+    yield(self, "idle_frame")
+    var ui = current_scene.get_node("UI")
+    check("from its start", current_scene.has_node("Replay") and current_scene.get_node("Replay").index == 0)
+    check("under the bar of the tournament", ui.has_node("TournamentReview") and "ronda 1" in ui.get_node("TournamentReview/Bar/Row/Text").text)
+
+func _steps(box):
+    var steps = []
+    for child in box.get_node("Header/Rounds").get_children():
+        if child.has_method("set_state"):
+            steps.append(child)
+    return steps
+
+func _in_tournament():
+    return current_scene and current_scene.filename == "res://tournament/Tournament.tscn"
+
+func _in_game():
+    return current_scene and current_scene.filename == "res://Game.tscn"
+
+func _round_at_least(screen, number):
+    return is_instance_valid(screen) and screen.tournament.round >= number
 
 func _play_as_player(code):
     var join = "JoinTournament/Panel/Margin/Form/"
@@ -128,10 +195,10 @@ func _type(path, text):
     input.emit_signal("text_changed", text)
 
 # It waits a frame at least, so that it can always be waited for
-func _until(label, condition, arguments = []):
+func _until(label, condition, arguments = [], patience = PATIENCE):
     yield(self, "idle_frame")
     var waited = 0.0
-    while !condition.call_funcv(arguments) and waited < PATIENCE:
+    while !condition.call_funcv(arguments) and waited < patience:
         yield(create_timer(0.1), "timeout")
         waited += 0.1
     check(label, condition.call_funcv(arguments))
@@ -155,7 +222,7 @@ func _without(name):
     return true
 
 func _started():
-    return lobby.tournament.get("state", "") == "ROUNDS"
+    return server.tournament.get("state", "") == "ROUNDS"
 
 func _typed_again():
     var join = "JoinTournament/Panel/Margin/Form/"

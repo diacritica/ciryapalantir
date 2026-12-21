@@ -58,12 +58,14 @@ echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 
 # A player gets ready for the first game of a tournament: an organizer
-# starts it in the background once the player and three bots are in
+# starts it in the background once the player and three bots are in. The bots
+# think a while, so that the player sees the end of its game before the
+# second round
 rm -f "$BIN/code"
 "$GODOT" --no-window --path client -s tests/e2e_ready.gd -- --server="127.0.0.1:$PORT" --profile=e2e_host --code-file="$BIN/code" --players=4 > "$BIN/host.log" 2>&1 &
 HOST=$!
 for i in $(seq 60); do [ -s "$BIN/code" ] && break; sleep 0.5; done
-"$BIN/bot" -server "127.0.0.1:$PORT" -tournament "$(cat "$BIN/code")" -bots 3 > "$BIN/bot-tournament.log" 2>&1 &
+"$BIN/bot" -server "127.0.0.1:$PORT" -tournament "$(cat "$BIN/code")" -bots 3 -delay 200ms > "$BIN/bot-tournament.log" 2>&1 &
 output=$("$GODOT" --no-window --path client -s tests/e2e_ready.gd -- --server="127.0.0.1:$PORT" --profile=e2e_ready --code="$(cat "$BIN/code")" 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1

@@ -37,5 +37,5 @@ func _show():
     if state == "Waiting":
         dot.set_border_width_all(WAITING_DOT_EDGE)
     $Dot.add_stylebox_override("panel", dot)
-    $Label.text = WORDS[state]
+    $Label.text = tr(WORDS[state])
     $Label.add_color_override("font_color", {"Live": LIVE_TEXT, "Done": DONE_TEXT, "Waiting": WAITING_TEXT}[state])

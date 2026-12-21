@@ -44,7 +44,7 @@ var error = ""
 var index = 0
 var moving = false
 
-func start(scene, list, clean, player):
+func start(scene, list, clean, player, from_end = false):
     game = scene
     turns = list
     from_start = clean
@@ -76,7 +76,7 @@ func start(scene, list, clean, player):
         states.back()["steps"] = result.steps
         states.append({"board": result.board, "blocks": result.blocks})
 
-    _show(0, BACK_TIME)
+    _show(playable() if from_end else 0, BACK_TIME)
 
 # The physics again for the pieces, to move them by hand
 func _exit_tree():

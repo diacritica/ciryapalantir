@@ -395,14 +395,16 @@ func _on_rematch_started():
     get_tree().reload_current_scene()
 
 # A list of turns on the board of the demo, from the start or on the board
-# as it is, replacing the one there was
-func start_replay(turns, clean, first_player):
+# as it is, replacing the one there was. The panel of the demo shows where
+# it goes, unless another listener does, as the review of a game of a
+# tournament, which starts from its end
+func start_replay(turns, clean, first_player, listener = null, from_end = false):
     stop_replay()
     var replay = load("res://Replay.gd").new()
     replay.name = "Replay"
     add_child(replay)
-    replay.connect("position_changed", $UI/Demo, "show_replay", [replay])
-    replay.start(self, turns, clean, first_player)
+    replay.connect("position_changed", listener if listener else $UI/Demo, "show_replay", [replay])
+    replay.start(self, turns, clean, first_player, from_end)
 
 # The board stays as the replay left it, to move the pieces by hand again
 func stop_replay():

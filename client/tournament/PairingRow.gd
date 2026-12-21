@@ -53,7 +53,7 @@ func show_game(table, white, white_points, black, black_points, result, moves):
     $Cells/Black/Name.text = black
     $Cells/Black/Points.text = black_points
     $Cells/Result.text = result if state == "Done" else "–"
-    $Cells/Status/Box/Moves.text = "jugada %d" % moves if moves else ""
+    $Cells/Status/Box/Moves.text = tr("jugada %d") % moves if moves else ""
 
 
 # Another word for the action, as Volver for the game of the player
@@ -68,7 +68,7 @@ func _show():
     $Cells/Status/Box/Moves.visible = state == "Live"
     $Cells/Result.add_color_override("font_color", RESULT_OVER if state == "Done" else RESULT_PENDING)
     $Cells/Action/Button.visible = state != "Waiting"
-    $Cells/Action/Button.text = ACTIONS[state]
+    $Cells/Action/Button.text = tr(ACTIONS[state])
     mouse_default_cursor_shape = CURSOR_ARROW if state == "Waiting" else CURSOR_POINTING_HAND
 
 

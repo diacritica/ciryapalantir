@@ -42,5 +42,5 @@ func show_game(round_number, side, opponent, score):
 
 
 func _show():
-    $Cells/Result/Word.text = WORDS[result]
+    $Cells/Result/Word.text = tr(WORDS[result])
     $Cells/Result/Word.add_color_override("font_color", {"Win": WIN, "Draw": DRAW, "Loss": LOSS}[result])

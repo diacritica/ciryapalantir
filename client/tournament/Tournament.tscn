@@ -49,7 +49,7 @@ stretch_mode = 6
 [node name="Title" type="Label" parent="."]
 custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
 custom_fonts/font = ExtResource( 6 )
-text = "Torneo de Invierno"
+text = ""
 margin_left = 340.0
 margin_top = 36.0
 margin_right = 1000.0
@@ -58,7 +58,7 @@ margin_bottom = 101.0
 [node name="Facts" type="Label" parent="."]
 custom_colors/font_color = Color( 0.631373, 0.631373, 0.631373, 1 )
 custom_fonts/font = ExtResource( 7 )
-text = "24 jugadores"
+text = ""
 margin_left = 342.0
 margin_top = 102.0
 margin_right = 1100.0
@@ -255,7 +255,7 @@ custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
 custom_styles/normal = ExtResource( 13 )
 custom_styles/disabled = ExtResource( 14 )
 disabled = true
-text = "Emparejar ronda 4"
+text = ""
 
 [node name="Standings" type="Panel" parent="Organizer"]
 margin_left = 1320.0
@@ -450,12 +450,12 @@ rect_min_size = Vector2( 200, 0 )
 [node name="Value" type="Label" parent="Player/Mine/Margin/Box/Figures/Points"]
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
 custom_fonts/font = ExtResource( 10 )
-text = "2"
+text = ""
 
 [node name="Caption" type="Label" parent="Player/Mine/Margin/Box/Figures/Points"]
 custom_colors/font_color = Color( 0.631373, 0.631373, 0.631373, 1 )
 custom_fonts/font = ExtResource( 7 )
-text = "puntos"
+text = ""
 
 [node name="Rank" type="VBoxContainer" parent="Player/Mine/Margin/Box/Figures"]
 mouse_filter = 2
@@ -465,12 +465,12 @@ rect_min_size = Vector2( 200, 0 )
 [node name="Value" type="Label" parent="Player/Mine/Margin/Box/Figures/Rank"]
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
 custom_fonts/font = ExtResource( 10 )
-text = "2.º"
+text = ""
 
 [node name="Caption" type="Label" parent="Player/Mine/Margin/Box/Figures/Rank"]
 custom_colors/font_color = Color( 0.631373, 0.631373, 0.631373, 1 )
 custom_fonts/font = ExtResource( 7 )
-text = "de 24"
+text = ""
 
 [node name="Gap2" type="Control" parent="Player/Mine/Margin/Box"]
 rect_min_size = Vector2( 0, 43 )
@@ -485,7 +485,7 @@ expand = true
 [node name="Label" type="Label" parent="Player/Mine/Margin/Box/NowRibbon"]
 custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
 custom_fonts/font = ExtResource( 9 )
-text = "Ahora"
+text = ""
 anchor_right = 1.0
 anchor_bottom = 1.0
 align = 1

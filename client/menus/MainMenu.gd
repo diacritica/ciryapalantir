@@ -13,6 +13,7 @@ extends Control
 # Escape goes back to the first screen from the others, leaving the seat and
 # the room when there was one. Modo Torneo makes a tournament on the server
 # and opens its lobby; Unirse a torneo enters one with its code and a name.
+# Whoever leaves a game of a tournament comes back to it.
 
 # The seconds for each player that the server takes, 0 for no clock
 const CLOCKS = [0, 180, 300, 600, 900]
@@ -81,6 +82,12 @@ func _ready():
     # Back from a game: the user logged in long ago
     if Server.logged_in():
         _on_user_logged()
+
+    # Back from a game of a tournament still in its lobby, which is followed
+    if Server.get_tournament_code() and !Server.tournament.empty():
+        _leave_welcome()
+        $TournamentRoom.visible = true
+        $TournamentRoom.reopen()
 
 # The texts of the scene change by themselves, the one of the clock does not
 func _choose_language(language):

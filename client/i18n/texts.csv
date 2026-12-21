@@ -180,3 +180,72 @@ Estoy listo,I am ready
 Esperando a %s…,Waiting for %s…
 "Si no estás listo cuando llegue a cero, pierdes la partida.","If you are not ready when it reaches zero, you lose the game."
 "Si no lo está ninguno de los dos, pierden los dos.","If neither of you is, you both lose."
+queda 1 partida por terminar,1 game is still to end
+quedan %d partidas por terminar,%d games are still to end
+Repasar la partida,Review the game
+Volver al torneo,Back to the tournament
+Repasas tu partida de la final,You are reviewing your game of the final
+Repasas tu partida de la ronda %d,You are reviewing your game of round %d
+contra %s,against %s
+Era la final: el torneo ha terminado.,That was the final: the tournament is over.
+Quedas fuera del torneo: puedes seguirlo desde la sala.,You are out of the tournament: you can follow it from the lobby.
+La ronda %d ha terminado.,Round %d is over.
+La ronda %d sigue: queda 1 partida por terminar.,Round %d goes on: 1 game is still to end.
+La ronda %d sigue: quedan %d partidas por terminar.,Round %d goes on: %d games are still to end.
+"Cuando empiece la ronda %d, irás a tu nueva partida desde donde estés.","When round %d starts, you will go to your new game from wherever you are."
+"Si juegas la final, irás a ella desde donde estés.","If you play the final, you will go to it from wherever you are."
+¿Volver al torneo?,Back to the tournament?
+Ahora · final,Now · final
+Ahora · ronda %d,Now · round %d
+antes de la primera ronda,before the first round
+Clasificación,Standings
+Cruces,Pairings
+Cuando acabe la ronda %d verás aquí tu cruce de la ronda %d.,When round %d ends you will see here your pairing of round %d.
+"de %d, empatado","of %d, tied"
+de %d,of %d
+%d jugadores · desliza para ver el resto,%d players · scroll to see the rest
+%d jugadores · %s a %d rondas · %d minutos por jugador,%d players · %s of %d rounds · %d minutes per player
+sistema suizo,Swiss system
+liga,league
+eliminatoria,knockout
+El torneo ha terminado: gana %s.,The tournament is over: %s wins.
+El torneo ha terminado sin campeón.,The tournament is over without a champion.
+Emparejar ronda %d,Pair round %d
+Empieza la final,The final starts
+Empieza la ronda %d,Round %d starts
+En juego,Playing
+Terminada,Over
+Por empezar,To start
+Estado,State
+Ganada,Won
+Tablas,Draw
+Perdida,Lost
+Juegas con %s,You play with %s
+jugada %d,turn %d
+Jugador,Player
+La final empieza cuando acaben las %d partidas que faltan.,The final starts when the %d games left end.
+La ronda %d empieza cuando acaben las %d partidas que faltan.,Round %d starts when the %d games left end.
+La ronda %d se empareja cuando acaben las %d partidas que faltan.,Round %d is paired when the %d games left end.
+La ronda %s aparecerá aquí al jugarse.,Round %s will show here once played.
+Las rondas %s y %s aparecerán aquí al jugarse.,Rounds %s and %s will show here once played.
+Mesa %d · contra %s,Table %d · against %s
+Mesa,Table
+Ronda,Round
+No juegas esta ronda,You do not play this round
+Observar,Watch
+Repetir,Replay
+Volver,Back
+punto,point
+puntos,points
+Puntos,Points
+Repasas la final,You are reviewing the final
+Repasas la mesa %d de la ronda %d,You are reviewing table %d of round %d
+Salir del torneo,Leave the tournament
+Se juega la final.,The final is being played.
+tras la ronda %d,after round %d
+Tus partidas,Your games
+Tu torneo,Your tournament
+Volver a la partida,Back to the game
+%d en juego,%d playing
+%d terminadas,%d over
+%d por empezar,%d to start

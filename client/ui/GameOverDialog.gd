@@ -30,13 +30,20 @@ func _ready():
     Match.connect("rematch_changed", self, "_on_rematch_changed")
     set_process(false)
 
-func show_result(result, condition):
-    result_text = tr(RESULTS.get(result, result))
-
+# Who won and how, as one line: the end of a game of a tournament says it too
+static func result_line(result, condition):
     if condition == "RESIGN" and RESIGNED.has(result):
-        result_text = tr(RESIGNED[result])
-    elif result != "DRAW":
-        result_text += " " + tr(CONDITIONS.get(condition, ""))
+        return TranslationServer.translate(RESIGNED[result])
+
+    var line = TranslationServer.translate(RESULTS.get(result, result))
+
+    if result != "DRAW":
+        line += " " + TranslationServer.translate(CONDITIONS.get(condition, ""))
+
+    return line
+
+func show_result(result, condition):
+    result_text = result_line(result, condition)
 
     if Match.player == 0:
         result_text += "\n" + tr("¡Esperamos que hayas disfrutado de la partida!")
