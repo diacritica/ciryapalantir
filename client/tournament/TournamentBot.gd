@@ -105,6 +105,8 @@ func _on_data():
         player.connect("finished", self, "_on_game_finished", [player])
         # Slower than the bot of the rooms, so that its games can be watched
         player.delay = rand_range(think.x, think.y)
+        # And it searches no longer than the most it thinks
+        player.bot.time_limit = int(min(player.bot.time_limit, think.y * 1000))
         player.start("%s/rooms/%s" % [sockets, game.room], ["Cookie: cirya-user=%s" % user], seat, bot_name)
 
 # Once the bot of the room has done with the end of its game

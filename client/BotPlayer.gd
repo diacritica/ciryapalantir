@@ -37,7 +37,7 @@ func start(room_url, cookie_headers, player, name):
     headers = cookie_headers
     seat = player
     bot_name = name
-    bot.yield_every = 64
+    bot.slice = 6
     bot.tree = get_tree()
     _connect()
 

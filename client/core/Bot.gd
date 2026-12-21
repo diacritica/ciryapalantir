@@ -1,11 +1,12 @@
 extends Reference
 
-# Chooses the turn of the bot on a BotBoard, as the bots of Tak do on a small
-# scale: a negamax search with alpha-beta pruning, deeper while there is time,
-# over an evaluation that weighs above all how far each player is from a
-# Londë, and then the count of flat ciryar, the stacks each one controls and
-# the centre. A turn that wins is played at once, and the search sees the
-# Londë the opponent would make next and blocks it.
+# Chooses the turn of the bot on a BotBoard: a negamax search with alpha-beta
+# pruning, deeper while there is time, over an evaluation that weighs above
+# all how far each player is from a Londë, and then the count of flat
+# ciryar, the nossi each one controls and the centre. A turn that wins is
+# played at once, and the search goes on past its depth while one player has
+# to stop a Londë that the other closes next, so it sees those threats.
+# It avoids going back to a position it has already left.
 #
 # The rules of Cirya change the evaluation: a full nossë (as many stones as
 # the board is wide) cannot be covered, so like a tampa or a hallacirya it is
@@ -20,9 +21,10 @@ extends Reference
 # its turn it has to come out: the bot only gives it up for ever when every
 # sat for it loses the game and another turn does not, or loses it later
 #
-# choose() returns the turn. With yield_every set and a tree to wait on, it
-# waits a frame every so many positions, so the game does not freeze while it
-# thinks, and then it returns a GDScriptFunctionState to wait for
+# choose() returns the turn. With slice set and a tree to wait on, it waits
+# a frame after every slice of milliseconds of thinking, so the game does not
+# freeze while it thinks, however many bots think at once in the client, and
+# then it returns a GDScriptFunctionState to wait for
 
 const Rules = preload("res://core/Rules.gd")
 
@@ -40,29 +42,78 @@ const HALLACIRYA_LOST = 150
 # Bringing out the hallacirya first: more than any better position is worth,
 # far less than a lost game
 const HALLACIRYA_FIRST = 500
+# A lone flat cirya of the opponent that the player to move can cover, with
+# nothing of the opponent next to it to take it back: almost a cirya won, as
+# the search stops before it sees it taken
+const HANGING = 18
+# Going back to a position it has already left after one of its turns: less
+# than a cirya, so it only breaks the tie between turns about as good
+const REPEATED = 15
+# Turns past the depth while the player to move has to stop a Londë that the
+# other one closes next: only the turns that stop it are looked at
+const EXTENSION = 2
 
 # Turns ahead at most, and the time for them
-var depth = 2
+var depth = 3
 var time_limit = 1500
-# Every how many positions it waits a frame, 0 for never, and where
-var yield_every = 0
+# The milliseconds it thinks before it waits a frame, 0 for never, and where
+var slice = 0
 var tree = null
-# A small random amount added to the first order of the turns, so of two
-# turns as good the one tried first, and played, is not always the same and
-# two games are not the same; 0 in the tests
-var noise = 3.0
+var slice_ends = 0
+# So that two games are not the same, it draws its turn among those about as
+# good as the best: up to this many points worse (a flat cirya is worth
+# FLAT) in its first turns, and half as many later. Never with a game won or
+# lost in sight, nor with a Londë one sat from closing. 0 in the tests, where
+# it always plays the best turn
+var variety = 20
+const FIRST_TURNS = 12
+# Its own random numbers, from a new seed for every bot, as Godot starts its
+# own from the same one every time
+var rng = RandomNumberGenerator.new()
 
 var me = 1
 var nodes = 0
+# The points a turn can be worse than the best and still be played, in this
+# turn
+var margin = 0
+# The turn that cut the search short last at each level, tried first in the
+# other positions of that level: a turn good against one reply is often good
+# against its sisters
+var killers = {}
+# The sats next to each sat, by board size, worked out once
+var neighbours = {}
+# The positions it left after its turns in this game
+var seen = {}
 var deadline = 0
 var out_of_time = false
 
+func _init():
+    rng.randomize()
+
 func choose(board):
+    var move = _choose(board)
+
+    if move is GDScriptFunctionState:
+        move = yield(move, "completed")
+
+    board.play(move)
+    seen[_key(board)] = true
+    board.undo()
+    return move
+
+# The position as a key, to tell when it comes again
+func _key(board):
+    return str(board.stacks)
+
+func _choose(board):
     me = board.player()
 
+    # A new game, maybe a rematch with the same bot: nothing seen yet
     if board.opening():
+        seen = {}
         return _opening(board)
 
+    margin = _margin(board)
     var moves = board.moves()
 
     if !hallacirya_due(board):
@@ -98,6 +149,14 @@ func choose(board):
     # Lost either way, the turn that loses later: placing it is what loses
     return other.move if other.value > placed.value else placed.move
 
+# How much worse than the best a turn can be in this position: nothing when
+# a Londë is one sat from closing, for either player
+func _margin(board):
+    if variety <= 0 or distance(board, 1) <= 1 or distance(board, 2) <= 1:
+        return 0
+
+    return variety if board.turn <= FIRST_TURNS else variety / 2
+
 # With Henneth Annûn, this is the turn of the hallacirya of the player to
 # move, and it is still in its fleet
 func hallacirya_due(board):
@@ -108,6 +167,7 @@ func hallacirya_due(board):
 # or more for a won game, -WIN / 2 or less for one the search sees lost
 func _best(board, moves):
     nodes = 0
+    killers = {}
     deadline = OS.get_ticks_msec() + time_limit
     out_of_time = false
 
@@ -121,7 +181,7 @@ func _best(board, moves):
             return {"move": move, "value": WIN}
 
     var ordered = _order(board, moves)
-    var best = {"move": ordered[0], "value": 0}
+    var best = {"move": ordered[0], "value": 0, "close": []}
 
     for level in range(1, depth + 1):
         var found = _root(board, ordered, level)
@@ -129,25 +189,59 @@ func _best(board, moves):
         if found is GDScriptFunctionState:
             found = yield(found, "completed")
 
+        # Out of time in the middle of a level, the turns it had looked at
+        # by then, the best of the level before the first of them, are still
+        # worth more than the level before
         if out_of_time and level > 1:
+            if found.searched > 0:
+                best = found
             break
 
-        best = {"move": found.move, "value": found.value}
+        best = found
         ordered = found.order
 
-    return best
+    return _draw(best)
 
-# The cirya of the opponent goes to a corner, as in Tak
+# One of the turns about as good as the best, the closer to it the likelier,
+# unless the best one wins or the search sees the game lost
+func _draw(best):
+    var close = best.get("close", [])
+
+    if margin <= 0 or close.size() < 2 or abs(best.value) >= WIN / 2:
+        return {"move": best.move, "value": best.value}
+
+    var weights = []
+    var total = 0.0
+
+    for pair in close:
+        var weight = float(margin - (best.value - pair[0]) + 1)
+        weights.append(weight)
+        total += weight
+
+    var at = rng.randf() * total
+
+    for i in range(close.size()):
+        at -= weights[i]
+
+        if at <= 0:
+            return {"move": close[i][1], "value": close[i][0]}
+
+    return {"move": best.move, "value": best.value}
+
+# The cirya of the opponent goes to a corner, as far as it can be from the
+# centre where its owner would want it
 func _opening(board):
     var size = board.size
     var corners = [0, size - 1, size * (size - 1), size * size - 1]
 
-    if noise > 0:
-        corners.shuffle()
+    var free = []
 
     for index in corners:
         if board.stacks[index].empty():
-            return board.square_name(index)
+            free.append(index)
+
+    if free:
+        return board.square_name(free[rng.randi() % free.size() if variety > 0 else 0])
 
     return board.moves()[0]
 
@@ -159,24 +253,34 @@ func _root(board, moves, level):
     var scored = []
     var alpha = -WIN * 2
     var best = moves[0]
+    var searched = 0
 
     for move in moves:
         board.play(move)
-        var value = _negamax(board, level - 1, -WIN * 2, -alpha, 3 - me)
+        # A turn up to the margin worse than the best gets its true value,
+        # to draw among them
+        var value = _negamax(board, level - 1, -WIN * 2, -(alpha - margin), 3 - me)
 
         if value is GDScriptFunctionState:
             value = yield(value, "completed")
 
         value = -value
+
+        if seen.has(_key(board)):
+            value -= REPEATED
+
         board.undo()
+
+        # A turn whose search ran out of time has no value to trust
+        if out_of_time and level > 1:
+            break
+
+        searched += 1
         scored.append([value, move])
 
         if value > alpha:
             alpha = value
             best = move
-
-        if out_of_time and level > 1:
-            break
 
     scored.sort_custom(self, "_by_value")
     var order = [best]
@@ -189,7 +293,13 @@ func _root(board, moves, level):
         if !order.has(move):
             order.append(move)
 
-    return {"move": best, "order": order, "value": alpha}
+    var close = []
+
+    for pair in scored:
+        if pair[0] >= alpha - margin:
+            close.append(pair)
+
+    return {"move": best, "order": order, "value": alpha, "searched": searched, "close": close}
 
 func _by_value(a, b):
     return a[0] > b[0]
@@ -199,8 +309,9 @@ func _by_value(a, b):
 func _negamax(board, level, alpha, beta, player):
     nodes += 1
 
-    if yield_every > 0 and tree and nodes % yield_every == 0:
+    if slice > 0 and tree and nodes % 8 == 0 and OS.get_ticks_msec() >= slice_ends:
         yield(tree, "idle_frame")
+        slice_ends = OS.get_ticks_msec() + slice
 
     if nodes % 256 == 0 and OS.get_ticks_msec() > deadline:
         out_of_time = true
@@ -214,13 +325,37 @@ func _negamax(board, level, alpha, beta, player):
         # Sooner wins and later losses are better
         return (WIN + level) if result.winner == player else -(WIN + level)
 
-    if level == 0 or out_of_time:
+    if out_of_time:
         return evaluate(board, player)
 
-    var best = -WIN * 2
+    var blocking = false
 
-    for move in board.moves():
+    if level <= 0:
+        var mine = distance(board, player)
+        var theirs = distance(board, 3 - player)
+
+        # Past the depth only while the other one closes a Londë next
+        if level <= -EXTENSION or mine <= 1 or theirs != 1:
+            return evaluate(board, player, mine, theirs)
+
+        blocking = true
+
+    var best = -(WIN + level)
+    var moves = board.moves()
+    var killer = killers.get(level)
+
+    if killer and moves.has(killer):
+        moves.erase(killer)
+        moves.push_front(killer)
+
+    for move in moves:
         board.play(move)
+
+        # A turn that does not stop the Londë loses: nothing to look at
+        if blocking and distance(board, 3 - player) <= 1:
+            board.undo()
+            continue
+
         var value = _negamax(board, level - 1, -beta, -alpha, 3 - player)
 
         if value is GDScriptFunctionState:
@@ -235,6 +370,7 @@ func _negamax(board, level, alpha, beta, player):
         alpha = max(alpha, value)
 
         if alpha >= beta:
+            killers[level] = move
             break
 
     return best
@@ -245,7 +381,7 @@ func _order(board, moves):
 
     for move in moves:
         board.play(move)
-        scored.append([-evaluate(board, 3 - me) + (randf() * noise if noise > 0 else 0.0), move])
+        scored.append([-evaluate(board, 3 - me), move])
         board.undo()
 
     scored.sort_custom(self, "_by_value")
@@ -259,14 +395,17 @@ func _order(board, moves):
 # How good the position is for the player to move, without looking ahead.
 # It is the opposite for the other player, as negamax needs, but for the
 # move: one empty square from a Londë, the player to move closes it
-func evaluate(board, player):
+func evaluate(board, player, mine = -1, theirs = -1):
     var other = 3 - player
-    var mine = distance(board, player)
+
+    if mine < 0:
+        mine = distance(board, player)
 
     if mine <= 1 and board.fleets[player].ciryar > 0:
         return WIN / 2
 
-    var theirs = distance(board, other)
+    if theirs < 0:
+        theirs = distance(board, other)
 
     # Two squares that each close a Londë of the other one cannot both be blocked
     if theirs == 1 and threats(board, other) >= 2:
@@ -303,6 +442,9 @@ func evaluate(board, player):
         if stack.back()[0] == "H":
             value += side * HALLACIRYA_ON_BOARD
 
+    if hanging(board, player):
+        value += HANGING
+
     # The courtly way: whoever brought out the hallacirya first pays for it
     if brought_out_first(board, player):
         value -= HALLACIRYA_FIRST
@@ -316,6 +458,37 @@ func evaluate(board, player):
                 value -= HALLACIRYA_LOST if each == player else -HALLACIRYA_LOST
 
     return value
+
+# Whether the player can cover a lone flat cirya of the opponent from a sat
+# next to it, and the opponent has nothing else next to it to take it back
+func hanging(board, player):
+    var near = _neighbours(board.size)
+    var lone = "C" + str(3 - player)
+
+    for index in range(board.stacks.size()):
+        var stack = board.stacks[index]
+
+        if stack.size() != 1 or stack[0] != lone:
+            continue
+
+        var attacked = false
+        var defended = false
+
+        for next in near[index]:
+            var other = board.stacks[next]
+
+            if other.empty():
+                continue
+
+            if int(other.back()[1]) == player:
+                attacked = true
+            else:
+                defended = true
+
+        if attacked and !defended:
+            return true
+
+    return false
 
 # The player has brought out a hallacirya while the opponent keeps all its
 # own. With Henneth Annûn the rule says when each one comes out
@@ -373,13 +546,16 @@ func _cost(board, index, player):
 
     return 2
 
-# A shortest path from one side to the other, by rank or by file, with a
-# double-ended queue: costs are 0, 1, 2 or blocked
+# A shortest path from one side to the other, by rank or by file: costs are
+# 0, 1, 2 or blocked, and the queue is small enough to take the cheapest
+# first by looking at all of it
 func _shortest(costs, size, by_rank):
+    var near = _neighbours(size)
     var best = []
+    best.resize(costs.size())
 
     for i in range(costs.size()):
-        best.append(BLOCKED)
+        best[i] = BLOCKED
 
     var queue = []
 
@@ -391,9 +567,9 @@ func _shortest(costs, size, by_rank):
             queue.append(index)
 
     var answer = BLOCKED
+    var last = size - 1
 
     while queue:
-        # Small queues: the cheapest first is enough
         var at = 0
 
         for i in range(1, queue.size()):
@@ -402,29 +578,44 @@ func _shortest(costs, size, by_rank):
 
         var index = queue[at]
         queue.remove(at)
-        var row = index / size
-        var column = index % size
+        var here = best[index]
 
-        if (row if by_rank else column) == size - 1:
-            answer = min(answer, best[index])
+        # Nothing cheaper can come after the cheapest of the queue
+        if here >= answer:
+            break
+
+        if (index / size if by_rank else index % size) == last:
+            answer = here
             continue
 
-        for step in [[1, 0], [-1, 0], [0, 1], [0, -1]]:
-            var next_row = row + step[0]
-            var next_column = column + step[1]
-
-            if next_row < 0 or next_column < 0 or next_row >= size or next_column >= size:
-                continue
-
-            var next = next_row * size + next_column
-
-            if costs[next] >= BLOCKED:
-                continue
-
-            var cost = best[index] + costs[next]
+        for next in near[index]:
+            var cost = here + costs[next]
 
             if cost < best[next]:
                 best[next] = cost
                 queue.append(next)
 
     return answer
+
+# The sats next to each one, orthogonally
+func _neighbours(size):
+    if !neighbours.has(size):
+        var all = []
+
+        for index in range(size * size):
+            var row = index / size
+            var column = index % size
+            var near = []
+
+            for step in [[1, 0], [-1, 0], [0, 1], [0, -1]]:
+                var next_row = row + step[0]
+                var next_column = column + step[1]
+
+                if next_row >= 0 and next_column >= 0 and next_row < size and next_column < size:
+                    near.append(next_row * size + next_column)
+
+            all.append(near)
+
+        neighbours[size] = all
+
+    return neighbours[size]

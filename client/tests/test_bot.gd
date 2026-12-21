@@ -11,7 +11,7 @@ var board
 
 func setup():
     bot = Bot.new()
-    bot.noise = 0
+    bot.variety = 0
     bot.time_limit = 5000
 
 func position(stacks, turn = 3):
@@ -216,3 +216,11 @@ func test_beats_random_turns():
             wins += 1
 
     check_equal("it wins every game", 4, wins)
+
+# A lone cirya of white next to a cirya of black, with nothing of white
+# around to take it back: black covers it
+func test_a_lone_cirya_is_hanging():
+    position({"c3": ["C1"], "c4": ["C2"]})
+    check("black can cover it", bot.hanging(board, 2))
+    board.stacks[board._index("b3")] = ["C1"]
+    check("not with another of white next to it", !bot.hanging(board, 2))
