@@ -266,6 +266,7 @@ func _stacks_shown():
     yield(create_timer(1.5), "timeout")
     check("two on an empty square, in order", stack("a4").size() == 2 and _in_order("a4"))
     check("and three on the next", stack("a3").size() == 3 and _in_order("a3"))
+    check("each one on its square and flat, as laid by hand", _upright("a4") and _upright("a3"))
 
     var tampa = fleet_piece(1)
     tampa.toggle_block()
@@ -287,6 +288,18 @@ func _in_order(name):
         if instance_from_id(ids[i]).global_transform.origin.y < instance_from_id(ids[i - 1]).global_transform.origin.y + 0.2:
             return false
 
+    return true
+
+# Every piece of the stack is over the middle of its square, off by no more
+# than a hand leaves it, and lies flat
+func _upright(name):
+    var middle = tile(name).global_transform.origin
+    for id in stack(name):
+        var piece = instance_from_id(id)
+        var origin = piece.global_transform.origin
+        var off = Vector2(origin.x - middle.x, origin.z - middle.z).length()
+        if off > game.SLACK * sqrt(2) + 0.01 or piece.global_transform.basis.y.normalized().dot(Vector3.UP) < 0.999:
+            return false
     return true
 
 func _lowest(piece):

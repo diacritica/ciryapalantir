@@ -258,9 +258,6 @@ func take(piece):
         var each = instance_from_id(id)
         hand_origins[id] = each.global_transform
         each.get_node("CollisionShape").disabled = true
-        # The locks stay after the drop, so the pieces do not slide off their stack
-        each.axis_lock_linear_x = true
-        each.axis_lock_linear_z = true
         each.mode = RigidBody.MODE_STATIC
         # In the hand, each piece keeps its height over the one taken
         each.translation = Vector3(0, each.translation.y - hand.translation.y, 0)

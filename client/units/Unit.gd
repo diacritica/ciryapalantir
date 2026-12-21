@@ -73,6 +73,16 @@ func _ready():
     story_material.emission_energy = WHITE_IN_SHADE if white else BLACK_IN_SHADE
     $Mesh.set_surface_material(0, story_material)
 
+    # A piece only ever falls straight down: everything else that moves it,
+    # the hand, the way back to its fleet and the replays, puts it where it
+    # goes. Free, the pieces that land on a stack push the ones below, which
+    # slid off it or leaned over its edge after a big nossë broke up
+    axis_lock_linear_x = true
+    axis_lock_linear_z = true
+    axis_lock_angular_x = true
+    axis_lock_angular_y = true
+    axis_lock_angular_z = true
+
     add_to_group("pieces")
     connect("mouse_entered", self, "_on_mouse_entered")
     connect("mouse_exited", self, "_on_mouse_exited")
