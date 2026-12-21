@@ -31,8 +31,8 @@ const Notation = preload("res://core/Notation.gd")
 const Dialog = preload("res://ui/Dialog.gd")
 const DialogScene = preload("res://ui/Dialog.tscn")
 
-onready var Match = get_node("/root/Match")
-onready var ui = get_parent()
+@onready var Match = get_node("/root/Match")
+@onready var ui = get_parent()
 
 # The size of the moves before they are made short, to grow them back for
 # a replay, and whether one is on the board
@@ -43,7 +43,7 @@ var replaying = false
 func _ready():
     _dress()
     ui.help(tr(DEMO_HELP))
-    get_tree().create_timer(DEMO_HELP_TIME).connect("timeout", self, "_end_help")
+    get_tree().create_timer(DEMO_HELP_TIME).connect("timeout", Callable(self, "_end_help"))
 
 # Unless a replay says something else by then
 func _end_help():
@@ -52,34 +52,35 @@ func _end_help():
 
 func _dress():
     for panel in [ui.get_node("WhiteTurn"), ui.get_node("BlackTurn")]:
-        panel.margin_right = panel.margin_left + DEMO_WIDTH
-        panel.set("custom_styles/panel", ui.inactive_style)
+        panel.offset_right = panel.offset_left + DEMO_WIDTH
+        panel.add_theme_stylebox_override("panel", ui.inactive_style)
         panel.get_node("User").hide()
         panel.get_node("CurrentTurn").hide()
         var label = panel.get_node("Label")
-        var width = label.margin_right - label.margin_left
-        label.margin_left = panel.get_node("User").margin_left
-        label.margin_right = label.margin_left + width
+        var width = label.offset_right - label.offset_left
+        label.offset_left = panel.get_node("User").offset_left
+        label.offset_right = label.offset_left + width
 
     var moves = ui.get_node("Moves")
     var title = moves.get_node("Title")
     var text = moves.get_node("MovesText")
-    moves_bottom = moves.margin_bottom
-    moves_right = moves.margin_right
+    moves_bottom = moves.offset_bottom
+    moves_right = moves.offset_right
     _make_moves_short()
     text.hide()
 
     var demo = Label.new()
     demo.name = "DemoText"
     demo.text = tr("Modo Demo")
-    demo.align = Label.ALIGN_CENTER
-    demo.valign = Label.VALIGN_CENTER
-    demo.set("custom_fonts/font", text.get("custom_fonts/font"))
-    demo.set("custom_colors/font_color", text.get("custom_colors/font_color_readonly"))
+    demo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    demo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    demo.add_theme_font_override("font", text.get_theme_font("font"))
+    demo.add_theme_font_size_override("font_size", text.get_theme_font_size("font_size"))
+    demo.add_theme_color_override("font_color", text.get_theme_color("font_readonly_color"))
     moves.add_child(demo)
-    demo.set_anchors_and_margins_preset(Control.PRESET_WIDE)
-    demo.margin_top = title.margin_bottom
-    demo.margin_bottom = -DEMO_MOVES_HEIGHT / 2
+    demo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    demo.offset_top = title.offset_bottom
+    demo.offset_bottom = -DEMO_MOVES_HEIGHT / 2
 
     var insert = Button.new()
     insert.name = "Insert"
@@ -87,27 +88,29 @@ func _dress():
     insert.flat = true
     insert.focus_mode = Control.FOCUS_NONE
     insert.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-    insert.set("custom_styles/normal", ui.get_node("MoveEntry/Handle").get("custom_styles/normal"))
-    insert.set("custom_fonts/font", ui.get_node("MoveEntry/Handle/Label").get("custom_fonts/font"))
-    insert.set("custom_colors/font_color", ui.TEXT_ACCENT)
-    insert.set("custom_colors/font_color_hover", INSERT_HOVER)
+    var handle = ui.get_node("MoveEntry/Handle")
+    insert.add_theme_stylebox_override("normal", handle.get_theme_stylebox("normal"))
+    insert.add_theme_font_override("font", handle.get_node("Label").get_theme_font("font"))
+    insert.add_theme_font_size_override("font_size", handle.get_node("Label").get_theme_font_size("font_size"))
+    insert.add_theme_color_override("font_color", ui.TEXT_ACCENT)
+    insert.add_theme_color_override("font_hover_color", INSERT_HOVER)
     moves.add_child(insert)
-    insert.set_anchors_and_margins_preset(Control.PRESET_BOTTOM_WIDE)
-    insert.margin_top = -DEMO_MOVES_HEIGHT / 2
-    insert.margin_bottom = -8
-    insert.connect("pressed", self, "_on_insert_pressed")
+    insert.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+    insert.offset_top = -DEMO_MOVES_HEIGHT / 2
+    insert.offset_bottom = -8
+    insert.pressed.connect(_on_insert_pressed)
 
     var code = ui.get_node("CodePanel")
     code.get_node("CodeText").hide()
     code.get_node("ShareText/Label").text = tr("Juega en")
-    code.margin_bottom = code.margin_top + DEMO_CODE_HEIGHT
+    code.offset_bottom = code.offset_top + DEMO_CODE_HEIGHT
 
 func _make_moves_short():
     var moves = ui.get_node("Moves")
     var title = moves.get_node("Title")
-    moves.margin_bottom = moves.margin_top + title.margin_bottom + DEMO_MOVES_HEIGHT
-    moves.margin_right = moves.margin_left + DEMO_WIDTH
-    title.margin_right = DEMO_WIDTH - title.margin_left
+    moves.offset_bottom = moves.offset_top + title.offset_bottom + DEMO_MOVES_HEIGHT
+    moves.offset_right = moves.offset_left + DEMO_WIDTH
+    title.offset_right = DEMO_WIDTH - title.offset_left
 
 # Replaying a list: it is pasted and checked, then the board is cleaned or
 # kept as it is, and when it is kept and the list starts with a placement,
@@ -124,12 +127,12 @@ func _ask_for_list():
     dialog.set_body(tr("Pega la lista de movimientos, como se copia de una partida (1. c3, 2. a1…)"))
     var list = TextEdit.new()
     list.name = "List"
-    list.rect_min_size = LIST_SIZE
+    list.custom_minimum_size = LIST_SIZE
     dialog.add_content(list)
     dialog.set_actions([["Cancel", tr("Cancelar"), Dialog.GHOST], ["GoOn", tr("Seguir"), Dialog.PRIMARY]])
     # The list is checked first, and the dialog stays while it is wrong
     dialog.stays = ["GoOn"]
-    dialog.connect("answered", self, "_on_list_answered", [dialog])
+    dialog.connect("answered", Callable(self, "_on_list_answered").bind(dialog))
     ui.add_child(dialog)
     list.grab_focus()
 
@@ -137,7 +140,7 @@ func _on_list_answered(action, dialog):
     if action != "GoOn":
         return
 
-    var parsed = Notation.parse_list(dialog.find_node("List", true, false).text)
+    var parsed = Notation.parse_list(dialog.find_child("List", true, false).text)
 
     if parsed.error:
         dialog.set_error(parsed.error)
@@ -151,7 +154,7 @@ func _ask_how(turns):
     dialog.set_question(tr("%d jugadas. ¿Cómo se juegan?") % turns.size())
     dialog.set_body(tr("Limpiar el tablero: todas las piezas vuelven a su bandeja y se juega desde la apertura.") + "\n" + tr("Respetar el tablero: se juega sobre la posición que hay ahora."))
     dialog.set_actions([["Cancel", tr("Cancelar"), Dialog.GHOST], ["Keep", tr("Respetar el tablero"), Dialog.GHOST], ["Clean", tr("Limpiar el tablero"), Dialog.PRIMARY]])
-    dialog.connect("answered", self, "_on_how_answered", [turns])
+    dialog.connect("answered", Callable(self, "_on_how_answered").bind(turns))
     ui.add_child(dialog)
 
 func _on_how_answered(action, turns):
@@ -172,7 +175,7 @@ func _keep_the_board(turns):
     var dialog = _dialog("WhoStarts")
     dialog.set_question(tr("¿Quién hace la primera jugada, %s?") % turns[0])
     dialog.set_actions([["Cancel", tr("Cancelar"), Dialog.GHOST], ["Black", tr("Morqua (negras)"), Dialog.GHOST], ["White", tr("Ninquë (blancas)"), Dialog.PRIMARY]])
-    dialog.connect("answered", self, "_on_who_answered", [turns])
+    dialog.connect("answered", Callable(self, "_on_who_answered").bind(turns))
     ui.add_child(dialog)
 
 func _on_who_answered(action, turns):
@@ -185,7 +188,7 @@ func _on_board(square):
 # The dialogs of the replay, as Demo — Insertar movimientos in Penpot: they
 # go on UI, over everything, and Escape cancels them
 func _dialog(name):
-    var dialog = DialogScene.instance()
+    var dialog = DialogScene.instantiate()
     dialog.name = name
     dialog.set_title(tr(INSERT_TEXT))
     dialog.cancel = "Cancel"
@@ -197,14 +200,14 @@ func show_replay(index, replay):
     replaying = true
     var moves = ui.get_node("Moves")
     var text = moves.get_node("MovesText")
-    moves.margin_bottom = moves_bottom
-    moves.margin_right = moves_right
-    moves.get_node("Title").margin_right = moves_right - moves.margin_left - moves.get_node("Title").margin_left
+    moves.offset_bottom = moves_bottom
+    moves.offset_right = moves_right
+    moves.get_node("Title").offset_right = moves_right - moves.offset_left - moves.get_node("Title").offset_left
     moves.get_node("DemoText").hide()
     moves.get_node("Insert").text = tr(STOP_TEXT)
     text.show()
     text.focus_mode = Control.FOCUS_NONE
-    text.margin_bottom = -DEMO_MOVES_HEIGHT / 2
+    text.offset_bottom = -DEMO_MOVES_HEIGHT / 2
 
     var lines = []
     var shown = replay.turns.size() if replay.wrong < 0 else replay.wrong + 1
@@ -212,13 +215,13 @@ func show_replay(index, replay):
     for i in range(shown):
         lines.append("%d. %s%s" % [i + 1, replay.turns[i], "  " + tr("← no cabe") if i == replay.wrong else ""])
 
-    text.text = PoolStringArray(lines).join("\n")
+    text.text = "\n".join(PackedStringArray(lines))
     text.deselect()
 
     if index > 0:
         text.select(index - 1, 0, index - 1, lines[index - 1].length())
-        text.cursor_set_line(index - 1)
-        text.center_viewport_to_cursor()
+        text.set_caret_line(index - 1)
+        text.center_viewport_to_caret()
 
     var where = tr("Jugada %d de %d") % [index, replay.playable()] if index > 0 else tr("%d jugadas") % replay.playable()
 

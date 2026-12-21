@@ -34,6 +34,6 @@ func show_finalist(side, name, champion, won_by):
     $Name.text = name
     $Condition.text = won_by
     $Condition.visible = champion and won_by != ""
-    add_stylebox_override("panel", STYLES[champion])
-    rect_min_size.y = HEIGHTS[champion]
-    rect_size.y = HEIGHTS[champion]
+    add_theme_stylebox_override("panel", STYLES[champion])
+    custom_minimum_size.y = HEIGHTS[champion]
+    size.y = HEIGHTS[champion]

@@ -1,4 +1,4 @@
-extends Area
+extends Area3D
 
 # A square of the board. It lights up where the dragged pieces can go
 
@@ -20,8 +20,8 @@ func set_schematic(on):
     var material = null
 
     if on:
-        material = SpatialMaterial.new()
-        material.flags_unshaded = true
+        material = StandardMaterial3D.new()
+        material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
         material.albedo_color = SCHEMATIC_HIGHLIGHT
 
-    $MeshInstance.material_override = material
+    $MeshInstance3D.material_override = material

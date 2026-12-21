@@ -6,7 +6,7 @@ extends SceneTree
 # there, and lead to the same board, as in test_shared.gd with the rules of
 # the lists of the client. From the client folder:
 #
-#   godot --no-window --path . -s tests/dump_bot_games.gd
+#   godot --headless --path . -s tests/dump_bot_games.gd
 
 const BotBoard = preload("res://core/BotBoard.gd")
 const GAMES = 40
@@ -41,9 +41,9 @@ func _init():
 
         games.append({"unlimited": board.unlimited, "moves": moves, "board": stacks, "result": result})
 
-    var file = File.new()
-    file.open(ProjectSettings.globalize_path(PATH), File.WRITE)
-    file.store_string(JSON.print(games, "  "))
+    # In the order of the keys as written, as Godot 3 left them
+    var file = FileAccess.open(ProjectSettings.globalize_path(PATH), FileAccess.WRITE)
+    file.store_string(JSON.stringify(games, "  ", false))
     file.close()
     print("%d games written" % GAMES)
     quit()

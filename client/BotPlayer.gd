@@ -11,6 +11,7 @@ extends Node
 
 const Bot = preload("res://core/Bot.gd")
 const BotBoard = preload("res://core/BotBoard.gd")
+const Socket = preload("res://Socket.gd")
 
 # Seconds it waits at least before a turn, so it does not look instant
 var delay = 0.6
@@ -46,19 +47,17 @@ func stop():
     set_process(false)
 
     if ws:
-        ws.disconnect_from_host()
+        ws.close()
 
     queue_free()
 
 func _connect():
-    ws = WebSocketClient.new()
-    ws.verify_ssl = false
-    ws.connect("connection_established", self, "_on_open")
-    ws.connect("data_received", self, "_on_data")
-    ws.connect("connection_closed", self, "_on_closed")
-    ws.connect("connection_error", self, "_on_closed")
+    ws = Socket.new()
+    ws.opened.connect(_on_open)
+    ws.message.connect(_on_data)
+    ws.closed.connect(_on_closed)
 
-    if ws.connect_to_url(url, [], false, headers) != OK:
+    if ws.open(url, headers) != OK:
         push_error("the bot cannot connect to %s" % url)
         return
 
@@ -68,26 +67,26 @@ func _process(_delta):
     ws.poll()
 
 # Back again after a lost connection: the server keeps its seat
-func _on_closed(_clean = false):
+func _on_closed():
     set_process(false)
 
     if closed:
         return
 
-    yield(get_tree().create_timer(1.0), "timeout")
+    await get_tree().create_timer(1.0).timeout
 
     if !closed:
         _connect()
 
-func _on_open(_protocol = ""):
+func _on_open():
     _send("JoinGame", {"player": seat, "color": "white" if seat == 1 else "black", "name": bot_name})
     _send("SetReady", {"player": seat, "ready": true})
 
 func _send(type, params):
-    ws.get_peer(1).put_packet(JSON.print({"type": type, "params": params}).to_utf8())
+    ws.send(Socket.encode({"type": type, "params": params}))
 
-func _on_data():
-    var message = JSON.parse(ws.get_peer(1).get_packet().get_string_from_utf8()).result
+func _on_data(text):
+    var message = JSON.parse_string(text)
     var params = message.get("params", {})
 
     match message.type:
@@ -124,16 +123,13 @@ func _think(status):
 
     thinking = turn
     var board = BotBoard.from_status(status)
-    var started = OS.get_ticks_msec()
-    var move = bot.choose(board)
-
-    if move is GDScriptFunctionState:
-        move = yield(move, "completed")
-
-    var left = delay - (OS.get_ticks_msec() - started) / 1000.0
+    var started = Time.get_ticks_msec()
+    # It gives the frame back now and then while it thinks
+    var move = await bot.choose(board)
+    var left = delay - (Time.get_ticks_msec() - started) / 1000.0
 
     if left > 0:
-        yield(get_tree().create_timer(left), "timeout")
+        await get_tree().create_timer(left).timeout
 
     if closed or thinking != turn:
         return

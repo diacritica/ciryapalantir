@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # The move of a turn, kept as the board when it started. What has been moved
 # is worked out from the difference with the board now (Rules.move_state), so

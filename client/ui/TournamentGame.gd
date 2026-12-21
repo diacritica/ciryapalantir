@@ -23,9 +23,9 @@ const TournamentReview = preload("res://ui/TournamentReview.tscn")
 # Milliseconds the end of its game stays before the next game calls a player
 const END_SHOWN = 5000
 
-onready var Server = get_node("/root/Server")
-onready var Match = get_node("/root/Match")
-onready var ui = get_parent()
+@onready var Server = get_node("/root/Server")
+@onready var Match = get_node("/root/Match")
+@onready var ui = get_parent()
 
 # The room of this game, and how it ended, "" while it is played
 var room = ""
@@ -38,13 +38,16 @@ var next_room = ""
 
 func _ready():
     room = Server.get_code()
-    Server.connect("tournament_message", self, "_on_tournament_message")
-    Server.connect("notification_received", self, "_on_notification")
+    Server.connect("tournament_message", Callable(self, "_on_tournament_message"))
+    Server.connect("notification_received", Callable(self, "_on_notification"))
 
     if Match.phase == Match.Phase.FINISHED:
         call_deferred("review", false)
     else:
         call_deferred("_follow_on")
+
+func _exit_tree():
+    Server.let_go(self)
 
 # Whoever does not play this game: the organizer, someone who follows the
 # tournament, or a player who looks at another table
@@ -62,12 +65,12 @@ func game_over(game_result, game_condition):
 
     result = game_result
     condition = game_condition
-    ended_at = OS.get_ticks_msec()
-    var dialog = TournamentOverDialog.instance()
+    ended_at = Time.get_ticks_msec()
+    var dialog = TournamentOverDialog.instantiate()
     dialog.name = "TournamentOver"
     ui.add_child(dialog)
-    dialog.connect("review_requested", self, "review")
-    dialog.connect("back_requested", ui, "_back_to_menu")
+    dialog.connect("review_requested", Callable(self, "review"))
+    dialog.connect("back_requested", Callable(ui, "_back_to_menu"))
     _show()
     _follow_on()
 
@@ -79,10 +82,10 @@ func review(from_end = true):
         ui.remove_child(dialog)
         dialog.queue_free()
 
-    var bar = TournamentReview.instance()
+    var bar = TournamentReview.instantiate()
     bar.name = "TournamentReview"
     ui.add_child(bar)
-    bar.get_node("Bar/Row/Back").connect("pressed", ui, "_back_to_menu")
+    bar.get_node("Bar/Row/Back").connect("pressed", Callable(ui, "_back_to_menu"))
     _show()
 
     # Given up before any turn, it has none, and the board stays empty
@@ -96,8 +99,8 @@ func show_replay(index, replay):
 
     if index > 0 and index - 1 < text.get_line_count():
         text.select(index - 1, 0, index - 1, text.get_line(index - 1).length())
-        text.cursor_set_line(index - 1)
-        text.center_viewport_to_cursor()
+        text.set_caret_line(index - 1)
+        text.center_viewport_to_caret()
 
     var where = tr("Jugada %d de %d") % [index, replay.playable()] if index > 0 else tr("%d jugadas") % replay.playable()
     ui.help("%s · %s" % [where, tr(DemoPanel.REPLAY_KEYS)])
@@ -214,10 +217,10 @@ func _follow_on():
     if next == null or next.room == room:
         return
 
-    var wait = END_SHOWN - (OS.get_ticks_msec() - ended_at) if ended_at else 0
+    var wait = END_SHOWN - (Time.get_ticks_msec() - ended_at) if ended_at else 0
 
     if wait > 0:
-        get_tree().create_timer(wait / 1000.0).connect("timeout", self, "_follow_on")
+        get_tree().create_timer(wait / 1000.0).connect("timeout", Callable(self, "_follow_on"))
         return
 
     next_room = next.room
@@ -234,7 +237,7 @@ func _follow_on():
     Match.set_board(BoardState.new(Match.board.size()))
     # Loaded here: ReadyDialog takes the colours of the clocks from UI
     var dialog = load("res://ui/ReadyDialog.gd").call_to(ui, Server.tournament, next)
-    dialog.connect("expired", ui, "_back_to_menu")
+    dialog.connect("expired", Callable(ui, "_back_to_menu"))
 
 # Both ready: the next game opens, as it does from the tournament
 func _on_notification(message):
@@ -242,4 +245,4 @@ func _on_notification(message):
         return
 
     if TournamentGames.opens(message):
-        get_tree().change_scene("res://Game.tscn")
+        get_tree().change_scene_to_file("res://Game.tscn")

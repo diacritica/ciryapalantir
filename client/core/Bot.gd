@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # Chooses the turn of the bot on a BotBoard: a negamax search with alpha-beta
 # pruning, deeper while there is time, over an evaluation that weighs above
@@ -23,8 +23,8 @@ extends Reference
 #
 # choose() returns the turn. With slice set and a tree to wait on, it waits
 # a frame after every slice of milliseconds of thinking, so the game does not
-# freeze while it thinks, however many bots think at once in the client, and
-# then it returns a GDScriptFunctionState to wait for
+# freeze while it thinks, however many bots think at once in the client: it
+# is always awaited, and it returns at once when it never waits
 
 const Rules = preload("res://core/Rules.gd")
 
@@ -91,10 +91,7 @@ func _init():
     rng.randomize()
 
 func choose(board):
-    var move = _choose(board)
-
-    if move is GDScriptFunctionState:
-        move = yield(move, "completed")
+    var move = await _choose(board)
 
     board.play(move)
     seen[_key(board)] = true
@@ -117,10 +114,7 @@ func _choose(board):
     var moves = board.moves()
 
     if !hallacirya_due(board):
-        var found = _best(board, moves)
-
-        if found is GDScriptFunctionState:
-            found = yield(found, "completed")
+        var found = await _best(board, moves)
 
         return found.move
 
@@ -133,18 +127,12 @@ func _choose(board):
         else:
             others.append(move)
 
-    var placed = _best(board, placements)
+    var placed = await _best(board, placements)
 
-    if placed is GDScriptFunctionState:
-        placed = yield(placed, "completed")
-
-    if placed.value > -WIN / 2 or others.empty():
+    if placed.value > -WIN / 2 or others.is_empty():
         return placed.move
 
-    var other = _best(board, others)
-
-    if other is GDScriptFunctionState:
-        other = yield(other, "completed")
+    var other = await _best(board, others)
 
     # Lost either way, the turn that loses later: placing it is what loses
     return other.move if other.value > placed.value else placed.move
@@ -168,7 +156,7 @@ func hallacirya_due(board):
 func _best(board, moves):
     nodes = 0
     killers = {}
-    deadline = OS.get_ticks_msec() + time_limit
+    deadline = Time.get_ticks_msec() + time_limit
     out_of_time = false
 
     # A turn that ends the game won is played without thinking
@@ -184,10 +172,7 @@ func _best(board, moves):
     var best = {"move": ordered[0], "value": 0, "close": []}
 
     for level in range(1, depth + 1):
-        var found = _root(board, ordered, level)
-
-        if found is GDScriptFunctionState:
-            found = yield(found, "completed")
+        var found = await _root(board, ordered, level)
 
         # Out of time in the middle of a level, the turns it had looked at
         # by then, the best of the level before the first of them, are still
@@ -237,7 +222,7 @@ func _opening(board):
     var free = []
 
     for index in corners:
-        if board.stacks[index].empty():
+        if board.stacks[index].is_empty():
             free.append(index)
 
     if free:
@@ -259,10 +244,7 @@ func _root(board, moves, level):
         board.play(move)
         # A turn up to the margin worse than the best gets its true value,
         # to draw among them
-        var value = _negamax(board, level - 1, -WIN * 2, -(alpha - margin), 3 - me)
-
-        if value is GDScriptFunctionState:
-            value = yield(value, "completed")
+        var value = await _negamax(board, level - 1, -WIN * 2, -(alpha - margin), 3 - me)
 
         value = -value
 
@@ -282,7 +264,7 @@ func _root(board, moves, level):
             alpha = value
             best = move
 
-    scored.sort_custom(self, "_by_value")
+    scored.sort_custom(_by_value)
     var order = [best]
 
     for pair in scored:
@@ -309,11 +291,11 @@ func _by_value(a, b):
 func _negamax(board, level, alpha, beta, player):
     nodes += 1
 
-    if slice > 0 and tree and nodes % 8 == 0 and OS.get_ticks_msec() >= slice_ends:
-        yield(tree, "idle_frame")
-        slice_ends = OS.get_ticks_msec() + slice
+    if slice > 0 and tree and nodes % 8 == 0 and Time.get_ticks_msec() >= slice_ends:
+        await tree.process_frame
+        slice_ends = Time.get_ticks_msec() + slice
 
-    if nodes % 256 == 0 and OS.get_ticks_msec() > deadline:
+    if nodes % 256 == 0 and Time.get_ticks_msec() > deadline:
         out_of_time = true
 
     var result = board.result(3 - player)
@@ -356,10 +338,7 @@ func _negamax(board, level, alpha, beta, player):
             board.undo()
             continue
 
-        var value = _negamax(board, level - 1, -beta, -alpha, 3 - player)
-
-        if value is GDScriptFunctionState:
-            value = yield(value, "completed")
+        var value = await _negamax(board, level - 1, -beta, -alpha, 3 - player)
 
         value = -value
         board.undo()
@@ -384,7 +363,7 @@ func _order(board, moves):
         scored.append([-evaluate(board, 3 - me), move])
         board.undo()
 
-    scored.sort_custom(self, "_by_value")
+    scored.sort_custom(_by_value)
     var order = []
 
     for pair in scored:
@@ -424,7 +403,7 @@ func evaluate(board, player, mine = -1, theirs = -1):
     for index in range(board.stacks.size()):
         var stack = board.stacks[index]
 
-        if stack.empty():
+        if stack.is_empty():
             continue
 
         var top = int(stack.back()[1])
@@ -477,7 +456,7 @@ func hanging(board, player):
         for next in near[index]:
             var other = board.stacks[next]
 
-            if other.empty():
+            if other.is_empty():
                 continue
 
             if int(other.back()[1]) == player:
@@ -504,7 +483,7 @@ func threats(board, player):
     var count = 0
 
     for index in range(board.stacks.size()):
-        if board.stacks[index].empty():
+        if board.stacks[index].is_empty():
             board.stacks[index] = ["C" + str(player)]
 
             if distance(board, player) == 0:
@@ -530,7 +509,7 @@ func distance(board, player):
 func _cost(board, index, player):
     var stack = board.stacks[index]
 
-    if stack.empty():
+    if stack.is_empty():
         return 1
 
     var top = stack.back()
@@ -577,7 +556,7 @@ func _shortest(costs, size, by_rank):
                 at = i
 
         var index = queue[at]
-        queue.remove(at)
+        queue.remove_at(at)
         var here = best[index]
 
         # Nothing cheaper can come after the cheapest of the queue

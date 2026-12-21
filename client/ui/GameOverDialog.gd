@@ -14,8 +14,8 @@ const RESIGNED = {"WIN_1": "Las negras se rinden: ganan las blancas", "WIN_2": "
 # Milliseconds the server gives to accept a rematch
 const REMATCH_TIME = 30000
 
-onready var Match = get_node("/root/Match")
-onready var Server = get_node("/root/Server")
+@onready var Match = get_node("/root/Match")
+@onready var Server = get_node("/root/Server")
 
 # The state of the offer and the one its answers show, who accepted, and
 # until when it is open
@@ -28,9 +28,12 @@ func _ready():
     set_title(tr("Fin de la partida"))
     self.blocking = false
     stays = ["Rematch", "NoRematch"]
-    connect("answered", self, "_on_answered")
-    Match.connect("rematch_changed", self, "_on_rematch_changed")
+    connect("answered", Callable(self, "_on_answered"))
+    Match.connect("rematch_changed", Callable(self, "_on_rematch_changed"))
     set_process(false)
+
+func _exit_tree():
+    Server.let_go(self)
 
 # Who won and how, as one line: the end of a game of a tournament says it too
 static func result_line(result, condition):
@@ -55,7 +58,7 @@ func show_result(result, condition):
 
     if Match.player != 0 and !Match.sandbox:
         rematch_state = "OPEN"
-        until = OS.get_ticks_msec() + REMATCH_TIME
+        until = Time.get_ticks_msec() + REMATCH_TIME
         set_process(true)
         _show_rematch()
     else:
@@ -83,7 +86,7 @@ func _on_answered(action):
 func _on_rematch_changed(state, players, left):
     rematch_state = state
     accepted = players
-    until = OS.get_ticks_msec() + left
+    until = Time.get_ticks_msec() + left
     _show_rematch()
 
 # What it says of the rematch: the time left, who is waiting for whom, and
@@ -91,7 +94,7 @@ func _on_rematch_changed(state, players, left):
 func _show_rematch():
     var mine = accepted.has(Match.player)
     var theirs = accepted.has(3 - Match.player)
-    var seconds = int(ceil(max(until - OS.get_ticks_msec(), 0) / 1000.0))
+    var seconds = int(ceil(max(until - Time.get_ticks_msec(), 0) / 1000.0))
     var line = ""
 
     match rematch_state:

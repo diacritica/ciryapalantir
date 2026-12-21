@@ -7,14 +7,16 @@ extends SceneTree
 # and to a player, and Escape back to the first screen. From the client
 # folder:
 #
-#   godot --no-window --path . -s tests/smoke_menu.gd -- --profile=tests
+#   godot --headless --path . -s tests/smoke_menu.gd -- --profile=tests
+
+const Spanish = preload("res://tests/Spanish.gd")
 
 var menu
 var failures = 0
 
 func _initialize():
-    TranslationServer.set_locale("es")
-    change_scene("res://menus/MainMenu.tscn")
+    await Spanish.choose(self)
+    change_scene_to_file("res://menus/MainMenu.tscn")
     call_deferred("_play")
 
 func check(label, condition):
@@ -23,8 +25,8 @@ func check(label, condition):
         print("FAIL ", label)
 
 func _play():
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     menu = current_scene
     var server = get_root().get_node("Server")
     var language = menu.get_node("Welcome/Language")
@@ -40,7 +42,7 @@ func _play():
     check("it starts in Spanish", value.text == "Sin reloj" and _chosen(language) == "Spanish")
 
     language.get_node("English").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     check("the buttons are in English", button.get_minimum_size().x < width)
     check("and the clock", value.text == "No clock")
     check("English shows chosen", _chosen(language) == "English")
@@ -48,7 +50,7 @@ func _play():
     check("and it is kept", _kept(server) == "en")
 
     language.get_node("Spanish").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     check("back in Spanish", button.get_minimum_size().x == width and value.text == "Sin reloj")
     check("Spanish shows chosen", _chosen(language) == "Spanish")
     check("and it is kept too", _kept(server) == "es")
@@ -76,11 +78,11 @@ func _play():
     lobby._on_tournament_message(_tournament("TournamentStatus", 0, "SWISS", 2, 16))
     check("with the clocks of the tournament", lobby.get_node("Panel/Margin/Form/Columns/Info/Header/Titles/Clocks").text == "Rondas de 3 min · Final de 10 min")
     var organizer = lobby.get_node("Panel/Margin/Form/Columns/Info/Header/Titles/Organizer")
-    check("the organizer apart, not a player", organizer.text == "Organiza nauta" and lobby.entrants().empty())
+    check("the organizer apart, not a player", organizer.text == "Organiza nauta" and lobby.entrants().is_empty())
     check("nobody cannot start", start.visible and start.disabled)
     lobby._on_tournament_message(_tournament("EntrantJoined", 7, "SWISS", 3, 16))
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     var scroll = lobby.get_node("Panel/Margin/Form/Columns/Players/Scroll")
     check("seven fit without scrolling", scroll.scroll_vertical == 0)
     check("Swiss for seven in three rounds", rounds_value.text == "3" and lobby.get_node(rows + "../Hint").text == "Para 7 jugadores se recomiendan 3 rondas")
@@ -91,8 +93,8 @@ func _play():
     check("three cannot start it", start.disabled)
     lobby._on_tournament_message(_tournament("EntrantJoined", 16, "KNOCKOUT", 3, 16))
     for i in 3:
-        yield(self, "idle_frame")
-    var bar = scroll.get_v_scrollbar()
+        await process_frame
+    var bar = scroll.get_v_scroll_bar()
     check("a full room scrolls down to the last who came", scroll.scroll_vertical > 0 and scroll.scroll_vertical >= bar.max_value - bar.page - 1)
     check("and cannot have fewer places", lobby.get_node(rows + "MaxPlayers/Less").disabled)
 
@@ -115,8 +117,8 @@ func _play():
     Input.parse_input_event(escape)
     Input.flush_buffered_events()
     # A player says it leaves the lobby before going
-    yield(create_timer(0.5), "timeout")
-    yield(self, "idle_frame")
+    await create_timer(0.5).timeout
+    await process_frame
     check("Escape goes back to the first screen", current_scene != menu and current_scene.get_node("Welcome").visible)
 
     print("smoke menu: %d failures" % failures)
@@ -127,7 +129,7 @@ func _chosen(language):
     var amber = []
 
     for name in ["Spanish", "English"]:
-        if language.get_node(name).get("custom_colors/font_color") == menu.LANGUAGE_CHOSEN:
+        if language.get_node(name).get("theme_override_colors/font_color") == menu.LANGUAGE_CHOSEN:
             amber.append(name)
 
     return amber[0] if amber.size() == 1 else ""

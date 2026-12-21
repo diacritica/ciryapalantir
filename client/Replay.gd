@@ -26,7 +26,7 @@ const FLOOR = 0.232
 const THICKNESS = 0.28
 const HALLACIRYA_DROP = -0.116
 
-onready var Match = get_node("/root/Match")
+@onready var Match = get_node("/root/Match")
 
 var game
 var turns = []
@@ -63,7 +63,7 @@ func start(scene, list, clean, player, from_end = false):
     states = [{"board": board, "blocks": blocks}]
 
     for piece in game._pieces():
-        piece.mode = RigidBody.MODE_STATIC
+        piece.freeze = true
 
     for i in range(turns.size()):
         var result = Rules.apply_turn(turns[i], player_of(i), clean and i < 2, states.back().board, states.back().blocks, pieces)
@@ -81,7 +81,7 @@ func start(scene, list, clean, player, from_end = false):
 # The physics again for the pieces, to move them by hand
 func _exit_tree():
     for piece in game._pieces():
-        piece.mode = RigidBody.MODE_RIGID
+        piece.freeze = false
 
 # The player of the turn of the list, counted from 0
 func player_of(turn):
@@ -96,8 +96,8 @@ func forward():
         return
 
     moving = true
-    yield(_move(states[index].steps, states[index + 1]), "completed")
-    yield(_show(index + 1, SETTLE_TIME), "completed")
+    await _move(states[index].steps, states[index + 1])
+    await _show(index + 1, SETTLE_TIME)
     moving = false
 
 func back():
@@ -105,18 +105,18 @@ func back():
         return
 
     moving = true
-    yield(_show(index - 1, BACK_TIME), "completed")
+    await _show(index - 1, BACK_TIME)
     moving = false
 
 func _unhandled_input(event):
     if !(event is InputEventKey) or !event.pressed:
         return
 
-    if event.scancode in [KEY_RIGHT, KEY_DOWN]:
-        get_tree().set_input_as_handled()
+    if event.keycode in [KEY_RIGHT, KEY_DOWN]:
+        get_viewport().set_input_as_handled()
         forward()
-    elif event.scancode in [KEY_LEFT, KEY_UP]:
-        get_tree().set_input_as_handled()
+    elif event.keycode in [KEY_LEFT, KEY_UP]:
+        get_viewport().set_input_as_handled()
         back()
 
 # Every piece where the board says after so many turns, the tampar standing
@@ -125,8 +125,9 @@ func _show(turn, time):
     index = turn
     var state = states[turn]
     Match.set_board(state.board.copy())
-    var tween = Tween.new()
-    add_child(tween)
+    # A tween with nothing to do is an error in Godot 4: it is made with
+    # the first piece that has to move
+    var tween = null
 
     for piece in game._pieces():
         if piece.block != state.blocks.has(piece.get_instance_id()):
@@ -135,17 +136,16 @@ func _show(turn, time):
         var target = _resting(piece)
 
         if piece.global_transform.origin.distance_to(target.origin) > 0.01:
-            tween.interpolate_property(piece, "global_transform", piece.global_transform, target, time, Tween.TRANS_QUAD, Tween.EASE_OUT)
+            if tween == null:
+                tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+            tween.tween_property(piece, "global_transform", target, time)
 
-    tween.start()
     emit_signal("position_changed", index)
 
-    if tween.is_active():
-        yield(tween, "tween_all_completed")
+    if tween:
+        await tween.finished
     else:
-        yield(get_tree(), "idle_frame")
-
-    tween.queue_free()
+        await get_tree().process_frame
 
 # Where the piece rests on the board now: on its square, over the flat
 # pieces under it, or in its place in the fleet
@@ -184,8 +184,7 @@ func _move(steps, after):
     var moved = []
 
     for drop in drops:
-        var tween = Tween.new()
-        add_child(tween)
+        var tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 
         for piece_id in drop.pieces:
             var piece = instance_from_id(piece_id)
@@ -199,11 +198,9 @@ func _move(steps, after):
 
             var target = _place_on(drop.square, after.board.stack(drop.square).find(piece_id), piece)
             target.y += ARRIVAL_GAP
-            tween.interpolate_property(piece, "translation", piece.translation, target, STEP_TIME, Tween.TRANS_QUAD, Tween.EASE_IN_OUT)
+            tween.tween_property(piece, "position", target, STEP_TIME)
 
-        tween.start()
-        yield(tween, "tween_all_completed")
-        tween.queue_free()
+        await tween.finished
 
     for piece in moved:
         piece.hide_selected()

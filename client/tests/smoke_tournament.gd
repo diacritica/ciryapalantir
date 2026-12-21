@@ -6,14 +6,16 @@ extends SceneTree
 # ones of tournament.json, the third of five rounds of a Swiss tournament of
 # 24. From the client folder:
 #
-#   godot --no-window --path . -s tests/smoke_tournament.gd
+#   godot --headless --path . -s tests/smoke_tournament.gd
+
+const Spanish = preload("res://tests/Spanish.gd")
 
 var screen
 var failures = 0
 
 func _initialize():
-    TranslationServer.set_locale("es")
-    change_scene("res://tournament/Tournament.tscn")
+    await Spanish.choose(self)
+    change_scene_to_file("res://tournament/Tournament.tscn")
     call_deferred("_play")
 
 func check(label, condition):
@@ -22,13 +24,13 @@ func check(label, condition):
         print("FAIL ", label)
 
 func _play():
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     screen = current_scene
     _numbers()
     _organizer()
-    yield(_first_round(), "completed")
-    yield(_player(), "completed")
+    await _first_round()
+    await _player()
 
     print("smoke: %d failures" % failures)
     quit(1 if failures else 0)
@@ -71,7 +73,7 @@ func _first_round():
     var box = screen.organizer
     var first = box.get_node("Header/Rounds").get_child(0)
     first.emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     var rows = box.get_node("Rows").get_children()
     var over = 0
     for row in rows:
@@ -86,7 +88,7 @@ func _first_round():
 # The player sees their own game marked and goes back to it from there
 func _player():
     screen.get_node("Views/Player").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     check("the view of the player", screen.get_node("Player").visible and not screen.get_node("Organizer").visible)
     var mine = screen.mine
     check("4 points, second of 24 and tied", mine.get_node("Figures/Points/Value").text == "4" and mine.get_node("Figures/Rank/Value").text == "2.º" and "empatado" in mine.get_node("Figures/Rank/Caption").text)
@@ -101,7 +103,7 @@ func _player():
     check("the other games are not marked", rows[1].emphasis == "None")
 
     screen.pairings.get_node("Header/TabsMargin/Tabs/Standings").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     check("the standings in place of the pairings", screen.pairings.get_node("Standings").visible and not screen.pairings.get_node("Pairings").visible)
     var list = screen.pairings.get_node("Standings/Scroll/List").get_children()
     check("with the player marked", list[3].emphasis == "Mine" and list[0].emphasis == "None")

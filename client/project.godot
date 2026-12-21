@@ -6,11 +6,7 @@
 ;   [section] ; section goes between []
 ;   param=value ; assign values to parameters
 
-config_version=4
-
-_global_script_classes=[  ]
-_global_script_class_icons={
-}
+config_version=5
 
 [application]
 
@@ -18,6 +14,7 @@ config/name="Cirya Online"
 run/main_scene="res://menus/MainMenu.tscn"
 boot_splash/image="res://assets/interface/cirya-start-blur.png"
 config/icon="res://assets/sat.png"
+config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
 
@@ -27,24 +24,25 @@ Match="*res://Match.gd"
 
 [display]
 
-window/size/width=1920
-window/size/height=1080
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 mouse_cursor/custom_image="res://assets/cursors/cursor-select.png"
-window/stretch/mode="2d"
+window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_height"
 
-[locale]
+[internationalization]
 
-translations=PoolStringArray( "res://i18n/texts.en.translation" )
-fallback="es"
+locale/translations=PackedStringArray("res://i18n/texts.en.translation")
+locale/fallback="es"
 
 [physics]
 
-common/physics_fps=110
-3d/active_soft_world=false
-3d/default_gravity_vector=Vector3( 0, -1.375, 0 )
+common/physics_ticks_per_second=110
+3d/default_gravity_vector=Vector3(0, -1.375, 0)
 
 [rendering]
 
-gles3/shaders/shader_compilation_mode=2
-environment/default_environment="res://default_env.tres"
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.web="gl_compatibility"
+environment/defaults/default_environment="res://default_env.tres"

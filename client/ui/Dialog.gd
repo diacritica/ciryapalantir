@@ -28,7 +28,7 @@ const GHOST_SPARE = 50
 
 var cancel = ""
 var stays = []
-var blocking = true setget set_blocking
+var blocking = true: set = set_blocking
 
 func _ready():
     var primary = _primary()
@@ -39,8 +39,8 @@ func _ready():
 func set_title(text):
     var label = $Window/Box/Title/Label
     label.text = text
-    var width = label.get_font("font").get_string_size(label.text).x + 2 * TITLE_SPARE
-    $Window/Box/Title.rect_min_size.x = max(TITLE_WIDTH, width)
+    var width = text_width(label) + 2 * TITLE_SPARE
+    $Window/Box/Title.custom_minimum_size.x = max(TITLE_WIDTH, width)
 
 func set_question(text):
     _set_text($Window/Box/Question, text)
@@ -72,14 +72,14 @@ func set_actions(actions):
         var button = get_node("Templates/" + TEMPLATES[action[2]]).duplicate()
         button.name = action[0]
         button.text = action[1]
-        button.connect("pressed", self, "answer", [action[0]])
+        button.pressed.connect(answer.bind(action[0]))
         row.add_child(button)
 
         if action[2] != PRIMARY and actions.size() > 2:
-            var width = button.get_font("font").get_string_size(button.text).x + GHOST_SPARE
-            button.rect_min_size.x = width
+            var width = text_width(button) + GHOST_SPARE
+            button.custom_minimum_size.x = width
 
-    $Window/Box/Actions.visible = !actions.empty()
+    $Window/Box/Actions.visible = !actions.is_empty()
 
     if is_inside_tree() and _primary():
         _primary().grab_focus()
@@ -88,6 +88,10 @@ func get_action(name):
     return $Window/Box/Actions/Row.get_node_or_null(name)
 
 # What it says, the way it reads, for the tests and for whoever looks
+# How wide the text of a label or a button is drawn, in its font and size
+static func text_width(control):
+    return control.get_theme_font("font").get_string_size(control.text, HORIZONTAL_ALIGNMENT_LEFT, -1, control.get_theme_font_size("font_size")).x
+
 func get_text():
     var lines = []
 
@@ -95,7 +99,7 @@ func get_text():
         if label.visible:
             lines.append(label.text)
 
-    return PoolStringArray(lines).join("\n")
+    return "\n".join(PackedStringArray(lines))
 
 func set_blocking(value):
     blocking = value
@@ -115,7 +119,7 @@ func close():
 
 func _unhandled_input(event):
     if cancel != "" and event.is_action_pressed("ui_cancel"):
-        get_tree().set_input_as_handled()
+        get_viewport().set_input_as_handled()
         answer(cancel)
 
 func _set_text(label, text):

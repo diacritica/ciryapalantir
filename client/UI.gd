@@ -55,15 +55,15 @@ const SCHEMATIC_HELP_OUTLINE = Color(0, 0, 0, 0)
 # Room under the seals of the rules in the panel of the code
 const SEAL_MARGIN = 10
 
-onready var Match = get_node("/root/Match")
-onready var Server = get_node("/root/Server")
-onready var Settings = get_node("/root/Settings")
+@onready var Match = get_node("/root/Match")
+@onready var Server = get_node("/root/Server")
+@onready var Settings = get_node("/root/Settings")
 # The frames of the player whose turn it is and of the other one, and the
 # ones of their clocks
-onready var inactive_style = load("res://assets/interface/player_waiting.tres")
-onready var active_style = load("res://assets/interface/player_active.tres")
-onready var clock_waiting_style = load("res://assets/interface/clock_waiting.tres")
-onready var clock_running_style = load("res://assets/interface/clock_running.tres")
+@onready var inactive_style = load("res://assets/interface/player_waiting.tres")
+@onready var active_style = load("res://assets/interface/player_active.tres")
+@onready var clock_waiting_style = load("res://assets/interface/clock_waiting.tres")
+@onready var clock_running_style = load("res://assets/interface/clock_running.tres")
 
 # Counts the passing messages, so an old one does not hide a newer one
 var messages = 0
@@ -82,28 +82,28 @@ var name_extra = 0
 func _ready():
     mouse_filter = MOUSE_FILTER_IGNORE
     $CodePanel.visible = !Match.sandbox
-    Server.connect("connection_success", self, "_show_room")
-    Server.connect("notification_received", self, "_on_notification")
-    Server.connect("connection_lost", self, "_on_connection_lost")
-    Server.connect("connection_success", self, "_show_help")
-    Match.connect("phase_changed", self, "_on_phase_changed")
-    Match.connect("turn_played", self, "_on_turn_played")
-    Match.connect("history", self, "_on_history")
-    Match.connect("move_changed", self, "_on_move_changed")
-    Match.connect("turn_refused", self, "_on_turn_refused")
-    Match.connect("game_over", self, "_on_game_over")
-    Match.connect("status_received", self, "_show_rules")
-    $TurnPanel/Confirm.connect("pressed", self, "_on_confirm_pressed")
-    $TurnPanel/Undo.connect("pressed", self, "_on_undo_pressed")
-    $Resign.connect("pressed", self, "_ask_to_resign")
+    Server.connect("connection_success", Callable(self, "_show_room"))
+    Server.connect("notification_received", Callable(self, "_on_notification"))
+    Server.connect("connection_lost", Callable(self, "_on_connection_lost"))
+    Server.connect("connection_success", Callable(self, "_show_help"))
+    Match.connect("phase_changed", Callable(self, "_on_phase_changed"))
+    Match.connect("turn_played", Callable(self, "_on_turn_played"))
+    Match.connect("history", Callable(self, "_on_history"))
+    Match.connect("move_changed", Callable(self, "_on_move_changed"))
+    Match.connect("turn_refused", Callable(self, "_on_turn_refused"))
+    Match.connect("game_over", Callable(self, "_on_game_over"))
+    Match.connect("status_received", Callable(self, "_show_rules"))
+    $TurnPanel/Confirm.connect("pressed", Callable(self, "_on_confirm_pressed"))
+    $TurnPanel/Undo.connect("pressed", Callable(self, "_on_undo_pressed"))
+    $Resign.connect("pressed", Callable(self, "_ask_to_resign"))
     # Invisible for now, in the bottom left corner
-    $Exit.connect("pressed", self, "_ask_to_leave")
+    $Exit.connect("pressed", Callable(self, "_ask_to_leave"))
     # A player can be called as any text of the game
     $WhiteTurn/User.set_message_translation(false)
     $BlackTurn/User.set_message_translation(false)
-    $MoveEntry.connect("confirm_requested", self, "_on_confirm_requested")
-    $View/Story.connect("pressed", self, "_choose_view", [Settings.STORY])
-    $View/Schematic.connect("pressed", self, "_choose_view", [Settings.SCHEMATIC])
+    $MoveEntry.connect("confirm_requested", Callable(self, "_on_confirm_requested"))
+    $View/Story.connect("pressed", Callable(self, "_choose_view").bind(Settings.STORY))
+    $View/Schematic.connect("pressed", Callable(self, "_choose_view").bind(Settings.SCHEMATIC))
     show_view()
 
     _show_room()
@@ -123,6 +123,9 @@ func _ready():
         var tournament = TournamentGame.new()
         tournament.name = "Tournament"
         add_child(tournament)
+
+func _exit_tree():
+    Server.let_go(self)
 
 # A game of the tournament followed, played or watched by this client
 func is_tournament_game():
@@ -149,12 +152,12 @@ func _show_clock(clock, seat):
     var label = clock.get_node("Time")
 
     label.text = clock_text(left)
-    clock.set("custom_styles/panel", clock_running_style if running else clock_waiting_style)
+    clock.set("theme_override_styles/panel", clock_running_style if running else clock_waiting_style)
 
     if left < SHORT_TIME:
-        label.set("custom_colors/font_color", CLOCK_SHORT)
+        label.set("theme_override_colors/font_color", CLOCK_SHORT)
     else:
-        label.set("custom_colors/font_color", CLOCK_RUNNING if running else CLOCK_WAITING)
+        label.set("theme_override_colors/font_color", CLOCK_RUNNING if running else CLOCK_WAITING)
 
 # 4:59 with whole seconds, and 9.4 with tenths at the end
 static func clock_text(milliseconds):
@@ -183,8 +186,8 @@ func _show_tournament():
     var name_label = share.get_node("Link")
 
     if code_bottom == 0:
-        code_bottom = $CodePanel.margin_bottom
-        seal_top = $CodePanel/HennethAnnun.margin_top
+        code_bottom = $CodePanel.offset_bottom
+        seal_top = $CodePanel/HennethAnnun.offset_top
 
     share.get_node("Label").text = tr("Torneo")
     code.get_node("Label").text = tr("Código del torneo")
@@ -192,18 +195,18 @@ func _show_tournament():
     # The name is the organizer's, not a text of the game
     name_label.set_message_translation(false)
     name_label.clip_text = false
-    name_label.autowrap = true
+    name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     name_label.max_lines_visible = 2
     var name = Server.tournament.get("config", {}).get("name", "")
     name_label.text = name if name else tr("Torneo sin nombre")
 
     var lines = min(name_label.get_line_count(), 2)
-    var extra = (lines - 1) * (name_label.get_line_height() + name_label.get_constant("line_spacing"))
+    var extra = (lines - 1) * (name_label.get_line_height() + name_label.get_theme_constant("line_spacing"))
     var shift = extra - name_extra
     name_extra = extra
-    name_label.margin_bottom += shift
-    code.margin_top += shift
-    code.margin_bottom += shift
+    name_label.offset_bottom += shift
+    code.offset_top += shift
+    code.offset_bottom += shift
     _show_rules()
 
 func _choose_view(view):
@@ -214,50 +217,53 @@ func show_view():
     $View/Story.modulate = VIEW_OTHER if Settings.schematic() else VIEW_CHOSEN
     $View/Schematic.modulate = VIEW_CHOSEN if Settings.schematic() else VIEW_OTHER
 
-    if story_help.empty():
+    if story_help.is_empty():
         _make_help_looks()
 
     var look = schematic_help if Settings.schematic() else story_help
-    $HelpPanel.set("custom_styles/panel", look.panel)
-    $HelpPanel/AdviceLavel.set("custom_fonts/font", look.font)
-    $HelpPanel/AdviceLavel.set("custom_colors/font_color", look.color)
+    var label = $HelpPanel/AdviceLavel
+    $HelpPanel.add_theme_stylebox_override("panel", look.panel)
+    label.add_theme_color_override("font_color", look.color)
+    label.add_theme_color_override("font_outline_color", look.outline_color)
+    label.add_theme_constant_override("outline_size", look.outline_size)
 
 func _make_help_looks():
     var label = $HelpPanel/AdviceLavel
-    story_help = {"panel": $HelpPanel.get("custom_styles/panel"), "font": label.get("custom_fonts/font"), "color": label.get("custom_colors/font_color")}
+    # In Godot 4 the outline is of the label, not of its font
+    story_help = {
+        "panel": label.get_parent().get_theme_stylebox("panel"),
+        "color": label.get_theme_color("font_color"),
+        "outline_color": label.get_theme_color("font_outline_color"),
+        "outline_size": label.get_theme_constant("outline_size"),
+    }
 
     var panel = StyleBoxFlat.new()
     panel.bg_color = SCHEMATIC_HELP_BACKGROUND
     panel.border_color = SCHEMATIC_HELP_EDGE
     panel.set_border_width_all(SCHEMATIC_HELP_EDGE_WIDTH)
-    var font = story_help.font.duplicate()
-    font.outline_color = SCHEMATIC_HELP_OUTLINE
-
-    if SCHEMATIC_HELP_OUTLINE.a == 0:
-        font.outline_size = 0
-
-    schematic_help = {"panel": panel, "font": font, "color": SCHEMATIC_HELP_TEXT}
+    var outline = story_help.outline_size if SCHEMATIC_HELP_OUTLINE.a > 0 else 0
+    schematic_help = {"panel": panel, "color": SCHEMATIC_HELP_TEXT, "outline_color": SCHEMATIC_HELP_OUTLINE, "outline_size": outline}
 
 # The seals of the Henneth Annûn rule and the variant T4K, one under the
 # other below the code, when the game has them; the panel grows for them
 func _show_rules(_status = null, _catching_up = false):
     if code_bottom == 0:
-        code_bottom = $CodePanel.margin_bottom
-        seal_top = $CodePanel/HennethAnnun.margin_top
+        code_bottom = $CodePanel.offset_bottom
+        seal_top = $CodePanel/HennethAnnun.offset_top
 
     $CodePanel/HennethAnnun.visible = Match.henneth_annun()
     $CodePanel/Tak.visible = Match.tak()
     var top = seal_top + name_extra
-    var seal_height = $CodePanel/HennethAnnun.rect_size.y
+    var seal_height = $CodePanel/HennethAnnun.size.y
 
     for seal in [$CodePanel/HennethAnnun, $CodePanel/Tak]:
         if seal.visible:
-            seal.margin_top = top
-            seal.margin_bottom = top + seal_height
+            seal.offset_top = top
+            seal.offset_bottom = top + seal_height
             top += seal_height
 
     if !Match.demo:
-        $CodePanel.margin_bottom = max(code_bottom + name_extra, $CodePanel.margin_top + top + SEAL_MARGIN)
+        $CodePanel.offset_bottom = max(code_bottom + name_extra, $CodePanel.offset_top + top + SEAL_MARGIN)
 
 func _on_phase_changed(phase):
     $TurnPanel.visible = phase == Match.Phase.MY_TURN and !Match.demo
@@ -277,9 +283,9 @@ func _on_phase_changed(phase):
     var active = $WhiteTurn if Match.current == 1 else $BlackTurn
     var inactive = $BlackTurn if Match.current == 1 else $WhiteTurn
 
-    active.set("custom_styles/panel", active_style)
+    active.set("theme_override_styles/panel", active_style)
     active.get_node("CurrentTurn").visible = true
-    inactive.set("custom_styles/panel", inactive_style)
+    inactive.set("theme_override_styles/panel", inactive_style)
     inactive.get_node("CurrentTurn").visible = false
 
     _show_help()
@@ -310,11 +316,11 @@ func _show_help():
 # The help sits where the turn buttons are, or just above them when they show
 func help(text):
     var panel = $HelpPanel
-    var height = panel.rect_size.y
-    var bottom = $TurnPanel.margin_top - HELP_GAP if $TurnPanel.visible else $TurnPanel.margin_top + ($TurnPanel.rect_size.y + height) / 2
+    var height = panel.size.y
+    var bottom = $TurnPanel.offset_top - HELP_GAP if $TurnPanel.visible else $TurnPanel.offset_top + ($TurnPanel.size.y + height) / 2
 
-    panel.margin_bottom = bottom
-    panel.margin_top = bottom - height
+    panel.offset_bottom = bottom
+    panel.offset_top = bottom - height
     panel.get_node("AdviceLavel").text = text
     panel.visible = text != ""
 
@@ -323,7 +329,7 @@ func help(text):
 func say(text):
     messages += 1
     help(text)
-    get_tree().create_timer(MESSAGE_TIME).connect("timeout", self, "_after_message", [messages])
+    get_tree().create_timer(MESSAGE_TIME).connect("timeout", Callable(self, "_after_message").bind(messages))
 
 func _after_message(mine):
     if mine == messages:
@@ -378,9 +384,9 @@ func _on_game_over(result, condition):
         $Tournament.game_over(result, condition)
         return
 
-    var dialog = GameOverDialog.instance()
+    var dialog = GameOverDialog.instantiate()
     dialog.name = "GameOver"
-    dialog.connect("answered", self, "_on_game_over_answered")
+    dialog.connect("answered", Callable(self, "_on_game_over_answered"))
     add_child(dialog)
     dialog.show_result(result, condition)
 
@@ -393,9 +399,9 @@ func _on_game_over_answered(action):
 func _unhandled_input(event):
     if event.is_action_pressed("ui_cancel"):
         _ask_to_leave()
-    elif event is InputEventKey and event.pressed and !event.echo and event.scancode in [KEY_ENTER, KEY_KP_ENTER]:
+    elif event is InputEventKey and event.pressed and !event.echo and event.keycode in [KEY_ENTER, KEY_KP_ENTER]:
         if $TurnPanel.visible and !$TurnPanel/Confirm.disabled and !blocks_table():
-            get_tree().set_input_as_handled()
+            get_viewport().set_input_as_handled()
             _on_confirm_pressed()
     elif event is InputEventMouseButton and event.pressed:
         $Moves/MovesText.release_focus()
@@ -410,7 +416,7 @@ func _ask_to_resign():
 
     # Going on playing is what Enter and Escape do, so that a key pressed in
     # a hurry does not give the game away
-    var dialog = DialogScene.instance()
+    var dialog = DialogScene.instantiate()
     dialog.name = "ResignDialog"
     dialog.set_title(tr("Rendirse"))
     dialog.set_question(tr("¿Quieres rendirte?"))
@@ -418,7 +424,7 @@ func _ask_to_resign():
     dialog.set_body((tr("La partida termina ahora y gana %s.") % winner) + "\n" + tr("En un torneo cuenta como derrota."))
     dialog.set_actions([["Resign", tr("Rendirse"), Dialog.DANGER], ["Keep", tr("Seguir jugando"), Dialog.PRIMARY]])
     dialog.cancel = "Keep"
-    dialog.connect("answered", self, "_on_resign_answered")
+    dialog.connect("answered", Callable(self, "_on_resign_answered"))
     add_child(dialog)
     # Lit over the veil, so it shows where the question comes from
     move_child($Resign, get_child_count() - 1)
@@ -446,14 +452,14 @@ func _ask_to_leave():
     elif Match.player != 0 and Match.phase != Match.Phase.FINISHED:
         body = tr("Tu asiento te espera: entra con el código %s para seguir.") % Server.get_code()
 
-    var dialog = DialogScene.instance()
+    var dialog = DialogScene.instantiate()
     dialog.name = "Leave"
     dialog.set_title(tr("Salir de la partida"))
     dialog.set_question(question)
     dialog.set_body(body)
     dialog.set_actions([["Leave", tr("Salir"), Dialog.GHOST], ["Keep", tr("Seguir jugando"), Dialog.PRIMARY]])
     dialog.cancel = "Keep"
-    dialog.connect("answered", self, "_on_leave_answered")
+    dialog.connect("answered", Callable(self, "_on_leave_answered"))
     add_child(dialog)
 
 func _on_leave_answered(action):
@@ -467,7 +473,7 @@ func _back_to_menu():
     Settings.view = Settings.STORY
     Server.leave_room()
     var started = Server.get_tournament_code() != "" and Server.tournament.get("state", "LOBBY") != "LOBBY"
-    get_tree().change_scene("res://tournament/Tournament.tscn" if started else "res://menus/MainMenu.tscn")
+    get_tree().change_scene_to_file("res://tournament/Tournament.tscn" if started else "res://menus/MainMenu.tscn")
 
 # Enter on the empty field of the written move, as the button
 func _on_confirm_requested():
@@ -496,14 +502,14 @@ func _ask_to_renounce():
     if has_node("Renounce"):
         return
 
-    var dialog = DialogScene.instance()
+    var dialog = DialogScene.instantiate()
     dialog.name = "Renounce"
     dialog.set_title("Henneth Annûn")
     dialog.set_question(tr("¿Renuncias para siempre a tu Hallacirya?"))
     dialog.set_body(tr("Solo puede ponerse en juego en este turno."))
     dialog.set_actions([["Renounce", tr("Renuncio"), Dialog.DANGER], ["Back", tr("Volver al tablero"), Dialog.PRIMARY]])
     dialog.cancel = "Back"
-    dialog.connect("answered", self, "_on_renounce_answered")
+    dialog.connect("answered", Callable(self, "_on_renounce_answered"))
     add_child(dialog)
 
 func _on_renounce_answered(action):
@@ -526,7 +532,7 @@ func _on_turn_played(turn, notation):
 
 # Deferred, once the list has grown
 func _show_last_move():
-    yield(get_tree(), "idle_frame")
+    await get_tree().process_frame
     $Moves/MovesText.scroll_vertical = $Moves/MovesText.get_line_count()
 
 func _on_history(moves):

@@ -1,12 +1,12 @@
-extends Spatial
+extends Node3D
 
 # The squares of the board: a tile (an Area) for every one, built when the
 # game starts so their number follows the size of the board. Over them, the
 # coordinates can be shown as if written on the board: the files along the
 # near edge and the ranks along the left one, as each player sees it
 
-export(int) var columns = 5
-export(int) var rows = 5
+@export var columns: int = 5
+@export var rows: int = 5
 
 const TILE_SIZE = 2.35
 const BORDER_WIDTH = 0.04
@@ -63,19 +63,19 @@ var tile_scene = preload("res://Tile.tscn")
 var tiles = []
 
 func _ready():
-    var container = Spatial.new()
+    var container = Node3D.new()
     container.name = "Tiles"
-    container.translation = Vector3((TILE_STEP - rows * TILE_STEP) / 2, TILES_HEIGHT, (TILE_STEP - columns * TILE_STEP) / 2)
+    container.position = Vector3((TILE_STEP - rows * TILE_STEP) / 2, TILES_HEIGHT, (TILE_STEP - columns * TILE_STEP) / 2)
     add_child(container)
 
     for row in range(rows):
         tiles.append([])
 
         for column in range(columns):
-            var tile = tile_scene.instance()
+            var tile = tile_scene.instantiate()
             # Tile.tscn sets the height that puts the highlight just over the board
-            tile.translation.x = row * TILE_STEP
-            tile.translation.z = column * TILE_STEP
+            tile.position.x = row * TILE_STEP
+            tile.position.z = column * TILE_STEP
             tile.row = row
             tile.column = column
             tile.hide_highlight()
@@ -117,39 +117,39 @@ func set_schematic(on, player):
             tile.set_schematic(on)
 
 func _schematic_board(player):
-    var board = Spatial.new()
+    var board = Node3D.new()
     board.name = "Schematic"
 
-    var plain = SpatialMaterial.new()
+    var plain = StandardMaterial3D.new()
     plain.albedo_color = SCHEMATIC_BOARD_COLOR
     plain.roughness = 1.0
 
     # The grid lies on the body with room enough for the depth of the far
     # camera, or both would show through each other
     var body_top = BOARD_TOP - 0.03
-    var box = CubeMesh.new()
+    var box = BoxMesh.new()
     box.size = Vector3(BOARD_SIZE, body_top, BOARD_SIZE)
-    var body = MeshInstance.new()
+    var body = MeshInstance3D.new()
     body.mesh = box
     body.material_override = plain
-    body.translation.y = body_top / 2
+    body.position.y = body_top / 2
     board.add_child(body)
 
     var resolution = COORDINATES_RESOLUTION
-    var viewport = Viewport.new()
-    viewport.size = Vector2(BOARD_SIZE, BOARD_SIZE) * resolution
-    viewport.usage = Viewport.USAGE_2D
-    viewport.render_target_v_flip = true
+    # The size of a viewport is in whole pixels in Godot 4
+    var picture_size = Vector2(BOARD_SIZE, BOARD_SIZE) * resolution
+    var viewport = SubViewport.new()
+    viewport.size = Vector2i(picture_size)
     _render_for_a_while(viewport)
 
     var background = ColorRect.new()
     background.color = SCHEMATIC_BOARD_COLOR
-    background.rect_size = viewport.size
+    background.size = picture_size
     viewport.add_child(background)
 
     # The lines between the tiles, and a thicker frame around them
     var grid = Vector2(rows, columns) * TILE_STEP * resolution
-    var corner = (viewport.size - grid) / 2
+    var corner = (picture_size - grid) / 2
     var line = SCHEMATIC_LINE * resolution
     var frame = SCHEMATIC_FRAME * resolution
 
@@ -163,32 +163,30 @@ func _schematic_board(player):
 
     # The files along the near edge and the ranks along the right one, in the
     # middle of their squares
-    var font = DynamicFont.new()
-    font.font_data = load("res://assets/interface/WorkSans-Regular.ttf")
-    font.size = SCHEMATIC_FONT_SIZE
+    var font = load("res://assets/interface/WorkSans-Regular.ttf")
     var out = SCHEMATIC_NAMES_OUT * resolution
     var step = TILE_STEP * resolution
     var near = corner.x - out if player != 2 else corner.x + grid.x + out
     var right = corner.y + grid.y + out if player != 2 else corner.y - out
 
     for column in range(columns):
-        viewport.add_child(_name(FILES[column], Vector2(near, corner.y + (column + 0.5) * step), font, player))
+        viewport.add_child(_name(FILES[column], Vector2(near, corner.y + (column + 0.5) * step), font, SCHEMATIC_FONT_SIZE, player))
 
     for row in range(rows):
-        viewport.add_child(_name(str(row + 1), Vector2(corner.x + (row + 0.5) * step, right), font, player))
+        viewport.add_child(_name(str(row + 1), Vector2(corner.x + (row + 0.5) * step, right), font, SCHEMATIC_FONT_SIZE, player))
 
-    var material = SpatialMaterial.new()
-    material.flags_albedo_tex_force_srgb = true
+    var material = StandardMaterial3D.new()
+    material.albedo_texture_force_srgb = true
     material.roughness = 1.0
     material.albedo_texture = viewport.get_texture()
 
     var quad = QuadMesh.new()
     quad.size = Vector2(BOARD_SIZE, BOARD_SIZE)
-    var top = MeshInstance.new()
+    var top = MeshInstance3D.new()
     top.mesh = quad
     top.material_override = material
     top.rotation_degrees.x = -90
-    top.translation.y = BOARD_TOP
+    top.position.y = BOARD_TOP
     top.add_child(viewport)
     board.add_child(top)
     return board
@@ -197,26 +195,27 @@ func _schematic_board(player):
 # missed, as in a window that is not drawn just then: it is drawn on every
 # frame for a while, and then once more
 func _render_for_a_while(viewport):
-    viewport.render_target_update_mode = Viewport.UPDATE_ALWAYS
-    get_tree().create_timer(RENDER_TIME).connect("timeout", viewport, "set", ["render_target_update_mode", Viewport.UPDATE_ONCE])
+    viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+    get_tree().create_timer(RENDER_TIME).timeout.connect(viewport.set.bind("render_target_update_mode", SubViewport.UPDATE_ONCE))
 
 func _bar(position, size):
     var bar = ColorRect.new()
     bar.color = SCHEMATIC_LINE_COLOR
-    bar.rect_position = position
-    bar.rect_size = size
+    bar.position = position
+    bar.size = size
     return bar
 
 # A black name centred on that point, upright for the player
-func _name(text, center, font, player):
+func _name(text, center, font, font_size, player):
     var label = Label.new()
     label.text = text
-    label.set("custom_fonts/font", font)
-    label.set("custom_colors/font_color", SCHEMATIC_LINE_COLOR)
-    label.rect_size = label.get_minimum_size()
-    label.rect_pivot_offset = label.rect_size / 2
-    label.rect_rotation = -90 if player == 2 else 90
-    label.rect_position = center - label.rect_size / 2
+    label.add_theme_font_override("font", font)
+    label.add_theme_font_size_override("font_size", font_size)
+    label.add_theme_color_override("font_color", SCHEMATIC_LINE_COLOR)
+    label.size = label.get_minimum_size()
+    label.pivot_offset = label.size / 2
+    label.rotation_degrees = -90 if player == 2 else 90
+    label.position = center - label.size / 2
     return label
 
 # A picture of the whole board, drawn once in a viewport and laid on it. Rows
@@ -227,21 +226,18 @@ func _name(text, center, font, player):
 func _draw_coordinates(player):
     var step = TILE_STEP * DRAWN_SCALE * COORDINATES_RESOLUTION
     var reach = step * COORDINATES_REACH
-    var viewport = Viewport.new()
-    viewport.size = Vector2(rows, columns) * step + Vector2(reach, reach) * 2
+    var picture_size = Vector2(rows, columns) * step + Vector2(reach, reach) * 2
+    var viewport = SubViewport.new()
+    viewport.size = Vector2i(picture_size)
     viewport.transparent_bg = true
-    viewport.usage = Viewport.USAGE_2D
-    viewport.render_target_v_flip = true
     _render_for_a_while(viewport)
 
-    var font = DynamicFont.new()
-    font.font_data = load("res://assets/interface/WorkSans-Regular.ttf")
-    font.size = COORDINATES_FONT_SIZE
+    var font = load("res://assets/interface/WorkSans-Regular.ttf")
 
     var out = reach - step * COORDINATES_MARGIN
     var along = COORDINATES_ALONG if player != 2 else 1 - COORDINATES_ALONG
-    var near = out if player != 2 else viewport.size.x - out
-    var right = viewport.size.y - out if player != 2 else out
+    var near = out if player != 2 else picture_size.x - out
+    var right = picture_size.y - out if player != 2 else out
 
     for column in range(columns):
         viewport.add_child(_coordinate(FILES[column], Vector2(near, reach + (column + along) * step), font, player))
@@ -249,38 +245,40 @@ func _draw_coordinates(player):
     for row in range(rows):
         viewport.add_child(_coordinate(str(row + 1), Vector2(reach + (row + along) * step, right), font, player))
 
-    var material = SpatialMaterial.new()
-    material.flags_transparent = true
-    material.flags_unshaded = true
+    var material = StandardMaterial3D.new()
+    material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     # The viewport draws in sRGB, not in the linear colour of the scene
-    material.flags_albedo_tex_force_srgb = true
+    material.albedo_texture_force_srgb = true
     material.albedo_texture = viewport.get_texture()
 
     var quad = QuadMesh.new()
-    quad.size = viewport.size / COORDINATES_RESOLUTION
+    quad.size = picture_size / COORDINATES_RESOLUTION
 
-    var picture = MeshInstance.new()
+    var picture = MeshInstance3D.new()
     picture.name = "Coordinates"
     picture.mesh = quad
     picture.material_override = material
-    picture.cast_shadow = GeometryInstance.SHADOW_CASTING_SETTING_OFF
+    picture.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     picture.rotation_degrees.x = -90
-    picture.translation = Vector3(rows, 0, columns) * TILE_STEP * (DRAWN_SCALE - 1) / 2
-    picture.translation.y = COORDINATES_HEIGHT
+    picture.position = Vector3(rows, 0, columns) * TILE_STEP * (DRAWN_SCALE - 1) / 2
+    picture.position.y = COORDINATES_HEIGHT
     picture.add_child(viewport)
     add_child(picture)
 
 # A round badge with the name, centred on that point of the picture and
 # upright for the player
 func _coordinate(text, center, font, player):
+    var font_size = COORDINATES_FONT_SIZE
     var label = Label.new()
     label.text = text
-    label.align = Label.ALIGN_CENTER
-    label.valign = Label.VALIGN_CENTER
-    label.set("custom_fonts/font", font)
-    label.set("custom_colors/font_color", COORDINATES_COLOR)
+    label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    label.add_theme_font_override("font", font)
+    label.add_theme_font_size_override("font_size", font_size)
+    label.add_theme_color_override("font_color", COORDINATES_COLOR)
 
-    var size = font.get_height() * 0.9
+    var size = font.get_height(font_size) * 0.9
     var style = StyleBoxFlat.new()
     style.bg_color = COORDINATES_BADGE_COLOR
     style.border_color = COORDINATES_COLOR
@@ -290,17 +288,17 @@ func _coordinate(text, center, font, player):
 
     var badge = Panel.new()
     badge.name = text
-    badge.set("custom_styles/panel", style)
-    badge.rect_size = Vector2(size, size)
-    badge.rect_pivot_offset = badge.rect_size / 2
-    badge.rect_rotation = -90 if player == 2 else 90
-    badge.rect_position = center - badge.rect_size / 2
+    badge.add_theme_stylebox_override("panel", style)
+    badge.size = Vector2(size, size)
+    badge.pivot_offset = badge.size / 2
+    badge.rotation_degrees = -90 if player == 2 else 90
+    badge.position = center - badge.size / 2
     badge.add_child(label)
 
-    var height = FIGURE_HEIGHT if text.is_valid_integer() else (SHORT_HEIGHT if text in SHORT_LETTERS else TALL_HEIGHT)
-    var line_middle = (font.get_ascent() + font.get_descent()) / 2
-    var strokes_middle = font.get_ascent() - height * font.size / 2
-    label.rect_size = label.get_minimum_size()
-    label.rect_position = (badge.rect_size - label.rect_size) / 2
-    label.rect_position.y -= strokes_middle - line_middle
+    var height = FIGURE_HEIGHT if text.is_valid_int() else (SHORT_HEIGHT if text in SHORT_LETTERS else TALL_HEIGHT)
+    var line_middle = (font.get_ascent(font_size) + font.get_descent(font_size)) / 2
+    var strokes_middle = font.get_ascent(font_size) - height * font_size / 2
+    label.size = label.get_minimum_size()
+    label.position = (badge.size - label.size) / 2
+    label.position.y -= strokes_middle - line_middle
     return badge

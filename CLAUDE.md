@@ -1,6 +1,6 @@
 # Cirya Online
 
-Un juego de tablero a la manera de Tak, con un cliente en Godot 3.5.3 (GDScript) y un servidor en Go. El plan y el estado
+Un juego de tablero a la manera de Tak, con un cliente en Godot 4.8 (GDScript) y un servidor en Go. El plan y el estado
 del trabajo están en [PLAN_MULTIPLAYER.md](PLAN_MULTIPLAYER.md) (cada paso hecho lleva su nota "Hecho"),
 [HACKATHON.md](HACKATHON.md) y [REFACTOR.md](REFACTOR.md). El protocolo entre los dos lados es
 [server/doc/Protocol.md](server/doc/Protocol.md): si cambia, se actualiza en el mismo commit.
@@ -58,11 +58,15 @@ Las pantallas se diseñan en el archivo Cirya DS de Penpot; `tools/penpot` lleva
 
 ## Godot
 
-- El binario de Godot 3.5.3 va en la variable `GODOT`; en el PC de siempre es
-  `/home/diacritica/Programs/godot/Godot_v3.5.3-stable_x11.64`. Las plantillas de exportación tienen que ser las 3.5.3.
+- El binario de Godot 4.8 va en la variable `GODOT`; en el PC de siempre es
+  `/home/diacritica/Programs/godot/Godot_v4.8-stable_linux.x86_64`. Las plantillas de exportación tienen que ser las 4.8
+  (en `~/.local/share/godot/export_templates/4.8.stable`, solo Linux x86_64 y web sin hilos). Godot 3.5.3 sigue al lado
+  para la rama `fix/multiplayer`.
+- Escritorio con Forward+; web y móvil con Compatibility (`rendering_method.web`/`.mobile`), que no tiene SDFGI, SSIL
+  ni volumetría: lo que se añada a la escena se mira también en la exportación web.
 - **Antes de lanzar Godot sin ventana, copia `client/project.godot`** y comprueba después que no ha cambiado: el editor
   a veces reescribe los autoloads.
-- Los `*.import` de los assets se commitean; la carpeta `.import/` no.
+- Los `*.import` de los assets y los `*.uid` de scripts y shaders se commitean; la carpeta `.godot/` no.
 - **Solo espacios, nunca tabuladores**, en todo lo de `client/` (scripts, escenas, recursos y configuración): cuatro
   espacios por nivel, como el código de alrededor.
 
@@ -93,8 +97,8 @@ Las pruebas smoke y las e2e son lentas (sin GPU, cada smoke pasa de dos minutos)
 Una prueba suelta, desde `client/`:
 
 ```sh
-$GODOT --no-window --path . -s tests/run.gd -- --profile=tests
-$GODOT --no-window --path . -s tests/smoke_demo.gd -- --profile=tests
+$GODOT --headless --path . -s tests/run.gd -- --profile=tests
+$GODOT --headless --path . -s tests/smoke_demo.gd -- --profile=tests
 ```
 
 ## Exportar
@@ -102,8 +106,8 @@ $GODOT --no-window --path . -s tests/smoke_demo.gd -- --profile=tests
 "Exporta" quiere decir los dos presets de `client/export_presets.cfg`, desde `client/`:
 
 ```sh
-$GODOT --no-window --path . --export "ciryatest" /media/DYSON/C/ciryav.x86_64
-$GODOT --no-window --path . --export "HTML5" /media/DYSON/C/static/index.html
+$GODOT --headless --path . --export-release "ciryatest" /media/DYSON/C/ciryav4.x86_64
+$GODOT --headless --path . --export-release "HTML5" /media/DYSON/C/static/index.html
 ```
 
 El servidor lo compila y lo despliega Pablo; si lo pide, se compila en `/media/DYSON/C/cirya-server`.

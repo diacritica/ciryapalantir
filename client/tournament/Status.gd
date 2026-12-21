@@ -1,4 +1,4 @@
-tool
+@tool
 extends HBoxContainer
 
 # The state of a game of the tournament: in play, over, or still to start. It
@@ -19,7 +19,7 @@ const DOTS = {
     "Waiting": preload("res://tournament/styles/status_waiting_dot.tres"),
 }
 
-export(String, "Live", "Done", "Waiting") var state = "Live" setget set_state
+@export_enum("Live", "Done", "Waiting") var state: String = "Live": set = set_state
 
 
 func _ready():
@@ -36,6 +36,6 @@ func _show():
     var dot = DOTS[state]
     if state == "Waiting":
         dot.set_border_width_all(WAITING_DOT_EDGE)
-    $Dot.add_stylebox_override("panel", dot)
+    $Dot.add_theme_stylebox_override("panel", dot)
     $Label.text = tr(WORDS[state])
-    $Label.add_color_override("font_color", {"Live": LIVE_TEXT, "Done": DONE_TEXT, "Waiting": WAITING_TEXT}[state])
+    $Label.add_theme_color_override("font_color", {"Live": LIVE_TEXT, "Done": DONE_TEXT, "Waiting": WAITING_TEXT}[state])

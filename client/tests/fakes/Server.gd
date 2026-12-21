@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # Keeps what Match would send to the server
 

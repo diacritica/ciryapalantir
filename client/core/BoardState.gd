@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # The stacks on the board as piece instance ids, bottom piece first. It knows
 # nothing about the scene: a piece only needs a player and get_notation_name()
@@ -31,7 +31,7 @@ func square_of(piece_id):
 # The piece and the ones above it
 func pieces_from(piece_id):
     var ids = stack(square_of(piece_id))
-    return ids.slice(ids.find(piece_id), ids.size() - 1)
+    return ids.slice(ids.find(piece_id))
 
 # The player with the piece on top of the square, and 0 when it is empty
 func owner(square):

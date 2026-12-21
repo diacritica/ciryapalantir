@@ -1,4 +1,4 @@
-tool
+@tool
 extends Control
 
 # A player in the standings: the place, the name, the points and the
@@ -6,7 +6,7 @@ extends Control
 # the Standing Row component of Cirya DS, in the DRAFT folder of Penpot, and
 # Mine marks the player who looks at them.
 
-export(String, "None", "Mine") var emphasis = "None" setget set_emphasis
+@export_enum("None", "Mine") var emphasis: String = "None": set = set_emphasis
 
 const STYLES = {
     "None": preload("res://tournament/styles/standing_row.tres"),
@@ -32,5 +32,5 @@ func show_player(rank, name, points, tiebreak):
 
 
 func _show():
-    $Background.add_stylebox_override("panel", STYLES[emphasis])
+    $Background.add_theme_stylebox_override("panel", STYLES[emphasis])
     $Mine.visible = emphasis == "Mine"

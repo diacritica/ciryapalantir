@@ -7,6 +7,7 @@ extends Node
 # bot of the rooms, which gets ready at once.
 
 const BotPlayer = preload("res://BotPlayer.gd")
+const Socket = preload("res://Socket.gd")
 const RETRY_DELAY = 2
 # The seconds it thinks before each turn, chosen for each game between these
 const THINK_LEAST = 1.0
@@ -30,9 +31,9 @@ func start(users_url, server_sockets, code, name):
     bot_name = name
     var request = HTTPRequest.new()
     add_child(request)
-    request.connect("request_completed", self, "_on_user", [request])
+    request.request_completed.connect(_on_user.bind(request))
     # Without a cookie, the server makes a new user
-    request.request(users_url, [], false, HTTPClient.METHOD_PUT)
+    request.request(users_url, [], HTTPClient.METHOD_PUT)
 
 func _on_user(_result, response_code, _headers, body, request):
     request.queue_free()
@@ -44,25 +45,23 @@ func _on_user(_result, response_code, _headers, body, request):
         push_error("the bot %s cannot log in: HTTP %d" % [bot_name, response_code])
         return
 
-    user = JSON.parse(body.get_string_from_utf8()).result["id"]
+    user = JSON.parse_string(body.get_string_from_utf8())["id"]
     _connect()
 
 func _connect():
-    ws = WebSocketClient.new()
-    ws.verify_ssl = false
-    ws.connect("connection_established", self, "_on_open")
-    ws.connect("connection_closed", self, "_on_closed")
-    ws.connect("connection_error", self, "_on_closed")
-    ws.connect("data_received", self, "_on_data")
+    ws = Socket.new()
+    ws.opened.connect(_on_open)
+    ws.closed.connect(_on_closed)
+    ws.message.connect(_on_data)
 
-    if ws.connect_to_url(tournament_url, [], false, ["Cookie: cirya-user=%s" % user]) != OK:
+    if ws.open(tournament_url, ["Cookie: cirya-user=%s" % user]) != OK:
         _on_closed()
 
 # Joining again only keeps the name, so it is safe after coming back
-func _on_open(_protocol = ""):
-    ws.get_peer(1).put_packet(JSON.print({"type": "JoinTournament", "params": {"name": bot_name}}).to_utf8())
+func _on_open():
+    ws.send(Socket.encode({"type": "JoinTournament", "params": {"name": bot_name}}))
 
-func _on_closed(_clean = false):
+func _on_closed():
     if stopped:
         return
 
@@ -70,7 +69,7 @@ func _on_closed(_clean = false):
     var timer = Timer.new()
     timer.one_shot = true
     add_child(timer)
-    timer.connect("timeout", self, "_retry", [timer])
+    timer.timeout.connect(_retry.bind(timer))
     timer.start(RETRY_DELAY)
 
 func _retry(timer):
@@ -81,8 +80,8 @@ func _retry(timer):
 
 # A round has started, or it came back to one: the game of its own that is
 # not over goes to a BotPlayer, once
-func _on_data():
-    var message = JSON.parse(ws.get_peer(1).get_packet().get_string_from_utf8()).result
+func _on_data(text):
+    var message = JSON.parse_string(text)
 
     if message.type == "Error" or !message.has("tournament"):
         return
@@ -102,9 +101,9 @@ func _on_data():
         rooms.append(game.room)
         var player = BotPlayer.new()
         add_child(player)
-        player.connect("finished", self, "_on_game_finished", [player])
+        player.finished.connect(_on_game_finished.bind(player))
         # Slower than the bot of the rooms, so that its games can be watched
-        player.delay = rand_range(think.x, think.y)
+        player.delay = randf_range(think.x, think.y)
         # And it searches no longer than the most it thinks
         player.bot.time_limit = int(min(player.bot.time_limit, think.y * 1000))
         player.start("%s/rooms/%s" % [sockets, game.room], ["Cookie: cirya-user=%s" % user], seat, bot_name)
@@ -121,6 +120,6 @@ func stop():
     stopped = true
 
     if ws:
-        ws.disconnect_from_host()
+        ws.close()
 
     queue_free()

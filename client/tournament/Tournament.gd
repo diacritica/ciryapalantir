@@ -44,12 +44,12 @@ const SYSTEMS = {"SWISS": "suizo", "LEAGUE": "liga", "KNOCKOUT": "eliminatoria"}
 const LINK_PLAYED = Color(1, 0.690196, 0.258824)
 const LINK_AHEAD = Color(0.482353, 0.223529, 0.039216)
 
-onready var Server = get_node("/root/Server")
-onready var Match = get_node("/root/Match")
-onready var organizer = $Organizer/Pairings/Margin/Box
-onready var standings = $Organizer/Standings/Margin/Box
-onready var mine = $Player/Mine/Margin/Box
-onready var pairings = $Player/Pairings/Margin/Box
+@onready var Server = get_node("/root/Server")
+@onready var Match = get_node("/root/Match")
+@onready var organizer = $Organizer/Pairings/Margin/Box
+@onready var standings = $Organizer/Standings/Margin/Box
+@onready var mine = $Player/Mine/Margin/Box
+@onready var pairings = $Player/Pairings/Margin/Box
 
 # Whether it shows the tournament followed, or the one of the file
 var live = false
@@ -81,17 +81,17 @@ var final_asked_again = false
 
 
 func _ready():
-    live = Server.get_tournament_code() != "" and !Server.tournament.empty()
-    $Views/Organizer.connect("pressed", self, "_show_view", [true])
-    $Views/Player.connect("pressed", self, "_show_view", [false])
-    $Views/Back.connect("pressed", self, "_back")
-    pairings.get_node("Header/TabsMargin/Tabs/Pairings").connect("pressed", self, "_show_tab", [true])
-    pairings.get_node("Header/TabsMargin/Tabs/Standings").connect("pressed", self, "_show_tab", [false])
-    mine.get_node("Back").connect("pressed", self, "_watch_mine")
+    live = Server.get_tournament_code() != "" and !Server.tournament.is_empty()
+    $Views/Organizer.pressed.connect(_show_view.bind(true))
+    $Views/Player.pressed.connect(_show_view.bind(false))
+    $Views/Back.pressed.connect(_back)
+    pairings.get_node("Header/TabsMargin/Tabs/Pairings").pressed.connect(_show_tab.bind(true))
+    pairings.get_node("Header/TabsMargin/Tabs/Standings").pressed.connect(_show_tab.bind(false))
+    mine.get_node("Back").pressed.connect(_watch_mine)
     for view in [standings.get_node("Bracket/View"), pairings.get_node("Bracket/View")]:
-        view.connect("chosen", self, "_watch_game")
-    Server.connect("tournament_message", self, "_on_tournament_message")
-    Server.connect("notification_received", self, "_on_notification")
+        view.chosen.connect(_watch_game)
+    Server.tournament_message.connect(_on_tournament_message)
+    Server.notification_received.connect(_on_notification)
     # Names of players are not translated
     for label in [mine.get_node("Now/Box/Game"), $Title]:
         label.set_message_translation(false)
@@ -105,6 +105,8 @@ func _ready():
     _show_view(!live or tournament.me == "")
     _get_ready()
 
+func _exit_tree():
+    Server.let_go(self)
 
 func _load():
     games = []
@@ -113,10 +115,7 @@ func _load():
     if live:
         _from_server(Server.tournament)
         return
-    var file = File.new()
-    file.open(DATA, File.READ)
-    tournament = parse_json(file.get_as_text())
-    file.close()
+    tournament = JSON.parse_string(FileAccess.get_file_as_string(DATA))
     tournament.steps = tournament.rounds + 1
     tournament.system = "SWISS"
     for one in tournament.games:
@@ -213,7 +212,7 @@ func standings_after(round_number):
                 tiebreak[game.black] += points[game.white]
         for name in players:
             order.append({"name": name, "points": points[name], "tiebreak": tiebreak[name]})
-        order.sort_custom(self, "_ahead")
+        order.sort_custom(_ahead)
     for i in order.size():
         var one = order[i]
         var before = order[i - 1] if i else null
@@ -248,7 +247,7 @@ func games_of(round_number):
 # Played, in play or still to come, from its games
 func state_of(round_number):
     var round_games = games_of(round_number)
-    if round_games.empty():
+    if round_games.is_empty():
         return "Upcoming"
     for game in round_games:
         if game.state != "Done":
@@ -297,7 +296,7 @@ func _show():
 # A knockout puts its bracket where the standings are, for the organizer and
 # in the second tab of the player
 func _show_bracket():
-    var knockout = !columns.empty()
+    var knockout = !columns.is_empty()
     for box in [standings, pairings.get_node("Standings")]:
         box.get_node("Captions").visible = !knockout
         box.get_node("Scroll").visible = !knockout
@@ -315,7 +314,7 @@ func _show_bracket():
     pairings.get_node("Bracket/View").show_bracket(columns, names)
     standings.get_node("Header/After").text = tr("de %s a la final") % tr(Bracket.column_name(columns[0])).to_lower() if columns.size() > 1 else ""
     var rule = tr("Pasa quien gana; si empatan, pasa Morqua.")
-    var wide = view.rect_min_size.x > standings.get_node("Bracket").rect_min_size.x
+    var wide = view.custom_minimum_size.x > standings.get_node("Bracket").custom_minimum_size.x
     standings.get_node("Footer/Note").text = tr("Desliza el cuadro para ver hasta la final.") if wide else rule
     notes[false] = rule
 
@@ -349,11 +348,11 @@ func _show_round(panel, round_number, for_player):
     for number in range(1, tournament.steps + 1):
         if number > 1:
             line.add_child(_link(number <= tournament.round))
-        var step = RoundStep.instance()
+        var step = RoundStep.instantiate()
         step.number = number
         step.state = state_of(number) if live else "Done" if number < tournament.round else "Live" if number == tournament.round else "Upcoming"
         step.selected = number == round_number
-        step.connect("pressed", self, "_show_round", [panel, number, for_player])
+        step.pressed.connect(_show_round.bind(panel, number, for_player))
         line.add_child(step)
         # The final has a letter, not a number
         if number > tournament.rounds:
@@ -366,18 +365,18 @@ func _show_round(panel, round_number, for_player):
     var points = points_before(round_number)
     var counts = {"Live": 0, "Done": 0, "Waiting": 0}
     for game in games_of(round_number):
-        var row = PairingRow.instance()
+        var row = PairingRow.instantiate()
         var is_mine = for_player and tournament.me in [game.white, game.black]
         row.state = game.state
         row.emphasis = "Mine" if is_mine else "None"
         rows.add_child(row)
-        var knockout = !columns.empty()
+        var knockout = !columns.is_empty()
         var white_points = "" if knockout else half(points.get(game.white, 0.0))
         var black_points = "" if knockout else half(points.get(game.black, 0.0))
         row.show_game(game.table, game.white, white_points, game.black, black_points, game.result, game.moves)
         if is_mine and game.state == "Live":
             row.name_action(tr("Volver"))
-        row.connect("chosen", self, "_watch", [game])
+        row.chosen.connect(_watch.bind(game))
         counts[game.state] += 1
 
     _show_final(panel.get_node("Pairings/Final" if for_player else "Final"), round_number)
@@ -426,11 +425,11 @@ func _show_final(block, round_number):
 # The game of the final as the archive keeps it. It is kept as it ends, so
 # it may come just before the condition does: it is asked again once
 func _on_final_archived(code, body):
-    var game = JSON.parse(body).result if code == 200 else null
+    var game = JSON.parse_string(body) if code == 200 else null
     var condition = game.get("winCondition", "") if game is Dictionary else ""
     if condition == "" and code == 200 and !final_asked_again:
         final_asked_again = true
-        yield(get_tree().create_timer(1.0), "timeout")
+        await get_tree().create_timer(1.0).timeout
         Server.get_archived_game(final_asked, self, "_on_final_archived")
         return
     final_how = condition
@@ -455,11 +454,11 @@ func _what_comes(still):
 
 func _link(played):
     var link = Control.new()
-    link.rect_min_size = Vector2(18, 48)
+    link.custom_minimum_size = Vector2(18, 48)
     link.mouse_filter = MOUSE_FILTER_IGNORE
     var line = ColorRect.new()
-    line.rect_position = Vector2(0, 23)
-    line.rect_size = Vector2(18, 1)
+    line.position = Vector2(0, 23)
+    line.size = Vector2(18, 1)
     line.color = LINK_PLAYED if played else LINK_AHEAD
     line.mouse_filter = MOUSE_FILTER_IGNORE
     link.add_child(line)
@@ -470,7 +469,7 @@ func _link(played):
 
 func _fill_standings(list, for_player):
     for one in standings_after(tournament.round - 1):
-        var row = StandingRow.instance()
+        var row = StandingRow.instantiate()
         row.emphasis = "Mine" if for_player and one.name == tournament.me else "None"
         list.add_child(row)
         row.show_player(one.rank, one.name, half(one.points), half(one.tiebreak))
@@ -530,14 +529,14 @@ func _fill_mine():
     for played in games:
         if played.state != "Done" or not me in [played.white, played.black]:
             continue
-        var row = GameRow.instance()
+        var row = GameRow.instantiate()
         var won = POINTS[played.result][0 if played.white == me else 1]
         row.result = "Win" if won == 1 else "Draw" if won == 0.5 else "Loss"
         list.add_child(row)
         row.show_game(played.round, "Ninquë" if played.white == me else "Morqua", played.black if played.white == me else played.white, played.result)
         if played.round > tournament.rounds:
             row.get_node("Cells/Round").text = "F"
-        row.connect("chosen", self, "_watch", [played])
+        row.chosen.connect(_watch.bind(played))
     var later = range(tournament.round + 1, tournament.rounds + 1)
     var words = []
     for number in later:
@@ -546,7 +545,7 @@ func _fill_mine():
     if later.size() == 1:
         note = tr("La ronda %s aparecerá aquí al jugarse.") % words[0]
     elif later.size() > 1:
-        note = tr("Las rondas %s y %s aparecerán aquí al jugarse.") % [", ".join(words.slice(0, words.size() - 2)), words[-1]]
+        note = tr("Las rondas %s y %s aparecerán aquí al jugarse.") % [", ".join(words.slice(0, words.size() - 1)), words[-1]]
     if reach:
         note = ""
         # Still in, before the final: the next match shows once this one ends
@@ -557,7 +556,7 @@ func _fill_mine():
 
 # How far the player has got in a knockout, null in the other systems
 func _my_reach():
-    if columns.empty():
+    if columns.is_empty():
         return null
     return Bracket.reach_of(columns, int(Server.tournament.get("me", 0)))
 
@@ -591,8 +590,8 @@ func _show_view(for_organizer):
 
 func _show_tab(show_pairings):
     pairings.get_node("Pairings").visible = show_pairings
-    pairings.get_node("Standings").visible = not show_pairings and columns.empty()
-    pairings.get_node("Bracket").visible = not show_pairings and !columns.empty()
+    pairings.get_node("Standings").visible = not show_pairings and columns.is_empty()
+    pairings.get_node("Bracket").visible = not show_pairings and !columns.is_empty()
     pairings.get_node("Footer/Note").text = notes[show_pairings]
     pairings.get_node("Header/TabsMargin/Tabs/Pairings").selected = show_pairings
     pairings.get_node("Header/TabsMargin/Tabs/Standings").selected = not show_pairings
@@ -621,7 +620,7 @@ func _watch_mine():
 func _watch(game):
     if !live:
         Match.start_demo()
-        get_tree().change_scene("res://Game.tscn")
+        get_tree().change_scene_to_file("res://Game.tscn")
         return
     if !game.room or opening or has_node("ReadyDialog"):
         return
@@ -648,7 +647,7 @@ func _get_ready():
     ready_room = game.room
     opening = game.room
     var dialog = load("res://ui/ReadyDialog.gd").call_to(self, Server.tournament, game)
-    dialog.connect("expired", self, "_on_ready_expired")
+    dialog.expired.connect(_on_ready_expired)
 
 
 # The minute ran out: the game is over, and so is its room
@@ -662,7 +661,7 @@ func _on_notification(message):
     if !opening:
         return
     if TournamentGames.opens(message):
-        get_tree().change_scene("res://Game.tscn")
+        get_tree().change_scene_to_file("res://Game.tscn")
     # Watched while its players got ready, and nobody did: there is nothing
     # to see
     elif message.type == "GameFinished" and !has_node("ReadyDialog"):
@@ -674,7 +673,7 @@ func _on_notification(message):
 # its button: the bots of an organizer would go with it
 func _unhandled_input(event):
     if event.is_action_pressed("ui_cancel") and !live:
-        get_tree().set_input_as_handled()
+        get_viewport().set_input_as_handled()
         _back()
 
 
@@ -684,4 +683,4 @@ func _back():
     if live:
         Server.leave_room()
         Server.leave_tournament()
-    get_tree().change_scene("res://menus/MainMenu.tscn")
+    get_tree().change_scene_to_file("res://menus/MainMenu.tscn")

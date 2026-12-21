@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # A turn written in notation made on the board of Game as the mouse would,
 # taking and dropping with the same checks, so what cannot be dragged cannot
@@ -20,7 +20,7 @@ func play(text):
     var turn = Notation.normalize(text)
     var parsed = Notation.parse(turn)
 
-    if parsed.empty():
+    if parsed.is_empty():
         return tr("No entiendo «%s»") % text.strip_edges()
 
     if game.drag != game.Drag.IDLE:

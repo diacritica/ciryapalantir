@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # Turns are written as in Tak, the same way the server reads them:
 #
@@ -53,7 +53,7 @@ static func parse(turn):
     for digit in found.get_string(4):
         drops.append(int(digit))
 
-    if drops.empty():
+    if drops.is_empty():
         drops = [count]
 
     return {"from": parse_square(found.get_string(2)), "count": count, "step": STEPS[found.get_string(3)], "drops": drops}
@@ -74,7 +74,7 @@ static func parse_list(text):
 
         var turn = normalize(typed)
 
-        if parse(turn).empty():
+        if parse(turn).is_empty():
             return {"turns": turns, "error": TranslationServer.translate("No entiendo «%s»") % token}
 
         turns.append(turn)

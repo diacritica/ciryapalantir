@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # The bracket of a knockout, built again from what the server sends of it
 # (TournamentStatus in Protocol.md), which has no bracket of its own: the

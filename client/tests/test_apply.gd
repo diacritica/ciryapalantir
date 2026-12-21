@@ -102,11 +102,10 @@ func test_tampar_and_hallaciryar():
 # A whole game of games/, played from the opening with the fleets of 5x5:
 # every turn fits, as it did in the game
 func test_a_whole_game():
-    var file = File.new()
-    var path = ProjectSettings.globalize_path("res://").plus_file("../games/simple.txt")
-    check_equal("the game is there", OK, file.open(path, File.READ))
-    var parsed = Notation.parse_list(file.get_as_text())
-    file.close()
+    var path = ProjectSettings.globalize_path("res://").path_join("../games/simple.txt")
+    var file = FileAccess.open(path, FileAccess.READ)
+    check("the game is there", file != null)
+    var parsed = Notation.parse_list(file.get_as_text() if file else "")
     check_equal("understood", "", parsed.error)
 
     board = BoardState.new(5)

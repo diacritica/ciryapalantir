@@ -22,7 +22,7 @@ const FOLDERS = ["res://", "res://core", "res://menus", "res://table", "res://ui
 const SAME = [
     "Sandbox", "Demo", "Ninquë", "Morqua", "Username", "User", "ES", "EN", "·", "‹", "›", "5 min", "7 min", "5:00",
     "?????", "", "#", "Buchholz", "F", "play.cirya.me", "c3, Tb2, 3a1>12…", "◆ Henneth Annûn ◆", "◆ T4K ◆",
-    "«Yanta i tyalië na yanta i cuivië»", "Made with LOVE and Open Source | Visit cirya.me",
+    "«Yanta i tyalië na yanta i cuivië»", "[color=#FFC97D]Made with LOVE and Open Source[/color] | Visit cirya.me",
 ]
 
 func test_every_text_is_in_english():
@@ -53,8 +53,7 @@ func test_the_language_of_the_system():
 
 func _english():
     var texts = {}
-    var file = File.new()
-    file.open("res://i18n/texts.csv", File.READ)
+    var file = FileAccess.open("res://i18n/texts.csv", FileAccess.READ)
     file.get_csv_line()
 
     while !file.eof_reached():
@@ -63,7 +62,6 @@ func _english():
         if line.size() == 2:
             texts[line[0]] = line[1]
 
-    file.close()
     return texts
 
 # What tr() and translate() take in the code, the constants that go through
@@ -80,30 +78,21 @@ func _shown():
             shown += _matches("\\b(?:tr|translate)\\(\"([^\"]*)\"\\)", _read(path))
 
     for path in SCENES:
-        shown += _matches("(?m)^(?:text|placeholder_text|hint_tooltip) = \"([^\"]*)\"", _read(path))
+        shown += _matches("(?m)^(?:text|placeholder_text|tooltip_text) = \"([^\"]*)\"", _read(path))
 
     return shown
 
 func _scripts(folder):
     var paths = []
-    var dir = Directory.new()
-    dir.open(folder)
-    dir.list_dir_begin(true)
-    var name = dir.get_next()
 
-    while name:
+    for name in DirAccess.get_files_at(folder):
         if name.ends_with(".gd"):
-            paths.append(folder.plus_file(name))
-        name = dir.get_next()
+            paths.append(folder.path_join(name))
 
     return paths
 
 func _read(path):
-    var file = File.new()
-    file.open(path, File.READ)
-    var text = file.get_as_text()
-    file.close()
-    return text
+    return FileAccess.get_file_as_string(path)
 
 func _values(text):
     return _matches("(%[sd])", text)

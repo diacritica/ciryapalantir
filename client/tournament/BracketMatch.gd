@@ -1,4 +1,4 @@
-tool
+@tool
 extends Control
 
 # A match of the bracket of a knockout: the player with Ninquë above, the one
@@ -26,8 +26,8 @@ const LIVE_STYLES = {
     "Hover": preload("res://tournament/styles/bracket_match_live_hover.tres"),
 }
 
-export(String, "Done", "Live", "Upcoming") var state = "Done" setget set_state
-export(String, "None", "Hover") var emphasis = "None" setget set_emphasis
+@export_enum("Done", "Live", "Upcoming") var state: String = "Done": set = set_state
+@export_enum("None", "Hover") var emphasis: String = "None": set = set_emphasis
 
 # 1 when the player with Ninquë goes on, 2 for the one with Morqua, 0 for nobody
 var winner = 1
@@ -42,9 +42,9 @@ func _ready():
     $White/Name.set_message_translation(false)
     $Black/Name.set_message_translation(false)
     _show()
-    if not Engine.editor_hint:
-        connect("mouse_entered", self, "_hover", [true])
-        connect("mouse_exited", self, "_hover", [false])
+    if not Engine.is_editor_hint():
+        connect("mouse_entered", Callable(self, "_hover").bind(true))
+        connect("mouse_exited", Callable(self, "_hover").bind(false))
 
 
 func set_state(value):
@@ -69,7 +69,7 @@ func show_match(white, black, who_goes_on):
 
 func _show():
     var styles = LIVE_STYLES if state == "Live" else STYLES
-    $Background.add_stylebox_override("panel", styles[emphasis])
+    $Background.add_theme_stylebox_override("panel", styles[emphasis])
     for side in [1, 2]:
         var row = $White if side == 1 else $Black
         var label = row.get_node("Name")
@@ -82,7 +82,7 @@ func _show():
             colour = WAITING
         elif state == "Done":
             colour = WINNER if winner == side else LOSER
-        label.add_color_override("font_color", colour)
+        label.add_theme_color_override("font_color", colour)
         row.get_node("Mark").visible = state == "Done" and winner == side
     $White/Live.visible = state == "Live"
     mouse_default_cursor_shape = CURSOR_POINTING_HAND if _opens() else CURSOR_ARROW
@@ -99,5 +99,5 @@ func _hover(on):
 
 
 func _gui_input(event):
-    if event is InputEventMouseButton and event.button_index == BUTTON_LEFT and event.pressed and _opens():
+    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and _opens():
         emit_signal("chosen")

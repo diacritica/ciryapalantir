@@ -1,87 +1,80 @@
-[gd_scene load_steps=20 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://Board.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Game.gd" type="Script" id=3]
-[ext_resource path="res://Fleet.tscn" type="PackedScene" id=4]
-[ext_resource path="res://assets/dust.jpg" type="Texture" id=5]
-[ext_resource path="res://UI.tscn" type="PackedScene" id=6]
-[ext_resource path="res://assets/music/Shelter+Song+-+320bit.ogg" type="AudioStream" id=7]
-[ext_resource path="res://environment/candle-tavern.tscn" type="PackedScene" id=8]
-[ext_resource path="res://assets/interface/logo5.png" type="Texture" id=9]
-[ext_resource path="res://environment/table-tavern.tscn" type="PackedScene" id=10]
-[ext_resource path="res://environment/wood-mug.tscn" type="PackedScene" id=12]
-[ext_resource path="res://assets/sounds/undo.wav" type="AudioStream" id=13]
-[ext_resource path="res://assets/sounds/rotation.wav" type="AudioStream" id=14]
-[ext_resource path="res://assets/sounds/select.wav" type="AudioStream" id=15]
+[ext_resource type="PackedScene" path="res://Board.tscn" id="1"]
+[ext_resource type="Script" path="res://Game.gd" id="3"]
+[ext_resource type="PackedScene" path="res://Fleet.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/dust.jpg" id="5"]
+[ext_resource type="PackedScene" path="res://UI.tscn" id="6"]
+[ext_resource type="AudioStream" path="res://assets/music/Shelter+Song+-+320bit.ogg" id="7"]
+[ext_resource type="PackedScene" path="res://environment/candle-tavern.tscn" id="8"]
+[ext_resource type="Texture2D" path="res://assets/interface/logo5.png" id="9"]
+[ext_resource type="PackedScene" path="res://environment/table-tavern.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://environment/wood-mug.tscn" id="12"]
+[ext_resource type="AudioStream" path="res://assets/sounds/undo.wav" id="13"]
+[ext_resource type="AudioStream" path="res://assets/sounds/rotation.wav" id="14"]
+[ext_resource type="AudioStream" path="res://assets/sounds/select.wav" id="15"]
+[ext_resource type="Shader" path="res://environment/background_sky.gdshader" id="16"]
 
-[sub_resource type="PanoramaSky" id=1]
-radiance_size = 4
+[sub_resource type="ShaderMaterial" id="8"]
+shader = ExtResource("16")
+shader_parameter/color = Color(0.129412, 0.109804, 0.0666667, 1)
 
-[sub_resource type="Environment" id=2]
+[sub_resource type="Sky" id="9"]
+sky_material = SubResource("8")
+
+[sub_resource type="Environment" id="2"]
 background_mode = 1
-background_sky = SubResource( 1 )
-background_color = Color( 0.129412, 0.109804, 0.0666667, 1 )
-ambient_light_color = Color( 0.235294, 0.14902, 0.0196078, 1 )
-ambient_light_energy = 0.1
-fog_color = Color( 0.180392, 0.141176, 0.192157, 1 )
-fog_sun_color = Color( 0.74902, 0.466667, 0.0666667, 1 )
-fog_sun_amount = 1.0
-fog_depth_begin = 1.0
-fog_depth_end = 350.0
-fog_depth_curve = 0.87055
-fog_height_curve = 2.21914
+background_color = Color(0.129412, 0.109804, 0.0666667, 1)
+sky = SubResource("9")
+ambient_light_source = 3
+reflected_light_source = 2
 tonemap_mode = 1
 tonemap_white = 6.0
-ss_reflections_enabled = true
+ssr_enabled = true
 ssao_enabled = true
-ssao_edge_sharpness = 5.06
-dof_blur_far_enabled = true
-dof_blur_far_distance = 80.0
-dof_blur_far_transition = 35.0
-dof_blur_far_amount = 0.08
-dof_blur_far_quality = 0
-dof_blur_near_enabled = true
-dof_blur_near_distance = 1.0
-dof_blur_near_transition = 35.0
-dof_blur_near_amount = 1.0
-dof_blur_near_quality = 0
+ssao_intensity = 1.0
 glow_enabled = true
+glow_levels/2 = 0.0
+glow_levels/3 = 1.0
+glow_levels/4 = 0.0
+glow_levels/5 = 1.0
 glow_intensity = 2.0
 glow_strength = 0.68
 glow_bloom = 0.05
+glow_blend_mode = 2
 
-[sub_resource type="SpatialMaterial" id=3]
-flags_transparent = true
-flags_unshaded = true
-flags_albedo_tex_force_srgb = true
+[sub_resource type="CameraAttributesPractical" id="7"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 80.0
+dof_blur_far_transition = 35.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 1.0
+dof_blur_near_transition = 35.0
+dof_blur_amount = 0.08
+
+[sub_resource type="StandardMaterial3D" id="3"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_blend_mode = 1
-params_billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
-albedo_color = Color( 0.929412, 0.745098, 0.529412, 0.0392157 )
-albedo_texture = ExtResource( 5 )
+albedo_color = Color(0.929412, 0.745098, 0.529412, 0.0392157)
+albedo_texture = ExtResource("5")
+billboard_mode = 3
 
-[sub_resource type="ParticlesMaterial" id=4]
-emission_shape = 2
-emission_box_extents = Vector3( 1, 1, 1 )
-gravity = Vector3( 0, 0.31, 0 )
-angular_velocity = 26.5
+[sub_resource type="ParticleProcessMaterial" id="4"]
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angular_velocity_min = 26.5
+angular_velocity_max = 26.5
+gravity = Vector3(0, 0.31, 0)
 
-[sub_resource type="QuadMesh" id=5]
+[sub_resource type="QuadMesh" id="5"]
 
-[sub_resource type="BakedLightmapData" id=6]
-bounds = AABB( -22.6719, -3.92138, -19.6826, 45.3438, 7.84276, 39.3652 )
-cell_space_transform = Transform( 2, 0, 0, 0, 2, 0, 0, 0, 2, 45.3438, 7.84276, 39.3652 )
-cell_subdiv = 8
-octree = PoolByteArray( 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 )
+[node name="Game" type="Node3D"]
+script = ExtResource("3")
 
-[node name="Game" type="Spatial"]
-script = ExtResource( 3 )
-
-[node name="CameraPlayer1" type="Camera" parent="."]
-transform = Transform( 0.859566, -0.215895, 0.463181, -0.136837, 0.776039, 0.615662, -0.492365, -0.592581, 0.637514, 43, 56, 58 )
+[node name="CameraPlayer1" type="Camera3D" parent="."]
+transform = Transform3D(0.859566, -0.215895, 0.463181, -0.136837, 0.776039, 0.615662, -0.492365, -0.592581, 0.637514, 43, 56, 58)
 keep_aspect = 0
 current = true
 fov = 23.0
@@ -89,140 +82,152 @@ size = 20.0
 near = 1.0
 far = 120.0
 
-[node name="CameraPlayer2" type="Camera" parent="."]
-transform = Transform( -0.859565, 0.215895, -0.463181, -0.136837, 0.77604, 0.615661, 0.492365, 0.592582, -0.637514, -43, 56, -58 )
+[node name="CameraPlayer2" type="Camera3D" parent="."]
+transform = Transform3D(-0.859565, 0.215895, -0.463181, -0.136837, 0.77604, 0.615661, 0.492365, 0.592582, -0.637514, -43, 56, -58)
 keep_aspect = 0
 fov = 22.0
 size = 20.0
 near = 0.09
 far = 240.8
 
-[node name="SpotLight" type="SpotLight" parent="."]
-transform = Transform( 0.377408, 0.867381, -0.324366, 0.654092, -0.00173511, 0.756413, -0.655536, 0.497641, 0.568002, -5.7253, 17.7615, 11.4055 )
-light_color = Color( 0.870588, 0.619608, 0.372549, 1 )
-light_energy = 5.0
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(0.377408, 0.867381, -0.324366, 0.654092, -0.00173511, 0.756413, -0.655536, 0.497641, 0.568002, -5.7253, 17.7615, 11.4055)
+light_color = Color(0.870588, 0.619608, 0.372549, 1)
+light_energy = 7.85
 light_indirect_energy = 1.5
 light_specular = 0.53
 shadow_enabled = true
 shadow_bias = 0.03
-spot_range = 40.0
-spot_attenuation = 0.659754
+shadow_normal_bias = 4.0
+spot_range = 45.6
+spot_attenuation = 0.28
 spot_angle = 33.0
-spot_angle_attenuation = 0.116629
+spot_angle_attenuation = 8.5742
 
-[node name="light2" type="DirectionalLight" parent="."]
-transform = Transform( 0.976264, -0.195537, -0.0931378, 0.0881728, -0.0339643, 0.995526, 0.197826, 0.980108, 0.0159171, 9.20603, 5.7252, -14.5256 )
-light_color = Color( 0.576471, 0.4, 0.188235, 1 )
+[node name="light2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.976264, -0.195537, -0.0931378, 0.0881728, -0.0339643, 0.995526, 0.197826, 0.980108, 0.0159171, 9.20603, 5.7252, -14.5256)
+light_color = Color(0.576471, 0.4, 0.188235, 1)
 light_energy = 0.1
 light_indirect_energy = 0.0
-light_specular = 0.63
+light_specular = 0.02
 
-[node name="light4" type="SpotLight" parent="."]
-transform = Transform( 0.794083, -0.242187, 0.557474, -0.503252, -0.776303, 0.379594, 0.340836, -0.581979, -0.73833, 7.89064, 4.87363, -8.75398 )
-light_color = Color( 0.235, 0.195, 0.15, 1 )
-light_energy = 12.0
-spot_range = 29.2
+[node name="light4" type="SpotLight3D" parent="."]
+transform = Transform3D(0.794083, -0.242187, 0.557474, -0.503252, -0.776303, 0.379594, 0.340836, -0.581979, -0.73833, 7.89064, 4.87363, -8.75398)
+light_color = Color(0.235, 0.195, 0.15, 1)
+light_energy = 23.85
+spot_range = 31.0
+spot_attenuation = 0.48
 
-[node name="light5" type="SpotLight" parent="."]
-transform = Transform( 0.794083, -0.242187, 0.557474, -0.503252, -0.776303, 0.379594, 0.340836, -0.581979, -0.73833, -9.28696, 4.87363, -12.5739 )
-light_color = Color( 0.245, 0.19, 0.13, 1 )
-light_energy = 9.0
-spot_range = 29.2
+[node name="light5" type="SpotLight3D" parent="."]
+transform = Transform3D(0.794083, -0.242187, 0.557474, -0.503252, -0.776303, 0.379594, 0.340836, -0.581979, -0.73833, -9.28696, 4.87363, -12.5739)
+light_color = Color(0.245, 0.19, 0.13, 1)
+light_energy = 17.93
+spot_range = 31.0
+spot_attenuation = 0.48
 
-[node name="BlackFill" type="SpotLight" parent="."]
-transform = Transform( 0.894427, -0.39036, 0.218218, 0, 0.48795, 0.872872, -0.447214, -0.78072, 0.436436, -10.3265, 15.8, 4.07663 )
+[node name="BlackFill" type="SpotLight3D" parent="."]
+transform = Transform3D(0.894427, -0.39036, 0.218218, 0, 0.48795, 0.872872, -0.447214, -0.78072, 0.436436, -10.3265, 15.8, 4.07663)
 visible = false
-light_color = Color( 0.784314, 0.8, 0.847059, 1 )
-light_energy = 1.1
-spot_range = 30.0
+light_color = Color(0.784314, 0.8, 0.847059, 1)
+light_energy = 3.42
+spot_range = 32.4
 spot_angle = 25.0
+spot_attenuation = 0.64
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource( 2 )
+environment = SubResource("2")
+camera_attributes = SubResource("7")
 
-[node name="Board" parent="." instance=ExtResource( 1 )]
-transform = Transform( -1.62921e-07, 0, 1, 0, 1, 0, -1, 0, -1.62921e-07, 0.001, -0.4, 0 )
+[node name="Board" parent="." instance=ExtResource("1")]
+transform = Transform3D(-1.62921e-07, 0, 1, 0, 1, 0, -1, 0, -1.62921e-07, 0.001, -0.4, 0)
 
-[node name="Fleet" parent="." instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1913, -0.2, 3.39279 )
+[node name="Fleet" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1913, -0.2, 3.39279)
 
-[node name="Fleet2" parent="." instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3265, -0.2, -3.92337 )
+[node name="Fleet2" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3265, -0.2, -3.92337)
 colour = "B"
 
-[node name="UI" parent="." instance=ExtResource( 6 )]
+[node name="UI" parent="." instance=ExtResource("6")]
+layout_mode = 3
+anchors_preset = -1
 
-[node name="table-tavern2" parent="." instance=ExtResource( 10 )]
+[node name="table-tavern2" parent="." instance=ExtResource("10")]
 
-[node name="candle-tavern3" parent="." instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -22.4774, 2.45079, -4.20479 )
+[node name="candle-tavern3" parent="." instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.4774, 2.45079, -4.20479)
 
-[node name="candle-tavern4" parent="." instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 9.17533, 2.45079, -14.5009 )
+[node name="candle-tavern4" parent="." instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.17533, 2.45079, -14.5009)
 
-[node name="wood-mug3" parent="." instance=ExtResource( 12 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -13.3942, 2.49143, 9.55334 )
+[node name="wood-mug3" parent="." instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.3942, 2.49143, 9.55334)
 
-[node name="wood-mug4" parent="." instance=ExtResource( 12 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3939, 2.49143, -8.14082 )
+[node name="wood-mug4" parent="." instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3939, 2.49143, -8.14082)
 
-[node name="Pieces" type="Spatial" parent="."]
+[node name="Pieces" type="Node3D" parent="."]
 
-[node name="Particles" type="Particles" parent="."]
-transform = Transform( -2.33257, 0.0135155, 0, -0.0042608, -0.735348, 0, 0, 0, 2.78824, 43.0896, 53.7048, 55.9459 )
-material_override = SubResource( 3 )
-use_in_baked_light = true
+[node name="Particles" type="GPUParticles3D" parent="."]
+transform = Transform3D(-2.33257, 0.0135155, 0, -0.0042608, -0.735348, 0, 0, 0, 2.78824, 43.0896, 53.7048, 55.9459)
+material_override = SubResource("3")
 lifetime = 10.0
 preprocess = 0.61
 speed_scale = 0.1
-process_material = SubResource( 4 )
-draw_pass_1 = SubResource( 5 )
+fixed_fps = 0
+local_coords = true
+process_material = SubResource("4")
+draw_pass_1 = SubResource("5")
 
-[node name="Particles2" type="Particles" parent="."]
-transform = Transform( -1.36, 0.00788021, 0, -0.0042608, -0.735348, 0, 0, 0, 0.776287, -41.6685, 55.0146, -56.0558 )
-material_override = SubResource( 3 )
-use_in_baked_light = true
+[node name="Particles2" type="GPUParticles3D" parent="."]
+transform = Transform3D(-1.36, 0.00788021, 0, -0.0042608, -0.735348, 0, 0, 0, 0.776287, -41.6685, 55.0146, -56.0558)
+material_override = SubResource("3")
 amount = 10
 lifetime = 10.0
 preprocess = 0.61
 speed_scale = 0.1
+fixed_fps = 0
+local_coords = true
 explosiveness = 0.5
-process_material = SubResource( 4 )
-draw_pass_1 = SubResource( 5 )
+process_material = SubResource("4")
+draw_pass_1 = SubResource("5")
 
 [node name="select" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource( 15 )
+area_mask = 1
+unit_size = 1.0
+stream = ExtResource("15")
 attenuation_model = 3
 
 [node name="undo" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource( 13 )
+area_mask = 1
+unit_size = 1.0
+stream = ExtResource("13")
 attenuation_model = 3
 
 [node name="piecerotation" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource( 14 )
+area_mask = 1
+unit_size = 1.0
+stream = ExtResource("14")
 attenuation_model = 3
 
 [node name="ambient" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource( 7 )
+area_mask = 1
+unit_size = 1.0
+stream = ExtResource("7")
 attenuation_model = 3
 max_db = -15.0
 autoplay = true
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="."]
 visible = false
+size = Vector3(2, 2, 2)
 box_projection = true
 enable_shadows = true
 
-[node name="BakedLightmap" type="BakedLightmap" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94513, 3.01288, -0.115906 )
-extents = Vector3( 22.67, 3.92, 19.68 )
-capture_cell_size = 1.0
-light_data = SubResource( 6 )
-
-[node name="sandboxlogo" type="Sprite" parent="."]
+[node name="sandboxlogo" type="Sprite2D" parent="."]
 visible = false
-position = Vector2( 1743.86, 88.1135 )
-scale = Vector2( 0.425685, 0.420853 )
-texture = ExtResource( 9 )
+position = Vector2(1743.86, 88.1135)
+scale = Vector2(0.425685, 0.420853)
+texture = ExtResource("9")
 
 [editable path="UI"]

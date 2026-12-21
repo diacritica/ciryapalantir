@@ -8,7 +8,7 @@
 # and in the last ones two bots of the client play each other. Between them,
 # the lobby of a tournament, for its organizer and for a player, a player who
 # gets ready for its first game, and one who loses its game in the middle and
-# comes back to it with the code of the tournament. Set GODOT to the Godot 3.5
+# comes back to it with the code of the tournament. Set GODOT to the Godot 4.8
 # binary.
 
 cd "$(dirname "$0")/../.." || exit 1
@@ -33,7 +33,7 @@ ROOM=$(new_room)
 "$BIN/bot" -server "127.0.0.1:$PORT" -room "$ROOM" > "$BIN/bot.log" 2>&1 &
 
 for script in e2e_player e2e_spectator; do
-    output=$("$GODOT" --no-window --path client -s "tests/$script.gd" -- --server="127.0.0.1:$PORT" --profile="$script" --room="$ROOM" 2>&1) || status=1
+    output=$("$GODOT" --headless --path client -s "tests/$script.gd" -- --server="127.0.0.1:$PORT" --profile="$script" --room="$ROOM" 2>&1) || status=1
     echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
     echo "$output" | grep -q "SCRIPT ERROR" && status=1
 done
@@ -41,24 +41,24 @@ done
 # White gives up in the middle of a game
 ROOM=$(new_room)
 "$BIN/bot" -server "127.0.0.1:$PORT" -room "$ROOM" -delay 200ms > "$BIN/bot-resign.log" 2>&1 &
-output=$("$GODOT" --no-window --path client -s tests/e2e_resign.gd -- --server="127.0.0.1:$PORT" --profile=e2e_resign --room="$ROOM" 2>&1) || status=1
+output=$("$GODOT" --headless --path client -s tests/e2e_resign.gd -- --server="127.0.0.1:$PORT" --profile=e2e_resign --room="$ROOM" 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 
 # A tournament made from the menu, with the bots of the client, a knockout
 # followed to its champion, and another one made here that a player enters
 # with its code
-output=$("$GODOT" --no-window --path client -s tests/e2e_tournament.gd -- --server="127.0.0.1:$PORT" --profile=e2e_organizer 2>&1) || status=1
+output=$("$GODOT" --headless --path client -s tests/e2e_tournament.gd -- --server="127.0.0.1:$PORT" --profile=e2e_organizer 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
-output=$("$GODOT" --no-window --path client -s tests/e2e_tournament.gd -- --server="127.0.0.1:$PORT" --profile=e2e_organizer --knockout 2>&1) || status=1
+output=$("$GODOT" --headless --path client -s tests/e2e_tournament.gd -- --server="127.0.0.1:$PORT" --profile=e2e_organizer --knockout 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 curl -s -c "$BIN/cookies" -X PUT "http://127.0.0.1:$PORT/users" > /dev/null
 CODE=$(curl -s -b "$BIN/cookies" -X PUT "http://127.0.0.1:$PORT/tournaments" \
     -d '{"name": "E2E", "organizer": "e2e", "clocks": {"rounds": 300, "final": 420}, "hennethAnnun": {"rounds": false, "final": false}}' |
     sed 's/.*"id":"\([^"]*\)".*/\1/')
-output=$("$GODOT" --no-window --path client -s tests/e2e_tournament.gd -- --server="127.0.0.1:$PORT" --profile=e2e_entrant --code="$CODE" 2>&1) || status=1
+output=$("$GODOT" --headless --path client -s tests/e2e_tournament.gd -- --server="127.0.0.1:$PORT" --profile=e2e_entrant --code="$CODE" 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 
@@ -67,11 +67,11 @@ echo "$output" | grep -q "SCRIPT ERROR" && status=1
 # think a while, so that the player sees the end of its game before the
 # second round
 rm -f "$BIN/code"
-"$GODOT" --no-window --path client -s tests/e2e_ready.gd -- --server="127.0.0.1:$PORT" --profile=e2e_host --code-file="$BIN/code" --players=4 > "$BIN/host.log" 2>&1 &
+"$GODOT" --headless --path client -s tests/e2e_ready.gd -- --server="127.0.0.1:$PORT" --profile=e2e_host --code-file="$BIN/code" --players=4 > "$BIN/host.log" 2>&1 &
 HOST=$!
 for i in $(seq 60); do [ -s "$BIN/code" ] && break; sleep 0.5; done
 "$BIN/bot" -server "127.0.0.1:$PORT" -tournament "$(cat "$BIN/code")" -bots 3 -delay 200ms > "$BIN/bot-tournament.log" 2>&1 &
-output=$("$GODOT" --no-window --path client -s tests/e2e_ready.gd -- --server="127.0.0.1:$PORT" --profile=e2e_ready --code="$(cat "$BIN/code")" 2>&1) || status=1
+output=$("$GODOT" --headless --path client -s tests/e2e_ready.gd -- --server="127.0.0.1:$PORT" --profile=e2e_ready --code="$(cat "$BIN/code")" 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 wait $HOST || status=1
@@ -81,12 +81,12 @@ grep -q "SCRIPT ERROR" "$BIN/host.log" && status=1
 # A player loses its game in the middle, as when the window closes, and comes
 # back with the code of the tournament, to the same game
 rm -f "$BIN/code"
-"$GODOT" --no-window --path client -s tests/e2e_ready.gd -- --server="127.0.0.1:$PORT" --profile=e2e_host_return --code-file="$BIN/code" --players=4 --name="Torneo de Invierno del Palantir" > "$BIN/host-return.log" 2>&1 &
+"$GODOT" --headless --path client -s tests/e2e_ready.gd -- --server="127.0.0.1:$PORT" --profile=e2e_host_return --code-file="$BIN/code" --players=4 --name="Torneo de Invierno del Palantir" > "$BIN/host-return.log" 2>&1 &
 HOST=$!
 for i in $(seq 60); do [ -s "$BIN/code" ] && break; sleep 0.5; done
 "$BIN/bot" -server "127.0.0.1:$PORT" -tournament "$(cat "$BIN/code")" -bots 3 -delay 200ms > "$BIN/bot-return.log" 2>&1 &
 for part in first second; do
-    output=$("$GODOT" --no-window --path client -s tests/e2e_return.gd -- --server="127.0.0.1:$PORT" --profile=e2e_return --part=$part --code="$(cat "$BIN/code")" --state-file="$BIN/return.json" 2>&1) || status=1
+    output=$("$GODOT" --headless --path client -s tests/e2e_return.gd -- --server="127.0.0.1:$PORT" --profile=e2e_return --part=$part --code="$(cat "$BIN/code")" --state-file="$BIN/return.json" 2>&1) || status=1
     echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
     echo "$output" | grep -q "SCRIPT ERROR" && status=1
 done
@@ -98,40 +98,40 @@ grep -q "SCRIPT ERROR" "$BIN/host-return.log" && status=1
 ROOM=$(new_room)
 MOVES=$(sed -n 's/^const BLACK = "\(.*\)"$/\1/p' client/tests/e2e_nosse.gd)
 "$BIN/bot" -server "127.0.0.1:$PORT" -room "$ROOM" -moves "$MOVES" > "$BIN/bot-nosse.log" 2>&1 &
-output=$("$GODOT" --no-window --path client -s tests/e2e_nosse.gd -- --server="127.0.0.1:$PORT" --profile=e2e_nosse --room="$ROOM" 2>&1) || status=1
+output=$("$GODOT" --headless --path client -s tests/e2e_nosse.gd -- --server="127.0.0.1:$PORT" --profile=e2e_nosse --room="$ROOM" 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 
 # The clock and the rule chosen in the menu, locked once the bot sits
 ROOM=$(new_room)
-output=$("$GODOT" --no-window --path client -s tests/e2e_config.gd -- --server="127.0.0.1:$PORT" --profile=e2e_config --room="$ROOM" --bot="$BIN/bot" 2>&1) || status=1
+output=$("$GODOT" --headless --path client -s tests/e2e_config.gd -- --server="127.0.0.1:$PORT" --profile=e2e_config --room="$ROOM" --bot="$BIN/bot" 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 
 # The Henneth Annûn rule up to the turns of the hallaciryar, against a bot started by the test
 ROOM=$(new_room)
-output=$("$GODOT" --no-window --path client -s tests/e2e_henneth.gd -- --server="127.0.0.1:$PORT" --profile=e2e_henneth --room="$ROOM" --bot="$BIN/bot" 2>&1) || status=1
+output=$("$GODOT" --headless --path client -s tests/e2e_henneth.gd -- --server="127.0.0.1:$PORT" --profile=e2e_henneth --room="$ROOM" --bot="$BIN/bot" 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 
 # The rematch at the end of a game, accepted and refused
 for answer in yes no; do
     ROOM=$(new_room)
-    output=$("$GODOT" --no-window --path client -s tests/e2e_rematch.gd -- --server="127.0.0.1:$PORT" --profile=e2e_rematch_$answer --room="$ROOM" --bot="$BIN/bot" --answer=$answer 2>&1) || status=1
+    output=$("$GODOT" --headless --path client -s tests/e2e_rematch.gd -- --server="127.0.0.1:$PORT" --profile=e2e_rematch_$answer --room="$ROOM" --bot="$BIN/bot" --answer=$answer 2>&1) || status=1
     echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
     echo "$output" | grep -q "SCRIPT ERROR" && status=1
 done
 
 # A game against the bot of the client, started from the menu
 ROOM=$(new_room)
-output=$("$GODOT" --no-window --path client -s tests/e2e_local_bot.gd -- --server="127.0.0.1:$PORT" --profile=e2e_local_bot --room="$ROOM" 2>&1) || status=1
+output=$("$GODOT" --headless --path client -s tests/e2e_local_bot.gd -- --server="127.0.0.1:$PORT" --profile=e2e_local_bot --room="$ROOM" 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
 
 # Two bots of the client play each other through the server, with the usual rules and with T4K and Henneth Annûn
 for rules in usual t4k; do
     ROOM=$(new_room)
-    output=$("$GODOT" --no-window --path client -s tests/e2e_bots.gd -- --server="127.0.0.1:$PORT" --profile=e2e_bots_$rules --room="$ROOM" --rules=$rules 2>&1) || status=1
+    output=$("$GODOT" --headless --path client -s tests/e2e_bots.gd -- --server="127.0.0.1:$PORT" --profile=e2e_bots_$rules --room="$ROOM" --rules=$rules 2>&1) || status=1
     echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
     echo "$output" | grep -q "SCRIPT ERROR" && status=1
 done

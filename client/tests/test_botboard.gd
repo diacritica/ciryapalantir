@@ -110,7 +110,7 @@ func test_height():
 
     for move in board.moves():
         if move.find("a3") != -1:
-            carried = max(carried, int(move[0]) if move[0].is_valid_integer() else 1)
+            carried = max(carried, int(move[0]) if move[0].is_valid_int() else 1)
 
     check_equal("it carries five at most", 5, carried)
 
@@ -191,9 +191,9 @@ func test_random_games():
 
         while played < 300:
             var moves = board.moves()
-            check("game %d turn %d has turns" % [game, board.turn], !moves.empty())
+            check("game %d turn %d has turns" % [game, board.turn], !moves.is_empty())
 
-            if moves.empty():
+            if moves.is_empty():
                 return
 
             mover = board.player()

@@ -2,7 +2,7 @@ extends SceneTree
 
 # Runs every test_ method of the tests/test_*.gd files. From the client folder:
 #
-#   godot --no-window --path . -s tests/run.gd
+#   godot --headless --path . -s tests/run.gd
 #
 # It exits with 1 when a test fails
 
@@ -15,7 +15,7 @@ func _init():
     for path in _test_files():
         var script = load(path)
 
-        if !script or !script.can_instance():
+        if !script or !script.can_instantiate():
             print("FAIL %s does not load" % path.get_file())
             failures += 1
             continue
@@ -39,15 +39,10 @@ func _init():
 
 func _test_files():
     var files = []
-    var dir = Directory.new()
-    dir.open("res://tests")
-    dir.list_dir_begin(true)
 
-    var name = dir.get_next()
-    while name:
+    for name in DirAccess.get_files_at("res://tests"):
         if name.begins_with("test_") and name.ends_with(".gd"):
             files.append("res://tests/" + name)
-        name = dir.get_next()
 
     files.sort()
     return files

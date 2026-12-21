@@ -1,4 +1,4 @@
-tool
+@tool
 extends Control
 
 # A square frame to upload an image, with what to do and the size it should
@@ -19,8 +19,8 @@ const FILLED_FRAME = preload("res://ui/styles/image_picker_filled.tres")
 const DASH = 10.0
 const EXTENSIONS = ["png", "jpg", "jpeg"]
 
-export(String, "Empty", "Filled") var state = "Empty" setget set_state
-export(Texture) var image setget set_image
+@export_enum("Empty", "Filled") var state: String = "Empty": set = set_state
+@export var image: Texture2D: set = set_image
 
 # What the web keeps alive while the browser chooses and reads the file
 var web = {}
@@ -28,10 +28,10 @@ var web = {}
 
 func _ready():
     _show()
-    if not Engine.editor_hint:
+    if not Engine.is_editor_hint():
         $Frame.mouse_filter = MOUSE_FILTER_STOP
         $Frame.mouse_default_cursor_shape = CURSOR_POINTING_HAND
-        $Frame.connect("gui_input", self, "_on_frame_input")
+        $Frame.gui_input.connect(_on_frame_input)
 
 
 func set_state(value):
@@ -50,18 +50,18 @@ func _show():
     $Frame/Glyph.visible = state == "Empty"
     $Action.text = tr("Sube una imagen") if state == "Empty" else tr("Cambiar imagen")
     $Size.text = tr("Cuadrada, PNG o JPG · 512 × 512 px")
-    update()
+    queue_redraw()
 
 
 # ---- Choosing the file
 
 func _on_frame_input(event):
-    if event is InputEventMouseButton and event.button_index == BUTTON_LEFT and event.pressed:
+    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
         choose()
 
 
 func choose():
-    if OS.has_feature("JavaScript"):
+    if OS.has_feature("web"):
         _choose_on_the_web()
     else:
         _choose_in_godot()
@@ -76,22 +76,22 @@ func _patterns():
 
 func _choose_in_godot():
     var dialog = FileDialog.new()
-    dialog.mode = FileDialog.MODE_OPEN_FILE
+    dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
     dialog.access = FileDialog.ACCESS_FILESYSTEM
-    dialog.filters = PoolStringArray(["%s ; PNG, JPG" % PoolStringArray(_patterns()).join(", ")])
-    dialog.window_title = tr("Imagen del torneo")
-    dialog.connect("file_selected", self, "_load_file")
-    dialog.connect("popup_hide", dialog, "queue_free")
+    dialog.filters = PackedStringArray(["%s ; PNG, JPG" % ", ".join(PackedStringArray(_patterns()))])
+    dialog.title = tr("Imagen del torneo")
+    dialog.file_selected.connect(_load_file)
+    # It goes once it closes, with a file or without
+    dialog.visibility_changed.connect(func(): if not dialog.visible: dialog.queue_free())
     add_child(dialog)
     dialog.popup_centered_ratio(0.6)
 
 
 func _choose_on_the_web():
-    var js = Engine.get_singleton("JavaScript")
-    var input = js.get_interface("document").createElement("input")
+    var input = JavaScriptBridge.get_interface("document").createElement("input")
     input.type = "file"
     input.accept = "image/png,image/jpeg"
-    web = {"input": input, "changed": js.create_callback(self, "_on_web_chosen")}
+    web = {"input": input, "changed": JavaScriptBridge.create_callback(_on_web_chosen)}
     input.addEventListener("change", web.changed)
     input.click()
 
@@ -100,9 +100,8 @@ func _on_web_chosen(_args):
     var file = web.input.files.item(0)
     if not file:
         return
-    var js = Engine.get_singleton("JavaScript")
-    web.reader = js.create_object("FileReader")
-    web.read = js.create_callback(self, "_on_web_read")
+    web.reader = JavaScriptBridge.create_object("FileReader")
+    web.read = JavaScriptBridge.create_callback(_on_web_read)
     web.reader.addEventListener("load", web.read)
     web.reader.readAsDataURL(file)
 
@@ -127,8 +126,7 @@ func _load_file(path):
 
 
 func _use(picture):
-    var texture = ImageTexture.new()
-    texture.create_from_image(picture)
+    var texture = ImageTexture.create_from_image(picture)
     self.image = texture
     self.state = "Filled"
     emit_signal("chosen", texture)
@@ -138,10 +136,10 @@ func _use(picture):
 
 # The frame: its fill, the image when there is one, and its edge on top
 func _draw():
-    var rect = Rect2($Frame.rect_position, $Frame.rect_size)
+    var rect = Rect2($Frame.position, $Frame.size)
     var style = EMPTY_FRAME if state == "Empty" else FILLED_FRAME
     var fill = style.duplicate()
-    for side in [MARGIN_LEFT, MARGIN_TOP, MARGIN_RIGHT, MARGIN_BOTTOM]:
+    for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
         fill.set_border_width(side, 0)
     draw_style_box(fill, rect)
     if state == "Filled" and image:

@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # The player moves the head to look at the board from another place: while A
 # or D is held the camera slides to the left or to the right, and while W or S
@@ -21,10 +21,10 @@ extends Reference
 
 # The farthest the camera goes each way. It rests looking down at about 38
 # degrees: it rises to about 74 and sinks to about 13
-const MAX_LEFT = deg2rad(48.0)
-const MAX_RIGHT = deg2rad(36.0)
-const MAX_UP = deg2rad(36.0)
-const MAX_DOWN = deg2rad(25.0)
+const MAX_LEFT = deg_to_rad(48.0)
+const MAX_RIGHT = deg_to_rad(36.0)
+const MAX_UP = deg_to_rad(36.0)
+const MAX_DOWN = deg_to_rad(25.0)
 # How fast it gets there: every second the distance left shrinks by this
 # rate, so it starts quickly and settles softly
 const RATE = 6.0
@@ -42,7 +42,8 @@ const SHARP_BEYOND = 12.0
 var camera
 var eye
 var pivot
-var environment
+# The depth of field of the scene, in the attributes of its camera
+var attributes
 # Every node that moves, and where the scene put it (global transforms)
 var nodes = []
 var bases = []
@@ -57,10 +58,10 @@ var zoom = 1.0
 var zoom_target = 1.0
 
 func _init(game):
-    camera = game.get_viewport().get_camera()
+    camera = game.get_viewport().get_camera_3d()
     eye = game.get_node("View3D").get_child(0)
     pivot = game.get_node("Board").global_transform.origin
-    environment = game.get_node("WorldEnvironment").environment
+    attributes = game.get_node("WorldEnvironment").camera_attributes
     var from = camera.global_transform.origin - pivot
     across = from.cross(Vector3.UP).normalized()
     side = sign(camera.global_transform.basis.x.dot(Vector3.UP.cross(from)))
@@ -102,10 +103,10 @@ func update(delta, direction):
 
     for index in range(nodes.size()):
         var base = bases[index]
-        nodes[index].global_transform = Transform(turn * base.basis, pivot + turn.xform(base.origin - pivot) / zoom)
+        nodes[index].global_transform = Transform3D(turn * base.basis, pivot + turn * (base.origin - pivot) / zoom)
 
     eye.global_transform = camera.global_transform
     _sharpen()
 
 func _sharpen():
-    environment.dof_blur_far_distance = camera.global_transform.origin.distance_to(pivot) + SHARP_BEYOND
+    attributes.dof_blur_far_distance = camera.global_transform.origin.distance_to(pivot) + SHARP_BEYOND

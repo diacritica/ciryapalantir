@@ -17,9 +17,9 @@ func setup():
     game = load("res://Match.gd").new()
     game.Server = server
     game.new_board(5)
-    game.connect("turn_played", self, "_on_turn_played")
-    game.connect("opponent_played", self, "_on_opponent_played")
-    game.connect("turn_refused", self, "_on_turn_refused")
+    game.connect("turn_played", Callable(self, "_on_turn_played"))
+    game.connect("opponent_played", Callable(self, "_on_opponent_played"))
+    game.connect("turn_refused", Callable(self, "_on_turn_refused"))
 
 func teardown():
     game.free()
@@ -155,8 +155,8 @@ func test_game_over():
 func test_follow_a_started_game():
     var statuses = []
     var histories = []
-    game.connect("status_received", self, "_keep_status", [statuses])
-    game.connect("history", self, "_keep", [histories])
+    game.connect("status_received", Callable(self, "_keep_status").bind(statuses))
+    game.connect("history", Callable(self, "_keep").bind(histories))
     game.player = 2
 
     game._on_notification({"type": "StatusResponse", "status": {"state": "NOT_STARTED"}})

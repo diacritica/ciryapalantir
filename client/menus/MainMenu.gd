@@ -27,12 +27,12 @@ const BOT_NAME = "Bot local"
 const LANGUAGE_CHOSEN = Color(1, 0.788235, 0.490196)
 const LANGUAGE_OTHER = Color(0.631373, 0.631373, 0.631373)
 
-onready var Server = get_node("/root/Server")
-onready var Match = get_node("/root/Match")
-onready var Settings = get_node("/root/Settings")
-onready var WhiteButton = $CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton
-onready var BlackButton = $CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton
-onready var Config = $CreateGame/Panel/Margin/Form/Config
+@onready var Server = get_node("/root/Server")
+@onready var Match = get_node("/root/Match")
+@onready var Settings = get_node("/root/Settings")
+@onready var WhiteButton = $CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton
+@onready var BlackButton = $CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton
+@onready var Config = $CreateGame/Panel/Margin/Form/Config
 
 # The configuration of the room as the server has it, and the seats taken
 var config = {"clock": 300, "hennethAnnun": false, "tak": false, "size": 5}
@@ -46,28 +46,28 @@ var bot_started = false
 var tournament_clocks = {"Rounds": 300, "Final": 420}
 
 func _ready():
-    Server.connect("user_logged", self, "_on_user_logged")
-    Server.connect("notification_received", self, "_on_notification_received")
+    Server.connect("user_logged", Callable(self, "_on_user_logged"))
+    Server.connect("notification_received", Callable(self, "_on_notification_received"))
     _connect_button(WhiteButton, BlackButton)
     _connect_button(BlackButton, WhiteButton)
-    Config.get_node("Clock/Less").connect("pressed", self, "_change_clock", [-1])
-    Config.get_node("Clock/More").connect("pressed", self, "_change_clock", [1])
-    Config.get_node("HennethAnnun").connect("toggled", self, "_on_henneth_annun_toggled")
-    $CreateGame/Panel/Margin/Form/Seats/Cards/Start.connect("pressed", self, "_on_start_pressed")
-    $Welcome/Language/Spanish.connect("pressed", self, "_choose_language", [Settings.SPANISH])
-    $Welcome/Language/English.connect("pressed", self, "_choose_language", [Settings.ENGLISH])
+    Config.get_node("Clock/Less").connect("pressed", Callable(self, "_change_clock").bind(-1))
+    Config.get_node("Clock/More").connect("pressed", Callable(self, "_change_clock").bind(1))
+    Config.get_node("HennethAnnun").connect("toggled", Callable(self, "_on_henneth_annun_toggled"))
+    $CreateGame/Panel/Margin/Form/Seats/Cards/Start.connect("pressed", Callable(self, "_on_start_pressed"))
+    $Welcome/Language/Spanish.connect("pressed", Callable(self, "_choose_language").bind(Settings.SPANISH))
+    $Welcome/Language/English.connect("pressed", Callable(self, "_choose_language").bind(Settings.ENGLISH))
     for part in tournament_clocks:
-        _tournament_clock(part).get_node("Less").connect("pressed", self, "_change_tournament_clock", [part, -1])
-        _tournament_clock(part).get_node("More").connect("pressed", self, "_change_tournament_clock", [part, 1])
+        _tournament_clock(part).get_node("Less").connect("pressed", Callable(self, "_change_tournament_clock").bind(part, -1))
+        _tournament_clock(part).get_node("More").connect("pressed", Callable(self, "_change_tournament_clock").bind(part, 1))
     _show_tournament_clocks()
-    $CreateTournament/Panel/Margin/Form/CreateMargin/Create.connect("pressed", self, "_on_create_tournament_pressed")
-    $Welcome/JoinTournamentButton.connect("pressed", self, "_on_join_tournament_pressed")
+    $CreateTournament/Panel/Margin/Form/CreateMargin/Create.connect("pressed", Callable(self, "_on_create_tournament_pressed"))
+    $Welcome/JoinTournamentButton.connect("pressed", Callable(self, "_on_join_tournament_pressed"))
     for field in ["CodeSection/InputCode", "NameSection/InputName"]:
-        _join_form().get_node(field).connect("text_changed", self, "_on_join_tournament_typed")
-    _join_form().get_node("EnterButton").connect("pressed", self, "_on_enter_tournament_pressed")
-    Server.connect("tournament_created", self, "_on_tournament_created")
-    Server.connect("tournament_failed", self, "_on_tournament_failed")
-    Server.connect("tournament_message", self, "_on_tournament_message")
+        _join_form().get_node(field).connect("text_changed", Callable(self, "_on_join_tournament_typed"))
+    _join_form().get_node("EnterButton").connect("pressed", Callable(self, "_on_enter_tournament_pressed"))
+    Server.connect("tournament_created", Callable(self, "_on_tournament_created"))
+    Server.connect("tournament_failed", Callable(self, "_on_tournament_failed"))
+    Server.connect("tournament_message", Callable(self, "_on_tournament_message"))
     _on_join_tournament_typed()
     # Tournaments are made and entered on the server, as the user
     $CreateTournament/Panel/Margin/Form/CreateMargin/Create.disabled = true
@@ -84,10 +84,13 @@ func _ready():
         _on_user_logged()
 
     # Back from a game of a tournament still in its lobby, which is followed
-    if Server.get_tournament_code() and !Server.tournament.empty():
+    if Server.get_tournament_code() and !Server.tournament.is_empty():
         _leave_welcome()
         $TournamentRoom.visible = true
         $TournamentRoom.reopen()
+
+func _exit_tree():
+    Server.let_go(self)
 
 # The texts of the scene change by themselves, the one of the clock does not
 func _choose_language(language):
@@ -101,8 +104,8 @@ func _show_language():
     _paint_language($Welcome/Language/English, !spanish)
 
 func _paint_language(button, chosen):
-    for state in ["font_color", "font_color_hover", "font_color_pressed"]:
-        button.set("custom_colors/" + state, LANGUAGE_CHOSEN if chosen else LANGUAGE_OTHER)
+    for state in ["font_color", "font_hover_color", "font_pressed_color"]:
+        button.add_theme_color_override(state, LANGUAGE_CHOSEN if chosen else LANGUAGE_OTHER)
 
 func _on_user_logged():
     $Welcome/Panel/Margin/Form/NewGameButton.disabled = false
@@ -111,7 +114,7 @@ func _on_user_logged():
     $Welcome/JoinTournamentButton.disabled = false
 
 func _on_NewGameButton_pressed():
-    Server.connect("room_created", self, "_enter_room", [], CONNECT_ONESHOT)
+    Server.connect("room_created", _enter_room, CONNECT_ONE_SHOT)
     Server.create_room()
 
 func _on_JoinGameButton_pressed():
@@ -125,11 +128,11 @@ func _on_JoinGameCode_pressed():
 
 func _on_SandboxButton_pressed():
     Match.start_sandbox()
-    get_tree().change_scene("res://Game.tscn")
+    get_tree().change_scene_to_file("res://Game.tscn")
 
 func _on_DemoButton_pressed():
     Match.start_demo()
-    get_tree().change_scene("res://Game.tscn")
+    get_tree().change_scene_to_file("res://Game.tscn")
 
 # A new tournament, as designed in Penpot. It is made on the server with
 # Crear torneo, which waits for the user to be logged in
@@ -158,7 +161,7 @@ func _on_create_tournament_pressed():
     var form = $CreateTournament/Panel/Margin/Form
     var rules = {}
     for part in ["Rounds", "Final"]:
-        rules[part.to_lower()] = form.get_node("Columns/Right/%sSection/Rows/HennethAnnun" % part).pressed
+        rules[part.to_lower()] = form.get_node("Columns/Right/%sSection/Rows/HennethAnnun" % part).button_pressed
     var left = form.get_node("Columns/Left")
     form.get_node("CreateMargin/Create").disabled = true
     Server.create_tournament({
@@ -174,7 +177,7 @@ func _on_tournament_created(code):
     var image = form.get_node("Columns/Left/ImageSection/ImagePicker").image
     if image:
         Server.set_tournament_image(code, image)
-    $TournamentRoom.open_new(code, image, form.get_node("Columns/Right/BotsSection/Rows/BotMode").pressed)
+    $TournamentRoom.open_new(code, image, form.get_node("Columns/Right/BotsSection/Rows/BotMode").button_pressed)
     $CreateTournament.visible = false
     $TournamentRoom.visible = true
 
@@ -224,9 +227,9 @@ func _input(event):
         return
     # Getting ready for a game of a tournament cannot be left
     if $TournamentRoom.has_node("ReadyDialog"):
-        get_tree().set_input_as_handled()
+        get_viewport().set_input_as_handled()
         return
-    get_tree().set_input_as_handled()
+    get_viewport().set_input_as_handled()
     _back_to_welcome()
 
 # The first screen again, as it opens: the seat taken is left, so the room
@@ -236,14 +239,12 @@ func _back_to_welcome():
     if $CreateGame.visible and seats.has(Match.player):
         Server.send_leave_game(Match.player)
         # The message goes out before the connection closes
-        yield(get_tree().create_timer(0.2), "timeout")
+        await get_tree().create_timer(0.2).timeout
     if $CreateGame.visible:
         Server.leave_room()
     if $TournamentRoom.visible or $JoinTournament.visible:
         # It waits only when a player has to say it leaves
-        var leaving = $TournamentRoom.leave()
-        if leaving is GDScriptFunctionState:
-            yield(leaving, "completed")
+        await $TournamentRoom.leave()
     Match.player = 0
     get_tree().reload_current_scene()
 
@@ -296,10 +297,10 @@ func _on_notification_received(message):
             # A game of a tournament that ended because nobody started it has
             # no board, and nothing to show
             if message.status.state != "NOT_STARTED" and message.status.get("board"):
-                get_tree().change_scene("res://Game.tscn")
+                get_tree().change_scene_to_file("res://Game.tscn")
 
         "StartGame":
-            get_tree().change_scene("res://Game.tscn")
+            get_tree().change_scene_to_file("res://Game.tscn")
 
         "PlayerLeft":
             seats.erase(int(message.params.player))
@@ -315,13 +316,13 @@ func _on_notification_received(message):
             _show_config()
 
 func _connect_button(button, other):
-    button.connect("pressed", self, "_on_color_pressed", [button, other])
-    button.get_node("Edit/PlayButton").connect("pressed", self, "_on_play_pressed", [button])
+    button.connect("pressed", Callable(self, "_on_color_pressed").bind(button, other))
+    button.get_node("Edit/PlayButton").connect("pressed", Callable(self, "_on_play_pressed").bind(button))
 
 func _disconnect_button(button):
-    if button.is_connected("pressed", self, "_on_color_pressed"):
-        button.disconnect("pressed", self, "_on_color_pressed")
-        button.get_node("Edit/PlayButton").disconnect("pressed", self, "_on_play_pressed")
+    if button.is_connected("pressed", Callable(self, "_on_color_pressed")):
+        button.disconnect("pressed", Callable(self, "_on_color_pressed"))
+        button.get_node("Edit/PlayButton").disconnect("pressed", Callable(self, "_on_play_pressed"))
 
 func _on_color_pressed(button, other):
     button.set_size(Vector2(141, 300))
@@ -345,10 +346,10 @@ func _offer_local_bot():
     var free = seats.has(Match.player) and !seats.has(3 - Match.player)
     var card = _card(3 - Match.player) if Match.player != 0 else null
 
-    if card and free and !card.is_connected("pressed", self, "_toggle_local_bot"):
-        card.connect("pressed", self, "_toggle_local_bot")
-    elif card and !free and !bot_started and card.is_connected("pressed", self, "_toggle_local_bot"):
-        card.disconnect("pressed", self, "_toggle_local_bot")
+    if card and free and !card.is_connected("pressed", Callable(self, "_toggle_local_bot")):
+        card.connect("pressed", Callable(self, "_toggle_local_bot"))
+    elif card and !free and !bot_started and card.is_connected("pressed", Callable(self, "_toggle_local_bot")):
+        card.disconnect("pressed", Callable(self, "_toggle_local_bot"))
 
     if !free and !bot_started:
         local_bot = false
@@ -373,8 +374,8 @@ func _show_local_bot():
 
     if local_bot:
         var card = _card(3 - Match.player)
-        label.rect_position = Vector2(card.rect_position.x, card.rect_position.y + card.rect_size.y + 4)
-        label.rect_size.x = card.rect_size.x
+        label.position = Vector2(card.position.x, card.position.y + card.size.y + 4)
+        label.size.x = card.size.x
 
 func _on_start_pressed():
     bot_started = true
@@ -416,7 +417,7 @@ func _unhandled_input(event):
     if !(event is InputEventKey) or !event.pressed or event.echo or event.unicode == 0 or !$CreateGame.visible:
         return
 
-    typed = (typed + char(event.unicode).to_upper()).right(max(0, typed.length() + 1 - TAK_CODE.length()))
+    typed = (typed + char(event.unicode).to_upper()).right(TAK_CODE.length())
 
     if typed == TAK_CODE and can_change_config():
         typed = ""

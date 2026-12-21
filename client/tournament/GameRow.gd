@@ -1,4 +1,4 @@
-tool
+@tool
 extends Control
 
 # A past game of the player: the round, the side played, the opponent and the
@@ -18,13 +18,13 @@ const ICONS = {
     "Morqua": preload("res://assets/interface/black-icon.png"),
 }
 
-export(String, "Win", "Draw", "Loss") var result = "Win" setget set_result
+@export_enum("Win", "Draw", "Loss") var result: String = "Win": set = set_result
 
 
 func _ready():
     _show()
-    if not Engine.editor_hint:
-        $Cells/Action/Button.connect("pressed", self, "emit_signal", ["chosen"])
+    if not Engine.is_editor_hint():
+        $Cells/Action/Button.connect("pressed", Callable(self, "emit_signal").bind("chosen"))
 
 
 func set_result(value):
@@ -43,4 +43,4 @@ func show_game(round_number, side, opponent, score):
 
 func _show():
     $Cells/Result/Word.text = tr(WORDS[result])
-    $Cells/Result/Word.add_color_override("font_color", {"Win": WIN, "Draw": DRAW, "Loss": LOSS}[result])
+    $Cells/Result/Word.add_theme_color_override("font_color", {"Win": WIN, "Draw": DRAW, "Loss": LOSS}[result])

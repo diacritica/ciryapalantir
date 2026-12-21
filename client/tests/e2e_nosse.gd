@@ -33,56 +33,56 @@ func _play():
     state = get_root().get_node("Match")
 
     if !server.logged_in():
-        yield(server, "user_logged")
+        await server.user_logged
 
-    server.connect("notification_received", self, "_on_notification")
+    server.connect("notification_received", Callable(self, "_on_notification"))
     server.join_room(_argument("--room="))
-    yield(server, "connection_success")
+    await server.connection_success
     state.player = 1
     server.send_join_player(1, "white", "E2E")
     server.send_set_ready(true)
-    yield(_my_turn(), "completed")
+    await _my_turn()
 
-    change_scene("res://Game.tscn")
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    change_scene_to_file("res://Game.tscn")
+    await process_frame
+    await process_frame
     game = current_scene
 
     # 1. a1 (a cirya of black)  2. b1 (one of white)
     _place(2, "C", "a1")
-    yield(_confirm(), "completed")
+    await _confirm()
     _place(1, "C", "c1")
-    yield(_confirm(), "completed")
+    await _confirm()
     _move("b1", 0, ["a1"])
-    yield(_confirm(), "completed")
+    await _confirm()
     _move("c1", 0, ["b1"])
-    yield(_confirm(), "completed")
+    await _confirm()
     _move("b1", 0, ["a1"])
-    yield(_confirm(), "completed")
+    await _confirm()
     _place(1, "H", "b1")
-    yield(_confirm(), "completed")
+    await _confirm()
     _move("b1", 0, ["a1"])
-    yield(_confirm(), "completed")
+    await _confirm()
     check("a mixed nossë of 4 with the hallacirya on top", _stones("a1") == ["C2", "C1", "C1", "H1"])
     check("the tampa of black on a4", _stones("a4") == ["T2"])
 
-    yield(_break_the_nosse(), "completed")
-    yield(_confirm(), "completed")
+    await _break_the_nosse()
+    await _confirm()
     check("the nossë is spread", _stones("a2") == ["C2", "C1"] and _stones("a3") == ["C1"])
     check("the hallacirya flattened the tampa", _stones("a4") == ["C2", "H1"])
 
     # The last two turns are written, as with the keyboard
     check("a1 written", game.play_written("a1") == "")
-    yield(_confirm(), "completed")
+    await _confirm()
     check("a5 written", game.play_written("A5") == "" and state.move_notation() == "a5")
     state.confirm()
 
     var waited = 0.0
     while state.phase != state.Phase.FINISHED and waited < 5:
-        yield(create_timer(0.1), "timeout")
+        await create_timer(0.1).timeout
         waited += 0.1
 
-    yield(create_timer(0.3), "timeout")
+    await create_timer(0.3).timeout
     check("the game is over", state.phase == state.Phase.FINISHED)
     check("white won by Londë", finished.get("result") == "WIN_1" and finished.get("winCondition") == "LONDI")
     check("the board never went out of step", game.rebuilds == 0)
@@ -115,7 +115,7 @@ func _break_the_nosse():
 
     # What the client stops, the server refuses
     _submit("4a1+112")
-    yield(_refusal(), "completed")
+    await _refusal()
     check("the server refuses the hallacirya with company", refusals.size() == 1)
     refusals.clear()
 
@@ -143,24 +143,24 @@ func _move(square, height, squares):
 func _confirm():
     var notation = state.move_notation()
     state.confirm()
-    yield(_my_turn(), "completed")
-    check("%s went through" % notation, refusals.empty())
+    await _my_turn()
+    check("%s went through" % notation, refusals.is_empty())
     check("after %s the board is the one of the server" % notation, Status.matches(state.status.board, state.board))
 
 func _my_turn():
     var waited = 0.0
 
     while state.phase != state.Phase.MY_TURN and state.phase != state.Phase.FINISHED and waited < 5:
-        yield(create_timer(0.05), "timeout")
+        await create_timer(0.05).timeout
         waited += 0.05
 
-    yield(self, "idle_frame")
+    await process_frame
 
 func _refusal():
     var waited = 0.0
 
-    while refusals.empty() and waited < 5:
-        yield(create_timer(0.05), "timeout")
+    while refusals.is_empty() and waited < 5:
+        await create_timer(0.05).timeout
         waited += 0.05
 
 func _submit(move):
@@ -197,7 +197,7 @@ func _tile(square):
     return game.get_node("Board").tile(_square(square))
 
 func _argument(prefix):
-    for argument in OS.get_cmdline_args():
+    for argument in OS.get_cmdline_args() + OS.get_cmdline_user_args():
         if argument.begins_with(prefix):
             return argument.trim_prefix(prefix)
 

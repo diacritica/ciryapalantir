@@ -12,8 +12,8 @@ signal review_requested
 signal back_requested
 
 func _ready():
-    $Window/Box/Actions/Row/Review.connect("pressed", self, "emit_signal", ["review_requested"])
-    $Window/Box/Actions/Row/Back.connect("pressed", self, "emit_signal", ["back_requested"])
+    $Window/Box/Actions/Row/Review.connect("pressed", Callable(self, "emit_signal").bind("review_requested"))
+    $Window/Box/Actions/Row/Back.connect("pressed", Callable(self, "emit_signal").bind("back_requested"))
     $Window/Box/Actions/Row/Back.grab_focus()
     # A player can be called as any text of the game
     $Window/Box/Result.set_message_translation(false)
@@ -28,4 +28,4 @@ func show_end(ribbon, outcome, result, coming):
 # Escape goes nowhere: the player chooses
 func _unhandled_input(event):
     if visible and event.is_action_pressed("ui_cancel"):
-        get_tree().set_input_as_handled()
+        get_viewport().set_input_as_handled()

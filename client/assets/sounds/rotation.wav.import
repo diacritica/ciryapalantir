@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/rotation.wav-e7f2c711896bca70ef5fa0791217db6f.sample"
+type="AudioStreamWAV"
+uid="uid://l8f8dslyi6ht"
+path="res://.godot/imported/rotation.wav-e7f2c711896bca70ef5fa0791217db6f.sample"
 
 [deps]
 
 source_file="res://assets/sounds/rotation.wav"
-dest_files=[ "res://.import/rotation.wav-e7f2c711896bca70ef5fa0791217db6f.sample" ]
+dest_files=["res://.godot/imported/rotation.wav-e7f2c711896bca70ef5fa0791217db6f.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # A piece without a scene: what the rules need from units/Unit.gd. As there,
 # a hallacirya stands (block) and does not turn over

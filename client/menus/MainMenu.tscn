@@ -1,40 +1,41 @@
-[gd_scene load_steps=60 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://assets/interface/cirya-start.png" type="Texture" id=1]
-[ext_resource path="res://assets/interface/logo.png" type="Texture" id=2]
-[ext_resource path="res://assets/interface/opacity_gradient.tres" type="Material" id=3]
-[ext_resource path="res://assets/interface/Theme.tres" type="Theme" id=5]
-[ext_resource path="res://assets/interface/button_style.tres" type="StyleBox" id=6]
-[ext_resource path="res://assets/interface/button_style_hover.tres" type="StyleBox" id=7]
-[ext_resource path="res://assets/interface/ribbon-btn.svg" type="Texture" id=8]
-[ext_resource path="res://menus/MainMenu.gd" type="Script" id=9]
-[ext_resource path="res://assets/interface/WorkSans-Regular.ttf" type="DynamicFontData" id=10]
-[ext_resource path="res://assets/interface/cirya-start-blur.png" type="Texture" id=11]
-[ext_resource path="res://assets/interface/button_style_disabled.tres" type="StyleBox" id=12]
-[ext_resource path="res://assets/interface/white-icon.png" type="Texture" id=13]
-[ext_resource path="res://assets/interface/tree-hallacirya.jpg" type="Texture" id=14]
-[ext_resource path="res://assets/interface/Alegreya-Regular.ttf" type="DynamicFontData" id=15]
-[ext_resource path="res://assets/interface/horse-hallacirya.jpg" type="Texture" id=16]
-[ext_resource path="res://assets/interface/black-icon.png" type="Texture" id=17]
-[ext_resource path="res://assets/interface/ribbon-medium.svg" type="Texture" id=18]
-[ext_resource path="res://assets/interface/toggle-off.svg" type="Texture" id=19]
-[ext_resource path="res://assets/interface/toggle-on.svg" type="Texture" id=20]
-[ext_resource path="res://assets/interface/toggle-disabled.svg" type="Texture" id=21]
-[ext_resource path="res://assets/interface/toggle-on-disabled.svg" type="Texture" id=22]
-[ext_resource path="res://assets/interface/panel_fade.tres" type="StyleBox" id=23]
-[ext_resource path="res://assets/interface/ribbon_button_style.tres" type="StyleBox" id=24]
-[ext_resource path="res://assets/interface/ribbon_button_style_hover.tres" type="StyleBox" id=25]
-[ext_resource path="res://assets/interface/ribbon_button_style_disabled.tres" type="StyleBox" id=26]
-[ext_resource path="res://assets/interface/glyph_button_style.tres" type="StyleBox" id=27]
-[ext_resource path="res://assets/interface/glyph_button_style_hover.tres" type="StyleBox" id=28]
-[ext_resource path="res://assets/interface/glyph_button_style_disabled.tres" type="StyleBox" id=29]
-[ext_resource path="res://assets/interface/small_button_style.tres" type="StyleBox" id=30]
-[ext_resource path="res://assets/interface/small_button_style_hover.tres" type="StyleBox" id=31]
-[ext_resource path="res://assets/interface/flat_button.tres" type="StyleBox" id=32]
-[ext_resource path="res://ui/ImagePicker.tscn" type="PackedScene" id=33]
-[ext_resource path="res://tournament/Lobby.tscn" type="PackedScene" id=34]
-[ext_resource path="res://ui/Tooltips.gd" type="Script" id=35]
-[sub_resource type="Shader" id=1]
+[ext_resource type="Texture2D" path="res://assets/interface/cirya-start.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/interface/logo.png" id="2"]
+[ext_resource type="Material" path="res://assets/interface/opacity_gradient.tres" id="3"]
+[ext_resource type="Theme" path="res://assets/interface/Theme.tres" id="5"]
+[ext_resource type="StyleBox" path="res://assets/interface/button_style.tres" id="6"]
+[ext_resource type="StyleBox" path="res://assets/interface/button_style_hover.tres" id="7"]
+[ext_resource type="Texture2D" path="res://assets/interface/ribbon-btn.svg" id="8"]
+[ext_resource type="Script" path="res://menus/MainMenu.gd" id="9"]
+[ext_resource type="FontFile" path="res://assets/interface/WorkSans-Regular.ttf" id="10"]
+[ext_resource type="Texture2D" path="res://assets/interface/cirya-start-blur.png" id="11"]
+[ext_resource type="StyleBox" path="res://assets/interface/button_style_disabled.tres" id="12"]
+[ext_resource type="Texture2D" path="res://assets/interface/white-icon.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/interface/tree-hallacirya.jpg" id="14"]
+[ext_resource type="FontFile" path="res://assets/interface/Alegreya-Regular.ttf" id="15"]
+[ext_resource type="Texture2D" path="res://assets/interface/horse-hallacirya.jpg" id="16"]
+[ext_resource type="Texture2D" path="res://assets/interface/black-icon.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/interface/ribbon-medium.svg" id="18"]
+[ext_resource type="Texture2D" path="res://assets/interface/toggle-off.svg" id="19"]
+[ext_resource type="Texture2D" path="res://assets/interface/toggle-on.svg" id="20"]
+[ext_resource type="Texture2D" path="res://assets/interface/toggle-disabled.svg" id="21"]
+[ext_resource type="Texture2D" path="res://assets/interface/toggle-on-disabled.svg" id="22"]
+[ext_resource type="StyleBox" path="res://assets/interface/panel_fade.tres" id="23"]
+[ext_resource type="StyleBox" path="res://assets/interface/ribbon_button_style.tres" id="24"]
+[ext_resource type="StyleBox" path="res://assets/interface/ribbon_button_style_hover.tres" id="25"]
+[ext_resource type="StyleBox" path="res://assets/interface/ribbon_button_style_disabled.tres" id="26"]
+[ext_resource type="StyleBox" path="res://assets/interface/glyph_button_style.tres" id="27"]
+[ext_resource type="StyleBox" path="res://assets/interface/glyph_button_style_hover.tres" id="28"]
+[ext_resource type="StyleBox" path="res://assets/interface/glyph_button_style_disabled.tres" id="29"]
+[ext_resource type="StyleBox" path="res://assets/interface/small_button_style.tres" id="30"]
+[ext_resource type="StyleBox" path="res://assets/interface/small_button_style_hover.tres" id="31"]
+[ext_resource type="StyleBox" path="res://assets/interface/flat_button.tres" id="32"]
+[ext_resource type="PackedScene" path="res://ui/ImagePicker.tscn" id="33"]
+[ext_resource type="PackedScene" path="res://tournament/Lobby.tscn" id="34"]
+[ext_resource type="Script" path="res://ui/Tooltips.gd" id="35"]
+
+[sub_resource type="Shader" id="1"]
 code = "shader_type canvas_item;
 
 uniform float blur_amount : hint_range(0, 5);
@@ -43,185 +44,195 @@ void fragment() {
     COLOR = textureLod(TEXTURE, UV, blur_amount);
 }"
 
-[sub_resource type="ShaderMaterial" id=2]
-shader = SubResource( 1 )
-shader_param/blur_amount = 0.0
+[sub_resource type="ShaderMaterial" id="2"]
+shader = SubResource("1")
+shader_parameter/blur_amount = 0.0
 
-[sub_resource type="DynamicFont" id=3]
-font_data = ExtResource( 10 )
+[sub_resource type="FontVariation" id="3"]
+base_font = ExtResource("10")
 
-[sub_resource type="DynamicFont" id=4]
-size = 14
-font_data = ExtResource( 10 )
+[sub_resource type="FontVariation" id="10"]
+base_font = ExtResource("15")
 
-[sub_resource type="StyleBoxFlat" id=5]
-bg_color = Color( 0, 0, 0, 0.65 )
+[sub_resource type="FontVariation" id="17"]
+base_font = ExtResource("15")
+
+[sub_resource type="FontVariation" id="4"]
+base_font = ExtResource("10")
+
+[sub_resource type="StyleBoxFlat" id="5"]
+bg_color = Color(0, 0, 0, 0.65)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color( 1, 0.690196, 0.258824, 1 )
+border_color = Color(1, 0.690196, 0.258824, 1)
+anti_aliasing_size = 0.625
 
-[sub_resource type="StyleBoxFlat" id=21]
-bg_color = Color( 0, 0, 0, 0.65 )
+[sub_resource type="StyleBoxFlat" id="6"]
+bg_color = Color(0.48, 0.22, 0.04, 0.5)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color( 1, 0.690196, 0.258824, 1 )
+border_color = Color(1, 0.690196, 0.258824, 1)
+anti_aliasing_size = 0.625
 
-[sub_resource type="StyleBoxFlat" id=6]
-bg_color = Color( 0.48, 0.22, 0.04, 0.5 )
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color( 1, 0.690196, 0.258824, 1 )
-
-[sub_resource type="StyleBoxFlat" id=22]
-bg_color = Color( 0.48, 0.22, 0.04, 0.5 )
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color( 1, 0.690196, 0.258824, 1 )
-
-[sub_resource type="StyleBoxFlat" id=7]
-bg_color = Color( 0, 0, 0, 0.65 )
+[sub_resource type="StyleBoxFlat" id="7"]
+bg_color = Color(0, 0, 0, 0.65)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color( 0.482353, 0.223529, 0.0392157, 1 )
+border_color = Color(0.482353, 0.223529, 0.0392157, 1)
+anti_aliasing_size = 0.625
 
-[sub_resource type="StyleBoxFlat" id=23]
-bg_color = Color( 0, 0, 0, 0.65 )
+[sub_resource type="StyleBoxFlat" id="8"]
+bg_color = Color(0, 0, 0, 0.65)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color( 0.482353, 0.223529, 0.0392157, 1 )
+border_color = Color(0.482353, 0.223529, 0.0392157, 1)
+anti_aliasing_size = 0.625
 
-[sub_resource type="StyleBoxFlat" id=8]
-bg_color = Color( 0, 0, 0, 0.65 )
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color( 0.482353, 0.223529, 0.0392157, 1 )
+[sub_resource type="FontVariation" id="9"]
+base_font = ExtResource("15")
 
-[sub_resource type="StyleBoxFlat" id=24]
-bg_color = Color( 0, 0, 0, 0.65 )
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color( 0.482353, 0.223529, 0.0392157, 1 )
+[sub_resource type="FontVariation" id="12"]
+base_font = ExtResource("10")
 
-[sub_resource type="DynamicFont" id=9]
-size = 18
-font_data = ExtResource( 15 )
-
-[sub_resource type="DynamicFont" id=10]
-font_data = ExtResource( 15 )
-
-[sub_resource type="DynamicFont" id=12]
-size = 14
-font_data = ExtResource( 10 )
-
-[sub_resource type="StyleBoxFlat" id=11]
+[sub_resource type="StyleBoxFlat" id="11"]
 content_margin_left = 14.0
 content_margin_right = 14.0
-bg_color = Color( 0.058824, 0.039216, 0.019608, 0.92 )
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_radius_top_left = 3
-corner_radius_top_right = 3
+bg_color = Color(0.058824, 0.039216, 0.019608, 0.92)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color( 1, 0.690196, 0.258824, 1 )
+border_color = Color(1, 0.690196, 0.258824, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing_size = 0.625
 
-[sub_resource type="DynamicFont" id=17]
-size = 20
-font_data = ExtResource( 15 )
+[sub_resource type="StyleBoxFlat" id="21"]
+bg_color = Color(0, 0, 0, 0.65)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.690196, 0.258824, 1)
+anti_aliasing_size = 0.625
 
-[sub_resource type="DynamicFont" id=19]
-size = 28
-extra_spacing_top = -6
-font_data = ExtResource( 15 )
+[sub_resource type="StyleBoxFlat" id="22"]
+bg_color = Color(0.48, 0.22, 0.04, 0.5)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.690196, 0.258824, 1)
+anti_aliasing_size = 0.625
 
-[sub_resource type="DynamicFont" id=18]
-size = 24
-font_data = ExtResource( 15 )
+[sub_resource type="StyleBoxFlat" id="23"]
+bg_color = Color(0, 0, 0, 0.65)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.482353, 0.223529, 0.0392157, 1)
+anti_aliasing_size = 0.625
 
-[sub_resource type="StyleBoxEmpty" id=20]
+[sub_resource type="StyleBoxFlat" id="24"]
+bg_color = Color(0, 0, 0, 0.65)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.482353, 0.223529, 0.0392157, 1)
+anti_aliasing_size = 0.625
 
-[sub_resource type="DynamicFont" id=14]
-font_data = ExtResource( 10 )
+[sub_resource type="FontVariation" id="19"]
+base_font = ExtResource("15")
+spacing_top = -6
 
-[sub_resource type="StyleBoxFlat" id=13]
+[sub_resource type="FontVariation" id="18"]
+base_font = ExtResource("15")
+
+[sub_resource type="StyleBoxEmpty" id="20"]
+
+[sub_resource type="FontVariation" id="14"]
+base_font = ExtResource("10")
+
+[sub_resource type="StyleBoxFlat" id="13"]
 content_margin_left = 14.0
 content_margin_right = 14.0
-bg_color = Color( 0.058824, 0.039216, 0.019608, 0.92 )
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_radius_top_left = 3
-corner_radius_top_right = 3
+bg_color = Color(0.058824, 0.039216, 0.019608, 0.92)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color( 1, 0.690196, 0.258824, 1 )
+border_color = Color(1, 0.690196, 0.258824, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing_size = 0.625
 
-[sub_resource type="DynamicFont" id=15]
-size = 48
-font_data = ExtResource( 15 )
-
-[sub_resource type="DynamicFont" id=16]
-size = 24
-font_data = ExtResource( 15 )
-
-[sub_resource type="StyleBoxEmpty" id=25]
+[sub_resource type="StyleBoxEmpty" id="25"]
 content_margin_left = 16.0
 
+[sub_resource type="FontVariation" id="15"]
+base_font = ExtResource("15")
+
+[sub_resource type="FontVariation" id="16"]
+base_font = ExtResource("15")
+
 [node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme = ExtResource( 5 )
-script = ExtResource( 9 )
+theme = ExtResource("5")
+script = ExtResource("9")
 __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
 [node name="Background" type="TextureRect" parent="."]
-material = SubResource( 2 )
+layout_mode = 1
+anchors_preset = -1
+material = SubResource("2")
 anchor_right = 1.0
 anchor_bottom = 1.0
-texture = ExtResource( 1 )
-expand = true
-stretch_mode = 7
+texture = ExtResource("1")
+expand_mode = 1
+stretch_mode = 6
 __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
 [node name="BackgroundBlur" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
 visible = false
-material = SubResource( 2 )
+material = SubResource("2")
 anchor_right = 1.0
 anchor_bottom = 1.0
-texture = ExtResource( 11 )
-expand = true
-stretch_mode = 7
+texture = ExtResource("11")
+expand_mode = 1
+stretch_mode = 6
 __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
 [node name="Welcome" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 __meta__ = {
@@ -229,263 +240,299 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="logo" type="Sprite" parent="Welcome"]
-position = Vector2( 422.737, 265.345 )
-texture = ExtResource( 2 )
+[node name="logo" type="Sprite2D" parent="Welcome"]
+position = Vector2(422.737, 265.345)
+texture = ExtResource("2")
 
 [node name="Panel" type="PanelContainer" parent="Welcome"]
-material = ExtResource( 3 )
-margin_left = 163.0
-margin_top = 301.0
-margin_bottom = 301.0
-margin_right = 667.0
-custom_styles/panel = ExtResource( 23 )
+layout_mode = 1
+anchors_preset = -1
+material = ExtResource("3")
+offset_left = 163.0
+offset_top = 301.0
+offset_bottom = 301.0
+offset_right = 667.0
+theme_override_styles/panel = ExtResource("23")
 __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
 [node name="Margin" type="MarginContainer" parent="Welcome/Panel"]
+layout_mode = 2
 mouse_filter = 2
-custom_constants/margin_top = 249
-custom_constants/margin_bottom = 18
-custom_constants/margin_left = 16
+theme_override_constants/margin_top = 249
+theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_left = 16
 
 [node name="Form" type="VBoxContainer" parent="Welcome/Panel/Margin"]
+layout_mode = 2
 mouse_filter = 2
-custom_constants/separation = 48
+theme_override_constants/separation = 48
 
 [node name="NewGameButton" type="Button" parent="Welcome/Panel/Margin/Form"]
-margin_right = 250.0
-margin_bottom = 50.0
-rect_min_size = Vector2( 250, 50 )
+layout_mode = 2
+offset_right = 250.0
+offset_bottom = 50.0
+custom_minimum_size = Vector2(250, 50)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
-custom_styles/hover = ExtResource( 25 )
-custom_styles/pressed = ExtResource( 25 )
-custom_styles/focus = ExtResource( 24 )
-custom_styles/disabled = ExtResource( 26 )
-custom_styles/normal = ExtResource( 24 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_disabled_color = Color(0.901961, 0.901961, 0.901961, 0.2)
+theme_override_styles/hover = ExtResource("25")
+theme_override_styles/pressed = ExtResource("25")
+theme_override_styles/focus = ExtResource("24")
+theme_override_styles/disabled = ExtResource("26")
+theme_override_styles/normal = ExtResource("24")
 disabled = true
 text = "Nuevo Juego"
 
 [node name="TextureRect" type="TextureRect" parent="Welcome/Panel/Margin/Form/NewGameButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-margin_left = -7.99997
-margin_top = -32.0
-margin_right = 41.0
-margin_bottom = 32.0
-texture = ExtResource( 8 )
-expand = true
-stretch_mode = 1
+offset_left = -7.99997
+offset_top = -32.0
+offset_right = 41.0
+offset_bottom = 32.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="TextureRect2" type="TextureRect" parent="Welcome/Panel/Margin/Form/NewGameButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_top = 0.5
 anchor_bottom = 0.5
-margin_left = -40.0
-margin_top = -32.0
-margin_right = 9.0
-margin_bottom = 32.0
-texture = ExtResource( 8 )
-expand = true
-stretch_mode = 1
+offset_left = -40.0
+offset_top = -32.0
+offset_right = 9.0
+offset_bottom = 32.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 0
 flip_h = true
 
 [node name="More" type="VBoxContainer" parent="Welcome/Panel/Margin/Form"]
+layout_mode = 2
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 33
+theme_override_constants/separation = 33
 
 [node name="JoinGameButton" type="Button" parent="Welcome/Panel/Margin/Form/More"]
-margin_right = 250.0
-margin_bottom = 50.0
-rect_min_size = Vector2( 250, 50 )
+layout_mode = 2
+offset_right = 250.0
+offset_bottom = 50.0
+custom_minimum_size = Vector2(250, 50)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
-custom_styles/hover = ExtResource( 25 )
-custom_styles/pressed = ExtResource( 25 )
-custom_styles/focus = ExtResource( 24 )
-custom_styles/disabled = ExtResource( 26 )
-custom_styles/normal = ExtResource( 24 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_disabled_color = Color(0.901961, 0.901961, 0.901961, 0.2)
+theme_override_styles/hover = ExtResource("25")
+theme_override_styles/pressed = ExtResource("25")
+theme_override_styles/focus = ExtResource("24")
+theme_override_styles/disabled = ExtResource("26")
+theme_override_styles/normal = ExtResource("24")
 disabled = true
 text = "Unirse al Juego"
 
 [node name="TextureRect" type="TextureRect" parent="Welcome/Panel/Margin/Form/More/JoinGameButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-margin_left = -7.99997
-margin_top = -32.0
-margin_right = 41.0
-margin_bottom = 32.0
-texture = ExtResource( 8 )
-expand = true
-stretch_mode = 1
+offset_left = -7.99997
+offset_top = -32.0
+offset_right = 41.0
+offset_bottom = 32.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="TextureRect2" type="TextureRect" parent="Welcome/Panel/Margin/Form/More/JoinGameButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_top = 0.5
 anchor_bottom = 0.5
-margin_left = -40.0
-margin_top = -32.0
-margin_right = 9.0
-margin_bottom = 32.0
-texture = ExtResource( 8 )
-expand = true
-stretch_mode = 1
+offset_left = -40.0
+offset_top = -32.0
+offset_right = 9.0
+offset_bottom = 32.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 0
 flip_h = true
 
 [node name="Extras" type="HBoxContainer" parent="Welcome/Panel/Margin/Form/More"]
+layout_mode = 2
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 14
+theme_override_constants/separation = 14
 
 [node name="SandboxButton" type="Button" parent="Welcome/Panel/Margin/Form/More/Extras"]
-margin_right = 118.0
-margin_bottom = 50.0
-rect_min_size = Vector2( 118, 50 )
+layout_mode = 2
+offset_right = 118.0
+offset_bottom = 50.0
+custom_minimum_size = Vector2(118, 50)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
-custom_styles/hover = ExtResource( 7 )
-custom_styles/pressed = ExtResource( 7 )
-custom_styles/focus = ExtResource( 6 )
-custom_styles/disabled = ExtResource( 12 )
-custom_styles/normal = ExtResource( 6 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_disabled_color = Color(0.901961, 0.901961, 0.901961, 0.2)
+theme_override_styles/hover = ExtResource("7")
+theme_override_styles/pressed = ExtResource("7")
+theme_override_styles/focus = ExtResource("6")
+theme_override_styles/disabled = ExtResource("12")
+theme_override_styles/normal = ExtResource("6")
 text = "Sandbox"
 
 [node name="DemoButton" type="Button" parent="Welcome/Panel/Margin/Form/More/Extras"]
-margin_right = 118.0
-margin_bottom = 50.0
-rect_min_size = Vector2( 118, 50 )
+layout_mode = 2
+offset_right = 118.0
+offset_bottom = 50.0
+custom_minimum_size = Vector2(118, 50)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
-custom_styles/hover = ExtResource( 7 )
-custom_styles/pressed = ExtResource( 7 )
-custom_styles/focus = ExtResource( 6 )
-custom_styles/disabled = ExtResource( 12 )
-custom_styles/normal = ExtResource( 6 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_disabled_color = Color(0.901961, 0.901961, 0.901961, 0.2)
+theme_override_styles/hover = ExtResource("7")
+theme_override_styles/pressed = ExtResource("7")
+theme_override_styles/focus = ExtResource("6")
+theme_override_styles/disabled = ExtResource("12")
+theme_override_styles/normal = ExtResource("6")
 text = "Demo"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Welcome"]
+layout_mode = 1
+anchors_preset = -1
+focus_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = 240.0
-margin_top = -88.0
-custom_fonts/normal_font = SubResource( 3 )
+offset_left = 240.0
+offset_top = -88.0
+theme_override_fonts/normal_font = SubResource("3")
 bbcode_enabled = true
-bbcode_text = "[color=#FFC97D]Made with LOVE and Open Source[/color] | Visit cirya.me"
-text = "Made with LOVE and Open Source | Visit cirya.me"
+text = "[color=#FFC97D]Made with LOVE and Open Source[/color] | Visit cirya.me"
 __meta__ = {
 "_edit_use_anchors_": false
 }
+theme_override_font_sizes/normal_font_size = 16
 
 [node name="TournamentButton" type="Button" parent="Welcome"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -176.0
-margin_top = -75.0
-margin_right = -40.0
-margin_bottom = -40.0
+offset_left = -176.0
+offset_top = -75.0
+offset_right = -40.0
+offset_bottom = -40.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 10 )
-custom_styles/hover = ExtResource( 31 )
-custom_styles/pressed = ExtResource( 31 )
-custom_styles/focus = ExtResource( 31 )
-custom_styles/disabled = ExtResource( 30 )
-custom_styles/normal = ExtResource( 30 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("10")
+theme_override_styles/hover = ExtResource("31")
+theme_override_styles/pressed = ExtResource("31")
+theme_override_styles/focus = ExtResource("31")
+theme_override_styles/disabled = ExtResource("30")
+theme_override_styles/normal = ExtResource("30")
 text = "Modo Torneo"
+theme_override_font_sizes/font_size = 16
 
 [node name="JoinTournamentButton" type="Button" parent="Welcome"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -328.0
-margin_top = -75.0
-margin_right = -192.0
-margin_bottom = -40.0
+offset_left = -328.0
+offset_top = -75.0
+offset_right = -192.0
+offset_bottom = -40.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 10 )
-custom_styles/hover = ExtResource( 31 )
-custom_styles/pressed = ExtResource( 31 )
-custom_styles/focus = ExtResource( 31 )
-custom_styles/disabled = ExtResource( 30 )
-custom_styles/normal = ExtResource( 30 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("10")
+theme_override_styles/hover = ExtResource("31")
+theme_override_styles/pressed = ExtResource("31")
+theme_override_styles/focus = ExtResource("31")
+theme_override_styles/disabled = ExtResource("30")
+theme_override_styles/normal = ExtResource("30")
 text = "Unirse a torneo"
+theme_override_font_sizes/font_size = 16
 
 [node name="Language" type="Control" parent="Welcome"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 1.0
 anchor_right = 1.0
-margin_left = -134.0
-margin_top = 40.0
-margin_right = -40.0
-margin_bottom = 80.0
+offset_left = -134.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = 80.0
 
 [node name="Spanish" type="Button" parent="Welcome/Language"]
-margin_right = 44.0
-margin_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+offset_right = 44.0
+offset_bottom = 40.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
-custom_fonts/font = SubResource( 17 )
-custom_styles/normal = ExtResource( 32 )
-enabled_focus_mode = 0
+theme_override_fonts/font = SubResource("17")
+theme_override_styles/normal = ExtResource("32")
 text = "ES"
 flat = true
+theme_override_font_sizes/font_size = 20
 
 [node name="Separator" type="Label" parent="Welcome/Language"]
-margin_left = 44.0
-margin_top = 3.0
-margin_right = 50.0
-margin_bottom = 31.0
-custom_colors/font_color = Color( 0.631373, 0.631373, 0.631373, 1 )
-custom_fonts/font = SubResource( 17 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = 44.0
+offset_top = 3.0
+offset_right = 50.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0.631373, 0.631373, 0.631373, 1)
+theme_override_fonts/font = SubResource("17")
 text = "·"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
 
 [node name="English" type="Button" parent="Welcome/Language"]
-margin_left = 50.0
-margin_right = 94.0
-margin_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 50.0
+offset_right = 94.0
+offset_bottom = 40.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
-custom_fonts/font = SubResource( 17 )
-custom_styles/normal = ExtResource( 32 )
-enabled_focus_mode = 0
+theme_override_fonts/font = SubResource("17")
+theme_override_styles/normal = ExtResource("32")
 text = "EN"
 flat = true
+theme_override_font_sizes/font_size = 20
 
 [node name="CreateGame" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -495,538 +542,624 @@ __meta__ = {
 }
 
 [node name="Panel" type="PanelContainer" parent="CreateGame"]
-material = ExtResource( 3 )
+layout_mode = 1
+anchors_preset = -1
+material = ExtResource("3")
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -250.0
-margin_top = -380.5
-margin_bottom = -380.5
-margin_right = 250.0
-custom_styles/panel = ExtResource( 23 )
+offset_left = -250.0
+offset_top = -380.5
+offset_bottom = -380.5
+offset_right = 250.0
+theme_override_styles/panel = ExtResource("23")
 __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
 
-[node name="Logo" type="Sprite" parent="CreateGame/Panel"]
-position = Vector2( 250.327, -7.99998 )
-scale = Vector2( 0.645642, 0.645642 )
-texture = ExtResource( 2 )
+[node name="Logo" type="Sprite2D" parent="CreateGame/Panel"]
+position = Vector2(250.327, -7.99998)
+scale = Vector2(0.645642, 0.645642)
+texture = ExtResource("2")
 __meta__ = {
 "_edit_lock_": true
 }
 
 [node name="Margin" type="MarginContainer" parent="CreateGame/Panel"]
+layout_mode = 2
 mouse_filter = 2
-custom_constants/margin_top = 109
-custom_constants/margin_bottom = 53
+theme_override_constants/margin_top = 109
+theme_override_constants/margin_bottom = 53
 
 [node name="Form" type="VBoxContainer" parent="CreateGame/Panel/Margin"]
+layout_mode = 2
 mouse_filter = 2
-custom_constants/separation = 29
+theme_override_constants/separation = 29
 
 [node name="Share" type="VBoxContainer" parent="CreateGame/Panel/Margin/Form"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 4
+theme_override_constants/separation = 4
 
 [node name="Code" type="VBoxContainer" parent="CreateGame/Panel/Margin/Form"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 4
+theme_override_constants/separation = 4
 
 [node name="Seats" type="VBoxContainer" parent="CreateGame/Panel/Margin/Form"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 31
+theme_override_constants/separation = 31
 
 [node name="Ribbon" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Share"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
-texture = ExtResource( 18 )
-expand = true
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
+texture = ExtResource("18")
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Share/Ribbon"]
-margin_left = -25.6833
-margin_top = -2.43964
-margin_right = 474.317
-margin_bottom = 31.5604
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = -25.6833
+offset_top = -2.43964
+offset_right = 474.317
+offset_bottom = 31.5604
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Comparte el enlace"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
+theme_override_font_sizes/font_size = 14
 
 [node name="URL" type="Label" parent="CreateGame/Panel/Margin/Form/Share"]
-custom_colors/font_color = Color( 1, 1, 1, 1 )
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "play.cirya.me"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Ribbon" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Code"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
-texture = ExtResource( 18 )
-expand = true
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
+texture = ExtResource("18")
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Code/Ribbon"]
-margin_left = -25.6833
-margin_top = -2.43964
-margin_right = 474.317
-margin_bottom = 31.5604
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = -25.6833
+offset_top = -2.43964
+offset_right = 474.317
+offset_bottom = 31.5604
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Código del juego"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
+theme_override_font_sizes/font_size = 14
 
 [node name="CodeLabel" type="Label" parent="CreateGame/Panel/Margin/Form/Code"]
-custom_colors/font_color = Color( 1, 1, 1, 1 )
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "?????"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Choose" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Seats"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
 size_flags_horizontal = 4
-texture = ExtResource( 18 )
-expand = true
+texture = ExtResource("18")
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Choose"]
-margin_left = -25.6833
-margin_top = -2.43964
-margin_right = 474.317
-margin_bottom = 31.5604
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = -25.6833
+offset_top = -2.43964
+offset_right = 474.317
+offset_bottom = 31.5604
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Elige tu Ciryarimbe"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
+theme_override_font_sizes/font_size = 14
 
 [node name="Cards" type="Control" parent="CreateGame/Panel/Margin/Form/Seats"]
-margin_right = 500.0
-margin_bottom = 296.0
-rect_min_size = Vector2( 500, 296 )
+layout_mode = 2
+offset_right = 500.0
+offset_bottom = 296.0
+custom_minimum_size = Vector2(500, 296)
 mouse_filter = 2
 
 [node name="WhiteButton" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards"]
-margin_left = 96.0
-margin_top = 0.0
-margin_right = 237.0
-margin_bottom = 200.0
-custom_styles/hover = SubResource( 5 )
-custom_styles/pressed = SubResource( 6 )
-custom_styles/focus = SubResource( 6 )
-custom_styles/disabled = SubResource( 7 )
-custom_styles/normal = SubResource( 8 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = 96.0
+offset_top = 0.0
+offset_right = 237.0
+offset_bottom = 200.0
+theme_override_styles/hover = SubResource("5")
+theme_override_styles/pressed = SubResource("6")
+theme_override_styles/focus = SubResource("6")
+theme_override_styles/disabled = SubResource("7")
+theme_override_styles/normal = SubResource("8")
 keep_pressed_outside = true
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Image" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -60.0
-margin_top = 12.0
-margin_right = 60.0
-margin_bottom = 132.0
-texture = ExtResource( 14 )
-expand = true
-stretch_mode = 1
+offset_left = -60.0
+offset_top = 12.0
+offset_right = 60.0
+offset_bottom = 132.0
+texture = ExtResource("14")
+expand_mode = 1
+stretch_mode = 0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Icon" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -25.0
-margin_top = 106.0
-margin_right = 25.0
-margin_bottom = 156.0
-texture = ExtResource( 13 )
-expand = true
-stretch_mode = 1
+offset_left = -25.0
+offset_top = 106.0
+offset_right = 25.0
+offset_bottom = 156.0
+texture = ExtResource("13")
+expand_mode = 1
+stretch_mode = 0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -70.5
-margin_top = 155.0
-margin_right = 70.5
-margin_bottom = 189.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 9 )
+offset_left = -70.5
+offset_top = 155.0
+offset_right = 70.5
+offset_bottom = 189.0
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("9")
 text = "Ninquë"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
 
 [node name="Edit" type="Control" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton"]
+layout_mode = 1
+anchors_preset = -1
 visible = false
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_top = -111.0
+offset_top = -111.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="PlayButton" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -59.5
-margin_top = -48.0
-margin_right = 60.5
-margin_bottom = -13.0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 10 )
-custom_styles/hover = ExtResource( 31 )
-custom_styles/pressed = ExtResource( 31 )
-custom_styles/focus = ExtResource( 31 )
-custom_styles/disabled = ExtResource( 30 )
-custom_styles/normal = ExtResource( 30 )
+offset_left = -59.5
+offset_top = -48.0
+offset_right = 60.5
+offset_bottom = -13.0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("10")
+theme_override_styles/hover = ExtResource("31")
+theme_override_styles/pressed = ExtResource("31")
+theme_override_styles/focus = ExtResource("31")
+theme_override_styles/disabled = ExtResource("30")
+theme_override_styles/normal = ExtResource("30")
 text = "Jugar"
+theme_override_font_sizes/font_size = 16
 
 [node name="InputName" type="LineEdit" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -60.0
-margin_top = 10.0
-margin_right = 60.0
-margin_bottom = 54.0
-custom_colors/font_color_selected = Color( 0, 0, 0, 1 )
-custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
-custom_fonts/font = SubResource( 12 )
-custom_styles/normal = SubResource( 11 )
+offset_left = -60.0
+offset_top = 10.0
+offset_right = 60.0
+offset_bottom = 54.0
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 0.921569, 0.780392, 1)
+theme_override_fonts/font = SubResource("12")
+theme_override_styles/normal = SubResource("11")
 placeholder_text = "Tu Nombre"
-placeholder_alpha = 0.4
+theme_override_colors/font_placeholder_color = Color(1, 0.921569, 0.780392, 0.4)
 __meta__ = {
 "_edit_use_anchors_": false
 }
+theme_override_font_sizes/font_size = 14
 
 [node name="Display" type="Control" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton"]
+layout_mode = 1
+anchors_preset = -1
 visible = false
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_top = -61.0
+offset_top = -61.0
 
 [node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Display"]
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_bottom = -23.0
-custom_colors/font_color = Color( 1, 1, 1, 1 )
+offset_bottom = -23.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "User"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="BlackButton" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards"]
-margin_left = 259.975
-margin_top = 0.0
-margin_right = 400.975
-margin_bottom = 200.0
-custom_styles/hover = SubResource( 21 )
-custom_styles/pressed = SubResource( 22 )
-custom_styles/focus = SubResource( 22 )
-custom_styles/disabled = SubResource( 23 )
-custom_styles/normal = SubResource( 24 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = 259.975
+offset_top = 0.0
+offset_right = 400.975
+offset_bottom = 200.0
+theme_override_styles/hover = SubResource("21")
+theme_override_styles/pressed = SubResource("22")
+theme_override_styles/focus = SubResource("22")
+theme_override_styles/disabled = SubResource("23")
+theme_override_styles/normal = SubResource("24")
 keep_pressed_outside = true
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Image" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -60.0
-margin_top = 12.0
-margin_right = 60.0
-margin_bottom = 132.0
-texture = ExtResource( 16 )
-expand = true
-stretch_mode = 1
+offset_left = -60.0
+offset_top = 12.0
+offset_right = 60.0
+offset_bottom = 132.0
+texture = ExtResource("16")
+expand_mode = 1
+stretch_mode = 0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Icon" type="TextureRect" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -25.0
-margin_top = 106.0
-margin_right = 25.0
-margin_bottom = 156.0
-texture = ExtResource( 17 )
-expand = true
-stretch_mode = 1
+offset_left = -25.0
+offset_top = 106.0
+offset_right = 25.0
+offset_bottom = 156.0
+texture = ExtResource("17")
+expand_mode = 1
+stretch_mode = 0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -70.5
-margin_top = 155.0
-margin_right = 70.5
-margin_bottom = 189.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 9 )
+offset_left = -70.5
+offset_top = 155.0
+offset_right = 70.5
+offset_bottom = 189.0
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("9")
 text = "Morqua"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
 
 [node name="Edit" type="Control" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton"]
+layout_mode = 1
+anchors_preset = -1
 visible = false
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_top = -111.0
+offset_top = -111.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="PlayButton" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -59.5
-margin_top = -48.0
-margin_right = 60.5
-margin_bottom = -13.0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 10 )
-custom_styles/hover = ExtResource( 31 )
-custom_styles/pressed = ExtResource( 31 )
-custom_styles/focus = ExtResource( 31 )
-custom_styles/disabled = ExtResource( 30 )
-custom_styles/normal = ExtResource( 30 )
+offset_left = -59.5
+offset_top = -48.0
+offset_right = 60.5
+offset_bottom = -13.0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("10")
+theme_override_styles/hover = ExtResource("31")
+theme_override_styles/pressed = ExtResource("31")
+theme_override_styles/focus = ExtResource("31")
+theme_override_styles/disabled = ExtResource("30")
+theme_override_styles/normal = ExtResource("30")
 text = "Jugar"
+theme_override_font_sizes/font_size = 16
 
 [node name="InputName" type="LineEdit" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -60.0
-margin_top = 10.0
-margin_right = 60.0
-margin_bottom = 54.0
-custom_colors/font_color_selected = Color( 0, 0, 0, 1 )
-custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
-custom_fonts/font = SubResource( 12 )
-custom_styles/normal = SubResource( 11 )
+offset_left = -60.0
+offset_top = 10.0
+offset_right = 60.0
+offset_bottom = 54.0
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 0.921569, 0.780392, 1)
+theme_override_fonts/font = SubResource("12")
+theme_override_styles/normal = SubResource("11")
 placeholder_text = "Tu Nombre"
-placeholder_alpha = 0.4
+theme_override_colors/font_placeholder_color = Color(1, 0.921569, 0.780392, 0.4)
 __meta__ = {
 "_edit_use_anchors_": false
 }
+theme_override_font_sizes/font_size = 14
 
 [node name="Display" type="Control" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton"]
+layout_mode = 1
+anchors_preset = -1
 visible = false
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_top = -61.0
+offset_top = -61.0
 
 [node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Display"]
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_bottom = -23.0
-custom_colors/font_color = Color( 1, 1, 1, 1 )
+offset_bottom = -23.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "User"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="LocalBot" type="Label" parent="CreateGame/Panel/Margin/Form/Seats/Cards"]
+layout_mode = 1
+anchors_preset = -1
 visible = false
-margin_right = 141.0
-margin_bottom = -335.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 17 )
+offset_right = 141.0
+offset_bottom = -335.0
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("17")
 text = "◆ Bot local ◆"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
 
 [node name="Start" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards"]
+layout_mode = 1
+anchors_preset = -1
 visible = false
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -60.0
-margin_top = 263.0
-margin_right = 60.0
-margin_bottom = 298.0
+offset_left = -60.0
+offset_top = 263.0
+offset_right = 60.0
+offset_bottom = 298.0
 focus_mode = 0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 10 )
-custom_styles/hover = ExtResource( 31 )
-custom_styles/pressed = ExtResource( 31 )
-custom_styles/focus = ExtResource( 31 )
-custom_styles/disabled = ExtResource( 30 )
-custom_styles/normal = ExtResource( 30 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("10")
+theme_override_styles/hover = ExtResource("31")
+theme_override_styles/pressed = ExtResource("31")
+theme_override_styles/focus = ExtResource("31")
+theme_override_styles/disabled = ExtResource("30")
+theme_override_styles/normal = ExtResource("30")
 text = "Comenzar"
+theme_override_font_sizes/font_size = 16
 
 [node name="Config" type="VBoxContainer" parent="CreateGame/Panel/Margin/Form"]
+layout_mode = 2
 size_flags_horizontal = 4
-margin_right = 420.0
-rect_min_size = Vector2( 420, 0 )
-custom_constants/separation = 14
+offset_right = 420.0
+custom_minimum_size = Vector2(420, 0)
+theme_override_constants/separation = 14
 mouse_filter = 2
 
 [node name="Clock" type="Control" parent="CreateGame/Panel/Margin/Form/Config"]
-margin_right = 420.0
-margin_bottom = 42.0
-rect_min_size = Vector2( 420, 42 )
+layout_mode = 2
+offset_right = 420.0
+offset_bottom = 42.0
+custom_minimum_size = Vector2(420, 42)
 mouse_filter = 2
 
 [node name="Label" type="Label" parent="CreateGame/Panel/Margin/Form/Config/Clock"]
-margin_right = 220.0
-margin_bottom = 42.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 17 )
+layout_mode = 1
+anchors_preset = -1
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("17")
 text = "Tiempo por jugador"
-valign = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
 
 [node name="Less" type="Button" parent="CreateGame/Panel/Margin/Form/Config/Clock"]
-margin_left = 248.0
-margin_top = 2.0
-margin_right = 286.0
-margin_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 248.0
+offset_top = 2.0
+offset_right = 286.0
+offset_bottom = 40.0
 focus_mode = 0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 19 )
-custom_styles/hover = ExtResource( 28 )
-custom_styles/pressed = ExtResource( 28 )
-custom_styles/disabled = ExtResource( 29 )
-custom_styles/normal = ExtResource( 27 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("19")
+theme_override_styles/hover = ExtResource("28")
+theme_override_styles/pressed = ExtResource("28")
+theme_override_styles/disabled = ExtResource("29")
+theme_override_styles/normal = ExtResource("27")
 text = "‹"
+theme_override_font_sizes/font_size = 28
 
 [node name="Value" type="Label" parent="CreateGame/Panel/Margin/Form/Config/Clock"]
-margin_left = 290.0
-margin_right = 378.0
-margin_bottom = 38.0
-custom_colors/font_color = Color( 1, 1, 1, 1 )
-custom_fonts/font = SubResource( 18 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = 290.0
+offset_right = 378.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("18")
 text = "5 min"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
 
 [node name="More" type="Button" parent="CreateGame/Panel/Margin/Form/Config/Clock"]
-margin_left = 382.0
-margin_top = 2.0
-margin_right = 420.0
-margin_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 382.0
+offset_top = 2.0
+offset_right = 420.0
+offset_bottom = 40.0
 focus_mode = 0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 19 )
-custom_styles/hover = ExtResource( 28 )
-custom_styles/pressed = ExtResource( 28 )
-custom_styles/disabled = ExtResource( 29 )
-custom_styles/normal = ExtResource( 27 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("19")
+theme_override_styles/hover = ExtResource("28")
+theme_override_styles/pressed = ExtResource("28")
+theme_override_styles/disabled = ExtResource("29")
+theme_override_styles/normal = ExtResource("27")
 text = "›"
+theme_override_font_sizes/font_size = 28
 
 [node name="HennethAnnun" type="CheckButton" parent="CreateGame/Panel/Margin/Form/Config"]
-margin_right = 420.0
-margin_bottom = 42.0
-rect_min_size = Vector2( 420, 42 )
-hint_tooltip = "La Hallacirya solo puede ponerse en juego en el turno 9+7 (16) de Morqua y en el siguiente (17) de Ninquë, salvo que jugarla provoque la derrota instantánea de quien la juega"
+layout_mode = 2
+offset_right = 420.0
+offset_bottom = 42.0
+custom_minimum_size = Vector2(420, 42)
+tooltip_text = "La Hallacirya solo puede ponerse en juego en el turno 9+7 (16) de Morqua y en el siguiente (17) de Ninquë, salvo que jugarla provoque la derrota instantánea de quien la juega"
 focus_mode = 0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color_hover_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 17 )
-custom_icons/off = ExtResource( 19 )
-custom_icons/on_disabled = ExtResource( 22 )
-custom_icons/on = ExtResource( 20 )
-custom_icons/off_disabled = ExtResource( 21 )
-custom_styles/hover = SubResource( 20 )
-custom_styles/pressed = SubResource( 20 )
-custom_styles/focus = SubResource( 20 )
-custom_styles/disabled = SubResource( 20 )
-custom_styles/hover_pressed = SubResource( 20 )
-custom_styles/normal = SubResource( 20 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("17")
+theme_override_icons/unchecked = ExtResource("19")
+theme_override_icons/checked_disabled = ExtResource("22")
+theme_override_icons/checked = ExtResource("20")
+theme_override_icons/unchecked_disabled = ExtResource("21")
+theme_override_styles/hover = SubResource("20")
+theme_override_styles/pressed = SubResource("20")
+theme_override_styles/focus = SubResource("20")
+theme_override_styles/disabled = SubResource("20")
+theme_override_styles/hover_pressed = SubResource("20")
+theme_override_styles/normal = SubResource("20")
 text = "Regla Henneth Annûn"
+theme_override_font_sizes/font_size = 20
 
 [node name="Tak" type="Label" parent="CreateGame/Panel/Margin/Form/Config"]
-margin_right = 420.0
-margin_bottom = 30.0
-rect_min_size = Vector2( 420, 30 )
+layout_mode = 2
+offset_right = 420.0
+offset_bottom = 30.0
+custom_minimum_size = Vector2(420, 30)
 visible = false
-hint_tooltip = "Variante T4K: sin límite de altura del nossë, casi como en Tak. Se quita tecleando otra vez T4K"
+tooltip_text = "Variante T4K: sin límite de altura del nossë, casi como en Tak. Se quita tecleando otra vez T4K"
 mouse_filter = 0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 17 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("17")
 text = "◆ Variante T4K: sin límite del nossë ◆"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
 
 [node name="JoinGame" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1036,125 +1169,143 @@ __meta__ = {
 }
 
 [node name="Panel" type="PanelContainer" parent="JoinGame"]
-material = ExtResource( 3 )
+layout_mode = 1
+anchors_preset = -1
+material = ExtResource("3")
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -250.0
-margin_top = -380.0
-margin_bottom = -380.0
-margin_right = 250.0
-custom_styles/panel = ExtResource( 23 )
+offset_left = -250.0
+offset_top = -380.0
+offset_bottom = -380.0
+offset_right = 250.0
+theme_override_styles/panel = ExtResource("23")
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Logo" type="Sprite" parent="JoinGame/Panel"]
-position = Vector2( 250.327, -7.99998 )
-scale = Vector2( 0.645642, 0.645642 )
-texture = ExtResource( 2 )
+[node name="Logo" type="Sprite2D" parent="JoinGame/Panel"]
+position = Vector2(250.327, -7.99998)
+scale = Vector2(0.645642, 0.645642)
+texture = ExtResource("2")
 __meta__ = {
 "_edit_lock_": true
 }
 
 [node name="Margin" type="MarginContainer" parent="JoinGame/Panel"]
+layout_mode = 2
 mouse_filter = 2
-custom_constants/margin_top = 109
-custom_constants/margin_bottom = 62
+theme_override_constants/margin_top = 109
+theme_override_constants/margin_bottom = 62
 
 [node name="Form" type="VBoxContainer" parent="JoinGame/Panel/Margin"]
+layout_mode = 2
 mouse_filter = 2
-custom_constants/separation = 63
+theme_override_constants/separation = 63
 
 [node name="CodeSection" type="VBoxContainer" parent="JoinGame/Panel/Margin/Form"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 21
+theme_override_constants/separation = 21
 
 [node name="Code" type="TextureRect" parent="JoinGame/Panel/Margin/Form/CodeSection"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
 size_flags_horizontal = 4
-texture = ExtResource( 18 )
-expand = true
+texture = ExtResource("18")
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="JoinGame/Panel/Margin/Form/CodeSection/Code"]
-margin_left = -25.6833
-margin_top = -2.43964
-margin_right = 474.317
-margin_bottom = 31.5604
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = -25.6833
+offset_top = -2.43964
+offset_right = 474.317
+offset_bottom = 31.5604
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Código del juego"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
+theme_override_font_sizes/font_size = 14
 
 [node name="InputCode" type="LineEdit" parent="JoinGame/Panel/Margin/Form/CodeSection"]
-margin_right = 342.0
-margin_bottom = 44.0
-rect_min_size = Vector2( 342, 44 )
+layout_mode = 2
+offset_right = 342.0
+offset_bottom = 44.0
+custom_minimum_size = Vector2(342, 44)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
-custom_fonts/font = SubResource( 14 )
-custom_styles/normal = SubResource( 13 )
+theme_override_colors/font_color = Color(1, 0.921569, 0.780392, 1)
+theme_override_fonts/font = SubResource("14")
+theme_override_styles/normal = SubResource("13")
 placeholder_text = "Introduce un código válido..."
-placeholder_alpha = 0.4
+theme_override_colors/font_placeholder_color = Color(1, 0.921569, 0.780392, 0.4)
+theme_override_font_sizes/font_size = 16
 
 [node name="JoinGameButton2" type="Button" parent="JoinGame/Panel/Margin/Form"]
-margin_right = 250.0
-margin_bottom = 50.0
-rect_min_size = Vector2( 250, 50 )
+layout_mode = 2
+offset_right = 250.0
+offset_bottom = 50.0
+custom_minimum_size = Vector2(250, 50)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
-custom_styles/hover = ExtResource( 25 )
-custom_styles/pressed = ExtResource( 25 )
-custom_styles/focus = ExtResource( 24 )
-custom_styles/disabled = ExtResource( 26 )
-custom_styles/normal = ExtResource( 24 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_disabled_color = Color(0.901961, 0.901961, 0.901961, 0.2)
+theme_override_styles/hover = ExtResource("25")
+theme_override_styles/pressed = ExtResource("25")
+theme_override_styles/focus = ExtResource("24")
+theme_override_styles/disabled = ExtResource("26")
+theme_override_styles/normal = ExtResource("24")
 text = "Unirse al Juego"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="TextureRect" type="TextureRect" parent="JoinGame/Panel/Margin/Form/JoinGameButton2"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-margin_left = -7.99997
-margin_top = -32.0
-margin_right = 41.0
-margin_bottom = 32.0
-texture = ExtResource( 8 )
-expand = true
-stretch_mode = 1
+offset_left = -7.99997
+offset_top = -32.0
+offset_right = 41.0
+offset_bottom = 32.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="TextureRect2" type="TextureRect" parent="JoinGame/Panel/Margin/Form/JoinGameButton2"]
+layout_mode = 1
+anchors_preset = -1
 anchor_top = 0.5
 anchor_bottom = 0.5
-margin_left = -40.0
-margin_top = -32.0
-margin_right = 9.0
-margin_bottom = 32.0
-texture = ExtResource( 8 )
-expand = true
-stretch_mode = 1
+offset_left = -40.0
+offset_top = -32.0
+offset_right = 9.0
+offset_bottom = 32.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 0
 flip_h = true
 
 [node name="JoinTournament" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1164,170 +1315,195 @@ __meta__ = {
 }
 
 [node name="Panel" type="PanelContainer" parent="JoinTournament"]
-material = ExtResource( 3 )
+layout_mode = 1
+anchors_preset = -1
+material = ExtResource("3")
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -250.0
-margin_top = -380.0
-margin_bottom = -380.0
-margin_right = 250.0
-custom_styles/panel = ExtResource( 23 )
+offset_left = -250.0
+offset_top = -380.0
+offset_bottom = -380.0
+offset_right = 250.0
+theme_override_styles/panel = ExtResource("23")
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Logo" type="Sprite" parent="JoinTournament/Panel"]
-position = Vector2( 250.327, -7.99998 )
-scale = Vector2( 0.645642, 0.645642 )
-texture = ExtResource( 2 )
+[node name="Logo" type="Sprite2D" parent="JoinTournament/Panel"]
+position = Vector2(250.327, -7.99998)
+scale = Vector2(0.645642, 0.645642)
+texture = ExtResource("2")
 __meta__ = {
 "_edit_lock_": true
 }
 
 [node name="Margin" type="MarginContainer" parent="JoinTournament/Panel"]
+layout_mode = 2
 mouse_filter = 2
-custom_constants/margin_top = 109
-custom_constants/margin_bottom = 62
+theme_override_constants/margin_top = 109
+theme_override_constants/margin_bottom = 62
 
 [node name="Form" type="VBoxContainer" parent="JoinTournament/Panel/Margin"]
+layout_mode = 2
 mouse_filter = 2
-custom_constants/separation = 63
+theme_override_constants/separation = 63
 
 [node name="CodeSection" type="VBoxContainer" parent="JoinTournament/Panel/Margin/Form"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 21
+theme_override_constants/separation = 21
 
 [node name="Code" type="TextureRect" parent="JoinTournament/Panel/Margin/Form/CodeSection"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
 size_flags_horizontal = 4
-texture = ExtResource( 18 )
-expand = true
+texture = ExtResource("18")
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="JoinTournament/Panel/Margin/Form/CodeSection/Code"]
-margin_left = -25.6833
-margin_top = -2.43964
-margin_right = 474.317
-margin_bottom = 31.5604
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = -25.6833
+offset_top = -2.43964
+offset_right = 474.317
+offset_bottom = 31.5604
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Código del torneo"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
+theme_override_font_sizes/font_size = 14
 
 [node name="InputCode" type="LineEdit" parent="JoinTournament/Panel/Margin/Form/CodeSection"]
-margin_right = 342.0
-margin_bottom = 44.0
-rect_min_size = Vector2( 342, 44 )
+layout_mode = 2
+offset_right = 342.0
+offset_bottom = 44.0
+custom_minimum_size = Vector2(342, 44)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
-custom_fonts/font = SubResource( 14 )
-custom_styles/normal = SubResource( 13 )
+theme_override_colors/font_color = Color(1, 0.921569, 0.780392, 1)
+theme_override_fonts/font = SubResource("14")
+theme_override_styles/normal = SubResource("13")
 placeholder_text = "Introduce el código del torneo..."
 max_length = 6
-placeholder_alpha = 0.4
+theme_override_colors/font_placeholder_color = Color(1, 0.921569, 0.780392, 0.4)
+theme_override_font_sizes/font_size = 16
 
 [node name="NameSection" type="VBoxContainer" parent="JoinTournament/Panel/Margin/Form"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 21
+theme_override_constants/separation = 21
 
 [node name="Name" type="TextureRect" parent="JoinTournament/Panel/Margin/Form/NameSection"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
 size_flags_horizontal = 4
-texture = ExtResource( 18 )
-expand = true
+texture = ExtResource("18")
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="JoinTournament/Panel/Margin/Form/NameSection/Name"]
-margin_left = -25.6833
-margin_top = -2.43964
-margin_right = 474.317
-margin_bottom = 31.5604
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = -25.6833
+offset_top = -2.43964
+offset_right = 474.317
+offset_bottom = 31.5604
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Tu nombre"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
+theme_override_font_sizes/font_size = 14
 
 [node name="InputName" type="LineEdit" parent="JoinTournament/Panel/Margin/Form/NameSection"]
-margin_right = 342.0
-margin_bottom = 44.0
-rect_min_size = Vector2( 342, 44 )
+layout_mode = 2
+offset_right = 342.0
+offset_bottom = 44.0
+custom_minimum_size = Vector2(342, 44)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
-custom_fonts/font = SubResource( 14 )
-custom_styles/normal = SubResource( 13 )
+theme_override_colors/font_color = Color(1, 0.921569, 0.780392, 1)
+theme_override_fonts/font = SubResource("14")
+theme_override_styles/normal = SubResource("13")
 placeholder_text = "Como te verán en el torneo..."
 max_length = 32
-placeholder_alpha = 0.4
+theme_override_colors/font_placeholder_color = Color(1, 0.921569, 0.780392, 0.4)
+theme_override_font_sizes/font_size = 16
 
 [node name="EnterButton" type="Button" parent="JoinTournament/Panel/Margin/Form"]
-margin_right = 250.0
-margin_bottom = 50.0
-rect_min_size = Vector2( 250, 50 )
+layout_mode = 2
+offset_right = 250.0
+offset_bottom = 50.0
+custom_minimum_size = Vector2(250, 50)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
-custom_styles/hover = ExtResource( 25 )
-custom_styles/pressed = ExtResource( 25 )
-custom_styles/focus = ExtResource( 24 )
-custom_styles/disabled = ExtResource( 26 )
-custom_styles/normal = ExtResource( 24 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_disabled_color = Color(0.901961, 0.901961, 0.901961, 0.2)
+theme_override_styles/hover = ExtResource("25")
+theme_override_styles/pressed = ExtResource("25")
+theme_override_styles/focus = ExtResource("24")
+theme_override_styles/disabled = ExtResource("26")
+theme_override_styles/normal = ExtResource("24")
 text = "Entrar al torneo"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="TextureRect" type="TextureRect" parent="JoinTournament/Panel/Margin/Form/EnterButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-margin_left = -7.99997
-margin_top = -32.0
-margin_right = 41.0
-margin_bottom = 32.0
-texture = ExtResource( 8 )
-expand = true
-stretch_mode = 1
+offset_left = -7.99997
+offset_top = -32.0
+offset_right = 41.0
+offset_bottom = 32.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="TextureRect2" type="TextureRect" parent="JoinTournament/Panel/Margin/Form/EnterButton"]
+layout_mode = 1
+anchors_preset = -1
 anchor_top = 0.5
 anchor_bottom = 0.5
-margin_left = -40.0
-margin_top = -32.0
-margin_right = 9.0
-margin_bottom = 32.0
-texture = ExtResource( 8 )
-expand = true
-stretch_mode = 1
+offset_left = -40.0
+offset_top = -32.0
+offset_right = 9.0
+offset_bottom = 32.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 0
 flip_h = true
 
 [node name="CreateTournament" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1337,507 +1513,589 @@ __meta__ = {
 }
 
 [node name="Panel" type="PanelContainer" parent="CreateTournament"]
-material = ExtResource( 3 )
+layout_mode = 1
+anchors_preset = -1
+material = ExtResource("3")
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -500.0
-margin_top = -380.0
-margin_right = 500.0
-margin_bottom = -380.0
+offset_left = -500.0
+offset_top = -380.0
+offset_right = 500.0
+offset_bottom = -380.0
 mouse_filter = 2
-custom_styles/panel = ExtResource( 23 )
+theme_override_styles/panel = ExtResource("23")
 
-[node name="Logo" type="Sprite" parent="CreateTournament/Panel"]
-position = Vector2( 500.327, -7.99998 )
-scale = Vector2( 0.645642, 0.645642 )
-texture = ExtResource( 2 )
+[node name="Logo" type="Sprite2D" parent="CreateTournament/Panel"]
+position = Vector2(500.327, -7.99998)
+scale = Vector2(0.645642, 0.645642)
+texture = ExtResource("2")
 __meta__ = {
 "_edit_lock_": true
 }
 
 [node name="Margin" type="MarginContainer" parent="CreateTournament/Panel"]
-custom_constants/margin_left = 25
-custom_constants/margin_right = 25
-margin_right = 1000.0
-margin_bottom = 785.0
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+offset_right = 1000.0
+offset_bottom = 785.0
 mouse_filter = 2
-custom_constants/margin_top = 109
-custom_constants/margin_bottom = 40
+theme_override_constants/margin_top = 109
+theme_override_constants/margin_bottom = 40
 
 [node name="Form" type="VBoxContainer" parent="CreateTournament/Panel/Margin"]
+layout_mode = 2
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 32
+theme_override_constants/separation = 32
 
 [node name="Columns" type="HBoxContainer" parent="CreateTournament/Panel/Margin/Form"]
+layout_mode = 2
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 48
+theme_override_constants/separation = 48
 
 [node name="Left" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/Columns"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
-custom_constants/separation = 22
+theme_override_constants/separation = 22
 
 [node name="Right" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/Columns"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
-custom_constants/separation = 22
+theme_override_constants/separation = 22
 
 [node name="NameSection" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/Columns/Left"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 12
+theme_override_constants/separation = 12
 
 [node name="Ribbon" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/Columns/Left/NameSection"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
 mouse_filter = 2
 size_flags_horizontal = 4
-texture = ExtResource( 18 )
-expand = true
+texture = ExtResource("18")
+expand_mode = 1
 
 [node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Ribbon"]
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Nombre del torneo"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 14
 
 [node name="Input" type="LineEdit" parent="CreateTournament/Panel/Margin/Form/Columns/Left/NameSection"]
-margin_right = 342.0
-margin_bottom = 44.0
-rect_min_size = Vector2( 342, 44 )
+layout_mode = 2
+offset_right = 342.0
+offset_bottom = 44.0
+custom_minimum_size = Vector2(342, 44)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
-custom_fonts/font = SubResource( 12 )
-custom_styles/normal = SubResource( 13 )
+theme_override_colors/font_color = Color(1, 0.921569, 0.780392, 1)
+theme_override_fonts/font = SubResource("12")
+theme_override_styles/normal = SubResource("13")
 placeholder_text = "Ponle nombre al torneo…"
-placeholder_alpha = 0.4
+theme_override_colors/font_placeholder_color = Color(1, 0.921569, 0.780392, 0.4)
+theme_override_font_sizes/font_size = 14
 
 [node name="OrganizerSection" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/Columns/Left"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 12
+theme_override_constants/separation = 12
 
 [node name="Ribbon" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
 mouse_filter = 2
 size_flags_horizontal = 4
-texture = ExtResource( 18 )
-expand = true
+texture = ExtResource("18")
+expand_mode = 1
 
 [node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Ribbon"]
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Organiza"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 14
 
 [node name="Input" type="LineEdit" parent="CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection"]
-margin_right = 342.0
-margin_bottom = 44.0
-rect_min_size = Vector2( 342, 44 )
+layout_mode = 2
+offset_right = 342.0
+offset_bottom = 44.0
+custom_minimum_size = Vector2(342, 44)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.921569, 0.780392, 1 )
-custom_fonts/font = SubResource( 12 )
-custom_styles/normal = SubResource( 13 )
+theme_override_colors/font_color = Color(1, 0.921569, 0.780392, 1)
+theme_override_fonts/font = SubResource("12")
+theme_override_styles/normal = SubResource("13")
 placeholder_text = "Tu Nombre"
-placeholder_alpha = 0.4
+theme_override_colors/font_placeholder_color = Color(1, 0.921569, 0.780392, 0.4)
+theme_override_font_sizes/font_size = 14
 
 [node name="ImageSection" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/Columns/Left"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 12
+theme_override_constants/separation = 12
 
 [node name="Ribbon" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/Columns/Left/ImageSection"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
 mouse_filter = 2
 size_flags_horizontal = 4
-texture = ExtResource( 18 )
-expand = true
+texture = ExtResource("18")
+expand_mode = 1
 
 [node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/Columns/Left/ImageSection/Ribbon"]
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Imagen del torneo"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 14
 
-[node name="ImagePicker" parent="CreateTournament/Panel/Margin/Form/Columns/Left/ImageSection" instance=ExtResource( 33 )]
-margin_right = 359.0
-rect_min_size = Vector2( 359, 96 )
+[node name="ImagePicker" parent="CreateTournament/Panel/Margin/Form/Columns/Left/ImageSection" instance=ExtResource("33")]
+layout_mode = 2
+offset_right = 359.0
+custom_minimum_size = Vector2(359, 96)
 size_flags_horizontal = 4
 
 [node name="RoundsSection" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/Columns/Right"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 12
+theme_override_constants/separation = 12
 
 [node name="Ribbon" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
 mouse_filter = 2
 size_flags_horizontal = 4
-texture = ExtResource( 18 )
-expand = true
+texture = ExtResource("18")
+expand_mode = 1
 
 [node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Ribbon"]
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Todas las rondas"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 14
 
 [node name="Rows" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection"]
-margin_right = 420.0
-rect_min_size = Vector2( 420, 0 )
+layout_mode = 2
+offset_right = 420.0
+custom_minimum_size = Vector2(420, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 10
+theme_override_constants/separation = 10
 
 [node name="Clock" type="Control" parent="CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows"]
-margin_right = 420.0
-margin_bottom = 42.0
-rect_min_size = Vector2( 420, 42 )
+layout_mode = 2
+offset_right = 420.0
+offset_bottom = 42.0
+custom_minimum_size = Vector2(420, 42)
 mouse_filter = 2
 
 [node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock"]
-margin_right = 220.0
-margin_bottom = 42.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 17 )
+layout_mode = 1
+anchors_preset = -1
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("17")
 text = "Tiempo por jugador"
-valign = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
 
 [node name="Less" type="Button" parent="CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock"]
-margin_left = 248.0
-margin_top = 2.0
-margin_right = 286.0
-margin_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 248.0
+offset_top = 2.0
+offset_right = 286.0
+offset_bottom = 40.0
 focus_mode = 0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 19 )
-custom_styles/hover = ExtResource( 28 )
-custom_styles/pressed = ExtResource( 28 )
-custom_styles/disabled = ExtResource( 29 )
-custom_styles/normal = ExtResource( 27 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("19")
+theme_override_styles/hover = ExtResource("28")
+theme_override_styles/pressed = ExtResource("28")
+theme_override_styles/disabled = ExtResource("29")
+theme_override_styles/normal = ExtResource("27")
 text = "‹"
+theme_override_font_sizes/font_size = 28
 
 [node name="Value" type="Label" parent="CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock"]
-margin_left = 290.0
-margin_right = 378.0
-margin_bottom = 38.0
-custom_colors/font_color = Color( 1, 1, 1, 1 )
-custom_fonts/font = SubResource( 18 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = 290.0
+offset_right = 378.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("18")
 text = "5 min"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
 
 [node name="More" type="Button" parent="CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows/Clock"]
-margin_left = 382.0
-margin_top = 2.0
-margin_right = 420.0
-margin_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 382.0
+offset_top = 2.0
+offset_right = 420.0
+offset_bottom = 40.0
 focus_mode = 0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 19 )
-custom_styles/hover = ExtResource( 28 )
-custom_styles/pressed = ExtResource( 28 )
-custom_styles/disabled = ExtResource( 29 )
-custom_styles/normal = ExtResource( 27 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("19")
+theme_override_styles/hover = ExtResource("28")
+theme_override_styles/pressed = ExtResource("28")
+theme_override_styles/disabled = ExtResource("29")
+theme_override_styles/normal = ExtResource("27")
 text = "›"
+theme_override_font_sizes/font_size = 28
 
 [node name="HennethAnnun" type="CheckButton" parent="CreateTournament/Panel/Margin/Form/Columns/Right/RoundsSection/Rows"]
-margin_right = 420.0
-margin_bottom = 42.0
-rect_min_size = Vector2( 420, 42 )
-hint_tooltip = "La Hallacirya solo puede ponerse en juego en el turno 9+7 (16) de Morqua y en el siguiente (17) de Ninquë, salvo que jugarla provoque la derrota instantánea de quien la juega"
+layout_mode = 2
+offset_right = 420.0
+offset_bottom = 42.0
+custom_minimum_size = Vector2(420, 42)
+tooltip_text = "La Hallacirya solo puede ponerse en juego en el turno 9+7 (16) de Morqua y en el siguiente (17) de Ninquë, salvo que jugarla provoque la derrota instantánea de quien la juega"
 focus_mode = 0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color_hover_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 17 )
-custom_icons/off = ExtResource( 19 )
-custom_icons/on_disabled = ExtResource( 22 )
-custom_icons/on = ExtResource( 20 )
-custom_icons/off_disabled = ExtResource( 21 )
-custom_styles/hover = SubResource( 20 )
-custom_styles/pressed = SubResource( 20 )
-custom_styles/focus = SubResource( 20 )
-custom_styles/disabled = SubResource( 20 )
-custom_styles/hover_pressed = SubResource( 20 )
-custom_styles/normal = SubResource( 20 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("17")
+theme_override_icons/unchecked = ExtResource("19")
+theme_override_icons/checked_disabled = ExtResource("22")
+theme_override_icons/checked = ExtResource("20")
+theme_override_icons/unchecked_disabled = ExtResource("21")
+theme_override_styles/hover = SubResource("20")
+theme_override_styles/pressed = SubResource("20")
+theme_override_styles/focus = SubResource("20")
+theme_override_styles/disabled = SubResource("20")
+theme_override_styles/hover_pressed = SubResource("20")
+theme_override_styles/normal = SubResource("20")
 text = "Regla Henneth Annûn"
+theme_override_font_sizes/font_size = 20
 
 [node name="FinalSection" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/Columns/Right"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 12
+theme_override_constants/separation = 12
 
 [node name="Ribbon" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
 mouse_filter = 2
 size_flags_horizontal = 4
-texture = ExtResource( 18 )
-expand = true
+texture = ExtResource("18")
+expand_mode = 1
 
 [node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Ribbon"]
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "La final"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 14
 
 [node name="Rows" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection"]
-margin_right = 420.0
-rect_min_size = Vector2( 420, 0 )
+layout_mode = 2
+offset_right = 420.0
+custom_minimum_size = Vector2(420, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 10
+theme_override_constants/separation = 10
 
 [node name="Clock" type="Control" parent="CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows"]
-margin_right = 420.0
-margin_bottom = 42.0
-rect_min_size = Vector2( 420, 42 )
+layout_mode = 2
+offset_right = 420.0
+offset_bottom = 42.0
+custom_minimum_size = Vector2(420, 42)
 mouse_filter = 2
 
 [node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock"]
-margin_right = 220.0
-margin_bottom = 42.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 17 )
+layout_mode = 1
+anchors_preset = -1
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("17")
 text = "Tiempo por jugador"
-valign = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
 
 [node name="Less" type="Button" parent="CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock"]
-margin_left = 248.0
-margin_top = 2.0
-margin_right = 286.0
-margin_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 248.0
+offset_top = 2.0
+offset_right = 286.0
+offset_bottom = 40.0
 focus_mode = 0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 19 )
-custom_styles/hover = ExtResource( 28 )
-custom_styles/pressed = ExtResource( 28 )
-custom_styles/disabled = ExtResource( 29 )
-custom_styles/normal = ExtResource( 27 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("19")
+theme_override_styles/hover = ExtResource("28")
+theme_override_styles/pressed = ExtResource("28")
+theme_override_styles/disabled = ExtResource("29")
+theme_override_styles/normal = ExtResource("27")
 text = "‹"
+theme_override_font_sizes/font_size = 28
 
 [node name="Value" type="Label" parent="CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock"]
-margin_left = 290.0
-margin_right = 378.0
-margin_bottom = 38.0
-custom_colors/font_color = Color( 1, 1, 1, 1 )
-custom_fonts/font = SubResource( 18 )
+layout_mode = 1
+anchors_preset = -1
+offset_left = 290.0
+offset_right = 378.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("18")
 text = "7 min"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
 
 [node name="More" type="Button" parent="CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows/Clock"]
-margin_left = 382.0
-margin_top = 2.0
-margin_right = 420.0
-margin_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 382.0
+offset_top = 2.0
+offset_right = 420.0
+offset_bottom = 40.0
 focus_mode = 0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 19 )
-custom_styles/hover = ExtResource( 28 )
-custom_styles/pressed = ExtResource( 28 )
-custom_styles/disabled = ExtResource( 29 )
-custom_styles/normal = ExtResource( 27 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("19")
+theme_override_styles/hover = ExtResource("28")
+theme_override_styles/pressed = ExtResource("28")
+theme_override_styles/disabled = ExtResource("29")
+theme_override_styles/normal = ExtResource("27")
 text = "›"
+theme_override_font_sizes/font_size = 28
 
 [node name="HennethAnnun" type="CheckButton" parent="CreateTournament/Panel/Margin/Form/Columns/Right/FinalSection/Rows"]
-margin_right = 420.0
-margin_bottom = 42.0
-rect_min_size = Vector2( 420, 42 )
-hint_tooltip = "La Hallacirya solo puede ponerse en juego en el turno 9+7 (16) de Morqua y en el siguiente (17) de Ninquë, salvo que jugarla provoque la derrota instantánea de quien la juega"
+layout_mode = 2
+offset_right = 420.0
+offset_bottom = 42.0
+custom_minimum_size = Vector2(420, 42)
+tooltip_text = "La Hallacirya solo puede ponerse en juego en el turno 9+7 (16) de Morqua y en el siguiente (17) de Ninquë, salvo que jugarla provoque la derrota instantánea de quien la juega"
 focus_mode = 0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color_hover_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 17 )
-custom_icons/off = ExtResource( 19 )
-custom_icons/on_disabled = ExtResource( 22 )
-custom_icons/on = ExtResource( 20 )
-custom_icons/off_disabled = ExtResource( 21 )
-custom_styles/hover = SubResource( 20 )
-custom_styles/pressed = SubResource( 20 )
-custom_styles/focus = SubResource( 20 )
-custom_styles/disabled = SubResource( 20 )
-custom_styles/hover_pressed = SubResource( 20 )
-custom_styles/normal = SubResource( 20 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("17")
+theme_override_icons/unchecked = ExtResource("19")
+theme_override_icons/checked_disabled = ExtResource("22")
+theme_override_icons/checked = ExtResource("20")
+theme_override_icons/unchecked_disabled = ExtResource("21")
+theme_override_styles/hover = SubResource("20")
+theme_override_styles/pressed = SubResource("20")
+theme_override_styles/focus = SubResource("20")
+theme_override_styles/disabled = SubResource("20")
+theme_override_styles/hover_pressed = SubResource("20")
+theme_override_styles/normal = SubResource("20")
 text = "Regla Henneth Annûn"
+theme_override_font_sizes/font_size = 20
 
 [node name="BotsSection" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/Columns/Right"]
-margin_right = 451.0
-rect_min_size = Vector2( 451, 0 )
+layout_mode = 2
+offset_right = 451.0
+custom_minimum_size = Vector2(451, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 12
+theme_override_constants/separation = 12
 
 [node name="Ribbon" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/Columns/Right/BotsSection"]
-margin_right = 451.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 451, 31 )
+layout_mode = 2
+offset_right = 451.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2(451, 31)
 mouse_filter = 2
 size_flags_horizontal = 4
-texture = ExtResource( 18 )
-expand = true
+texture = ExtResource("18")
+expand_mode = 1
 
 [node name="Label" type="Label" parent="CreateTournament/Panel/Margin/Form/Columns/Right/BotsSection/Ribbon"]
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 4 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Pruebas"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 14
 
 [node name="Rows" type="VBoxContainer" parent="CreateTournament/Panel/Margin/Form/Columns/Right/BotsSection"]
-margin_right = 420.0
-rect_min_size = Vector2( 420, 0 )
+layout_mode = 2
+offset_right = 420.0
+custom_minimum_size = Vector2(420, 0)
 mouse_filter = 2
 size_flags_horizontal = 4
-custom_constants/separation = 10
+theme_override_constants/separation = 10
 
 [node name="BotMode" type="CheckButton" parent="CreateTournament/Panel/Margin/Form/Columns/Right/BotsSection/Rows"]
-margin_right = 420.0
-margin_bottom = 42.0
-rect_min_size = Vector2( 420, 42 )
+layout_mode = 2
+offset_right = 420.0
+offset_bottom = 42.0
+custom_minimum_size = Vector2(420, 42)
 focus_mode = 0
-custom_colors/font_color_disabled = Color( 0.478431, 0.352941, 0.196078, 1 )
-custom_colors/font_color_hover_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 17 )
-custom_icons/off = ExtResource( 19 )
-custom_icons/on_disabled = ExtResource( 22 )
-custom_icons/on = ExtResource( 20 )
-custom_icons/off_disabled = ExtResource( 21 )
-custom_styles/hover = SubResource( 20 )
-custom_styles/pressed = SubResource( 20 )
-custom_styles/focus = SubResource( 20 )
-custom_styles/disabled = SubResource( 20 )
-custom_styles/hover_pressed = SubResource( 20 )
-custom_styles/normal = SubResource( 20 )
-enabled_focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("17")
+theme_override_icons/unchecked = ExtResource("19")
+theme_override_icons/checked_disabled = ExtResource("22")
+theme_override_icons/checked = ExtResource("20")
+theme_override_icons/unchecked_disabled = ExtResource("21")
+theme_override_styles/hover = SubResource("20")
+theme_override_styles/pressed = SubResource("20")
+theme_override_styles/focus = SubResource("20")
+theme_override_styles/disabled = SubResource("20")
+theme_override_styles/hover_pressed = SubResource("20")
+theme_override_styles/normal = SubResource("20")
 text = "Modo bot"
+theme_override_font_sizes/font_size = 20
 
 [node name="Hint" type="Label" parent="CreateTournament/Panel/Margin/Form/Columns/Right/BotsSection"]
-margin_right = 451.0
-custom_colors/font_color = Color( 0.631373, 0.631373, 0.631373, 1 )
-custom_fonts/font = SubResource( 4 )
+layout_mode = 2
+offset_right = 451.0
+theme_override_colors/font_color = Color(0.631373, 0.631373, 0.631373, 1)
+theme_override_fonts/font = SubResource("4")
 text = "Los bots se apuntan solos y juegan sus partidas"
-autowrap = true
-custom_styles/normal = SubResource( 25 )
+autowrap_mode = 3
+theme_override_styles/normal = SubResource("25")
+theme_override_font_sizes/font_size = 14
 
 [node name="CreateMargin" type="MarginContainer" parent="CreateTournament/Panel/Margin/Form"]
-margin_right = 500.0
+layout_mode = 2
+offset_right = 500.0
 mouse_filter = 2
-custom_constants/margin_top = 0
+theme_override_constants/margin_top = 0
 
 [node name="Create" type="Button" parent="CreateTournament/Panel/Margin/Form/CreateMargin"]
-margin_right = 250.0
-margin_bottom = 50.0
-rect_min_size = Vector2( 250, 50 )
+layout_mode = 2
+offset_right = 250.0
+offset_bottom = 50.0
+custom_minimum_size = Vector2(250, 50)
 size_flags_horizontal = 4
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_hover = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_pressed = Color( 1, 0.788235, 0.490196, 1 )
-custom_colors/font_color_disabled = Color( 0.901961, 0.901961, 0.901961, 0.2 )
-custom_styles/hover = ExtResource( 25 )
-custom_styles/pressed = ExtResource( 25 )
-custom_styles/focus = ExtResource( 24 )
-custom_styles/disabled = ExtResource( 26 )
-custom_styles/normal = ExtResource( 24 )
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_disabled_color = Color(0.901961, 0.901961, 0.901961, 0.2)
+theme_override_styles/hover = ExtResource("25")
+theme_override_styles/pressed = ExtResource("25")
+theme_override_styles/focus = ExtResource("24")
+theme_override_styles/disabled = ExtResource("26")
+theme_override_styles/normal = ExtResource("24")
 text = "Crear torneo"
 
 [node name="TextureRect" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/CreateMargin/Create"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-margin_left = -7.99997
-margin_top = -32.0
-margin_right = 41.0
-margin_bottom = 32.0
-texture = ExtResource( 8 )
-expand = true
-stretch_mode = 1
+offset_left = -7.99997
+offset_top = -32.0
+offset_right = 41.0
+offset_bottom = 32.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="TextureRect2" type="TextureRect" parent="CreateTournament/Panel/Margin/Form/CreateMargin/Create"]
+layout_mode = 1
+anchors_preset = -1
 anchor_top = 0.5
 anchor_bottom = 0.5
-margin_left = -40.0
-margin_top = -32.0
-margin_right = 9.0
-margin_bottom = 32.0
-texture = ExtResource( 8 )
-expand = true
-stretch_mode = 1
+offset_left = -40.0
+offset_top = -32.0
+offset_right = 9.0
+offset_bottom = 32.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 0
 flip_h = true
 
-[node name="TournamentRoom" parent="." instance=ExtResource( 34 )]
+[node name="TournamentRoom" parent="." instance=ExtResource("34")]
+layout_mode = 1
+anchors_preset = -1
 visible = false
 
 [node name="Loading" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1847,58 +2105,68 @@ __meta__ = {
 }
 
 [node name="TextureRect" type="TextureRect" parent="Loading"]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -188.0
-margin_top = 65.0
-margin_right = 188.0
-margin_bottom = 235.0
-texture = ExtResource( 2 )
-expand = true
-stretch_mode = 1
+offset_left = -188.0
+offset_top = 65.0
+offset_right = 188.0
+offset_bottom = 235.0
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Panel" type="PanelContainer" parent="Loading"]
-material = ExtResource( 3 )
+layout_mode = 1
+anchors_preset = -1
+material = ExtResource("3")
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -373.5
-margin_top = -112.5
-margin_bottom = -112.5
-margin_right = 373.5
-custom_styles/panel = ExtResource( 23 )
+offset_left = -373.5
+offset_top = -112.5
+offset_bottom = -112.5
+offset_right = 373.5
+theme_override_styles/panel = ExtResource("23")
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Margin" type="MarginContainer" parent="Loading/Panel"]
+layout_mode = 2
 mouse_filter = 2
-custom_constants/margin_top = 61
-custom_constants/margin_bottom = 49
+theme_override_constants/margin_top = 61
+theme_override_constants/margin_bottom = 49
 
 [node name="Form" type="VBoxContainer" parent="Loading/Panel/Margin"]
+layout_mode = 2
 mouse_filter = 2
-custom_constants/separation = 15
+theme_override_constants/separation = 15
 
 [node name="Label" type="Label" parent="Loading/Panel/Margin/Form"]
-custom_fonts/font = SubResource( 15 )
+layout_mode = 2
+theme_override_fonts/font = SubResource("15")
 text = "«Yanta i tyalië na yanta i cuivië»"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 48
 
 [node name="Label2" type="Label" parent="Loading/Panel/Margin/Form"]
-custom_colors/font_color = Color( 1, 0.788235, 0.490196, 1 )
-custom_fonts/font = SubResource( 16 )
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("16")
 text = "(Q. «alargar el juego es alargar la vida/el despertar»)"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
 
 [node name="Tooltips" type="Node" parent="."]
-script = ExtResource( 35 )
+script = ExtResource("35")
 
 [connection signal="pressed" from="Welcome/Panel/Margin/Form/NewGameButton" to="." method="_on_NewGameButton_pressed"]
 [connection signal="pressed" from="Welcome/Panel/Margin/Form/More/JoinGameButton" to="." method="_on_JoinGameButton_pressed"]

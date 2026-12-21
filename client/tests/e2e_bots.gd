@@ -27,16 +27,16 @@ func _play():
     server = get_root().get_node("Server")
 
     if !server.logged_in():
-        yield(server, "user_logged")
+        await server.user_logged
 
-    server.connect("notification_received", self, "_on_notification")
+    server.connect("notification_received", Callable(self, "_on_notification"))
     var room = _argument("--room=")
     server.join_room(room)
-    yield(server, "connection_success")
+    await server.connection_success
 
     if _argument("--rules=") == "t4k":
         server.send_change_config({"tak": true, "hennethAnnun": true, "clock": 0})
-        yield(_until("the rules", "_configured", [], 5), "completed")
+        await _until("the rules", "_configured", [], 5)
 
     var bots = []
 
@@ -48,7 +48,7 @@ func _play():
         bot.start(server._url("/rooms/" + room, true), ["Cookie: cirya-user=%s" % server.context.user_id], seat, "Bot %d" % seat)
         bots.append(bot)
 
-    yield(_until("%d games" % GAMES, "_games_over", [], 240), "completed")
+    await _until("%d games" % GAMES, "_games_over", [], 240)
 
     for bot in bots:
         check("%s played" % bot.bot_name, bot.played > 0)
@@ -64,7 +64,7 @@ func _play():
     for params in finished:
         lengths.append("%s by %s at %d" % [params.result, params.winCondition, int(params.turn)])
 
-    print("e2e bots (%s): %s, %d failures" % [_argument("--rules="), PoolStringArray(lengths).join("; "), failures])
+    print("e2e bots (%s): %s, %d failures" % [_argument("--rules="), "; ".join(PackedStringArray(lengths)), failures])
     quit(1 if failures else 0)
 
 func _on_notification(message):
@@ -79,11 +79,11 @@ func _until(what, condition, arguments, seconds):
     var waited = 0.0
 
     while !callv(condition, arguments) and waited < seconds:
-        yield(create_timer(0.1), "timeout")
+        await create_timer(0.1).timeout
         waited += 0.1
 
     check("waiting for %s" % what, callv(condition, arguments))
-    yield(self, "idle_frame")
+    await process_frame
 
 func _configured():
     return configs > 0
@@ -92,7 +92,7 @@ func _games_over():
     return finished.size() >= GAMES
 
 func _argument(prefix):
-    for argument in OS.get_cmdline_args():
+    for argument in OS.get_cmdline_args() + OS.get_cmdline_user_args():
         if argument.begins_with(prefix):
             return argument.trim_prefix(prefix)
 

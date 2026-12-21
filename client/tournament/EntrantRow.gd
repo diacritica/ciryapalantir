@@ -1,4 +1,4 @@
-tool
+@tool
 extends Control
 
 # A player in the lobby of a tournament: the order in which they came and
@@ -8,8 +8,8 @@ extends Control
 
 signal removed
 
-export(String, "None", "Mine") var emphasis = "None" setget set_emphasis
-export(bool) var removable = false setget set_removable
+@export_enum("None", "Mine") var emphasis: String = "None": set = set_emphasis
+@export var removable: bool = false: set = set_removable
 
 const STYLES = {
     "None": preload("res://tournament/styles/standing_row.tres"),
@@ -19,8 +19,8 @@ const STYLES = {
 
 func _ready():
     _show()
-    if not Engine.editor_hint:
-        $Cells/Action/Remove.connect("pressed", self, "emit_signal", ["removed"])
+    if not Engine.is_editor_hint():
+        $Cells/Action/Remove.connect("pressed", Callable(self, "emit_signal").bind("removed"))
 
 
 func set_emphasis(value):
@@ -41,6 +41,6 @@ func show_player(rank, name):
 
 
 func _show():
-    $Background.add_stylebox_override("panel", STYLES[emphasis])
+    $Background.add_theme_stylebox_override("panel", STYLES[emphasis])
     $Mine.visible = emphasis == "Mine"
     $Cells/Action/Remove.visible = removable

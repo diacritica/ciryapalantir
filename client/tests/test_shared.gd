@@ -30,7 +30,7 @@ func test_turns():
 
 func test_bot_games():
     var games = _load("bot_games.json")
-    check("there are games", !games.empty())
+    check("there are games", !games.is_empty())
 
     for g in range(games.size()):
         var game = games[g]
@@ -54,11 +54,7 @@ func test_bot_games():
             check_equal("game %d: the board at the end" % g, game.board, _stacks(board, blocks))
 
 func _load(name):
-    var file = File.new()
-    file.open(TESTDATA + name, File.READ)
-    var data = JSON.parse(file.get_as_text()).result
-    file.close()
-    return data
+    return JSON.parse_string(FileAccess.get_file_as_string(TESTDATA + name))
 
 func _bot_board(turn):
     var board = BotBoard.new(5)

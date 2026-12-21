@@ -1,63 +1,61 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene format=4]
 
-[ext_resource path="res://assets/environment/5x5-wood.material" type="Material" id=1]
-[ext_resource path="res://assets/environment/border.material" type="Material" id=2]
-[ext_resource path="res://assets/environment/Material_003.material" type="Material" id=3]
+[ext_resource type="Material" path="res://assets/environment/5x5-wood.material" id="1"]
+[ext_resource type="Material" path="res://assets/environment/border.material" id="2"]
+[ext_resource type="Material" path="res://assets/environment/Material_003.material" id="3"]
 
-[sub_resource type="ArrayMesh" id=1]
+[sub_resource type="ArrayMesh" id="1"]
 resource_name = "5x5-wood"
-surfaces/0 = {
-"aabb": AABB( -0.5, 0, -0.5, 1, 0.020019, 1.00001 ),
-"array_data": PoolByteArray( 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 63, 0, 129, 0, 0, 0, 0, 127, 127, 76, 59, 116, 31, 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 191, 0, 129, 0, 0, 0, 0, 127, 127, 231, 34, 116, 31, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 191, 0, 129, 0, 0, 0, 0, 127, 127, 231, 34, 226, 55, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 129, 0, 0, 0, 0, 127, 127, 76, 59, 226, 55, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 127, 0, 0, 127, 0, 0, 127, 0, 0, 0, 60, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 191, 0, 127, 0, 0, 127, 0, 0, 127, 0, 0, 0, 60, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 191, 0, 127, 0, 0, 127, 0, 0, 127, 0, 0, 0, 60, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 127, 0, 0, 127, 0, 0, 127, 0, 0, 0, 60, 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 191, 0, 127, 0, 0, 127, 0, 0, 127, 0, 0, 0, 60, 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 63, 0, 127, 0, 0, 127, 0, 0, 127, 0, 0, 0, 60, 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 63, 0, 127, 0, 0, 127, 0, 0, 127, 0, 0, 0, 60, 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 191, 0, 127, 0, 0, 127, 0, 0, 127, 0, 0, 0, 60, 217, 179, 254, 190, 230, 254, 163, 60, 217, 179, 254, 62, 0, 127, 0, 0, 127, 0, 0, 127, 236, 28, 254, 59, 217, 179, 254, 62, 230, 254, 163, 60, 217, 179, 254, 62, 0, 127, 0, 0, 127, 0, 0, 127, 240, 59, 254, 59, 217, 179, 254, 62, 230, 254, 163, 60, 217, 179, 254, 190, 0, 127, 0, 0, 127, 0, 0, 127, 240, 59, 130, 25, 217, 179, 254, 190, 230, 254, 163, 60, 217, 179, 254, 190, 0, 127, 0, 0, 127, 0, 0, 127, 236, 28, 130, 25 ),
-"array_index_data": PoolByteArray( 0, 0, 2, 0, 1, 0, 0, 0, 3, 0, 2, 0, 4, 0, 6, 0, 5, 0, 4, 0, 7, 0, 6, 0, 8, 0, 10, 0, 9, 0, 8, 0, 11, 0, 10, 0, 5, 0, 11, 0, 8, 0, 5, 0, 6, 0, 11, 0, 9, 0, 7, 0, 4, 0, 9, 0, 10, 0, 7, 0, 12, 0, 14, 0, 13, 0, 12, 0, 15, 0, 14, 0 ),
-"blend_shape_data": [  ],
-"format": 97559,
+_surfaces = [{
+"aabb": AABB(-0.5, 0, -0.5, 1, 0.020019, 1.00001),
+"attribute_data": PackedByteArray("AIBpPwCA7jsA4Fw8AIDuOwDgXDwAQPw+AIBpPwBA/D4AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AICdOwDAfz8AAH4/AMB/PwAAfj8AQDA7AICdOwBAMDs="),
+"format": 34359742487,
 "index_count": 36,
-"material": ExtResource( 1 ),
-"primitive": 4,
-"skeleton_aabb": [  ],
-"vertex_count": 16
-}
-surfaces/1 = {
-"aabb": AABB( -0.5, 0, -0.5, 1, 0.0174849, 1.00001 ),
-"array_data": PoolByteArray( 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 127, 0, 0, 127, 0, 127, 180, 59, 14, 56, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 127, 0, 0, 127, 0, 127, 180, 59, 241, 59, 0, 0, 0, 63, 119, 60, 143, 60, 0, 0, 0, 63, 0, 0, 127, 0, 0, 127, 0, 127, 212, 59, 241, 59, 0, 0, 0, 191, 119, 60, 143, 60, 0, 0, 0, 63, 0, 0, 127, 0, 0, 127, 0, 127, 212, 59, 14, 56, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 191, 0, 0, 129, 0, 0, 129, 0, 127, 179, 59, 241, 59, 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 191, 0, 0, 129, 0, 0, 129, 0, 127, 179, 59, 14, 56, 0, 0, 0, 191, 119, 60, 143, 60, 0, 0, 0, 191, 0, 0, 129, 0, 0, 129, 0, 127, 147, 59, 14, 56, 0, 0, 0, 63, 119, 60, 143, 60, 0, 0, 0, 191, 0, 0, 129, 0, 0, 129, 0, 127, 147, 59, 241, 59, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 63, 127, 0, 0, 0, 0, 129, 0, 127, 141, 59, 241, 59, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 191, 127, 0, 0, 0, 0, 129, 0, 127, 141, 59, 14, 56, 0, 0, 0, 63, 119, 60, 143, 60, 0, 0, 0, 191, 127, 0, 0, 0, 0, 129, 0, 127, 109, 59, 14, 56, 0, 0, 0, 63, 119, 60, 143, 60, 0, 0, 0, 63, 127, 0, 0, 0, 0, 129, 0, 127, 109, 59, 241, 59, 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 191, 129, 0, 0, 0, 0, 129, 0, 127, 255, 59, 241, 59, 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 63, 129, 0, 0, 0, 0, 129, 0, 127, 255, 59, 14, 56, 0, 0, 0, 191, 119, 60, 143, 60, 0, 0, 0, 63, 129, 0, 0, 0, 0, 129, 0, 127, 223, 59, 14, 56, 0, 0, 0, 191, 119, 60, 143, 60, 0, 0, 0, 191, 129, 0, 0, 0, 0, 129, 0, 127, 223, 59, 241, 59 ),
-"array_index_data": PoolByteArray( 0, 0, 2, 0, 1, 0, 0, 0, 3, 0, 2, 0, 4, 0, 6, 0, 5, 0, 4, 0, 7, 0, 6, 0, 8, 0, 10, 0, 9, 0, 8, 0, 11, 0, 10, 0, 12, 0, 14, 0, 13, 0, 12, 0, 15, 0, 14, 0 ),
-"blend_shape_data": [  ],
-"format": 97559,
+"index_data": PackedByteArray("AAACAAEAAAADAAIABAAGAAUABAAHAAYACAAKAAkACAALAAoABQALAAgABQAGAAsACQAHAAQACQAKAAcADAAOAA0ADAAPAA4A"),
+"material": ExtResource("1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AAAAvwAAAAAAAAA/AAAAvwAAAAAAAAC/AAAAPwAAAAAAAAC/AAAAPwAAAAAAAAA/AAAAPwAAAAAAAAA/AAAAPwAAAAAAAAC/AAAAPwAAAAAAAAC/AAAAPwAAAAAAAAA/AAAAvwAAAAAAAAC/AAAAvwAAAAAAAAA/AAAAvwAAAAAAAAA/AAAAvwAAAAAAAAC/2bP+vub+ozzZs/4+2bP+Pub+ozzZs/4+2bP+Pub+ozzZs/6+2bP+vub+ozzZs/6+/38AAP9//7//fwAA/3//v/9/AAD/f/+//38AAP9//7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////78=")
+}, {
+"aabb": AABB(-0.5, 0, -0.5, 1, 0.0174849, 1.00001),
+"attribute_data": PackedByteArray("AIB2PwDAAT8AgHY/ACB+PwCAej8AIH4/AIB6PwDAAT8AYHY/ACB+PwBgdj8AwAE/AGByPwDAAT8AYHI/ACB+PwCgcT8AIH4/AKBxPwDAAT8AoG0/AMABPwCgbT8AIH4/AOB/PwAgfj8A4H8/AMABPwDgez8AwAE/AOB7PwAgfj8="),
+"format": 34359742487,
 "index_count": 24,
-"material": ExtResource( 2 ),
-"primitive": 4,
-"skeleton_aabb": [  ],
-"vertex_count": 16
-}
-surfaces/2 = {
-"aabb": AABB( -0.5, 0.0174849, -0.5, 1, 0.00253412, 1 ),
-"array_data": PoolByteArray( 0, 0, 0, 191, 119, 60, 143, 60, 0, 0, 0, 191, 167, 89, 0, 0, 89, 89, 0, 127, 178, 24, 253, 8, 0, 0, 0, 191, 119, 60, 143, 60, 0, 0, 0, 63, 167, 89, 0, 0, 89, 89, 0, 127, 178, 24, 1, 60, 217, 179, 254, 190, 230, 254, 163, 60, 217, 179, 254, 62, 167, 89, 0, 0, 89, 89, 0, 127, 236, 28, 254, 59, 217, 179, 254, 190, 230, 254, 163, 60, 217, 179, 254, 190, 167, 89, 0, 0, 89, 89, 0, 127, 236, 28, 130, 25, 0, 0, 0, 191, 119, 60, 143, 60, 0, 0, 0, 63, 0, 89, 89, 0, 127, 0, 0, 127, 178, 24, 1, 60, 0, 0, 0, 63, 119, 60, 143, 60, 0, 0, 0, 63, 0, 89, 89, 0, 126, 0, 0, 127, 245, 59, 1, 60, 217, 179, 254, 62, 230, 254, 163, 60, 217, 179, 254, 62, 0, 89, 89, 0, 127, 0, 0, 127, 240, 59, 254, 59, 217, 179, 254, 190, 230, 254, 163, 60, 217, 179, 254, 62, 0, 89, 89, 0, 127, 0, 0, 127, 236, 28, 254, 59, 0, 0, 0, 63, 119, 60, 143, 60, 0, 0, 0, 63, 89, 89, 0, 0, 89, 167, 0, 127, 245, 59, 1, 60, 0, 0, 0, 63, 119, 60, 143, 60, 0, 0, 0, 191, 89, 89, 0, 0, 89, 167, 0, 127, 245, 59, 254, 8, 217, 179, 254, 62, 230, 254, 163, 60, 217, 179, 254, 190, 89, 89, 0, 0, 89, 167, 0, 127, 240, 59, 130, 25, 217, 179, 254, 62, 230, 254, 163, 60, 217, 179, 254, 62, 89, 89, 0, 0, 89, 167, 0, 127, 240, 59, 254, 59, 0, 0, 0, 63, 119, 60, 143, 60, 0, 0, 0, 191, 0, 89, 167, 0, 0, 167, 167, 127, 147, 59, 241, 59, 0, 0, 0, 191, 119, 60, 143, 60, 0, 0, 0, 191, 0, 89, 167, 0, 0, 167, 167, 127, 147, 59, 14, 56, 217, 179, 254, 190, 230, 254, 163, 60, 217, 179, 254, 190, 0, 89, 167, 0, 0, 167, 167, 127, 142, 59, 17, 56, 217, 179, 254, 62, 230, 254, 163, 60, 217, 179, 254, 190, 0, 89, 167, 0, 0, 167, 167, 127, 142, 59, 238, 59 ),
-"array_index_data": PoolByteArray( 0, 0, 2, 0, 1, 0, 0, 0, 3, 0, 2, 0, 4, 0, 6, 0, 5, 0, 4, 0, 7, 0, 6, 0, 8, 0, 10, 0, 9, 0, 8, 0, 11, 0, 10, 0, 12, 0, 14, 0, 13, 0, 12, 0, 15, 0, 14, 0 ),
-"blend_shape_data": [  ],
-"format": 97559,
+"index_data": PackedByteArray("AAACAAEAAAADAAIABAAGAAUABAAHAAYACAAKAAkACAALAAoADAAOAA0ADAAPAA4A"),
+"material": ExtResource("2"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AAAAvwAAAAAAAAA/AAAAPwAAAAAAAAA/AAAAP3c8jzwAAAA/AAAAv3c8jzwAAAA/AAAAPwAAAAAAAAC/AAAAvwAAAAAAAAC/AAAAv3c8jzwAAAC/AAAAP3c8jzwAAAC/AAAAPwAAAAAAAAA/AAAAPwAAAAAAAAC/AAAAP3c8jzwAAAC/AAAAP3c8jzwAAAA/AAAAvwAAAAAAAAC/AAAAvwAAAAAAAAA/AAAAv3c8jzwAAAA/AAAAv3c8jzwAAAC//3//f/9/////f/9//3////9//3//f////3//f/9//////////38AgP//////fwCA//////9/AID//////38AgP///3//fwCA////f/9/AID///9//38AgP///3//fwCAAAD/f/9/AIAAAP9//38AgAAA/3//fwCAAAD/f/9/AIA=")
+}, {
+"aabb": AABB(-0.5, 0.0174849, -0.5, 1, 0.00253412, 1),
+"attribute_data": PackedByteArray("AEAWOwCgHzkAQBY7ACCAPwCAnTsAwH8/AICdOwBAMDsAQBY7ACCAPwCgfj8AIIA/AAB+PwDAfz8AgJ07AMB/PwCgfj8AIIA/AKB+PwDAHzkAAH4/AEAwOwAAfj8AwH8/AGByPwAgfj8AYHI/AMABPwDAcT8AIAI/AMBxPwDAfT8="),
+"format": 34359742487,
 "index_count": 24,
-"material": ExtResource( 3 ),
-"primitive": 4,
-"skeleton_aabb": [  ],
-"vertex_count": 16
-}
+"index_data": PackedByteArray("AAACAAEAAAADAAIABAAGAAUABAAHAAYACAAKAAkACAALAAoADAAOAA0ADAAPAA4A"),
+"material": ExtResource("3"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AAAAv3c8jzwAAAC/AAAAv3c8jzwAAAA/2bP+vub+ozzZs/4+2bP+vub+ozzZs/6+AAAAv3c8jzwAAAA/AAAAP3c8jzwAAAA/2bP+Pub+ozzZs/4+2bP+vub+ozzZs/4+AAAAP3c8jzwAAAA/AAAAP3c8jzwAAAC/2bP+Pub+ozzZs/6+2bP+Pub+ozzZs/4+AAAAP3c8jzwAAAC/AAAAv3c8jzwAAAC/2bP+vub+ozzZs/6+2bP+Pub+ozzZs/6+/z//v/+//9//P/+//7//3/8//7//v//f/z//v/+//9//f/+/////v/9//7////+//3//v////7//f/+/////v/+//7//v/+f/7//v/+//5//v/+//7//n/+//7//v/+f/7////+/AID/v////78AgP+/////vwCA/7////+/AIA=")
+}]
 
-[sub_resource type="ConvexPolygonShape" id=2]
-points = PoolVector3Array( -0.5, 0, 0.5, -0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 0, 0.5, -0.5, 0, -0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, -0.5, 0, -0.5, -0.497466, 0.020019, 0.497466, 0.497466, 0.020019, 0.497466, 0.497466, 0.020019, -0.497466, -0.497466, 0.020019, -0.497466, -0.5, 0, 0.5, 0.5, 0, 0.5, 0.5, 0.0174849, 0.5, -0.5, 0.0174849, 0.5, 0.5, 0, -0.5, -0.5, 0, -0.5, -0.5, 0.0174849, -0.5, 0.5, 0.0174849, -0.5, 0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0.0174849, -0.5, 0.5, 0.0174849, 0.5, -0.5, 0, -0.5, -0.5, 0, 0.5, -0.5, 0.0174849, 0.5, -0.5, 0.0174849, -0.5, -0.5, 0.0174849, -0.5, -0.5, 0.0174849, 0.5, -0.497466, 0.020019, 0.497466, -0.497466, 0.020019, -0.497466, -0.5, 0.0174849, 0.5, 0.5, 0.0174849, 0.5, 0.497466, 0.020019, 0.497466, -0.497466, 0.020019, 0.497466, 0.5, 0.0174849, 0.5, 0.5, 0.0174849, -0.5, 0.497466, 0.020019, -0.497466, 0.497466, 0.020019, 0.497466, 0.5, 0.0174849, -0.5, -0.5, 0.0174849, -0.5, -0.497466, 0.020019, -0.497466, 0.497466, 0.020019, -0.497466 )
+[sub_resource type="ConvexPolygonShape3D" id="2"]
+points = PackedVector3Array(-0.5, 0, 0.5, -0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 0, 0.5, -0.5, 0, -0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, -0.5, 0, -0.5, -0.497466, 0.020019, 0.497466, 0.497466, 0.020019, 0.497466, 0.497466, 0.020019, -0.497466, -0.497466, 0.020019, -0.497466, -0.5, 0, 0.5, 0.5, 0, 0.5, 0.5, 0.0174849, 0.5, -0.5, 0.0174849, 0.5, 0.5, 0, -0.5, -0.5, 0, -0.5, -0.5, 0.0174849, -0.5, 0.5, 0.0174849, -0.5, 0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0.0174849, -0.5, 0.5, 0.0174849, 0.5, -0.5, 0, -0.5, -0.5, 0, 0.5, -0.5, 0.0174849, 0.5, -0.5, 0.0174849, -0.5, -0.5, 0.0174849, -0.5, -0.5, 0.0174849, 0.5, -0.497466, 0.020019, 0.497466, -0.497466, 0.020019, -0.497466, -0.5, 0.0174849, 0.5, 0.5, 0.0174849, 0.5, 0.497466, 0.020019, 0.497466, -0.497466, 0.020019, 0.497466, 0.5, 0.0174849, 0.5, 0.5, 0.0174849, -0.5, 0.497466, 0.020019, -0.497466, 0.497466, 0.020019, 0.497466, 0.5, 0.0174849, -0.5, -0.5, 0.0174849, -0.5, -0.497466, 0.020019, -0.497466, 0.497466, 0.020019, -0.497466)
 
-[node name="tabletop-5x5-wood" type="StaticBody"]
+[node name="tabletop-5x5-wood" type="StaticBody3D"]
 collision_layer = 4
 collision_mask = 7
 
-[node name="5x5-wood" type="MeshInstance" parent="."]
-transform = Transform( 17.6389, 0, 0, 0, 17.6389, 0, 0, 0, 17.6389, 0, 0, 0 )
-use_in_baked_light = true
-mesh = SubResource( 1 )
-material/0 = null
-material/1 = null
-material/2 = null
+[node name="5x5-wood" type="MeshInstance3D" parent="."]
+transform = Transform3D(17.6389, 0, 0, 0, 17.6389, 0, 0, 0, 17.6389, 0, 0, 0)
+gi_mode = 1
+mesh = SubResource("1")
+surface_material_override/0 = null
+surface_material_override/1 = null
+surface_material_override/2 = null
 
-[node name="CollisionShape" type="CollisionShape" parent="."]
-transform = Transform( 55.9848, 0, 0, 0, 17.6389, 0, 0, 0, 51.9483, 0, 0, 0 )
-shape = SubResource( 2 )
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(55.9848, 0, 0, 0, 17.6389, 0, 0, 0, 51.9483, 0, 0, 0)
+shape = SubResource("2")

@@ -1,13 +1,15 @@
 extends Node
 
 # Breaks the long tooltips of a scene into lines, as the Tooltip component of
-# Cirya DS: a panel 380 wide, its text inside the panel's margins. Godot 3
+# Cirya DS: a panel 380 wide, its text inside the panel's margins. Godot
 # shows a tooltip in a single line however long, so each one is broken here
 # once translated, and again when the language changes. The look of the panel
 # and of its text is in Theme.tres.
 
 const STYLE = preload("res://ui/styles/tooltip.tres")
 const FONT = preload("res://tournament/type/label_tag.tres")
+# The size of that text, as TooltipLabel has it in Theme.tres
+const FONT_SIZE = 18
 const WIDTH = 380
 
 # Each control with a tooltip, and the text of its tooltip as the scene has it
@@ -22,15 +24,15 @@ func _notification(what):
         _break_all()
 
 func _find(node):
-    if node is Control and node.hint_tooltip:
-        tooltips[node] = node.hint_tooltip
+    if node is Control and node.tooltip_text:
+        tooltips[node] = node.tooltip_text
     for child in node.get_children():
         _find(child)
 
 func _break_all():
     for control in tooltips:
         if is_instance_valid(control):
-            control.hint_tooltip = lines(tr(tooltips[control]))
+            control.tooltip_text = lines(tr(tooltips[control]))
 
 # The words of a text in lines that fit in the panel
 static func lines(text):
@@ -39,10 +41,10 @@ static func lines(text):
     var line = ""
     for word in text.split(" "):
         var longer = word if line == "" else line + " " + word
-        if line != "" and FONT.get_string_size(longer).x > room:
+        if line != "" and FONT.get_string_size(longer, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x > room:
             result.append(line)
             line = word
         else:
             line = longer
     result.append(line)
-    return PoolStringArray(result).join("\n")
+    return "\n".join(PackedStringArray(result))

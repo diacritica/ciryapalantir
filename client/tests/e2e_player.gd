@@ -24,20 +24,20 @@ func _play():
     state = get_root().get_node("Match")
 
     if !server.logged_in():
-        yield(server, "user_logged")
+        await server.user_logged
 
     server.join_room(_argument("--room="))
-    yield(server, "connection_success")
+    await server.connection_success
     state.player = 1
     server.send_join_player(1, "white", "E2E")
     server.send_set_ready(true)
 
     while state.phase != state.Phase.MY_TURN:
-        yield(self, "idle_frame")
+        await process_frame
 
-    change_scene("res://Game.tscn")
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    change_scene_to_file("res://Game.tscn")
+    await process_frame
+    await process_frame
     game = current_scene
 
     var turns = 0
@@ -46,21 +46,21 @@ func _play():
     while state.phase != state.Phase.FINISHED and turns < 40:
         if state.phase == state.Phase.MY_TURN:
             if turns == 6:
-                yield(_watch_the_clocks(), "completed")
+                await _watch_the_clocks()
 
             _place_on_first_empty()
             turns += 1
 
         # The connection drops in the middle of the game, and comes back by itself
         if turns == 4 and !reconnected:
-            server.ws.disconnect_from_host()
-            yield(server, "connection_lost")
-            yield(server, "connection_success")
+            server.ws.close()
+            await server.connection_lost
+            await server.connection_success
             reconnected = true
 
-        yield(self, "idle_frame")
+        await process_frame
 
-    yield(create_timer(0.5), "timeout")
+    await create_timer(0.5).timeout
     check("the game is over", state.phase == state.Phase.FINISHED)
     check("it went on after reconnecting", reconnected)
     check("the board never went out of step", game.rebuilds == 0)
@@ -75,7 +75,7 @@ func _watch_the_clocks():
     var ui = game.get_node("UI")
     var before = state.time_left(1)
     var black = state.time_left(2)
-    yield(create_timer(1.2), "timeout")
+    await create_timer(1.2).timeout
 
     check("the game has clocks", state.has_clock() and ui.get_node("WhiteTurn/Clock").visible and ui.get_node("BlackTurn/Clock").visible)
     check("the clock of white runs", state.clock_running == 1 and before - state.time_left(1) >= 1000)
@@ -94,13 +94,13 @@ func _place_on_first_empty():
 
     for row in range(state.board.size()):
         for column in range(state.board.size()):
-            if state.board.stack(Vector2(row, column)).empty():
+            if state.board.stack(Vector2(row, column)).is_empty():
                 game.release(game.get_node("Board").tile(Vector2(row, column)))
                 game._on_turn_confirmation(true)
                 return
 
 func _argument(prefix):
-    for argument in OS.get_cmdline_args():
+    for argument in OS.get_cmdline_args() + OS.get_cmdline_user_args():
         if argument.begins_with(prefix):
             return argument.trim_prefix(prefix)
 

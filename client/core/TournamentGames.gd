@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # The games of a tournament as the server sends it (TournamentStatus in
 # Protocol.md): those of the rounds and the final, the one a player has to
@@ -102,4 +102,4 @@ static func opens(message):
 
     var status = message.get("status", {})
     var state = status.get("state", "")
-    return state in ["TURN_1", "TURN_2"] or (state != "NOT_STARTED" and !status.get("board", {}).empty())
+    return state in ["TURN_1", "TURN_2"] or (state != "NOT_STARTED" and !status.get("board", {}).is_empty())

@@ -44,11 +44,11 @@ const REFUSED = {
     "TOURNAMENT_FULL": "El torneo está lleno: lo sigues sin jugar",
 }
 
-onready var Server = get_node("/root/Server")
-onready var Info = $Panel/Margin/Form/Columns/Info
-onready var Format = $Panel/Margin/Form/Columns/Info/FormatSection
-onready var Players = $Panel/Margin/Form/Columns/Players
-onready var Start = $Panel/Margin/Form/Start
+@onready var Server = get_node("/root/Server")
+@onready var Info = $Panel/Margin/Form/Columns/Info
+@onready var Format = $Panel/Margin/Form/Columns/Info/FormatSection
+@onready var Players = $Panel/Margin/Form/Columns/Players
+@onready var Start = $Panel/Margin/Form/Start
 
 # The tournament as the server sent it last, {} until it comes
 var tournament = {}
@@ -69,12 +69,15 @@ var bots_on_the_way = []
 var bot_delay = BOT_DELAY
 
 func _ready():
-    $BotTimer.connect("timeout", self, "_bot_comes")
-    Server.connect("tournament_message", self, "_on_tournament_message")
+    $BotTimer.connect("timeout", Callable(self, "_bot_comes"))
+    Server.connect("tournament_message", Callable(self, "_on_tournament_message"))
     for row in ["Pairing", "Rounds", "MaxPlayers"]:
-        Format.get_node("Rows/%s/Less" % row).connect("pressed", self, "_step", [row, -1])
-        Format.get_node("Rows/%s/More" % row).connect("pressed", self, "_step", [row, 1])
-    Start.connect("pressed", self, "_on_start_pressed")
+        Format.get_node("Rows/%s/Less" % row).connect("pressed", Callable(self, "_step").bind(row, -1))
+        Format.get_node("Rows/%s/More" % row).connect("pressed", Callable(self, "_step").bind(row, 1))
+    Start.connect("pressed", Callable(self, "_on_start_pressed"))
+
+func _exit_tree():
+    Server.let_go(self)
 
 # The tournament just created by this user, with its image or null, and
 # whether bots come in
@@ -121,7 +124,7 @@ func leave():
     if is_player() and tournament.get("state", "") == "LOBBY":
         Server.send_tournament("LeaveTournament")
         # The message goes out before the connection closes
-        yield(get_tree().create_timer(0.2), "timeout")
+        await get_tree().create_timer(0.2).timeout
 
     Server.leave_tournament()
 
@@ -142,7 +145,7 @@ func _on_tournament_message(message):
             _show()
         return
 
-    var first = tournament.empty()
+    var first = tournament.is_empty()
     tournament = message.tournament
 
     # Coming in: once, as a player, unless it is the organizer's or one is
@@ -218,10 +221,10 @@ func _hint():
 # The organizer may give it an image after the others came in: they ask
 # for it again with what happens in the tournament, now and then
 func _ask_for_image():
-    if image or OS.get_ticks_msec() - image_asked < IMAGE_ASKED_EVERY:
+    if image or Time.get_ticks_msec() - image_asked < IMAGE_ASKED_EVERY:
         return
 
-    image_asked = OS.get_ticks_msec()
+    image_asked = Time.get_ticks_msec()
     Server.get_tournament_image(code, self, "_on_image")
 
 func _on_image(response_code, bytes):
@@ -230,8 +233,7 @@ func _on_image(response_code, bytes):
     if response_code != 200 or picture.load_png_from_buffer(bytes) != OK:
         return
 
-    image = ImageTexture.new()
-    image.create_from_image(picture)
+    image = ImageTexture.create_from_image(picture)
     _show()
 
 # ---- The start
@@ -241,7 +243,7 @@ func _on_image(response_code, bytes):
 func _leave_when_started():
     if tournament.get("state", "LOBBY") != "LOBBY":
         $BotTimer.stop()
-        get_tree().change_scene("res://tournament/Tournament.tscn")
+        get_tree().change_scene_to_file("res://tournament/Tournament.tscn")
 
 func _on_start_pressed():
     Server.send_tournament("StartTournament")
@@ -256,9 +258,9 @@ func _remove(id):
 func _wait_for_bot():
     var room = tournament.get("state", "") == "LOBBY" and entrants().size() + bots_on_the_way.size() < int(tournament.format.maxPlayers)
 
-    if bots and is_organizer() and room and bots_on_the_way.empty() and bots_come < BOTS.size():
+    if bots and is_organizer() and room and bots_on_the_way.is_empty() and bots_come < BOTS.size():
         if $BotTimer.is_stopped():
-            $BotTimer.start(bot_delay * rand_range(0.5, 1.5))
+            $BotTimer.start(bot_delay * randf_range(0.5, 1.5))
     else:
         $BotTimer.stop()
 
@@ -273,13 +275,13 @@ func _bot_comes():
 # height once its rows are sorted, a frame later.
 func _follow():
     var scroll = Players.get_node("Scroll")
-    yield(get_tree(), "idle_frame")
-    scroll.scroll_vertical = int(scroll.get_v_scrollbar().max_value)
+    await get_tree().process_frame
+    scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
 
 # ---- Showing it all
 
 func _show():
-    if tournament.empty():
+    if tournament.is_empty():
         return
 
     var config = tournament.config
@@ -308,7 +310,7 @@ func _show():
     _show_row("Rounds", str(rounds), !fixed and rounds > 1, !fixed and rounds < _most_rounds())
     var index = MAX_PLAYERS.find(max_players)
     _show_row("MaxPlayers", str(max_players), index > 0 and MAX_PLAYERS[index - 1] >= count, index < MAX_PLAYERS.size() - 1)
-    Format.get_node("Rows/Rounds/Label").add_color_override("font_color", LABEL_DISABLED if fixed else LABEL_COLOR)
+    Format.get_node("Rows/Rounds/Label").add_theme_color_override("font_color", LABEL_DISABLED if fixed else LABEL_COLOR)
     Format.get_node("Hint").text = _hint()
 
     Players.get_node("Ribbon/Label").text = tr("Jugadores · %d / %d") % [count, max_players]
@@ -318,12 +320,12 @@ func _show():
         row.queue_free()
     for i in count:
         var entrant = entrants()[i]
-        var row = EntrantRow.instance()
+        var row = EntrantRow.instantiate()
         list.add_child(row)
         row.show_player(i + 1, entrant.name)
         row.emphasis = "Mine" if int(entrant.id) == int(tournament.get("me", 0)) else "None"
         row.removable = organizer and lobby
-        row.connect("removed", self, "_remove", [int(entrant.id)])
+        row.connect("removed", Callable(self, "_remove").bind(int(entrant.id)))
 
     Start.visible = organizer and lobby
     Start.disabled = count < MIN_PLAYERS

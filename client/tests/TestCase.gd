@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # The base of the test files: every method starting with test_ is a test,
 # run on a new instance between setup() and teardown()
@@ -21,8 +21,15 @@ func check_equal(label, expected, actual):
     if !_same(expected, actual):
         failures.append("%s: expected %s, got %s" % [label, expected, actual])
 
-# Godot 3 compares arrays by value but dictionaries by reference
+# Value by value, down into arrays and dictionaries, and telling an int from
+# a float of the same number, which == in Godot 4 does not. A StringName is
+# taken as its text: TranslationServer.translate() gives one in Godot 4
 func _same(a, b):
+    if a is StringName:
+        a = String(a)
+    if b is StringName:
+        b = String(b)
+
     if typeof(a) != typeof(b):
         return false
 

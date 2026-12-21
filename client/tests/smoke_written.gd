@@ -5,8 +5,9 @@ extends SceneTree
 # the board and Enter on the empty field confirms it. Wrong moves are
 # explained and leave the board as it was. From the client folder:
 #
-#   godot --no-window --path . -s tests/smoke_written.gd
+#   godot --headless --path . -s tests/smoke_written.gd
 
+const Spanish = preload("res://tests/Spanish.gd")
 const Notation = preload("res://core/Notation.gd")
 
 var game
@@ -15,10 +16,10 @@ var state
 var failures = 0
 
 func _initialize():
-    TranslationServer.set_locale("es")
+    await Spanish.choose(self)
     state = get_root().get_node("Match")
     state.start_sandbox()
-    change_scene("res://Game.tscn")
+    change_scene_to_file("res://Game.tscn")
     call_deferred("_play")
 
 func check(label, condition):
@@ -27,16 +28,16 @@ func check(label, condition):
         print("FAIL ", label)
 
 func _play():
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     game = current_scene
     ui = game.get_node("UI")
 
-    yield(_the_field(), "completed")
+    await _the_field()
     _openings()
     _placements()
     _nosse()
-    yield(_onto_a_stack(), "completed")
+    await _onto_a_stack()
     _wrong()
     _full_nosse()
     _five_tampar()
@@ -51,13 +52,13 @@ func _the_field():
     var field = entry.get_node("Field")
     check("the field shows on my turn", entry.visible)
     check("no coordinates on the board while it is closed", !coordinates_shown())
-    check("closed: only the handle", entry.rect_size.y < field.rect_position.y)
+    check("closed: only the handle", entry.size.y < field.position.y)
     check("under the turn buttons", entry.get_global_rect().position.y >= ui.get_node("TurnPanel").get_global_rect().end.y)
     check("at the bottom edge", is_equal_approx(entry.get_global_rect().end.y, ui.get_viewport_rect().size.y))
 
     entry.get_node("Handle").emit_signal("pressed")
-    yield(create_timer(ui.get_node("MoveEntry").ENTRY_TIME + 0.1), "timeout")
-    check("open, the field shows whole", entry.rect_size.y >= field.rect_position.y + field.rect_size.y)
+    await create_timer(ui.get_node("MoveEntry").ENTRY_TIME + 0.1).timeout
+    check("open, the field shows whole", entry.size.y >= field.position.y + field.size.y)
     check("and it has the keys", text().has_focus())
     check("the handle closes it now", entry.get_node("Handle/Label").text == "Cerrar")
     check("the board shows its coordinates", coordinates_shown())
@@ -65,16 +66,16 @@ func _the_field():
 
     # Escape closes it instead of asking to leave
     _key(KEY_ESCAPE)
-    yield(create_timer(ui.get_node("MoveEntry").ENTRY_TIME + 0.1), "timeout")
+    await create_timer(ui.get_node("MoveEntry").ENTRY_TIME + 0.1).timeout
     check("Escape closes the field", !ui.get_node("MoveEntry").open and !text().has_focus())
     check("and hides the coordinates", !coordinates_shown())
     check("and does not ask to leave", !ui.has_node("Leave"))
     entry.get_node("Handle").emit_signal("pressed")
-    yield(create_timer(ui.get_node("MoveEntry").ENTRY_TIME + 0.1), "timeout")
+    await create_timer(ui.get_node("MoveEntry").ENTRY_TIME + 0.1).timeout
 
 func _openings():
     write("ta1")
-    check("no tampa in the opening", help_text() == "En la apertura no se puede poner una tampa" and stack("a1").empty())
+    check("no tampa in the opening", help_text() == "En la apertura no se puede poner una tampa" and stack("a1").is_empty())
 
     write("C3")
     check("the cirya of black is on c3", stack("c3").size() == 1 and instance_from_id(stack("c3")[0]).player == 2)
@@ -98,7 +99,7 @@ func _placements():
     check("and lies down in the fleet", _standing() == 0)
     game._on_turn_confirmation(false)
     write("d3<")
-    check("d3 onto c3", stack("c3").size() == 2 and stack("d3").empty())
+    check("d3 onto c3", stack("c3").size() == 2 and stack("d3").is_empty())
     _check_stacked("c3")
     ui.get_node("MoveEntry/Field/Send").emit_signal("pressed")
     check("the arrow with the empty field does nothing", state.turn == 3)
@@ -128,7 +129,7 @@ func _nosse():
     check("the drops add up", help_text() == "Las piezas que se sueltan tienen que sumar 2")
     write("2c3<11")
     check("one on b3", stack("b3").size() == 1)
-    check("and one on a3", stack("a3").size() == 1 and stack("c3").empty())
+    check("and one on a3", stack("a3").size() == 1 and stack("c3").is_empty())
     check("as written", state.move_notation() == "2c3<11")
     game._on_turn_confirmation(true)
 
@@ -136,12 +137,12 @@ func _nosse():
 # as the board says, and not inside it
 func _onto_a_stack():
     # The pieces of the last turn land first, as they would while playing
-    yield(create_timer(1.0), "timeout")
+    await create_timer(1.0).timeout
     write("b3<")
     var white = stack("a3")[0]
     var black = stack("a3")[1]
     check("the black cirya on the white one", stack("a3").size() == 2 and state.move_notation() == "b3<")
-    yield(create_timer(1.0), "timeout")
+    await create_timer(1.0).timeout
     var low = instance_from_id(white).global_transform.origin.y
     var high = instance_from_id(black).global_transform.origin.y
     check("is seen on top of it", high > low + 0.1)
@@ -238,7 +239,7 @@ func _five_tampar():
 
     game._remember_turn_start()
     write("Tb4")
-    check("no sixth tampa written", help_text() == "Ya tienes 5 tampar en el tablero: no caben más" and stack("b4").empty())
+    check("no sixth tampa written", help_text() == "Ya tienes 5 tampar en el tablero: no caben más" and stack("b4").is_empty())
 
     game.take(tampar[5])
     game._rotate()
@@ -260,14 +261,14 @@ func _not_my_turn():
 # its right, and player 2 has them the other way round
 func _coordinates_of_each_side():
     for player in [1, 2]:
-        var board = load("res://Board.tscn").instance()
+        var board = load("res://Board.tscn").instantiate()
         get_root().add_child(board)
         board.show_coordinates(true, player)
         var names = {}
         var viewport = board.get_node("Coordinates").get_child(0)
 
         for badge in viewport.get_children():
-            names[badge.name] = badge.rect_position + badge.rect_size / 2
+            names[badge.name] = badge.position + badge.size / 2
 
         var size = viewport.size
         var near = names.a.x < size.x / 4 if player == 1 else names.a.x > size.x * 3 / 4
@@ -284,7 +285,7 @@ func coordinates_shown():
 
 func write(typed):
     text().text = typed
-    text().emit_signal("text_entered", typed)
+    text().emit_signal("text_submitted", typed)
 
 func text():
     return ui.get_node("MoveEntry/Field/Text")
@@ -304,10 +305,10 @@ func _standing():
 
     return count
 
-func _key(scancode):
+func _key(keycode):
     for pressed in [true, false]:
         var event = InputEventKey.new()
-        event.scancode = scancode
+        event.keycode = keycode
         event.pressed = pressed
         Input.parse_input_event(event)
         Input.flush_buffered_events()

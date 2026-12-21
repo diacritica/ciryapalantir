@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # Which pieces a player can take and where they can go. Everything comes as
 # arguments, so the rules can be tested without a scene
@@ -96,7 +96,7 @@ static func move_state(move, board, player, opening):
             if board.stack(square) != move.before.stack(square):
                 changed.append(square)
 
-    if changed.empty():
+    if changed.is_empty():
         return {}
 
     if move.placed != null:
@@ -162,7 +162,7 @@ static func _nosse(move, board, changed, player):
 
         var drop = _tail(now, was.size())
 
-        if !was.empty() and !_can_cover(was.back(), drop, move.tampar):
+        if !was.is_empty() and !_can_cover(was.back(), drop, move.tampar):
             return null
 
         drops.append(drop.size())
@@ -233,7 +233,7 @@ static func apply_turn(turn, player, opening, board, blocks, pieces, unlimited =
     var after = board.copy()
     var standing = blocks.duplicate()
 
-    if parsed.empty():
+    if parsed.is_empty():
         return {"error": TranslationServer.translate("No entiendo «%s»") % turn}
 
     if parsed.has("stone"):
@@ -242,7 +242,7 @@ static func apply_turn(turn, player, opening, board, blocks, pieces, unlimited =
         if !_on(square, board):
             return {"error": TranslationServer.translate("No hay ningún sat %s") % Notation.square_name(square)}
 
-        if !board.stack(square).empty():
+        if !board.stack(square).is_empty():
             return {"error": TranslationServer.translate("%s no está libre") % Notation.square_name(square)}
 
         if opening and parsed.stone != "C":
@@ -283,7 +283,7 @@ static func apply_turn(turn, player, opening, board, blocks, pieces, unlimited =
     for drop in parsed.drops:
         total += drop
 
-    if stack.empty() or instance_from_id(stack.back()).player != player:
+    if stack.is_empty() or instance_from_id(stack.back()).player != player:
         return {"error": TranslationServer.translate("%s no es de quien juega") % name if name else TranslationServer.translate("No hay ningún sat así")}
 
     if parsed.count > stack.size() or parsed.count > board.size():

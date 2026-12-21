@@ -22,10 +22,10 @@ const ENTRY_TIME = 0.15
 var open = false
 
 func _ready():
-    $Handle.connect("pressed", self, "toggle")
-    $Field/Text.connect("text_entered", self, "_on_text_entered")
-    $Field/Text.connect("gui_input", self, "_on_text_input")
-    $Field/Send.connect("pressed", self, "_send")
+    $Handle.connect("pressed", Callable(self, "toggle"))
+    $Field/Text.connect("text_submitted", Callable(self, "_on_text_entered"))
+    $Field/Text.connect("gui_input", Callable(self, "_on_text_input"))
+    $Field/Send.connect("pressed", Callable(self, "_send"))
     _shape(false)
 
 func show_for_turn(shown):
@@ -52,14 +52,10 @@ func _shape(animated):
     $Handle/Label.text = tr("Cerrar") if open else tr("Escribir jugada")
 
     if !animated:
-        margin_top = top
+        offset_top = top
         return
 
-    var tween = Tween.new()
-    add_child(tween)
-    tween.interpolate_property(self, "margin_top", margin_top, top, ENTRY_TIME, Tween.TRANS_QUAD, Tween.EASE_OUT)
-    tween.connect("tween_all_completed", tween, "queue_free")
-    tween.start()
+    create_tween().tween_property(self, "offset_top", top, ENTRY_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func _on_text_entered(text):
     if text.strip_edges() == "":
@@ -86,13 +82,10 @@ func clear():
 # A no with the head, for a move that cannot be made
 func shake():
     var field = $Field
-    var x = field.rect_position.x
+    var x = field.position.x
     var steps = [x, x + 10, x - 10, x + 6, x]
-    var tween = Tween.new()
-    add_child(tween)
+    # One step after another, as the tweens of Godot 4 go
+    var tween = create_tween()
 
     for i in range(steps.size() - 1):
-        tween.interpolate_property(field, "rect_position:x", steps[i], steps[i + 1], 0.05, Tween.TRANS_SINE, Tween.EASE_IN_OUT, i * 0.05)
-
-    tween.connect("tween_all_completed", tween, "queue_free")
-    tween.start()
+        tween.tween_property(field, "position:x", steps[i + 1], 0.05).from(steps[i]).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

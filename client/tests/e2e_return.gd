@@ -12,6 +12,7 @@ extends SceneTree
 # tests/e2e.sh starts the server, the organizer of tests/e2e_ready.gd and a
 # bot of the server for the other seat.
 
+const Spanish = preload("res://tests/Spanish.gd")
 const TournamentGames = preload("res://core/TournamentGames.gd")
 
 # The seconds that anything has to come from the server
@@ -28,8 +29,8 @@ var menu
 var failures = 0
 
 func _initialize():
-    TranslationServer.set_locale("es")
-    change_scene("res://menus/MainMenu.tscn")
+    await Spanish.choose(self)
+    change_scene_to_file("res://menus/MainMenu.tscn")
     call_deferred("_play")
 
 func check(label, condition):
@@ -38,34 +39,34 @@ func check(label, condition):
         print("FAIL ", label)
 
 func _play():
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     server = get_root().get_node("Server")
     state = get_root().get_node("Match")
     menu = current_scene
 
     if !server.logged_in():
-        yield(server, "user_logged")
+        await server.user_logged
 
     var first = _argument("--part=") == "first"
 
     if first:
-        yield(_go_in_and_leave(), "completed")
+        await _go_in_and_leave()
     else:
-        yield(_come_back(), "completed")
+        await _come_back()
 
     print("e2e return (%s): %d failures" % ["first" if first else "second", failures])
     quit(1 if failures else 0)
 
 func _go_in_and_leave():
-    yield(_enter(), "completed")
-    yield(_until("the round starts and the dialog opens", funcref(self, "_dialog_open")), "completed")
+    await _enter()
+    await _until("the round starts and the dialog opens", Callable(self, "_dialog_open"))
     if !_dialog_open():
         return
     var dialog = current_scene.get_node("ReadyDialog")
-    yield(_until("the minute counts down", funcref(self, "_counting"), [dialog]), "completed")
+    await _until("the minute counts down", Callable(self, "_counting"), [dialog])
     dialog.get_node("Window/Box/Actions/Ready").emit_signal("pressed")
-    yield(_until("ready, the game opens", funcref(self, "_in_game")), "completed")
+    await _until("ready, the game opens", Callable(self, "_in_game"))
     if !_in_game():
         return
     _check_panel()
@@ -78,43 +79,39 @@ func _go_in_and_leave():
             played += 1
             # The turn goes before the next one is looked at
             while state.phase == state.Phase.MY_TURN and waited < PATIENCE:
-                yield(create_timer(0.1), "timeout")
+                await create_timer(0.1).timeout
                 waited += 0.1
-        yield(create_timer(0.1), "timeout")
+        await create_timer(0.1).timeout
         waited += 0.1
     check("it plays its turns", played == TURNS)
 
-    var file = File.new()
-    file.open(_argument("--state-file="), File.WRITE)
-    file.store_string(to_json({"room": server.get_code(), "seat": state.player, "turn": state.turn}))
+    var file = FileAccess.open(_argument("--state-file="), FileAccess.WRITE)
+    file.store_string(JSON.stringify({"room": server.get_code(), "seat": state.player, "turn": state.turn}))
     file.close()
     # As a window that closes: nobody says goodbye
 
 func _come_back():
-    var file = File.new()
-    file.open(_argument("--state-file="), File.READ)
-    var before = parse_json(file.get_as_text())
-    file.close()
+    var before = JSON.parse_string(FileAccess.get_file_as_string(_argument("--state-file=")))
 
-    yield(_enter(), "completed")
-    yield(_until("back in its game, by itself", funcref(self, "_in_game")), "completed")
+    await _enter()
+    await _until("back in its game, by itself", Callable(self, "_in_game"))
     if !_in_game():
         return
     check("the same game", server.get_code() == before.room)
     check("in its seat", state.player == int(before.seat))
-    yield(_until("with the turns it played", funcref(self, "_at_turn"), [int(before.turn)]), "completed")
+    await _until("with the turns it played", Callable(self, "_at_turn"), [int(before.turn)])
     check("the board of the server", state.status.get("board", {}).size() > 0)
     _check_panel()
 
     # It can go on: it plays one more turn when it comes, and resigns
-    yield(_until("its turn comes", funcref(self, "_my_turn")), "completed")
+    await _until("its turn comes", Callable(self, "_my_turn"))
     if _my_turn():
         var turn = state.turn
         _place_on_first_empty()
-        yield(_until("the turn is played", funcref(self, "_at_turn"), [turn + 1]), "completed")
-    yield(_until("it can resign", funcref(self, "_can_resign")), "completed")
+        await _until("the turn is played", Callable(self, "_at_turn"), [turn + 1])
+    await _until("it can resign", Callable(self, "_can_resign"))
     state.resign()
-    yield(_until("the game ends for the tournament", funcref(self, "_ended")), "completed")
+    await _until("the game ends for the tournament", Callable(self, "_ended"))
 
 # Through the menu, with its code, as anyone would
 func _enter():
@@ -125,7 +122,7 @@ func _enter():
     menu.get_node(join + "CodeSection/InputCode").text = code
     menu.get_node(join + "CodeSection/InputCode").emit_signal("text_changed", code)
     menu.get_node(join + "EnterButton").emit_signal("pressed")
-    yield(_until("it is in the tournament", funcref(self, "_is_player")), "completed")
+    await _until("it is in the tournament", Callable(self, "_is_player"))
 
 # The panel of the code names the tournament, and gives its code
 func _check_panel():
@@ -147,32 +144,32 @@ func _place_on_first_empty():
 
     for row in range(state.board.size()):
         for column in range(state.board.size()):
-            if state.board.stack(Vector2(row, column)).empty():
+            if state.board.stack(Vector2(row, column)).is_empty():
                 game.release(game.get_node("Board").tile(Vector2(row, column)))
                 game._on_turn_confirmation(true)
                 return
 
 # It waits a frame at least, so that it can always be waited for
 func _until(label, condition, arguments = []):
-    yield(self, "idle_frame")
+    await process_frame
     var waited = 0.0
-    while !condition.call_funcv(arguments) and waited < PATIENCE:
-        yield(create_timer(0.1), "timeout")
+    while !condition.callv(arguments) and waited < PATIENCE:
+        await create_timer(0.1).timeout
         waited += 0.1
-    check(label, condition.call_funcv(arguments))
+    check(label, condition.callv(arguments))
 
 func _is_player():
     return int(server.tournament.get("me", 0)) != 0
 
 func _dialog_open():
-    return current_scene and current_scene.filename == "res://tournament/Tournament.tscn" and current_scene.has_node("ReadyDialog")
+    return current_scene and current_scene.scene_file_path == "res://tournament/Tournament.tscn" and current_scene.has_node("ReadyDialog")
 
 func _counting(dialog):
     var text = dialog.get_node("Window/Box/Countdown/Time").text
     return dialog.deadline >= 0 and text != "1:00" and text != "0:00"
 
 func _in_game():
-    return current_scene and current_scene.filename == "res://Game.tscn" and state.phase != state.Phase.WAITING
+    return current_scene and current_scene.scene_file_path == "res://Game.tscn" and state.phase != state.Phase.WAITING
 
 func _at_turn(number):
     return state.turn >= number
@@ -184,12 +181,12 @@ func _can_resign():
     return _in_game() and state.can_resign()
 
 func _ended():
-    var ui = current_scene.get_node("UI") if _in_game() or current_scene.filename == "res://Game.tscn" else null
+    var ui = current_scene.get_node("UI") if _in_game() or current_scene.scene_file_path == "res://Game.tscn" else null
     return ui and (ui.has_node("TournamentOver") or ui.has_node("GameOver"))
 
 
 func _argument(prefix):
-    for argument in OS.get_cmdline_args():
+    for argument in OS.get_cmdline_args() + OS.get_cmdline_user_args():
         if argument.begins_with(prefix):
             return argument.trim_prefix(prefix)
     return ""

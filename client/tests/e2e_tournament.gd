@@ -14,6 +14,7 @@ extends SceneTree
 # makes the tournament of the player.
 
 # The seconds that anything has to come from the server
+const Spanish = preload("res://tests/Spanish.gd")
 const PATIENCE = 20
 # The seconds a round of quick bots has to end
 const ROUND_PATIENCE = 120
@@ -26,8 +27,8 @@ var failures = 0
 var knockout = false
 
 func _initialize():
-    TranslationServer.set_locale("es")
-    change_scene("res://menus/MainMenu.tscn")
+    await Spanish.choose(self)
+    change_scene_to_file("res://menus/MainMenu.tscn")
     call_deferred("_play")
 
 func check(label, condition):
@@ -36,22 +37,22 @@ func check(label, condition):
         print("FAIL ", label)
 
 func _play():
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     server = get_root().get_node("Server")
     menu = current_scene
     lobby = menu.get_node("TournamentRoom")
 
     if !server.logged_in():
-        yield(server, "user_logged")
+        await server.user_logged
 
     var code = _argument("--code=")
-    knockout = "--knockout" in OS.get_cmdline_args()
+    knockout = "--knockout" in (OS.get_cmdline_args() + OS.get_cmdline_user_args())
 
     if code:
-        yield(_play_as_player(code), "completed")
+        await _play_as_player(code)
     else:
-        yield(_organize(), "completed")
+        await _organize()
 
     print("e2e tournament (%s): %d failures" % ["player" if code else "knockout" if knockout else "organizer", failures])
     quit(1 if failures else 0)
@@ -63,42 +64,45 @@ func _organize():
     var form = "CreateTournament/Panel/Margin/Form/"
     menu.get_node(form + "Columns/Left/NameSection/Input").text = "Torneo E2E"
     menu.get_node(form + "Columns/Left/OrganizerSection/Input").text = "nauta"
-    menu.get_node(form + "Columns/Right/BotsSection/Rows/BotMode").pressed = true
+    menu.get_node(form + "Columns/Right/BotsSection/Rows/BotMode").button_pressed = true
     lobby.bot_delay = 0.1
     menu.get_node(form + "CreateMargin/Create").emit_signal("pressed")
 
-    yield(_until("the lobby opens", funcref(self, "_lobby_open")), "completed")
+    await _until("the lobby opens", Callable(self, "_lobby_open"))
     check("with a code from the server", lobby.code.length() == 6 and server.get_tournament_code() == lobby.code)
     check("as its organizer, who does not play", lobby.is_organizer() and !lobby.is_player())
     var titles = "Panel/Margin/Form/Columns/Info/Header/Titles/"
     check("its name and organizer", lobby.get_node(titles + "Name").text == "Torneo E2E" and lobby.get_node(titles + "Organizer").text == "Organiza nauta")
     check("and the clocks chosen", lobby.get_node(titles + "Clocks").text == "Rondas de 5 min · Final de 7 min")
 
-    yield(_until("five bots come in", funcref(self, "_entrants_at_least"), [5]), "completed")
+    await _until("five bots come in", Callable(self, "_entrants_at_least"), [5])
     var rows = "Panel/Margin/Form/Columns/Info/FormatSection/Rows/"
     lobby.get_node(rows + "MaxPlayers/Less").emit_signal("pressed")
-    yield(_until("eight at most", funcref(self, "_format_is"), ["maxPlayers", 8]), "completed")
-    yield(_until("the bots fill it", funcref(self, "_entrants_at_least"), [8]), "completed")
+    await _until("eight at most", Callable(self, "_format_is"), ["maxPlayers", 8])
+    await _until("the bots fill it", Callable(self, "_entrants_at_least"), [8])
     check("and stop coming", lobby.get_node("BotTimer").is_stopped())
 
     lobby.get_node(rows + "Pairing/More").emit_signal("pressed")
-    yield(_until("a league", funcref(self, "_format_is"), ["system", "LEAGUE"]), "completed")
+    await _until("a league", Callable(self, "_format_is"), ["system", "LEAGUE"])
     check("of eight has seven rounds that cannot change", lobby.get_node(rows + "Rounds/Value").text == "7" and lobby.get_node(rows + "Rounds/More").disabled)
     if knockout:
         lobby.get_node(rows + "Pairing/More").emit_signal("pressed")
-        yield(_until("a knockout", funcref(self, "_format_is"), ["system", "KNOCKOUT"]), "completed")
+        await _until("a knockout", Callable(self, "_format_is"), ["system", "KNOCKOUT"])
         check("of eight has two rounds before the final", lobby.get_node(rows + "Rounds/Value").text == "2")
 
     var second = lobby.entrants()[1].name
     lobby.get_node("Panel/Margin/Form/Columns/Players/Scroll/List").get_child(1).emit_signal("removed")
-    yield(_until("the second is taken out", funcref(self, "_without"), [second]), "completed")
-    yield(_until("and a new bot takes the place", funcref(self, "_entrants_at_least"), [8]), "completed")
+    await _until("the second is taken out", Callable(self, "_without"), [second])
+    await _until("and a new bot takes the place", Callable(self, "_entrants_at_least"), [8])
 
     lobby.get_node("Panel/Margin/Form/Start").emit_signal("pressed")
-    yield(_until("the tournament starts", funcref(self, "_started")), "completed")
-    yield(_until("its screens open", funcref(self, "_in_tournament")), "completed")
+    await _until("the tournament starts", Callable(self, "_started"))
+    await _until("its screens open", Callable(self, "_in_tournament"))
     if _in_tournament():
-        yield(_follow_knockout() if knockout else _follow(), "completed")
+        if knockout:
+            await _follow_knockout()
+        else:
+            await _follow()
 
 # The organizer follows the tournament: the pairings and the standings, a
 # game watched, the next round, and a game replayed
@@ -111,18 +115,18 @@ func _follow():
     check("seven rounds and the final, the first in play", _steps(box).size() == 8 and _steps(box)[0].state == "Live" and _steps(box)[7].state == "Upcoming")
 
     box.get_node("Rows").get_child(0).emit_signal("chosen")
-    yield(_until("it watches the game", funcref(self, "_in_game")), "completed")
+    await _until("it watches the game", Callable(self, "_in_game"))
     if !_in_game():
         return
     check("as a spectator of the tournament", get_root().get_node("Match").player == 0 and current_scene.get_node("UI").has_node("Tournament"))
     current_scene.get_node("UI")._back_to_menu()
-    yield(_until("and goes back to the tournament", funcref(self, "_in_tournament")), "completed")
+    await _until("and goes back to the tournament", Callable(self, "_in_tournament"))
     if !_in_tournament():
         return
 
     screen = current_scene
     box = screen.organizer
-    yield(_until("the second round comes", funcref(self, "_round_at_least"), [screen, 2], ROUND_PATIENCE), "completed")
+    await _until("the second round comes", Callable(self, "_round_at_least"), [screen, 2], ROUND_PATIENCE)
     check("after the first", _steps(box)[0].state == "Done" and _steps(box)[1].state != "Upcoming")
     var points = 0.0
     for one in screen.standings_after(1):
@@ -131,14 +135,14 @@ func _follow():
     check("with the standings after it", screen.standings.get_node("Header/After").text.begins_with("tras la ronda "))
 
     _steps(box)[0].emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     var row = box.get_node("Rows").get_child(0)
     check("its games are over", row.state == "Done" and row.get_node("Cells/Action/Button").text == "Repetir")
     row.emit_signal("chosen")
-    yield(_until("it replays the game", funcref(self, "_in_game")), "completed")
+    await _until("it replays the game", Callable(self, "_in_game"))
     if !_in_game():
         return
-    yield(self, "idle_frame")
+    await process_frame
     var ui = current_scene.get_node("UI")
     check("from its start", current_scene.has_node("Replay") and current_scene.get_node("Replay").index == 0)
     check("under the bar of the tournament", ui.has_node("TournamentReview") and "ronda 1" in ui.get_node("TournamentReview/Bar/Row/Text").text)
@@ -155,10 +159,10 @@ func _follow_knockout():
     var cards = _cards(standings.get_node("Bracket/View"))
     check("seven matches, the quarters in play", cards.size() == 7 and cards[0].state == "Live" and cards[6].state == "Upcoming")
 
-    yield(_until("the knockout ends", funcref(self, "_finished"), [], ROUND_PATIENCE * 3), "completed")
+    await _until("the knockout ends", Callable(self, "_finished"), [], ROUND_PATIENCE * 3)
     if !_finished() or !is_instance_valid(screen):
         return
-    yield(self, "idle_frame")
+    await process_frame
     var champion = ""
     for entrant in server.tournament.entrants:
         if int(entrant.id) == int(server.tournament.get("champion", 0)):
@@ -170,7 +174,7 @@ func _follow_knockout():
     check("and its winner is the champion", champion != "" and winner == champion)
     check("whom the organizer is told of", screen.organizer.get_node("Footer/Note").text == "El torneo ha terminado: gana %s." % champion)
     var block = screen.organizer.get_node("Final")
-    yield(_until("the final shows how it was won", funcref(self, "_won_by_shown"), [block]), "completed")
+    await _until("the final shows how it was won", Callable(self, "_won_by_shown"), [block])
     var shown = block.get_node("White") if block.get_node("White/Condition").visible else block.get_node("Black")
     check("under the champion", shown.get_node("Name").text == champion and shown.get_node("Condition").text.begins_with("por "))
 
@@ -195,10 +199,10 @@ func _steps(box):
     return steps
 
 func _in_tournament():
-    return current_scene and current_scene.filename == "res://tournament/Tournament.tscn"
+    return current_scene and current_scene.scene_file_path == "res://tournament/Tournament.tscn"
 
 func _in_game():
-    return current_scene and current_scene.filename == "res://Game.tscn"
+    return current_scene and current_scene.scene_file_path == "res://Game.tscn"
 
 func _round_at_least(screen, number):
     return is_instance_valid(screen) and screen.tournament.round >= number
@@ -215,13 +219,13 @@ func _play_as_player(code):
     _type(join + "CodeSection/InputCode", "zzzzzz")
     check("with both it can enter", !enter.disabled)
     enter.emit_signal("pressed")
-    yield(_until("a code that no tournament has is typed again", funcref(self, "_typed_again")), "completed")
+    await _until("a code that no tournament has is typed again", Callable(self, "_typed_again"))
     check("and says so", input.placeholder_text == "No hay ningún torneo con ese código" and enter.disabled)
 
     _type(join + "CodeSection/InputCode", code.to_lower())
     enter.emit_signal("pressed")
-    yield(_until("the lobby opens", funcref(self, "_lobby_open")), "completed")
-    yield(_until("as one more player", funcref(self, "_is_player")), "completed")
+    await _until("the lobby opens", Callable(self, "_lobby_open"))
+    await _until("as one more player", Callable(self, "_is_player"))
     check("not its organizer", !lobby.is_organizer())
     var mine = []
     for row in lobby.get_node("Panel/Margin/Form/Columns/Players/Scroll/List").get_children():
@@ -237,7 +241,7 @@ func _play_as_player(code):
     Input.parse_input_event(escape)
     Input.flush_buffered_events()
     for i in 30:
-        yield(self, "idle_frame")
+        await process_frame
     check("Escape goes back to the first screen", current_scene != menu and current_scene.get_node("Welcome").visible)
     check("and stops following the tournament", server.get_tournament_code() == "")
 
@@ -249,15 +253,15 @@ func _type(path, text):
 
 # It waits a frame at least, so that it can always be waited for
 func _until(label, condition, arguments = [], patience = PATIENCE):
-    yield(self, "idle_frame")
+    await process_frame
     var waited = 0.0
-    while !condition.call_funcv(arguments) and waited < patience:
-        yield(create_timer(0.1), "timeout")
+    while !condition.callv(arguments) and waited < patience:
+        await create_timer(0.1).timeout
         waited += 0.1
-    check(label, condition.call_funcv(arguments))
+    check(label, condition.callv(arguments))
 
 func _lobby_open():
-    return lobby.visible and !lobby.tournament.empty()
+    return lobby.visible and !lobby.tournament.is_empty()
 
 func _is_player():
     return lobby.is_player()
@@ -266,7 +270,7 @@ func _entrants_at_least(count):
     return lobby.entrants().size() >= count
 
 func _format_is(field, value):
-    return !lobby.tournament.empty() and lobby.tournament.format[field] == value
+    return !lobby.tournament.is_empty() and lobby.tournament.format[field] == value
 
 func _without(name):
     for entrant in lobby.entrants():
@@ -282,7 +286,7 @@ func _typed_again():
     return menu.get_node("JoinTournament").visible and menu.get_node(join + "CodeSection/InputCode").text == ""
 
 func _argument(prefix):
-    for argument in OS.get_cmdline_args():
+    for argument in OS.get_cmdline_args() + OS.get_cmdline_user_args():
         if argument.begins_with(prefix):
             return argument.trim_prefix(prefix)
     return ""

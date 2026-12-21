@@ -1,4 +1,4 @@
-tool
+@tool
 extends Control
 
 # A game of a round as the pairings show it: the table, the player with Ninquë
@@ -20,16 +20,16 @@ const STYLES = {
     "Mine": preload("res://tournament/styles/pairing_row_active.tres"),
 }
 
-export(String, "Live", "Done", "Waiting") var state = "Live" setget set_state
-export(String, "None", "Hover", "Mine") var emphasis = "None" setget set_emphasis
+@export_enum("Live", "Done", "Waiting") var state: String = "Live": set = set_state
+@export_enum("None", "Hover", "Mine") var emphasis: String = "None": set = set_emphasis
 
 
 func _ready():
     _show()
-    if not Engine.editor_hint:
-        connect("mouse_entered", self, "_hover", [true])
-        connect("mouse_exited", self, "_hover", [false])
-        $Cells/Action/Button.connect("pressed", self, "_choose")
+    if not Engine.is_editor_hint():
+        connect("mouse_entered", Callable(self, "_hover").bind(true))
+        connect("mouse_exited", Callable(self, "_hover").bind(false))
+        $Cells/Action/Button.connect("pressed", Callable(self, "_choose"))
 
 
 func set_state(value):
@@ -62,11 +62,11 @@ func name_action(text):
 
 
 func _show():
-    $Background.add_stylebox_override("panel", STYLES[emphasis])
+    $Background.add_theme_stylebox_override("panel", STYLES[emphasis])
     $Mine.visible = emphasis == "Mine"
     $Cells/Status/Box/Status.state = state
     $Cells/Status/Box/Moves.visible = state == "Live"
-    $Cells/Result.add_color_override("font_color", RESULT_OVER if state == "Done" else RESULT_PENDING)
+    $Cells/Result.add_theme_color_override("font_color", RESULT_OVER if state == "Done" else RESULT_PENDING)
     $Cells/Action/Button.visible = state != "Waiting"
     $Cells/Action/Button.text = tr(ACTIONS[state])
     mouse_default_cursor_shape = CURSOR_ARROW if state == "Waiting" else CURSOR_POINTING_HAND
@@ -79,11 +79,11 @@ func _hover(on):
         return
     if not on and get_global_rect().has_point(get_global_mouse_position()):
         return
-    $Background.add_stylebox_override("panel", STYLES["Hover" if on else "None"])
+    $Background.add_theme_stylebox_override("panel", STYLES["Hover" if on else "None"])
 
 
 func _gui_input(event):
-    if event is InputEventMouseButton and event.button_index == BUTTON_LEFT and event.pressed:
+    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
         _choose()
 
 

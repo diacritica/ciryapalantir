@@ -1,4 +1,4 @@
-tool
+@tool
 extends Control
 
 # A round of the tournament on the line of rounds: played, in play or still to
@@ -19,9 +19,9 @@ const STYLES = {
     "Upcoming": preload("res://tournament/styles/round_upcoming.tres"),
 }
 
-export(String, "Done", "Live", "Upcoming") var state = "Done" setget set_state
-export var selected = false setget set_selected
-export var number = 1 setget set_number
+@export_enum("Done", "Live", "Upcoming") var state: String = "Done": set = set_state
+@export var selected = false: set = set_selected
+@export var number = 1: set = set_number
 
 
 func _ready():
@@ -47,13 +47,13 @@ func set_number(value):
 
 
 func _show():
-    $Diamond.add_stylebox_override("panel", STYLES[state])
+    $Diamond.add_theme_stylebox_override("panel", STYLES[state])
     $Number.text = str(number)
-    $Number.add_color_override("font_color", {"Done": DONE_NUMBER, "Live": LIVE_NUMBER, "Upcoming": UPCOMING_NUMBER}[state])
+    $Number.add_theme_color_override("font_color", {"Done": DONE_NUMBER, "Live": LIVE_NUMBER, "Upcoming": UPCOMING_NUMBER}[state])
     $Selected.visible = selected
     mouse_default_cursor_shape = CURSOR_ARROW if state == "Upcoming" else CURSOR_POINTING_HAND
 
 
 func _gui_input(event):
-    if event is InputEventMouseButton and event.button_index == BUTTON_LEFT and event.pressed and state != "Upcoming":
+    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and state != "Upcoming":
         emit_signal("pressed")

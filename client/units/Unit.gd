@@ -1,12 +1,12 @@
-extends RigidBody
+extends RigidBody3D
 
 # A cirya or a hallacirya. A cirya standing up (block) is a tampa
 
-onready var Match = get_node("/root/Match")
+@onready var Match = get_node("/root/Match")
 
-export(bool) var block = false
-export(String, "CIRYA", "HALLACIRYA") var type = "CIRYA"
-export(int) var player = 0
+@export var block: bool = false
+@export_enum("CIRYA", "HALLACIRYA") var type: String = "CIRYA"
+@export var player: int = 0
 
 var fleet = null
 # The wooden material of the piece: a shallow copy of the one of its kind, so
@@ -67,11 +67,11 @@ func _ready():
 
     story_material.albedo_color = wood
     story_material.emission_enabled = true
-    story_material.emission_operator = SpatialMaterial.EMISSION_OP_MULTIPLY
+    story_material.emission_operator = StandardMaterial3D.EMISSION_OP_MULTIPLY
     story_material.emission_texture = story_material.albedo_texture
     story_material.emission = SHADE_LIGHT
-    story_material.emission_energy = WHITE_IN_SHADE if white else BLACK_IN_SHADE
-    $Mesh.set_surface_material(0, story_material)
+    story_material.emission_energy_multiplier = WHITE_IN_SHADE if white else BLACK_IN_SHADE
+    $Mesh.set_surface_override_material(0, story_material)
 
     # A piece only ever falls straight down: everything else that moves it,
     # the hand, the way back to its fleet and the replays, puts it where it
@@ -84,8 +84,8 @@ func _ready():
     axis_lock_angular_z = true
 
     add_to_group("pieces")
-    connect("mouse_entered", self, "_on_mouse_entered")
-    connect("mouse_exited", self, "_on_mouse_exited")
+    connect("mouse_entered", Callable(self, "_on_mouse_entered"))
+    connect("mouse_exited", Callable(self, "_on_mouse_exited"))
 
 func _on_mouse_entered():
     if !is_in_group("hand") and Match.can_take(get_instance_id()):
@@ -121,17 +121,17 @@ func _paint():
     $Mesh/Outline.visible = schematic
 
     if schematic:
-        var material = SpatialMaterial.new()
+        var material = StandardMaterial3D.new()
         material.albedo_color = SCHEMATIC_WHITE if fleet.white else SCHEMATIC_BLACK
         material.roughness = 0.9
 
         if faded:
-            material.flags_transparent = true
+            material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
             material.albedo_color.a = FADED
 
         var outline = OUTLINE.duplicate()
-        outline.set_shader_param("outline_color", HIGHLIGHT if glowing else (SCHEMATIC_BLACK if fleet.white else SCHEMATIC_WHITE))
-        outline.set_shader_param("outline_width", HIGHLIGHT_WIDTH if glowing else OUTLINE_WIDTH)
+        outline.set_shader_parameter("outline_color", HIGHLIGHT if glowing else (SCHEMATIC_BLACK if fleet.white else SCHEMATIC_WHITE))
+        outline.set_shader_parameter("outline_width", HIGHLIGHT_WIDTH if glowing else OUTLINE_WIDTH)
         $Mesh.material_override = material
         $Mesh/Outline.material_override = outline
         return
@@ -143,15 +143,15 @@ func _paint():
         material = story_material.duplicate()
 
     if glowing:
-        material.emission_operator = SpatialMaterial.EMISSION_OP_ADD
-        material.emission_energy = 0.2
+        material.emission_operator = StandardMaterial3D.EMISSION_OP_ADD
+        material.emission_energy_multiplier = 0.2
         material.emission = Color(0.62, 0.27, 0.0) if fleet.white else Color(0.63, 0.34, 0.84)
 
     if faded:
-        material.flags_transparent = true
+        material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
         material.albedo_color.a = FADED
 
-    $Mesh.set_surface_material(0, material)
+    $Mesh.set_surface_override_material(0, material)
 
 func toggle_block():
     if type != "CIRYA":
@@ -166,13 +166,13 @@ func toggle_block():
 
 func get_height():
     if type == "HALLACIRYA":
-        return $CollisionShape.scale.y * 2
+        return $CollisionShape3D.scale.y * 2
 
     # The cylinder of a cirya is flat by its scale, and its height is its own
     if !block:
-        return $CollisionShape.shape.height * $CollisionShape.scale.y
+        return $CollisionShape3D.shape.height * $CollisionShape3D.scale.y
 
-    return $CollisionShape.scale.z * 2
+    return $CollisionShape3D.scale.z * 2
 
 func get_notation_name():
     if type == "HALLACIRYA":

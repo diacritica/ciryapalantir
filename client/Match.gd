@@ -64,10 +64,10 @@ var clocks = {}
 var clock_running = 0
 var clock_at = 0
 
-onready var Server = get_node("/root/Server")
+@onready var Server = get_node("/root/Server")
 
 func _ready():
-    Server.connect("notification_received", self, "_on_notification")
+    Server.connect("notification_received", Callable(self, "_on_notification"))
 
 func start_sandbox():
     sandbox = true
@@ -132,7 +132,7 @@ func _hallacirya_in_fleet(piece_id):
 func can_drop(hand, square):
     if demo:
         var stack = board.stack(square)
-        return stack.empty() or hand.has(stack.back()) or instance_from_id(stack.back()).get_notation_name() != "H"
+        return stack.is_empty() or hand.has(stack.back()) or instance_from_id(stack.back()).get_notation_name() != "H"
 
     # A nossë may be too high for a while, as the break passes over a full
     # one; the turn cannot be confirmed until it is not (too_tall)
@@ -227,12 +227,12 @@ func time_left(seat):
     var left = clocks.get(seat, 0)
 
     if seat == clock_running:
-        left -= OS.get_ticks_msec() - clock_at
+        left -= Time.get_ticks_msec() - clock_at
 
     return max(left, 0)
 
 func has_clock():
-    return !clocks.empty()
+    return !clocks.is_empty()
 
 # The server sends the clocks with every status, as they are when it sends it
 func _take_clocks(received):
@@ -242,7 +242,7 @@ func _take_clocks(received):
         clocks[int(seat)] = int(received.clocks[seat])
 
     clock_running = int(received.get("clockRunning", 0))
-    clock_at = OS.get_ticks_msec()
+    clock_at = Time.get_ticks_msec()
 
 # Back to the menu: no game, no seat
 # A player gives up whenever the game is being played, whoever's turn it is.

@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # The board of a status of the server, made with the pieces of this client.
 # The server is the reference: when the boards differ, the client takes its

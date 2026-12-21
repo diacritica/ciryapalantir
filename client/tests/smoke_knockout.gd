@@ -7,8 +7,9 @@ extends SceneTree
 # whose bracket is wider than its panel and scrolls.
 # From the client folder:
 #
-#   godot --no-window --path . -s tests/smoke_knockout.gd
+#   godot --headless --path . -s tests/smoke_knockout.gd
 
+const Spanish = preload("res://tests/Spanish.gd")
 const NAMES = ["faro", "bruma", "coral", "alcor", "nauta", "ancla", "duna", "garza",
         "lucero", "sauce", "vela", "musgo", "orilla", "polaris", "brisa", "cierzo"]
 
@@ -16,11 +17,11 @@ var screen
 var failures = 0
 
 func _initialize():
-    TranslationServer.set_locale("es")
+    await Spanish.choose(self)
     var server = root.get_node("Server")
     server.context["tournament_id"] = "KNOCKO"
     server.tournament = _eight()
-    change_scene("res://tournament/Tournament.tscn")
+    change_scene_to_file("res://tournament/Tournament.tscn")
     call_deferred("_play")
 
 func check(label, condition):
@@ -59,13 +60,13 @@ func _entrants(count):
     return entrants
 
 func _play():
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     screen = current_scene
     _organizer()
-    yield(_player(), "completed")
-    yield(_over(), "completed")
-    yield(_sixteen(), "completed")
+    await _player()
+    await _over()
+    await _sixteen()
 
     print("smoke: %d failures" % failures)
     quit(1 if failures else 0)
@@ -96,12 +97,12 @@ func _organizer():
     check("the semifinals are in play", cards[4].state == "Live" and cards[4].get_node("White/Live").visible and cards[5].state == "Live")
     check("the final waits for both", cards[6].state == "Upcoming" and cards[6].get_node("White/Name").text == "por decidir")
     check("a match over opens its game", cards[0].playable and cards[0].mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND)
-    check("the semifinal under the quarters it comes from", cards[4].rect_position.y > cards[0].rect_position.y and cards[4].rect_position.y < cards[1].rect_position.y)
-    check("the final in the last column", cards[6].rect_position.x > cards[4].rect_position.x)
+    check("the semifinal under the quarters it comes from", cards[4].position.y > cards[0].position.y and cards[4].position.y < cards[1].position.y)
+    check("the final in the last column", cards[6].position.x > cards[4].position.x)
 
 func _player():
     screen.get_node("Views/Player").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     var mine = screen.mine
     check("one game won", mine.get_node("Figures/Points/Value").text == "1" and mine.get_node("Figures/Points/Caption").text == "partida ganada")
     check("still in, in the semifinals", mine.get_node("Figures/Rank/Value").text == "Semifinal" and mine.get_node("Figures/Rank/Caption").text == "sigues en el torneo")
@@ -109,13 +110,13 @@ func _player():
     var tab = screen.pairings.get_node("Header/TabsMargin/Tabs/Standings")
     check("the second tab is the bracket", tab.text == "Cuadro")
     tab.emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     check("which takes the place of the pairings", screen.pairings.get_node("Bracket").visible and !screen.pairings.get_node("Pairings").visible and !screen.pairings.get_node("Standings").visible)
     check("with the rule under it", screen.pairings.get_node("Footer/Note").text == "Pasa quien gana; si empatan, pasa Morqua.")
     var cards = _cards(screen.pairings.get_node("Bracket/View"))
-    check("wide matches", cards.size() == 7 and cards[0].rect_size.x == 280)
+    check("wide matches", cards.size() == 7 and cards[0].size.x == 280)
     screen.pairings.get_node("Header/TabsMargin/Tabs/Pairings").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     check("back to the pairings", screen.pairings.get_node("Pairings").visible and !screen.pairings.get_node("Bracket").visible)
 
 # The semifinals over and the final drawn: Morqua takes it, and the
@@ -131,13 +132,13 @@ func _over():
     screen.Server.tournament = data
     screen._on_tournament_message(data)
     screen._show_view(true)
-    yield(self, "idle_frame")
+    await process_frame
     var final = screen.organizer.get_node("Final")
     check("the final under its row", final.visible and screen.organizer.get_node("Rows").get_child_count() == 1)
-    check("bruma and alcor at the same height", final.get_node("White/Name").text == "bruma" and final.get_node("Black/Name").text == "alcor" and final.get_node("White").rect_position.y == final.get_node("Black").rect_position.y)
+    check("bruma and alcor at the same height", final.get_node("White/Name").text == "bruma" and final.get_node("Black/Name").text == "alcor" and final.get_node("White").position.y == final.get_node("Black").position.y)
     check("the score between them", final.get_node("Score").text == "½–½")
     check("alcor won it on the draw", final.get_node("Black/Condition").visible and final.get_node("Black/Condition").text == "por empate" and !final.get_node("White/Condition").visible)
-    check("with the golden edge", final.get_node("Black").get_stylebox("panel").border_width_top == 2 and final.get_node("White").get_stylebox("panel").border_width_top == 1)
+    check("with the golden edge", final.get_node("Black").get_theme_stylebox("panel").border_width_top == 2 and final.get_node("White").get_theme_stylebox("panel").border_width_top == 1)
     check("the summary of one game", screen.organizer.get_node("Header/Summary").text == "1 terminada")
     check("and the player sees it too", screen.pairings.get_node("Pairings/Final").visible)
 
@@ -145,13 +146,13 @@ func _over():
     data.final.result = "WHITE"
     data.champion = 2
     screen._on_tournament_message(data)
-    screen._on_final_archived(200, JSON.print({"code": "FINAL1", "winCondition": "LONDI"}))
-    yield(self, "idle_frame")
+    screen._on_final_archived(200, JSON.stringify({"code": "FINAL1", "winCondition": "LONDI"}))
+    await process_frame
     final = screen.organizer.get_node("Final")
     check("bruma won it by Londë", final.get_node("White/Condition").visible and final.get_node("White/Condition").text == "por Londë" and !final.get_node("Black/Condition").visible)
 
     screen.organizer.get_node("Header/Rounds").get_child(0).emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     check("not under another round", !final.visible)
     screen._show_view(false)
 
@@ -168,12 +169,12 @@ func _sixteen():
     ]}]
     screen.Server.tournament = data
     screen._on_tournament_message(data)
-    yield(self, "idle_frame")
+    await process_frame
     var standings = screen.standings
     var view = standings.get_node("Bracket/View")
     check("fifteen matches", _cards(view).size() == 15)
     check("from the round of 16", standings.get_node("Header/After").text == "de octavos a la final")
-    check("wider than its panel", view.rect_min_size.x > standings.get_node("Bracket").rect_size.x)
+    check("wider than its panel", view.custom_minimum_size.x > standings.get_node("Bracket").size.x)
     check("so it says to scroll", standings.get_node("Footer/Note").text == "Desliza el cuadro para ver hasta la final.")
     var mine = screen.mine
     check("alcor is out", mine.get_node("Figures/Rank/Value").text == "Fuera" and mine.get_node("Figures/Rank/Caption").text == "en octavos")

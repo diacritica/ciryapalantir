@@ -6,6 +6,7 @@ extends SceneTree
 # writes a few turns, each on a free square, and the bot answers each one.
 # Back in the menu the bot is gone. tests/e2e.sh passes the room
 
+const Spanish = preload("res://tests/Spanish.gd")
 const Notation = preload("res://core/Notation.gd")
 const TURNS = 4
 
@@ -16,7 +17,7 @@ var failures = 0
 var statuses = 0
 
 func _initialize():
-    TranslationServer.set_locale("es")
+    await Spanish.choose(self)
     call_deferred("_play")
 
 func check(label, condition):
@@ -29,15 +30,15 @@ func _play():
     state = get_root().get_node("Match")
 
     if !server.logged_in():
-        yield(server, "user_logged")
+        await server.user_logged
 
-    server.connect("notification_received", self, "_on_notification")
-    change_scene("res://menus/MainMenu.tscn")
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    server.connect("notification_received", Callable(self, "_on_notification"))
+    change_scene_to_file("res://menus/MainMenu.tscn")
+    await process_frame
+    await process_frame
     menu = current_scene
     menu._enter_room(_argument("--room="))
-    yield(_until("the status", "_has_status"), "completed")
+    await _until("the status", "_has_status")
 
     var panel = menu.get_node("CreateGame/Panel/Margin/Form/Seats/Cards")
     var white = panel.get_node("WhiteButton")
@@ -47,41 +48,41 @@ func _play():
     white.emit_signal("pressed")
     white.get_node("Edit/InputName").text = "E2E"
     white.get_node("Edit/PlayButton").emit_signal("pressed")
-    yield(_until("the seat", "_seated", [1]), "completed")
+    await _until("the seat", "_seated", [1])
 
     black.emit_signal("pressed")
     check("the card of black turns the bot on", panel.get_node("LocalBot").visible and panel.get_node("Start").visible)
-    check("under the card", panel.get_node("LocalBot").rect_position.y >= black.rect_position.y + black.rect_size.y)
+    check("under the card", panel.get_node("LocalBot").position.y >= black.position.y + black.size.y)
     black.emit_signal("pressed")
     check("and off", !panel.get_node("LocalBot").visible and !panel.get_node("Start").visible)
     black.emit_signal("pressed")
     check("and on again", panel.get_node("LocalBot").visible)
 
     panel.get_node("Start").emit_signal("pressed")
-    yield(_until("the game", "_in_game"), "completed")
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await _until("the game", "_in_game")
+    await process_frame
+    await process_frame
     var game = current_scene
     var bot = server.get_node("Bot")
     check("the bot plays black", bot.seat == 2 and server.get_player_name("black") == load("res://menus/MainMenu.gd").BOT_NAME)
 
     for i in range(TURNS):
-        yield(_until("my turn %d" % i, "_my_turn"), "completed")
+        await _until("my turn %d" % i, "_my_turn")
         var move = _free_square()
         check("%s written" % move, game.play_written(move) == "")
         state.confirm()
-        yield(_until("the bot after %s" % move, "_turn_after_or_over", [state.turn], 10), "completed")
+        await _until("the bot after %s" % move, "_turn_after_or_over", [state.turn], 10)
 
         if state.phase == state.Phase.FINISHED:
             break
 
     check("the bot answered every turn", bot.played >= 2 and bot.refused == 0)
     var moves = state.status.moves.size()
-    print("e2e local bot: %d moves, %s" % [moves, PoolStringArray(state.status.moves).join(" ")])
+    print("e2e local bot: %d moves, %s" % [moves, " ".join(PackedStringArray(state.status.moves))])
 
     game.get_node("UI")._back_to_menu()
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     check("back in the menu the bot is gone", !server.has_node("Bot"))
 
     print("e2e local bot: %d failures" % failures)
@@ -95,11 +96,11 @@ func _until(what, condition, arguments = [], seconds = 5):
     var waited = 0.0
 
     while !callv(condition, arguments) and waited < seconds:
-        yield(create_timer(0.05), "timeout")
+        await create_timer(0.05).timeout
         waited += 0.05
 
     check("waiting for %s" % what, callv(condition, arguments))
-    yield(self, "idle_frame")
+    await process_frame
 
 func _has_status():
     return statuses > 0
@@ -118,13 +119,13 @@ func _turn_after_or_over(turn):
 
 func _free_square():
     for name in ["e5", "c3", "b3", "d3", "c2", "c4", "b2", "d4"]:
-        if state.board.stack(Notation.parse_square(name)).empty():
+        if state.board.stack(Notation.parse_square(name)).is_empty():
             return name
 
     return "a5"
 
 func _argument(prefix):
-    for argument in OS.get_cmdline_args():
+    for argument in OS.get_cmdline_args() + OS.get_cmdline_user_args():
         if argument.begins_with(prefix):
             return argument.trim_prefix(prefix)
 

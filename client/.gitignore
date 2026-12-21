@@ -1,5 +1,7 @@
-# Godot-specific ignores
+# Godot-specific ignores: the imported assets and the cache of the editor,
+# .import/ in Godot 3 and .godot/ in Godot 4
 .import/
+.godot/
 export.cfg
 
 # Imported translations (automatically generated from CSV files)

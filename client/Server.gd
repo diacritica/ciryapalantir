@@ -24,6 +24,8 @@ signal tournament_created(code)
 signal tournament_failed
 signal tournament_message(message)
 
+const Socket = preload("res://Socket.gd")
+
 const PUBLIC_SERVER = "play.cirya.me:3333"
 # The side of the image of a tournament, in pixels
 const TOURNAMENT_IMAGE = 512
@@ -65,11 +67,11 @@ func _read_command_line():
     if OS.has_feature("editor"):
         server = LOCAL_SERVER
 
-    if OS.has_feature("JavaScript"):
-        server = JavaScript.eval("location.host")
-        secure = JavaScript.eval("location.protocol") == "https:"
+    if OS.has_feature("web"):
+        server = JavaScriptBridge.eval("location.host")
+        secure = JavaScriptBridge.eval("location.protocol") == "https:"
 
-    for argument in OS.get_cmdline_args():
+    for argument in OS.get_cmdline_args() + OS.get_cmdline_user_args():
         if argument.begins_with("--server="):
             server = argument.trim_prefix("--server=")
         elif argument.begins_with("--profile="):
@@ -79,6 +81,17 @@ func _read_command_line():
 func keep(section, key, value):
     config.set_value(section, key, value)
     config.save(_config_path())
+
+# Godot 4 takes the old scene out of the tree as soon as the scene changes,
+# and frees it later. A scene that listens to Server and Match lets them go
+# when it leaves the tree, so that it hears nothing in between: a message of
+# the server would reach a game that is no longer there
+func let_go(node):
+    for source in [self, get_node("/root/Match")]:
+        for item in source.get_signal_list():
+            for connection in source.get_signal_connection_list(item.name):
+                if connection.callable.get_object() == node:
+                    source.disconnect(item.name, connection.callable)
 
 func _config_path():
     return "user://cirya-%s.cfg" % profile
@@ -90,17 +103,17 @@ func _url(path, websocket = false):
 # The server keeps the user of the cookie, or gives a new one
 func login_user():
     var headers = ["Cookie: cirya-user=%s" % context.user_id] if logged_in() else []
-    $HttpClient.connect("request_completed", self, "_on_user_request", [], CONNECT_ONESHOT)
-    $HttpClient.request(_url("/users"), headers, false, HTTPClient.METHOD_PUT)
+    $HttpClient.request_completed.connect(_on_user_request, CONNECT_ONE_SHOT)
+    $HttpClient.request(_url("/users"), headers, HTTPClient.METHOD_PUT)
 
 func _on_user_request(_result, response_code, _headers, body):
     if response_code != 200:
         # Tries again until the server answers
         push_error("cannot log in at %s: HTTP %d" % [server, response_code])
-        get_tree().create_timer(RETRY_DELAYS[-1]).connect("timeout", self, "login_user")
+        get_tree().create_timer(RETRY_DELAYS[-1]).timeout.connect(login_user)
         return
 
-    context["user_id"] = JSON.parse(body.get_string_from_utf8()).result["id"]
+    context["user_id"] = JSON.parse_string(body.get_string_from_utf8())["id"]
     config.set_value("user", "id", context.user_id)
     config.save(_config_path())
     emit_signal("user_logged")
@@ -109,15 +122,15 @@ func logged_in():
     return context.has("user_id")
 
 func create_room():
-    $HttpClient.connect("request_completed", self, "_on_room_request", [], CONNECT_ONESHOT)
-    $HttpClient.request(_url("/rooms"), [], false, HTTPClient.METHOD_PUT)
+    $HttpClient.request_completed.connect(_on_room_request, CONNECT_ONE_SHOT)
+    $HttpClient.request(_url("/rooms"), [], HTTPClient.METHOD_PUT)
 
 func _on_room_request(_result, response_code, _headers, body):
     if response_code != 200:
         push_error("cannot create a room: HTTP %d" % response_code)
         return
 
-    emit_signal("room_created", JSON.parse(body.get_string_from_utf8()).result["id"])
+    emit_signal("room_created", JSON.parse_string(body.get_string_from_utf8())["id"])
 
 func join_room(code):
     if context.has("room_id"):
@@ -136,7 +149,7 @@ func leave_room():
         context.erase(key)
 
     if ws:
-        ws.disconnect_from_host()
+        ws.close()
 
     ws = null
 
@@ -156,38 +169,36 @@ func seat_in(code):
     return config.get_value("seats", code, 0)
 
 func _open_socket():
-    ws = WebSocketClient.new()
-    ws.verify_ssl = false
-    ws.connect("connection_closed", self, "_on_socket_closed")
-    ws.connect("connection_error", self, "_on_socket_closed")
-    ws.connect("connection_established", self, "_on_socket_open")
-    ws.connect("data_received", self, "_on_data")
+    ws = Socket.new()
+    ws.closed.connect(_on_socket_closed)
+    ws.opened.connect(_on_socket_open)
+    ws.message.connect(_on_data)
 
     var url = _url("/rooms/" + context.room_id, true)
 
-    if ws.connect_to_url(url, [], false, ["Cookie: cirya-user=%s" % context.user_id]) != OK:
+    if ws.open(url, ["Cookie: cirya-user=%s" % context.user_id]) != OK:
         emit_signal("connection_error", "Cannot connect to %s" % url)
 
-func _on_socket_open(_protocol = ""):
+func _on_socket_open():
     retries = 0
     emit_signal("connection_success")
 
 # The connection dropped: while the room is not left, it tries again. On
 # connecting, the server sends the status of the room
-func _on_socket_closed(_clean = false):
+func _on_socket_closed():
     if !context.has("room_id"):
         return
 
     emit_signal("connection_lost")
     var delay = RETRY_DELAYS[min(retries, RETRY_DELAYS.size() - 1)]
     retries += 1
-    yield(get_tree().create_timer(delay), "timeout")
+    await get_tree().create_timer(delay).timeout
 
     if context.has("room_id"):
         _open_socket()
 
-func _on_data():
-    var message = JSON.parse(ws.get_peer(1).get_packet().get_string_from_utf8()).result
+func _on_data(text):
+    var message = JSON.parse_string(text)
 
     match message.type:
         "PlayerJoined":
@@ -227,7 +238,7 @@ func stop_bot():
         bot.stop()
 
 func ws_send_message(data):
-    ws.get_peer(1).put_packet(JSON.print(data).to_utf8())
+    ws.send(Socket.encode(data))
 
 func send_join_player(player, color, name):
     context["player"] = player
@@ -273,7 +284,7 @@ func send_set_ready(is_ready):
 # A request of its own, so that it never waits for another one, with a body
 # in JSON. The callback gets the code of the answer and its body as text
 func _request(path, method, body, target, callback):
-    var bytes = JSON.print(body).to_utf8() if body != null else PoolByteArray()
+    var bytes = Socket.encode(body).to_utf8_buffer() if body != null else PackedByteArray()
     _send_request(path, method, "application/json", bytes, target, callback, true)
 
 # The same with the bytes of a file, whose answer is kept as bytes
@@ -283,11 +294,11 @@ func _request_bytes(path, method, type, bytes, target, callback):
 func _send_request(path, method, type, bytes, target, callback, as_text):
     var request = HTTPRequest.new()
     add_child(request)
-    request.connect("request_completed", self, "_on_request", [request, target, callback, as_text])
+    request.request_completed.connect(_on_request.bind(request, target, callback, as_text))
     var headers = ["Content-Type: " + type]
     if logged_in():
         headers.append("Cookie: cirya-user=%s" % context.user_id)
-    request.request_raw(_url(path), headers, false, method, bytes)
+    request.request_raw(_url(path), headers, method, bytes)
 
 func _on_request(_result, response_code, _headers, body, request, target, callback, as_text):
     request.queue_free()
@@ -305,14 +316,14 @@ func _on_tournament_request(response_code, body):
         emit_signal("tournament_failed")
         return
 
-    emit_signal("tournament_created", JSON.parse(body).result["id"])
+    emit_signal("tournament_created", JSON.parse_string(body)["id"])
 
 # The image of a tournament this user organizes, as the frame of the picker
 # shows it: the square in the middle, at 512 × 512 as the server expects
 func set_tournament_image(code, texture):
-    var picture = texture.get_data()
+    var picture = texture.get_image()
     var side = min(picture.get_width(), picture.get_height())
-    var square = picture.get_rect(Rect2((picture.get_width() - side) / 2, (picture.get_height() - side) / 2, side, side))
+    var square = picture.get_region(Rect2i((picture.get_width() - side) / 2, (picture.get_height() - side) / 2, side, side))
     square.resize(TOURNAMENT_IMAGE, TOURNAMENT_IMAGE, Image.INTERPOLATE_CUBIC)
     _request_bytes("/tournaments/%s/image" % code, HTTPClient.METHOD_PUT, "image/png", square.save_png_to_buffer(), self, "_on_image_sent")
 
@@ -323,7 +334,7 @@ func _on_image_sent(response_code, _body):
 # The image of a tournament: the callback gets the code of the answer, 404
 # while it has none, and the bytes of the PNG
 func get_tournament_image(code, target, callback):
-    _request_bytes("/tournaments/%s/image" % code, HTTPClient.METHOD_GET, "image/png", PoolByteArray(), target, callback)
+    _request_bytes("/tournaments/%s/image" % code, HTTPClient.METHOD_GET, "image/png", PackedByteArray(), target, callback)
 
 # A game the server keeps, by the code of its room: the callback gets the code
 # of the answer, 404 for one not kept, and its body, GameArchive in
@@ -348,10 +359,10 @@ func leave_tournament():
     # The old socket says nothing more, or its closing would count against
     # the next tournament followed
     if tournament_ws:
-        for signal_name in ["connection_closed", "connection_error", "connection_established", "data_received"]:
+        for signal_name in ["closed", "opened", "message"]:
             for connection in tournament_ws.get_signal_connection_list(signal_name):
-                tournament_ws.disconnect(signal_name, connection.target, connection.method)
-        tournament_ws.disconnect_from_host()
+                tournament_ws.disconnect(signal_name, connection.callable)
+        tournament_ws.close()
 
     tournament_ws = null
 
@@ -359,24 +370,22 @@ func get_tournament_code():
     return context.get("tournament_id", "")
 
 func _open_tournament_socket():
-    tournament_ws = WebSocketClient.new()
-    tournament_ws.verify_ssl = false
-    tournament_ws.connect("connection_closed", self, "_on_tournament_closed")
-    tournament_ws.connect("connection_error", self, "_on_tournament_closed")
-    tournament_ws.connect("connection_established", self, "_on_tournament_open")
-    tournament_ws.connect("data_received", self, "_on_tournament_data")
+    tournament_ws = Socket.new()
+    tournament_ws.closed.connect(_on_tournament_closed)
+    tournament_ws.opened.connect(_on_tournament_open)
+    tournament_ws.message.connect(_on_tournament_data)
     var url = _url("/tournaments/" + context.tournament_id, true)
 
-    if tournament_ws.connect_to_url(url, [], false, ["Cookie: cirya-user=%s" % context.user_id]) != OK:
+    if tournament_ws.open(url, ["Cookie: cirya-user=%s" % context.user_id]) != OK:
         _on_tournament_closed()
 
-func _on_tournament_open(_protocol = ""):
+func _on_tournament_open():
     tournament_opened = true
     tournament_retries = 0
 
 # A socket that opened once comes back; one that never did had a code that
 # no tournament has, or no server behind
-func _on_tournament_closed(_clean = false):
+func _on_tournament_closed():
     if !context.has("tournament_id"):
         return
 
@@ -388,7 +397,7 @@ func _on_tournament_closed(_clean = false):
     var code = context.tournament_id
     var delay = RETRY_DELAYS[min(tournament_retries, RETRY_DELAYS.size() - 1)]
     tournament_retries += 1
-    yield(get_tree().create_timer(delay), "timeout")
+    await get_tree().create_timer(delay).timeout
 
     if context.get("tournament_id", "") == code:
         _open_tournament_socket()
@@ -400,15 +409,15 @@ func _fail_tournament():
     leave_tournament()
     emit_signal("tournament_failed")
 
-func _on_tournament_data():
-    var message = JSON.parse(tournament_ws.get_peer(1).get_packet().get_string_from_utf8()).result
+func _on_tournament_data(text):
+    var message = JSON.parse_string(text)
     if message.has("tournament"):
         tournament = message.tournament
     emit_signal("tournament_message", message)
 
 func send_tournament(type, params = {}):
-    if tournament_ws and tournament_ws.get_connection_status() == WebSocketClient.CONNECTION_CONNECTED:
-        tournament_ws.get_peer(1).put_packet(JSON.print({"type": type, "params": params}).to_utf8())
+    if tournament_ws and tournament_ws.is_open():
+        tournament_ws.send(Socket.encode({"type": type, "params": params}))
 
 # A bot of this client that enters the tournament as one more player, with a
 # user of its own, see TournamentBot.gd

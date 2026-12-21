@@ -46,49 +46,49 @@ func _play():
     state = get_root().get_node("Match")
 
     if !server.logged_in():
-        yield(server, "user_logged")
+        await server.user_logged
 
-    server.connect("notification_received", self, "_on_notification")
+    server.connect("notification_received", Callable(self, "_on_notification"))
     var room = _argument("--room=")
     server.join_room(room)
-    yield(server, "connection_success")
+    await server.connection_success
     server.send_change_config({"hennethAnnun": true})
-    yield(_until("the rule", "_configured"), "completed")
+    await _until("the rule", "_configured")
 
     var black = []
     for turn in range(2, 35, 2):
         black.append(shuffle(turn))
 
-    var bot = "%s -server %s -room %s -name Morqua -moves '%s' > /dev/null 2>&1 &" % [_argument("--bot="), _argument("--server="), room, PoolStringArray(black).join(",")]
-    OS.execute("sh", ["-c", bot], false)
+    var bot = "%s -server %s -room %s -name Morqua -moves '%s' > /dev/null 2>&1 &" % [_argument("--bot="), _argument("--server="), room, ",".join(PackedStringArray(black))]
+    OS.create_process("sh", ["-c", bot])
     state.player = 1
     server.send_join_player(1, "white", "E2E")
     server.send_set_ready(true)
-    yield(_until("the first turn", "_my_turn"), "completed")
+    await _until("the first turn", "_my_turn")
 
-    change_scene("res://Game.tscn")
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    change_scene_to_file("res://Game.tscn")
+    await process_frame
+    await process_frame
     game = current_scene
     check("the game has the rule", state.henneth_annun())
 
-    yield(_write(1), "completed")
+    await _write(1)
 
     # What the client stops, the server refuses
     check("the client stops the hallacirya in turn 3", game.play_written("Hc4").find("Henneth Annûn") != -1)
     server.ws_send_message({"type": "SubmitTurn", "params": {"player": 1, "turn": 3, "move": "Hc4"}})
-    yield(_until("the refusal", "_refused"), "completed")
+    await _until("the refusal", "_refused")
     check("and the server too", refusals.size() == 1 and refusals[0].type == "InvalidTurn")
     refusals.clear()
 
     while state.turn < 33 and state.phase == state.Phase.MY_TURN and failures == 0:
-        yield(_write(state.turn), "completed")
+        await _write(state.turn)
 
     check("black played its hallacirya in its 16th turn", state.status.moves[31] == "Hc3" and _stones("c3") == ["H2"])
     check("now white is told to play it", state.turn == 33 and state.hallacirya_due())
     check("as the help says", game.get_node("UI/HelpPanel/AdviceLavel").text.find("Henneth Annûn") != -1)
     check("Hc4 written", game.play_written("Hc4") == "" and !state.renounces_hallacirya())
-    yield(_confirm(), "completed")
+    await _confirm()
     check("the hallacirya of white is on c4", _stones("c4") == ["H1"] and state.turn == 35)
     check("the board never went out of step", game.rebuilds == 0)
 
@@ -98,15 +98,15 @@ func _play():
 func _write(turn):
     var error = game.play_written(shuffle(turn))
     check("turn %d: %s" % [turn, error], error == "")
-    yield(_confirm(), "completed")
+    await _confirm()
 
 # Confirms the turn and waits until black has played
 func _confirm():
     var notation = state.move_notation()
     var turn = state.turn
     state.confirm()
-    yield(_until("black after %s" % notation, "_turn_after", [turn]), "completed")
-    check("%s went through" % notation, refusals.empty())
+    await _until("black after %s" % notation, "_turn_after", [turn])
+    check("%s went through" % notation, refusals.is_empty())
     check("after %s the board is the one of the server" % notation, Status.matches(state.status.board, state.board))
 
 func _on_notification(message):
@@ -119,11 +119,11 @@ func _until(what, condition, arguments = []):
     var waited = 0.0
 
     while !callv(condition, arguments) and waited < 5:
-        yield(create_timer(0.05), "timeout")
+        await create_timer(0.05).timeout
         waited += 0.05
 
     check("waiting for %s" % what, callv(condition, arguments))
-    yield(self, "idle_frame")
+    await process_frame
 
 func _configured():
     return configs > 0
@@ -135,7 +135,7 @@ func _turn_after(turn):
     return (state.phase == state.Phase.MY_TURN and state.turn > turn) or state.phase == state.Phase.FINISHED
 
 func _refused():
-    return !refusals.empty()
+    return !refusals.is_empty()
 
 # The stones on the square as the server writes them, like ["C2", "H1"]
 func _stones(square):
@@ -148,7 +148,7 @@ func _stones(square):
     return stones
 
 func _argument(prefix):
-    for argument in OS.get_cmdline_args():
+    for argument in OS.get_cmdline_args() + OS.get_cmdline_user_args():
         if argument.begins_with(prefix):
             return argument.trim_prefix(prefix)
 

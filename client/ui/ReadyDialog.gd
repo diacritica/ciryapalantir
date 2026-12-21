@@ -21,13 +21,13 @@ const SIDES = {1: "Ninquë", 2: "Morqua"}
 # variant Short
 const SHORT_TIME = 10000
 
-onready var Server = get_node("/root/Server")
-onready var Ready = $Window/Box/Actions/Ready
+@onready var Server = get_node("/root/Server")
+@onready var Ready = $Window/Box/Actions/Ready
 
 # The seat of the player who looks, the names by seat, and who is ready
 var seat = 1
 var names = {1: "", 2: ""}
-var ready = {1: false, 2: false}
+var ready_seats = {1: false, 2: false}
 # When the minute runs out, in the ticks of the engine, or -1 until the
 # room says it
 var deadline = -1
@@ -37,10 +37,13 @@ func _ready():
     # A player can be called as any text of the game
     for panel in [$Window/Box/Players/Me, $Window/Box/Players/Rival]:
         panel.get_node("User").set_message_translation(false)
-    Server.connect("notification_received", self, "_on_notification_received")
-    Ready.connect("pressed", self, "_on_ready_pressed")
+    Server.connect("notification_received", Callable(self, "_on_notification_received"))
+    Ready.connect("pressed", Callable(self, "_on_ready_pressed"))
     Ready.grab_focus()
     _show()
+
+func _exit_tree():
+    Server.let_go(self)
 
 # Calls this player to its game of the tournament: it takes its seat in the
 # room, connects to it, and opens the dialog over that node, which it returns
@@ -54,7 +57,7 @@ static func call_to(parent, tournament, game):
     server.take_seat(game.room, seat)
     server.join_room(game.room)
 
-    var dialog = load("res://ui/ReadyDialog.tscn").instance()
+    var dialog = load("res://ui/ReadyDialog.tscn").instantiate()
     dialog.name = "ReadyDialog"
     parent.add_child(dialog)
     dialog.open(int(game.round), int(game.table), seat, TournamentGames.name_of(tournament, game.white), TournamentGames.name_of(tournament, game.black))
@@ -74,12 +77,12 @@ func _on_notification_received(message):
         "StatusResponse":
             var status = message.status
             if status.has("readyLeft"):
-                deadline = OS.get_ticks_msec() + int(status.readyLeft)
+                deadline = Time.get_ticks_msec() + int(status.readyLeft)
             for player in status.get("players", {}):
-                ready[int(player)] = status.players[player].get("ready", false)
+                ready_seats[int(player)] = status.players[player].get("ready", false)
             _show()
         "ReadyChanged":
-            ready[int(message.params.player)] = message.params.ready
+            ready_seats[int(message.params.player)] = message.params.ready
             _show()
         # The minute ran out: the game ends without being played
         "GameFinished":
@@ -98,7 +101,7 @@ func _show():
     _show_player($Window/Box/Players/Me, seat)
     _show_player($Window/Box/Players/Rival, 3 - seat)
 
-    if ready[seat]:
+    if ready_seats[seat]:
         Ready.disabled = true
         # The style of the focus would be drawn over the one of disabled
         Ready.release_focus()
@@ -112,12 +115,12 @@ func _show_player(panel, player):
     panel.get_node("Icon").texture = ICONS[player]
     panel.get_node("User").text = names[player]
     panel.get_node("Label").text = SIDES[player]
-    panel.set("custom_styles/panel", PLAYER_READY if ready[player] else PLAYER_WAITING)
-    panel.get_node("CurrentTurn").visible = ready[player]
+    panel.set("theme_override_styles/panel", PLAYER_READY if ready_seats[player] else PLAYER_WAITING)
+    panel.get_node("CurrentTurn").visible = ready_seats[player]
 
 func _show_time():
     var label = $Window/Box/Countdown/Time
-    var left = max(deadline - OS.get_ticks_msec(), 0) if deadline >= 0 else 60000
+    var left = max(deadline - Time.get_ticks_msec(), 0) if deadline >= 0 else 60000
     var seconds = int(ceil(left / 1000.0))
     label.text = "%d:%02d" % [seconds / 60, seconds % 60]
-    label.set("custom_colors/font_color", UI.CLOCK_SHORT if left < SHORT_TIME else UI.CLOCK_RUNNING)
+    label.set("theme_override_colors/font_color", UI.CLOCK_SHORT if left < SHORT_TIME else UI.CLOCK_RUNNING)

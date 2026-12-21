@@ -1,7 +1,7 @@
 #!/bin/sh
 # Makes the beveled meshes of the ciryar, client/units/cirya-w.mesh and
 # cirya-b.mesh, from the flat ones here: Blender bevels them (bevel.py) and
-# Godot gives them their wood (make_meshes.gd). Set GODOT to the Godot 3.5
+# Godot gives them their wood (make_meshes.gd). Set GODOT to the Godot 4.8
 # binary and BLENDER to Blender if they are not on the PATH.
 
 cd "$(dirname "$0")" || exit 1
@@ -17,4 +17,4 @@ for colour in w b; do
 done
 
 cd ../../client || exit 1
-"$GODOT" --no-window --path . -s "$here/make_meshes.gd" -- "$work" 2>&1 | grep -E "cirya-|ERROR"
+"$GODOT" --headless --path . -s "$here/make_meshes.gd" -- "$work" 2>&1 | grep -E "cirya-|ERROR"

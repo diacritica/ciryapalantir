@@ -4,8 +4,9 @@ extends SceneTree
 # the mouse: any piece goes to any square, tampar stand up at any time, and
 # what is dropped off the board goes back to its fleet. From the client folder:
 #
-#   godot --no-window --path . -s tests/smoke_demo.gd
+#   godot --headless --path . -s tests/smoke_demo.gd
 
+const Spanish = preload("res://tests/Spanish.gd")
 const Notation = preload("res://core/Notation.gd")
 
 var game
@@ -13,10 +14,10 @@ var state
 var failures = 0
 
 func _initialize():
-    TranslationServer.set_locale("es")
+    await Spanish.choose(self)
     state = get_root().get_node("Match")
     state.start_demo()
-    change_scene("res://Game.tscn")
+    change_scene_to_file("res://Game.tscn")
     call_deferred("_play")
 
 func check(label, condition):
@@ -25,16 +26,16 @@ func check(label, condition):
         print("FAIL ", label)
 
 func _play():
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     game = current_scene
 
     _not_a_game()
-    yield(_anything_anywhere(), "completed")
-    yield(_back_to_the_fleet(), "completed")
-    yield(_replay(), "completed")
-    yield(_replay_on_the_board(), "completed")
-    yield(_from_the_menu(), "completed")
+    await _anything_anywhere()
+    await _back_to_the_fleet()
+    await _replay()
+    await _replay_on_the_board()
+    await _from_the_menu()
 
     print("smoke demo: %d failures" % failures)
     quit(1 if failures else 0)
@@ -50,10 +51,10 @@ func _not_a_game():
         check("the %s panel stays" % panel, ui.get_node(panel).visible)
         check("with no name", !ui.get_node(panel + "/User").visible)
         check("and no turn", !ui.get_node(panel + "/CurrentTurn").visible)
-        check("narrow", ui.get_node(panel).rect_size.x == ui.get_node("Demo").DEMO_WIDTH)
+        check("narrow", ui.get_node(panel).size.x == ui.get_node("Demo").DEMO_WIDTH)
     check("the moves say it is the demo", ui.get_node("Moves").visible and ui.get_node("Moves/DemoText").text == "Modo Demo" and !ui.get_node("Moves/MovesText").visible)
     var demo = ui.get_node("Moves/DemoText")
-    check("and it fits", demo.get_minimum_size().x < demo.rect_size.x and demo.get_global_rect().end.y <= ui.get_node("Moves").get_global_rect().end.y)
+    check("and it fits", demo.get_minimum_size().x < demo.size.x and demo.get_global_rect().end.y <= ui.get_node("Moves").get_global_rect().end.y)
     check("the logo and the link to play", ui.get_node("CodePanel").visible and ui.get_node("CodePanel/ShareText/Link").text == "play.cirya.me")
     check("with no room code", !ui.get_node("CodePanel/CodeText").visible)
     check("the help of the demo", ui.get_node("HelpPanel").visible and ui.get_node("HelpPanel/AdviceLavel").text == ui.get_node("Demo").DEMO_HELP)
@@ -80,7 +81,7 @@ func _anything_anywhere():
     take(tampa)
     check("the stack is in the hand", game.hand.get_child_count() == 2)
     release("a1")
-    check("the stack is on a1", stack("a1") == [tampa.get_instance_id(), cirya.get_instance_id()] and stack("c3").empty())
+    check("the stack is on a1", stack("a1") == [tampa.get_instance_id(), cirya.get_instance_id()] and stack("c3").is_empty())
 
     # A piece on the board stands up too
     take(cirya)
@@ -98,14 +99,14 @@ func _anything_anywhere():
     release("b4")
     check("a cirya does not go on the hallacirya", stack("b4") == [hallacirya.get_instance_id()] and stack("e5") == [cirya.get_instance_id()])
     check("it flies back", game.drag == game.Drag.RETURNING)
-    yield(create_timer(game.RETURN_TIME + 0.2), "timeout")
+    await create_timer(game.RETURN_TIME + 0.2).timeout
     var there = cirya.global_transform.origin
     var e5 = tile("e5").global_transform.origin
     check("to e5", Vector2(there.x, there.z).distance_to(Vector2(e5.x, e5.z)) < 0.05)
     take(instance_from_id(stack("a1")[0]))
     release("b4")
     check("nor the piece of a1", stack("b4") == [hallacirya.get_instance_id()] and stack("a1").size() == 1)
-    yield(create_timer(game.RETURN_TIME + 0.2), "timeout")
+    await create_timer(game.RETURN_TIME + 0.2).timeout
     take(hallacirya)
     release("b4")
     check("but the hallacirya goes back on its own square", stack("b4") == [hallacirya.get_instance_id()])
@@ -117,9 +118,9 @@ func _back_to_the_fleet():
     var tampa = instance_from_id(stack("e5")[0])
     take(tampa)
     game.release(null)
-    check("it leaves the board", stack("e5").empty() and state.board.square_of(tampa.get_instance_id()) == null)
+    check("it leaves the board", stack("e5").is_empty() and state.board.square_of(tampa.get_instance_id()) == null)
     check("and lies down", tampa.get_notation_name() == "C")
-    yield(create_timer(game.RETURN_TIME + 0.2), "timeout")
+    await create_timer(game.RETURN_TIME + 0.2).timeout
     var home = game.home[tampa.get_instance_id()].origin
     var there = tampa.global_transform.origin
     check("it flies to its place in the fleet", Vector2(there.x, there.z).distance_to(Vector2(home.x, home.z)) < 0.05)
@@ -132,25 +133,25 @@ func _replay():
     var insert = ui.get_node("Moves/Insert")
     check("the door to insert moves", insert.visible and insert.text == ui.get_node("Demo").INSERT_TEXT)
     insert.emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     var dialog = ui.get_node("InsertMoves")
-    var list = dialog.find_node("List", true, false)
+    var list = dialog.find_child("List", true, false)
 
-    check("as in Penpot, with a list as its Text Area", list.rect_min_size == Vector2(556, 300))
+    check("as in Penpot, with a list as its Text Area3D", list.custom_minimum_size == Vector2(556, 300))
     list.text = "1. c3\n2. zz"
     dialog.get_action("GoOn").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     check("a list not understood is said", ui.get_node_or_null("InsertMoves") == dialog and dialog.get_node("Window/Box/Error").visible and dialog.get_node("Window/Box/Error").text == "No entiendo «zz»")
 
     # White places a cirya of black on c3 and black one of white on a1; white
     # places on b2, black moves its cirya to c2, and white cannot move c3
     list.text = "1. c3\n2. a1\n3. b2\n4. c3-\n5. c3+"
     dialog.get_action("GoOn").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     var how = ui.get_node("HowToPlay")
     check("then it asks how", how.visible)
     how.get_action("Clean").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
 
     var replay = game.get_node("Replay")
     check("the board is cleaned", _all_off())
@@ -160,30 +161,30 @@ func _replay():
     check("and the end of it", insert.text == ui.get_node("Demo").STOP_TEXT)
 
     for i in range(3):
-        yield(_key(KEY_RIGHT), "completed")
+        await _key(KEY_RIGHT)
 
     # Only the pieces of the turn move: the rest stay just where they were,
     # without falling, and so they do going back
     var still = _positions()
-    yield(_key(KEY_RIGHT), "completed")
+    await _key(KEY_RIGHT)
     var moved = _moved_since(still)
     check("only the cirya of the turn moves", moved.size() == 1 and moved[0] == stack("c2")[0])
     still = _positions()
-    yield(_key(KEY_LEFT), "completed")
+    await _key(KEY_LEFT)
     check("going back, only it moves back", _moved_since(still) == moved)
-    yield(_key(KEY_RIGHT), "completed")
+    await _key(KEY_RIGHT)
 
     check("the four turns are on the board", replay.index == 4)
-    check("a cirya of black went to c2", _owners("c2") == [2] and stack("c3").empty())
+    check("a cirya of black went to c2", _owners("c2") == [2] and stack("c3").is_empty())
     check("the white ones on a1 and b2", _owners("a1") == [1] and _owners("b2") == [1])
     check("it stops at the turn that cannot be played", ui.get_node("HelpPanel/AdviceLavel").text.find("La jugada 5, c3+, no cabe") != -1)
-    yield(_key(KEY_RIGHT), "completed")
+    await _key(KEY_RIGHT)
     check("and goes no further", replay.index == 4)
     check("the pieces lie on their squares", _lies_on("c2"))
 
-    yield(_key(KEY_LEFT), "completed")
-    yield(_key(KEY_UP), "completed")
-    check("back two turns", replay.index == 2 and stack("b2").empty() and _owners("c3") == [2])
+    await _key(KEY_LEFT)
+    await _key(KEY_UP)
+    check("back two turns", replay.index == 2 and stack("b2").is_empty() and _owners("c3") == [2])
     check("no piece is taken by hand meanwhile", game.drag == game.Drag.IDLE)
 
     insert.emit_signal("pressed")
@@ -194,48 +195,48 @@ func _replay():
 # placement does not, so it is asked
 func _replay_on_the_board():
     var ui = game.get_node("UI")
-    yield(_insert("a1>"), "completed")
+    await _insert("a1>")
     _keep_the_board(ui)
-    yield(self, "idle_frame")
+    await process_frame
     var replay = game.get_node("Replay")
     check("the nossë of a1 is of white", replay.first_player == 1 and replay.playable() == 1)
-    yield(_key(KEY_RIGHT), "completed")
-    check("it moves to b1", _owners("b1") == [1] and stack("a1").empty())
+    await _key(KEY_RIGHT)
+    check("it moves to b1", _owners("b1") == [1] and stack("a1").is_empty())
     ui.get_node("Moves/Insert").emit_signal("pressed")
 
-    yield(_insert("d4\nd5"), "completed")
+    await _insert("d4\nd5")
     _keep_the_board(ui)
-    yield(self, "idle_frame")
+    await process_frame
     var who = ui.get_node("WhoStarts")
     check("a placement asks who plays first", who.visible)
     who.get_action("Black").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     replay = game.get_node("Replay")
     check("black first, then white", replay.first_player == 2 and replay.player_of(1) == 1)
-    yield(_key(KEY_RIGHT), "completed")
-    yield(_key(KEY_RIGHT), "completed")
+    await _key(KEY_RIGHT)
+    await _key(KEY_RIGHT)
     check("not from the opening: their own ciryar", _owners("d4") == [2] and _owners("d5") == [1])
     ui.get_node("Moves/Insert").emit_signal("pressed")
 
 func _insert(text):
     var ui = game.get_node("UI")
     ui.get_node("Moves/Insert").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
     var dialog = ui.get_node("InsertMoves")
-    dialog.find_node("List", true, false).text = text
+    dialog.find_child("List", true, false).text = text
     dialog.get_action("GoOn").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
 
 func _keep_the_board(ui):
     ui.get_node("HowToPlay").get_action("Keep").emit_signal("pressed")
 
-func _key(scancode):
+func _key(keycode):
     var event = InputEventKey.new()
-    event.scancode = scancode
+    event.keycode = keycode
     event.pressed = true
     Input.parse_input_event(event)
     Input.flush_buffered_events()
-    yield(create_timer(0.9), "timeout")
+    await create_timer(0.9).timeout
 
 func _positions():
     var res = {}
@@ -257,7 +258,7 @@ func _moved_since(positions):
 func _all_off():
     for row in range(state.board.size()):
         for column in range(state.board.size()):
-            if !state.board.stack(Vector2(row, column)).empty():
+            if !state.board.stack(Vector2(row, column)).is_empty():
                 return false
 
     return true
@@ -283,13 +284,13 @@ func _from_the_menu():
     ui._ask_to_leave()
     check("the position of the demo is lost", ui.get_node("Leave").get_text().find("demo") != -1)
     ui._back_to_menu()
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     check("no demo in the menu", !state.demo)
 
     current_scene.get_node("Welcome/Panel/Margin/Form/More/Extras/DemoButton").emit_signal("pressed")
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     check("the demo button opens the demo", state.demo and current_scene.has_node("Board"))
 
 func take(piece):

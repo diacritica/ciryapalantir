@@ -17,6 +17,7 @@ extends SceneTree
 # two games without following it again.
 # tests/e2e.sh starts the server, the two clients and the bots.
 
+const Spanish = preload("res://tests/Spanish.gd")
 const TournamentGames = preload("res://core/TournamentGames.gd")
 
 # The seconds that anything has to come from the server
@@ -29,8 +30,8 @@ var lobby
 var failures = 0
 
 func _initialize():
-    TranslationServer.set_locale("es")
-    change_scene("res://menus/MainMenu.tscn")
+    await Spanish.choose(self)
+    change_scene_to_file("res://menus/MainMenu.tscn")
     call_deferred("_play")
 
 func check(label, condition):
@@ -39,22 +40,22 @@ func check(label, condition):
         print("FAIL ", label)
 
 func _play():
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    await process_frame
+    await process_frame
     server = get_root().get_node("Server")
     state = get_root().get_node("Match")
     menu = current_scene
     lobby = menu.get_node("TournamentRoom")
 
     if !server.logged_in():
-        yield(server, "user_logged")
+        await server.user_logged
 
     var code = _argument("--code=")
 
     if code:
-        yield(_get_ready(code), "completed")
+        await _get_ready(code)
     else:
-        yield(_host(), "completed")
+        await _host()
 
     print("e2e ready (%s): %d failures" % ["player" if code else "host", failures])
     quit(1 if failures else 0)
@@ -63,23 +64,20 @@ func _host():
     menu.get_node("Welcome/TournamentButton").emit_signal("pressed")
     menu.get_node("CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input").text = "e2e"
     menu.get_node("CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input").text = _argument("--name=")
-    var picture = Image.new()
-    picture.create(96, 48, false, Image.FORMAT_RGB8)
+    var picture = Image.create_empty(96, 48, false, Image.FORMAT_RGB8)
     picture.fill(Color(0.8, 0.2, 0.1))
-    var texture = ImageTexture.new()
-    texture.create_from_image(picture)
+    var texture = ImageTexture.create_from_image(picture)
     menu.get_node("CreateTournament/Panel/Margin/Form/Columns/Left/ImageSection/ImagePicker").image = texture
     menu.get_node("CreateTournament/Panel/Margin/Form/CreateMargin/Create").emit_signal("pressed")
-    yield(_until("the tournament is made", funcref(self, "_lobby_open")), "completed")
+    await _until("the tournament is made", Callable(self, "_lobby_open"))
 
-    var file = File.new()
-    file.open(_argument("--code-file="), File.WRITE)
+    var file = FileAccess.open(_argument("--code-file="), FileAccess.WRITE)
     file.store_string(lobby.code)
     file.close()
 
-    yield(_until("the players come in", funcref(self, "_entrants_at_least"), [int(_argument("--players="))]), "completed")
+    await _until("the players come in", Callable(self, "_entrants_at_least"), [int(_argument("--players="))])
     lobby.get_node("Panel/Margin/Form/Start").emit_signal("pressed")
-    yield(_until("it starts", funcref(self, "_started")), "completed")
+    await _until("it starts", Callable(self, "_started"))
 
 func _get_ready(code):
     var join = "JoinTournament/Panel/Margin/Form/"
@@ -88,18 +86,18 @@ func _get_ready(code):
     menu.get_node(join + "CodeSection/InputCode").text = code
     menu.get_node(join + "CodeSection/InputCode").emit_signal("text_changed", code)
     menu.get_node(join + "EnterButton").emit_signal("pressed")
-    yield(_until("it enters the tournament", funcref(self, "_is_player")), "completed")
+    await _until("it enters the tournament", Callable(self, "_is_player"))
     # As the fourth player it may start at once, and the lobby goes before it
     # gets the image
     if is_instance_valid(lobby):
-        yield(_until("with the image of the tournament", funcref(self, "_has_image")), "completed")
+        await _until("with the image of the tournament", Callable(self, "_has_image"))
     else:
         print("the tournament started before the image came")
     if is_instance_valid(lobby) and lobby.image:
         check("square, as the server keeps it", lobby.image.get_size() == Vector2(512, 512))
         check("and shown", lobby.get_node("Panel/Margin/Form/Columns/Info/Header/Image/Picture").texture == lobby.image)
 
-    yield(_until("the round starts and the dialog opens", funcref(self, "_dialog_open")), "completed")
+    await _until("the round starts and the dialog opens", Callable(self, "_dialog_open"))
     if !_dialog_open():
         return
     var screen = current_scene
@@ -110,7 +108,7 @@ func _get_ready(code):
     check("with its round and table", dialog.get_node("Window/Box/Title/Label").text == "Ronda 1 · Mesa %d" % int(game.table))
     check("this player first, on its side", dialog.get_node("Window/Box/Players/Me/User").text == "E2E" and dialog.seat == seat)
     check("its seat is taken in the room", state.player == seat and server.get_code() == game.room)
-    yield(_until("the minute counts down", funcref(self, "_counting"), [dialog]), "completed")
+    await _until("the minute counts down", Callable(self, "_counting"), [dialog])
     var button = dialog.get_node("Window/Box/Actions/Ready")
     check("it can get ready", !button.disabled and button.text == "Estoy listo")
 
@@ -120,21 +118,21 @@ func _get_ready(code):
     Input.parse_input_event(escape)
     Input.flush_buffered_events()
     for i in 10:
-        yield(self, "idle_frame")
+        await process_frame
     check("Escape does not take it away", is_instance_valid(dialog) and dialog.is_inside_tree() and current_scene == screen)
 
     button.emit_signal("pressed")
-    yield(_until("ready, the game opens", funcref(self, "_in_game")), "completed")
+    await _until("ready, the game opens", Callable(self, "_in_game"))
     check("as this player", state.player == seat)
-    yield(_end_and_review(game), "completed")
-    yield(_next_game(game.room), "completed")
+    await _end_and_review(game)
+    await _next_game(game.room)
 
 # It resigns at once, and the end of the tournament game comes. The second
 # round may start as soon as it ends, and then there is no time to review
 func _end_and_review(game):
-    yield(_until("it can resign", funcref(self, "_can_resign")), "completed")
+    await _until("it can resign", Callable(self, "_can_resign"))
     state.resign()
-    yield(_until("the game ends for the tournament", funcref(self, "_ended")), "completed")
+    await _until("the game ends for the tournament", Callable(self, "_ended"))
     var ui = current_scene.get_node("UI")
     check("not the usual end", !ui.has_node("GameOver"))
 
@@ -148,10 +146,10 @@ func _end_and_review(game):
     check("lost", dialog.get_node("Window/Box/Question").text == "Has perdido")
     check("given up, against whom", "se rinden" in dialog.get_node("Window/Box/Result").text and "contra " in dialog.get_node("Window/Box/Result").text)
     check("and what comes", "ronda 2" in dialog.get_node("Window/Box/Body").text)
-    check("no rematch", !dialog.find_node("Rematch", true, false))
+    check("no rematch", !dialog.find_child("Rematch", true, false))
 
     dialog.get_node("Window/Box/Actions/Row/Review").emit_signal("pressed")
-    yield(self, "idle_frame")
+    await process_frame
 
     if ui.has_node("ReadyDialog"):
         print("e2e ready: the second round came before the review")
@@ -164,7 +162,7 @@ func _end_and_review(game):
 
 # The second round comes over the review, and takes it to the new game
 func _next_game(first_room):
-    yield(_until("the next game comes over the old one", funcref(self, "_ready_in_game")), "completed")
+    await _until("the next game comes over the old one", Callable(self, "_ready_in_game"))
 
     if !_ready_in_game():
         return
@@ -174,15 +172,15 @@ func _next_game(first_room):
     check("of the second round", dialog.get_node("Window/Box/Title/Label").text.begins_with("Ronda 2"))
     check("in its room", server.get_code() != first_room and state.player == dialog.seat)
     check("without the review", !current_scene.has_node("Replay") and !ui.has_node("TournamentReview"))
-    yield(_until("the minute counts down", funcref(self, "_counting"), [dialog]), "completed")
+    await _until("the minute counts down", Callable(self, "_counting"), [dialog])
     var old_scene = current_scene
     dialog.get_node("Window/Box/Actions/Ready").emit_signal("pressed")
-    yield(_until("ready, the new game opens", funcref(self, "_in_new_game"), [old_scene]), "completed")
+    await _until("ready, the new game opens", Callable(self, "_in_new_game"), [old_scene])
     check("in its room", server.get_code() != first_room)
 
-    yield(_until("it can resign", funcref(self, "_can_resign")), "completed")
+    await _until("it can resign", Callable(self, "_can_resign"))
     state.resign()
-    yield(_until("the game ends for the tournament", funcref(self, "_ended")), "completed")
+    await _until("the game ends for the tournament", Callable(self, "_ended"))
     ui = current_scene.get_node("UI")
     check("the end of the second game", ui.has_node("TournamentOver"))
 
@@ -191,7 +189,7 @@ func _next_game(first_room):
 
     check("the second round", ui.get_node("TournamentOver/Window/Box/Title/Label").text.begins_with("Ronda 2"))
     ui.get_node("TournamentOver/Window/Box/Actions/Row/Back").emit_signal("pressed")
-    yield(_until("back in the tournament", funcref(self, "_in_tournament")), "completed")
+    await _until("back in the tournament", Callable(self, "_in_tournament"))
     if _in_tournament():
         var screen = current_scene
         check("as its player", screen.live and screen.get_node("Player").visible and screen.tournament.me == "E2E")
@@ -199,15 +197,15 @@ func _next_game(first_room):
 
 # It waits a frame at least, so that it can always be waited for
 func _until(label, condition, arguments = []):
-    yield(self, "idle_frame")
+    await process_frame
     var waited = 0.0
-    while !condition.call_funcv(arguments) and waited < PATIENCE:
-        yield(create_timer(0.1), "timeout")
+    while !condition.callv(arguments) and waited < PATIENCE:
+        await create_timer(0.1).timeout
         waited += 0.1
-    check(label, condition.call_funcv(arguments))
+    check(label, condition.callv(arguments))
 
 func _lobby_open():
-    return lobby.visible and !lobby.tournament.empty()
+    return lobby.visible and !lobby.tournament.is_empty()
 
 # In the lobby, or already in the tournament that started with it
 func _is_player():
@@ -229,14 +227,14 @@ func _dialog_open():
     return _in_tournament() and current_scene.has_node("ReadyDialog")
 
 func _in_tournament():
-    return current_scene and current_scene.filename == "res://tournament/Tournament.tscn"
+    return current_scene and current_scene.scene_file_path == "res://tournament/Tournament.tscn"
 
 func _counting(dialog):
     var text = dialog.get_node("Window/Box/Countdown/Time").text
     return dialog.deadline >= 0 and text != "1:00" and text != "0:00"
 
 func _in_game():
-    return current_scene and current_scene.filename == "res://Game.tscn"
+    return current_scene and current_scene.scene_file_path == "res://Game.tscn"
 
 func _in_new_game(old_scene):
     return _in_game() and current_scene != old_scene and state.phase != state.Phase.WAITING
@@ -254,7 +252,7 @@ func _ready_in_game():
 
 
 func _argument(prefix):
-    for argument in OS.get_cmdline_args():
+    for argument in OS.get_cmdline_args() + OS.get_cmdline_user_args():
         if argument.begins_with(prefix):
             return argument.trim_prefix(prefix)
     return ""

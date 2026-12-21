@@ -25,59 +25,59 @@ func _choose():
     state = get_root().get_node("Match")
 
     if !server.logged_in():
-        yield(server, "user_logged")
+        await server.user_logged
 
-    server.connect("notification_received", self, "_on_notification")
-    change_scene("res://menus/MainMenu.tscn")
-    yield(self, "idle_frame")
-    yield(self, "idle_frame")
+    server.connect("notification_received", Callable(self, "_on_notification"))
+    change_scene_to_file("res://menus/MainMenu.tscn")
+    await process_frame
+    await process_frame
     menu = current_scene
     var room = _argument("--room=")
     menu._enter_room(room)
-    yield(_until("the status", "_has_status"), "completed")
+    await _until("the status", "_has_status")
 
     var config = menu.get_node("CreateGame/Panel/Margin/Form/Config")
     var value = config.get_node("Clock/Value")
     var rule = config.get_node("HennethAnnun")
     check("five minutes by default", value.text == "5 min")
-    check("without Henneth Annûn", !rule.pressed)
+    check("without Henneth Annûn", !rule.button_pressed)
     check("anyone can choose while nobody sits", menu.can_change_config() and !rule.disabled)
 
     config.get_node("Clock/More").emit_signal("pressed")
-    yield(_until("ten minutes", "_shows", [value, "10 min"]), "completed")
-    rule.pressed = true
-    yield(_until("the rule", "_rule_is", [true]), "completed")
-    check("the rule shows on", rule.pressed)
+    await _until("ten minutes", "_shows", [value, "10 min"])
+    rule.button_pressed = true
+    await _until("the rule", "_rule_is", [true])
+    check("the rule shows on", rule.button_pressed)
 
     # T4K typed out of any field takes away the limit of the nossë
     for key in [KEY_T, KEY_4, KEY_K]:
         var event = InputEventKey.new()
-        event.scancode = key
-        event.unicode = OS.get_scancode_string(key).to_lower().ord_at(0)
+        event.keycode = key
+        event.unicode = OS.get_keycode_string(key).to_lower().unicode_at(0)
         event.pressed = true
         Input.parse_input_event(event)
         Input.flush_buffered_events()
-        yield(self, "idle_frame")
+        await process_frame
 
-    yield(_until("the variant T4K", "_tak_is", [true]), "completed")
+    await _until("the variant T4K", "_tak_is", [true])
     check("it shows", config.get_node("Tak").visible)
 
     # The bot sits as black and is ready: now only it could change them. It
     # runs apart, so the output of this script does not wait for it to end
     var bot = "%s -server %s -room %s -name Morqua > /dev/null 2>&1 &" % [_argument("--bot="), _argument("--server="), room]
-    OS.execute("sh", ["-c", bot], false)
-    yield(_until("the bot sits", "_seated", [2]), "completed")
+    OS.create_process("sh", ["-c", bot])
+    await _until("the bot sits", "_seated", [2])
     check("locked once another sits", !menu.can_change_config() and rule.disabled and config.get_node("Clock/More").disabled)
 
     server.send_change_config({"clock": 180})
-    yield(_until("the refusal", "_refused"), "completed")
+    await _until("the refusal", "_refused")
     check("the server refuses it", errors.size() == 1 and errors[0].params.code == "CONFIG_LOCKED")
     check("and it still shows ten minutes", value.text == "10 min")
 
     # This client sits as white and the game starts with what was chosen
     state.player = 1
     server.send_join_player(1, "white", "E2E")
-    yield(_until("the game", "_in_game"), "completed")
+    await _until("the game", "_in_game")
     var chosen = state.status.get("config", {}) if state.status else {}
     check("the game has the clock chosen", int(chosen.get("clock", 0)) == 600)
     check("and the rule", chosen.get("hennethAnnun", false) == true)
@@ -96,11 +96,11 @@ func _until(what, condition, arguments = []):
     var waited = 0.0
 
     while !callv(condition, arguments) and waited < 5:
-        yield(create_timer(0.05), "timeout")
+        await create_timer(0.05).timeout
         waited += 0.05
 
     check("waiting for %s" % what, callv(condition, arguments))
-    yield(self, "idle_frame")
+    await process_frame
 
 func _has_status():
     return statuses > 0
@@ -118,13 +118,13 @@ func _seated(player):
     return menu.seats.has(player)
 
 func _refused():
-    return !errors.empty()
+    return !errors.is_empty()
 
 func _in_game():
     return current_scene.name == "Game" and state.status != null
 
 func _argument(prefix):
-    for argument in OS.get_cmdline_args():
+    for argument in OS.get_cmdline_args() + OS.get_cmdline_user_args():
         if argument.begins_with(prefix):
             return argument.trim_prefix(prefix)
 

@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 # The board as the bot sees it, in the shape the server sends it: a stack of
 # stones on every square, bottom first, each one its kind and its player,
@@ -84,7 +84,7 @@ func moves():
     if opening():
         if fleets[3 - player].ciryar > 0:
             for index in range(stacks.size()):
-                if stacks[index].empty():
+                if stacks[index].is_empty():
                     res.append(square_name(index))
 
         return res
@@ -94,7 +94,7 @@ func moves():
     var tampa = tampar(player) < size
 
     for index in range(stacks.size()):
-        if stacks[index].empty():
+        if stacks[index].is_empty():
             var name = square_name(index)
 
             if fleet.ciryar > 0:
@@ -135,7 +135,7 @@ func _nosse_moves(index, res):
         var step = STEPS[direction]
 
         for count in range(1, min(stack.size(), size) + 1):
-            var carried = stack.slice(stack.size() - count, stack.size() - 1)
+            var carried = stack.slice(stack.size() - count)
             _drops(row + step[0], column + step[1], step, carried, [], res, square_name(index), direction, count)
 
 func _drops(row, column, step, carried, drops, res, origin, direction, count):
@@ -145,7 +145,7 @@ func _drops(row, column, step, carried, drops, res, origin, direction, count):
     var under = stacks[row * size + column]
 
     for drop in range(1, carried.size() + 1):
-        var dropped = carried.slice(0, drop - 1)
+        var dropped = carried.slice(0, drop)
 
         if !_can_drop(under, dropped):
             continue
@@ -155,7 +155,7 @@ func _drops(row, column, step, carried, drops, res, origin, direction, count):
         if drop == carried.size():
             res.append(_write(origin, direction, count, done))
         else:
-            _drops(row + step[0], column + step[1], step, carried.slice(drop, carried.size() - 1), done, res, origin, direction, count)
+            _drops(row + step[0], column + step[1], step, carried.slice(drop), done, res, origin, direction, count)
 
 # Nothing over a hallacirya, over a tampa only a lone hallacirya, and no more
 # stones than the board is wide apart from a hallacirya on top
@@ -197,7 +197,7 @@ func play(move):
 
     if move[0] in "HT" or move.length() == 2:
         var stone = move[0] if move[0] in "HT" else "C"
-        var index = _index(move.right(move.length() - 2))
+        var index = _index(move.right(2))
         var owner = 3 - player if opening() else player
         record.stacks[index] = stacks[index].duplicate()
         stacks[index] = [stone + str(owner)]
@@ -212,7 +212,7 @@ func _play_nosse(move, record):
     var count = 1
     var at = 0
 
-    if move[0].is_valid_integer():
+    if move[0].is_valid_int():
         count = int(move[0])
         at = 1
 
@@ -224,13 +224,13 @@ func _play_nosse(move, record):
     for digit in digits:
         drops.append(int(digit))
 
-    if drops.empty():
+    if drops.is_empty():
         drops = [count]
 
     var stack = stacks[index]
     record.stacks[index] = stack.duplicate()
-    var carried = stack.slice(stack.size() - count, stack.size() - 1)
-    stacks[index] = stack.slice(0, stack.size() - count - 1) if stack.size() > count else []
+    var carried = stack.slice(stack.size() - count)
+    stacks[index] = stack.slice(0, stack.size() - count)
     var row = index / size
     var column = index % size
 
@@ -239,7 +239,7 @@ func _play_nosse(move, record):
         column += step[1]
         var target = row * size + column
         record.stacks[target] = stacks[target].duplicate()
-        var dropped = carried.slice(0, drop - 1)
+        var dropped = carried.slice(0, drop)
         var under = stacks[target]
 
         # A lone hallacirya flattens the tampa it covers
@@ -247,7 +247,7 @@ func _play_nosse(move, record):
             under[under.size() - 1] = "C" + under.back()[1]
 
         stacks[target] = under + dropped
-        carried = carried.slice(drop, carried.size() - 1) if carried.size() > drop else []
+        carried = carried.slice(drop) if carried.size() > drop else []
 
 func _index(name):
     return (int(name[1]) - 1) * size + FILES.find(name[0])
@@ -274,7 +274,7 @@ func result(mover):
     var full = true
 
     for stack in stacks:
-        if stack.empty():
+        if stack.is_empty():
             full = false
             break
 

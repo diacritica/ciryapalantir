@@ -1,5 +1,5 @@
-tool
-extends Spatial
+@tool
+extends Node3D
 
 # The tray of a player with the pieces still to place. Each row of the layout
 # lists its stacks: the number of ciryar in each one, or -1 for a hallacirya
@@ -16,16 +16,16 @@ const ROW_OFFSET = -2.5
 const STACK_OFFSET = 2.2
 const PIECE_HEIGHT = 0.3
 
-export(int) var traysize = 5
-export(String) var colour = "W"
+@export var traysize: int = 5
+@export var colour: String = "W"
 # "B" for the basic pieces. The VIP ones are not finished: CiryaLV.tscn does not exist
-export(String) var style = "B"
+@export var style: String = "B"
 
 var white = true
 
 func _ready():
     white = colour == "W"
-    add_child(load(TRAYS[traysize][0]).instance())
+    add_child(load(TRAYS[traysize][0]).instantiate())
 
     for row in range(TRAYS[traysize][1].size()):
         var stacks = TRAYS[traysize][1][row]
@@ -35,14 +35,14 @@ func _ready():
 
             if stacks[column] == HALLACIRYA:
                 var hallacirya = _new_piece(true)
-                hallacirya.translation = base + Vector3(rand_range(-0.002, 0.002), 0, rand_range(-0.02, 0.02))
+                hallacirya.position = base + Vector3(randf_range(-0.002, 0.002), 0, randf_range(-0.02, 0.02))
                 hallacirya.rotation.y = 110
                 add_child(hallacirya)
                 continue
 
             for level in range(stacks[column]):
                 var cirya = _new_piece(false)
-                cirya.translation = base + Vector3(rand_range(-0.002, 0.002), PIECE_HEIGHT * level, rand_range(-0.02, 0.02))
+                cirya.position = base + Vector3(randf_range(-0.002, 0.002), PIECE_HEIGHT * level, randf_range(-0.02, 0.02))
                 cirya.rotation.y = randi() % 5 + 1
                 add_child(cirya)
 
@@ -56,7 +56,7 @@ func _new_piece(hallacirya):
     else:
         scene = "res://units/cirya-w-basic.tscn" if white else "res://units/cirya-b-basic.tscn"
 
-    var piece = load(scene).instance()
+    var piece = load(scene).instantiate()
     piece.player = 1 if white else 2
     piece.fleet = self
     return piece

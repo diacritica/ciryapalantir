@@ -1,4 +1,4 @@
-extends Spatial
+extends Node3D
 
 # The table. It turns the mouse into taking and dropping pieces, shows the
 # turns of the opponent and puts the pieces back when a turn is undone. What
@@ -40,7 +40,7 @@ const MAX_3D_LINES = 1440.0
 const RETURN_TIME = 0.35
 # A cirya laid on a stack turns like the one at its bottom and sits on its
 # centre, but laid by a hand, in a tavern: off by up to so much
-const SLACK_ANGLE = deg2rad(8.0)
+const SLACK_ANGLE = deg_to_rad(8.0)
 const SLACK = 0.07
 const TAMPAR_FULL = "Ya tienes %d tampar en el tablero: no caben más"
 
@@ -48,8 +48,9 @@ const TAMPAR_FULL = "Ya tienes %d tampar en el tablero: no caben más"
 # RETURNING: rejected pieces fly back and nothing can be taken
 enum Drag { IDLE, DRAGGING, RETURNING }
 
-onready var Match = get_node("/root/Match")
-onready var Settings = get_node("/root/Settings")
+@onready var Match = get_node("/root/Match")
+@onready var Server = get_node("/root/Server")
+@onready var Settings = get_node("/root/Settings")
 
 var drag = Drag.IDLE
 # The node carrying the pieces being dragged
@@ -76,24 +77,24 @@ func _ready():
     Settings.apply_settings(self)
     Match.new_board($Board.rows)
 
-    $UI.connect("turn_confirmation", self, "_on_turn_confirmation")
-    $UI/MoveEntry.connect("move_written", self, "_on_move_written")
-    $UI/MoveEntry.connect("entry_shown", self, "_on_entry_shown")
-    Match.connect("opponent_played", self, "_on_opponent_played")
-    Match.connect("turn_refused", self, "_on_turn_refused")
-    Match.connect("status_received", self, "_on_status_received")
-    Match.connect("phase_changed", self, "_fade_hallaciryar")
-    Match.connect("rematch_started", self, "_on_rematch_started")
+    $UI.turn_confirmation.connect(_on_turn_confirmation)
+    $UI/MoveEntry.move_written.connect(_on_move_written)
+    $UI/MoveEntry.entry_shown.connect(_on_entry_shown)
+    Match.opponent_played.connect(_on_opponent_played)
+    Match.turn_refused.connect(_on_turn_refused)
+    Match.status_received.connect(_on_status_received)
+    Match.phase_changed.connect(_fade_hallaciryar)
+    Match.rematch_started.connect(_on_rematch_started)
 
     # Player 1, the sandbox and spectators look from the side of player 1
     if Match.player != 2:
         $CameraPlayer1.current = true
-        remove_child($CameraPlayer2)
-        remove_child($Particles2)
+        $CameraPlayer2.free()
+        $Particles2.free()
     else:
         $CameraPlayer2.current = true
-        remove_child($CameraPlayer1)
-        remove_child($Particles)
+        $CameraPlayer1.free()
+        $Particles.free()
         # The lights of the tavern fall on the side of player 1: a soft light
         # shows player 2 its own pieces as player 1 sees them. It lights only
         # them, not the board or the tray
@@ -105,7 +106,7 @@ func _ready():
             if piece.is_in_group("pieces"):
                 var position = piece.global_transform.origin
                 _reparent(piece, $Pieces)
-                piece.translation = position
+                piece.position = position
                 home[piece.get_instance_id()] = piece.global_transform
 
     for piece in _pieces():
@@ -119,17 +120,23 @@ func _ready():
 
     view = SchematicView.new(self)
     written = WrittenMove.new(self)
-    $UI.connect("view_chosen", self, "_on_view_chosen")
+    $UI.view_chosen.connect(_on_view_chosen)
 
     if Match.demo:
-        $UI/Demo.connect("replay_requested", self, "start_replay")
-        $UI/Demo.connect("replay_stopped", self, "stop_replay")
+        $UI/Demo.replay_requested.connect(start_replay)
+        $UI/Demo.replay_stopped.connect(stop_replay)
 
     _show_view()
 
     # Opened in a game already started
     if Match.status:
         _on_status_received(Match.status, true)
+
+func _exit_tree():
+    Server.let_go(self)
+    # The window only resizes the 3D view of a game that made one
+    if get_tree().root.size_changed.is_connected(_size_3d):
+        get_tree().root.size_changed.disconnect(_size_3d)
 
 func _process(delta):
     sway.update(delta, sway_direction())
@@ -139,12 +146,12 @@ func _process(delta):
 # go to the field, and with Control, Alt or Command they are shortcuts, as
 # Control+A to choose the whole list of moves
 func sway_direction():
-    var focus = $UI.get_focus_owner()
+    var focus = $UI.get_viewport().gui_get_focus_owner()
 
-    if (focus is LineEdit and focus.editable) or (focus is TextEdit and !focus.readonly):
+    if (focus is LineEdit and focus.editable) or (focus is TextEdit and focus.editable):
         return Vector2.ZERO
 
-    for modifier in [KEY_CONTROL, KEY_ALT, KEY_META]:
+    for modifier in [KEY_CTRL, KEY_ALT, KEY_META]:
         if Input.is_key_pressed(modifier):
             return Vector2.ZERO
 
@@ -155,9 +162,9 @@ func sway_direction():
 # The wheel over the table, not over a panel, comes closer to the board or
 # goes farther
 func _unhandled_input(event):
-    if event is InputEventMouseButton and event.pressed and event.button_index in [BUTTON_WHEEL_UP, BUTTON_WHEEL_DOWN]:
-        get_tree().set_input_as_handled()
-        sway.zoom_by(1 if event.button_index == BUTTON_WHEEL_UP else -1)
+    if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+        get_viewport().set_input_as_handled()
+        sway.zoom_by(1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1)
 
 func _input(event):
     # The pieces of a list replayed move by the arrows, and a question of a
@@ -165,7 +172,7 @@ func _input(event):
     if has_node("Replay") or $UI.blocks_table():
         return
 
-    if event is InputEventMouseButton and event.button_index == BUTTON_LEFT:
+    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
         if event.pressed and drag == Drag.IDLE:
             var cast = _mouse_cast()
 
@@ -178,7 +185,7 @@ func _input(event):
     elif event is InputEventMouseMotion and drag == Drag.DRAGGING:
         _follow_mouse()
 
-    elif event is InputEventKey and event.pressed and !event.echo and event.scancode == KEY_R and drag == Drag.DRAGGING:
+    elif event is InputEventKey and event.pressed and !event.echo and event.keycode == KEY_R and drag == Drag.DRAGGING:
         _rotate()
 
 # The interface is drawn with the pixels of the screen, so the text stays
@@ -188,39 +195,38 @@ func _input(event):
 # the mouse and the 3D sound, and draws nothing itself
 func _render_3d_apart():
     var root = get_viewport()
-    var view = Viewport.new()
+    var view = SubViewport.new()
     view.name = "View3D"
-    view.shadow_atlas_size = root.shadow_atlas_size
+    view.positional_shadow_atlas_size = root.positional_shadow_atlas_size
 
     for quadrant in range(4):
-        view.set_shadow_atlas_quadrant_subdiv(quadrant, root.get_shadow_atlas_quadrant_subdiv(quadrant))
+        view.set_positional_shadow_atlas_quadrant_subdiv(quadrant, root.get_positional_shadow_atlas_quadrant_subdiv(quadrant))
 
-    view.render_target_v_flip = true
     view.gui_disable_input = true
-    view.add_child(Camera.new())
+    view.add_child(Camera3D.new())
     add_child(view)
 
     var picture = TextureRect.new()
     picture.name = "Picture3D"
     picture.texture = view.get_texture()
-    picture.expand = true
+    picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     picture.stretch_mode = TextureRect.STRETCH_SCALE
     picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    picture.set_anchors_and_margins_preset(Control.PRESET_WIDE)
+    picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(picture)
     move_child(picture, 0)
 
-    root.connect("size_changed", self, "_size_3d")
+    root.size_changed.connect(_size_3d)
     _size_3d()
 
 func _size_3d():
-    var size = OS.window_size
-    $View3D.size = (size * min(1.0, MAX_3D_LINES / size.y)).floor()
+    var size = Vector2(get_window().size)
+    $View3D.size = Vector2i((size * min(1.0, MAX_3D_LINES / size.y)).floor())
 
 # The view of the 3D scene looks through the camera of the player, which
 # itself draws nothing: no layer, and an environment without effects
 func _follow_camera():
-    var camera = get_viewport().get_camera()
+    var camera = get_viewport().get_camera_3d()
     var eye = $View3D.get_child(0)
     eye.keep_aspect = camera.keep_aspect
     eye.fov = camera.fov
@@ -233,7 +239,7 @@ func _follow_camera():
     camera.environment = Environment.new()
 
 func _add_visual_layer(node, layer):
-    if node is VisualInstance:
+    if node is VisualInstance3D:
         node.layers |= layer
 
     for child in node.get_children():
@@ -250,17 +256,17 @@ func take(piece):
     var square = Match.board.square_of(piece_id)
     var ids = [piece_id] if square == null else Match.board.pieces_from(piece_id)
 
-    hand = Spatial.new()
-    hand.translation = piece.translation
+    hand = Node3D.new()
+    hand.position = piece.position
     hand_origins = {}
 
     for id in ids:
         var each = instance_from_id(id)
         hand_origins[id] = each.global_transform
-        each.get_node("CollisionShape").disabled = true
-        each.mode = RigidBody.MODE_STATIC
+        each.get_node("CollisionShape3D").disabled = true
+        each.freeze = true
         # In the hand, each piece keeps its height over the one taken
-        each.translation = Vector3(0, each.translation.y - hand.translation.y, 0)
+        each.position = Vector3(0, each.position.y - hand.position.y, 0)
         each.show_selected()
         each.add_to_group("hand")
         _reparent(each, hand)
@@ -295,7 +301,7 @@ func drop(tile):
     # The pieces fall on the stack from over it. The mouse already holds the
     # hand there, but a written move takes it from its square and the hand
     # may be lower: dropped inside the stack, they would end under it
-    hand.translation.y = max(hand.translation.y, _stack_height(_square(tile), _hand_ids()) + HAND_GAP)
+    hand.position.y = max(hand.position.y, _stack_height(_square(tile), _hand_ids()) + HAND_GAP)
 
     Match.drop(_hand_ids(), _square(tile))
 
@@ -316,9 +322,8 @@ func send_home():
     _fly_back(home)
 
 func _fly_back(places):
-    var tween = Tween.new()
+    var tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
     var pieces = hand.get_children()
-    add_child(tween)
 
     for piece in pieces:
         var current = piece.global_transform
@@ -326,26 +331,24 @@ func _fly_back(places):
         piece.remove_from_group("hand")
         _reparent(piece, $Pieces)
         piece.global_transform = current
-        tween.interpolate_property(piece, "global_transform", current, places[piece.get_instance_id()], RETURN_TIME, Tween.TRANS_QUAD, Tween.EASE_OUT)
+        tween.tween_property(piece, "global_transform", places[piece.get_instance_id()], RETURN_TIME)
 
-    tween.connect("tween_all_completed", self, "_on_returned", [tween, pieces], CONNECT_ONESHOT)
-    tween.start()
+    tween.finished.connect(_on_returned.bind(pieces))
     _close_hand()
     drag = Drag.RETURNING
     _lay_fleet_down()
     $undo.play()
 
-func _on_returned(tween, pieces):
+func _on_returned(pieces):
     for piece in pieces:
-        piece.mode = RigidBody.MODE_RIGID
-        piece.get_node("CollisionShape").disabled = false
+        piece.freeze = false
+        piece.get_node("CollisionShape3D").disabled = false
 
-    tween.queue_free()
     drag = Drag.IDLE
 
 func _land(piece):
-    piece.mode = RigidBody.MODE_RIGID
-    piece.get_node("CollisionShape").disabled = false
+    piece.freeze = false
+    piece.get_node("CollisionShape3D").disabled = false
     piece.hide_selected()
     piece.remove_from_group("hand")
     _reparent(piece, $Pieces)
@@ -385,7 +388,7 @@ func _follow_mouse():
         position.y = _stack_height(_square(hover_tile), _hand_ids()) + HAND_GAP
 
     position.y = max(position.y, HAND_MIN_HEIGHT)
-    hand.translation = position
+    hand.position = position
 
 # A new game in the same room: the scene is made again, seen from the new seat
 func _on_rematch_started():
@@ -400,7 +403,7 @@ func start_replay(turns, clean, first_player, listener = null, from_end = false)
     var replay = load("res://Replay.gd").new()
     replay.name = "Replay"
     add_child(replay)
-    replay.connect("position_changed", listener if listener else $UI/Demo, "show_replay", [replay])
+    replay.position_changed.connect((listener if listener else $UI/Demo).show_replay.bind(replay))
     replay.start(self, turns, clean, first_player, from_end)
 
 # The board stays as the replay left it, to move the pieces by hand again
@@ -503,7 +506,7 @@ func _on_opponent_played(player, notation, opening):
 
     var steps = Rules.replay(notation, player, opening, Match.board, fleet)
 
-    if steps.empty():
+    if steps.is_empty():
         push_error("cannot show the turn %s of player %d" % [notation, player])
 
     for step in steps:
@@ -614,7 +617,7 @@ func _stack_height(square, exclude = []):
     return height
 
 func _mouse_cast():
-    var camera = get_viewport().get_camera()
+    var camera = get_viewport().get_camera_3d()
     var mouse = get_viewport().get_mouse_position()
     var from = camera.project_ray_origin(mouse)
     var to = from + camera.project_ray_normal(mouse) * RAY_LENGTH
@@ -623,15 +626,21 @@ func _mouse_cast():
 
     if hand:
         mask = UNDER_HAND_LAYERS
-        exclude = hand.get_children()
+        for piece in hand.get_children():
+            exclude.append(piece.get_rid())
 
-    var cast = get_world().direct_space_state.intersect_ray(from, to, exclude, mask, true, false)
-    return cast if !cast.empty() else null
+    var query = PhysicsRayQueryParameters3D.create(from, to, mask, exclude)
+    var cast = get_world_3d().direct_space_state.intersect_ray(query)
+    return cast if !cast.is_empty() else null
 
 func _tile_under_hand():
     var origin = hand.global_transform.origin
-    var cast = get_world().direct_space_state.intersect_ray(origin, origin + Vector3(0, -RAY_LENGTH, 0), [], TILES_LAYER, false, true)
-    return cast.collider if !cast.empty() else null
+    # The tiles are areas, and only areas are asked for
+    var query = PhysicsRayQueryParameters3D.create(origin, origin + Vector3(0, -RAY_LENGTH, 0), TILES_LAYER)
+    query.collide_with_bodies = false
+    query.collide_with_areas = true
+    var cast = get_world_3d().direct_space_state.intersect_ray(query)
+    return cast.collider if !cast.is_empty() else null
 
 func _hand_ids():
     var ids = []
