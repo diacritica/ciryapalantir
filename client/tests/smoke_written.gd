@@ -34,7 +34,7 @@ func _play():
     ui = game.get_node("UI")
 
     await _the_field()
-    _openings()
+    await _openings()
     _placements()
     _nosse()
     await _onto_a_stack()
@@ -86,8 +86,12 @@ func _openings():
     write("")
     check("Enter on the empty field confirms", state.turn == 2)
 
-    write("d3")
-    write("")
+    # With the keys themselves: Enter puts the move on the board, and the
+    # field goes on with the next one, so one more Enter confirms it
+    await type_keys("d3")
+    await press_enter()
+    check("Enter keeps the field open for the next one", text().is_editing() and stack("d3").size() == 1)
+    await press_enter()
     check("turn 2 of black", state.turn == 3 and stack("d3").size() == 1)
 
 func _placements():
@@ -287,6 +291,23 @@ func _coordinates_of_each_side():
 func coordinates_shown():
     var board = game.get_node("Board")
     return board.has_node("Coordinates") and board.get_node("Coordinates").visible
+
+# A key pressed and let go, as the keyboard sends it
+func press_key(code, character = 0):
+    for pressed in [true, false]:
+        var event = InputEventKey.new()
+        event.keycode = code
+        event.unicode = character if pressed else 0
+        event.pressed = pressed
+        get_root().push_input(event)
+        await process_frame
+
+func type_keys(typed):
+    for character in typed:
+        await press_key(OS.find_keycode_from_string(character.to_upper()), character.unicode_at(0))
+
+func press_enter():
+    await press_key(KEY_ENTER)
 
 func write(typed):
     text().text = typed

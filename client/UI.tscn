@@ -643,6 +643,7 @@ theme_override_styles/focus = SubResource("13")
 theme_override_styles/normal = SubResource("12")
 max_length = 20
 context_menu_enabled = false
+keep_editing_on_text_submit = true
 placeholder_text = "c3, Tb2, 3a1>12…"
 theme_override_colors/font_placeholder_color = Color(1, 0.92, 0.78, 0.4)
 caret_blink = true
