@@ -175,9 +175,13 @@ func sway_direction():
         int(Input.is_key_pressed(KEY_W)) - int(Input.is_key_pressed(KEY_S)))
 
 # The wheel over the table, not over a panel, comes closer to the board or
-# goes farther
+# goes farther. A list at the end of its scroll leaves the wheel unhandled in
+# Godot 4, so the panel under the mouse is asked for too
 func _unhandled_input(event):
     if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+        if get_viewport().gui_get_hovered_control() != null:
+            return
+
         get_viewport().set_input_as_handled()
         sway.zoom_by(1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1)
 
