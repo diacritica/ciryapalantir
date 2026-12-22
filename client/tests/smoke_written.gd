@@ -270,6 +270,11 @@ func _coordinates_of_each_side():
         for badge in viewport.get_children():
             names[badge.name] = badge.position + badge.size / 2
 
+        # The name in the middle of its badge, across: the label was put as if
+        # it had no size, with its corner in the middle
+        var label = viewport.get_child(0).get_child(0)
+        check("player %d: each name in the middle of its badge" % player, is_equal_approx(label.position.x + label.size.x / 2, viewport.get_child(0).size.x / 2))
+
         var size = viewport.size
         var near = names.a.x < size.x / 4 if player == 1 else names.a.x > size.x * 3 / 4
         var right = names["1"].y > size.y * 3 / 4 if player == 1 else names["1"].y < size.y / 4

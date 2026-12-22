@@ -212,7 +212,7 @@ func _name(text, center, font, font_size, player):
     label.add_theme_font_override("font", font)
     label.add_theme_font_size_override("font_size", font_size)
     label.add_theme_color_override("font_color", SCHEMATIC_LINE_COLOR)
-    label.size = label.get_minimum_size()
+    label.size = _text_size(text, font, font_size)
     label.pivot_offset = label.size / 2
     label.rotation_degrees = -90 if player == 2 else 90
     label.position = center - label.size / 2
@@ -298,7 +298,13 @@ func _coordinate(text, center, font, player):
     var height = FIGURE_HEIGHT if text.is_valid_int() else (SHORT_HEIGHT if text in SHORT_LETTERS else TALL_HEIGHT)
     var line_middle = (font.get_ascent(font_size) + font.get_descent(font_size)) / 2
     var strokes_middle = font.get_ascent(font_size) - height * font_size / 2
-    label.size = label.get_minimum_size()
+    label.size = _text_size(text, font, font_size)
     label.position = (badge.size - label.size) / 2
     label.position.y -= strokes_middle - line_middle
     return badge
+
+# The size of a line of text in that font, as a label draws it. A label out of
+# the tree does not know its font yet, and its minimum size is nothing: the
+# names were put with their corner in the middle of their place
+static func _text_size(text, font, font_size):
+    return Vector2(font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x, font.get_height(font_size))
