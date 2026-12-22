@@ -7,9 +7,11 @@
 // The layer is its path in the component, and . the component itself. [token]
 // has tokens instead of layers, for what is in no component. A place is a
 // file of client/, then # and the node with : and its property, the property
-// of a resource, the constant of a script or the id in an SVG. When two
-// layers have the same place, the first one wins and sync.py says when they
-// do not agree. With @schematic a kind has the look of that view.
+// of a resource, the constant of a script or the id in an SVG. The names are
+// those of Godot 4 (theme_override_colors/font_hover_color). The size of a
+// font resource with no # goes to every node of the scenes that uses it.
+// When two layers have the same place, the first one wins and sync.py says
+// when they do not agree. With @schematic a kind has the look of that view.
 //
 //   style    a StyleBoxFlat: fill, edge, its width and the corners
 //   text     a node: colour and size of its text; text:hover, the colour of a state
@@ -70,7 +72,7 @@ label  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/
 label  text:disabled  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/Start menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/PlayButton menus/MainMenu.tscn#Welcome/TournamentButton
 
 [Button Large/Ghost/None/Default]
-.      style       UI.tscn#TurnPanel/Undo:custom_styles/normal
+.      style       UI.tscn#TurnPanel/Undo:theme_override_styles/normal
 label  text        UI.tscn#TurnPanel/Undo
 label  text:hover  UI.tscn#TurnPanel/Undo
 label  text:pressed  UI.tscn#TurnPanel/Undo
@@ -86,7 +88,7 @@ label  text:disabled  UI.tscn#TurnPanel/Undo
 [Text Area]
 .      style       assets/interface/dialog_list.tres
 text   fill        assets/interface/Theme.tres#TextEdit/colors/font_color
-text   size        assets/interface/Theme.tres#default_font
+text   size        assets/interface/Theme.tres#default_font_size
 scroll-bar  scroll  assets/interface/dialog-scroll
 scroll-bar/grabber  scroll  assets/interface/dialog-scroll-grabber
 [Scroll Bar]
@@ -111,7 +113,7 @@ side   text        UI.tscn#BlackTurn/Label
 [Clock Running]
 .      style       assets/interface/clock_running.tres
 time   fill        UI.gd#CLOCK_RUNNING
-time   size        UI.tscn#WhiteTurn/Clock/Time:custom_fonts/font UI.tscn#BlackTurn/Clock/Time:custom_fonts/font
+time   size        UI.tscn#WhiteTurn/Clock/Time:theme_override_font_sizes/font_size UI.tscn#BlackTurn/Clock/Time:theme_override_font_sizes/font_size
 [Clock Waiting]
 .      style       assets/interface/clock_waiting.tres
 time   fill        UI.gd#CLOCK_WAITING
@@ -119,7 +121,7 @@ time   text        UI.tscn#WhiteTurn/Clock/Time UI.tscn#BlackTurn/Clock/Time
 [Clock Short]
 .      style       assets/interface/clock_running.tres
 time   fill        UI.gd#CLOCK_SHORT
-time   size        UI.tscn#WhiteTurn/Clock/Time:custom_fonts/font UI.tscn#BlackTurn/Clock/Time:custom_fonts/font
+time   size        UI.tscn#WhiteTurn/Clock/Time:theme_override_font_sizes/font_size UI.tscn#BlackTurn/Clock/Time:theme_override_font_sizes/font_size
 
 // The window of every dialog, and of the ones to get ready and of the end of
 // a tournament
@@ -156,7 +158,7 @@ ribbon  fill       assets/interface/ribbon-large.svg#path884
 label  text        UI.tscn#CodePanel/HennethAnnun UI.tscn#CodePanel/Tak
 
 [Help Banner]
-.      style       UI.tscn#HelpPanel:custom_styles/panel
+.      style       UI.tscn#HelpPanel:theme_override_styles/panel
 .      fill@schematic    UI.gd#SCHEMATIC_HELP_BACKGROUND
 .      stroke@schematic  UI.gd#SCHEMATIC_HELP_EDGE
 .      width@schematic   UI.gd#SCHEMATIC_HELP_EDGE_WIDTH
@@ -166,7 +168,7 @@ advice  fill@schematic    UI.gd#SCHEMATIC_HELP_TEXT
 advice  stroke@schematic  UI.gd#SCHEMATIC_HELP_OUTLINE
 
 [Turn Bar]
-.      style       UI.tscn#TurnPanel:custom_styles/panel
+.      style       UI.tscn#TurnPanel:theme_override_styles/panel
 undo/label  text   UI.tscn#TurnPanel/Undo
 confirm  style     assets/interface/ribbon_button_style.tres
 confirm/label  text  UI.tscn#TurnPanel/Confirm
@@ -201,16 +203,16 @@ Icon/stone  fill    UI.gd#VIEW_OTHER
 // ---- Writing a move
 
 [Text Field Move/Filled]
-.      style       UI.tscn#MoveEntry/Field/Text:custom_styles/normal
+.      style       UI.tscn#MoveEntry/Field/Text:theme_override_styles/normal
 value  text        UI.tscn#MoveEntry/Field/Text
 [Text Field Move/Placeholder]
-.      style       UI.tscn#MoveEntry/Field/Text:custom_styles/normal
-placeholder  alpha  UI.tscn#MoveEntry/Field/Text:placeholder_alpha
-placeholder  size  UI.tscn#MoveEntry/Field/Text:custom_fonts/font
+.      style       UI.tscn#MoveEntry/Field/Text:theme_override_styles/normal
+placeholder  alpha  UI.tscn#MoveEntry/Field/Text:theme_override_colors/font_placeholder_color
+placeholder  size  UI.tscn#MoveEntry/Field/Text:theme_override_font_sizes/font_size
 [Text Field Move/Focus]
-.      style       UI.tscn#MoveEntry/Field/Text:custom_styles/focus
+.      style       UI.tscn#MoveEntry/Field/Text:theme_override_styles/focus
 value  text        UI.tscn#MoveEntry/Field/Text
-cursor  fill       UI.tscn#MoveEntry/Field/Text:custom_colors/cursor_color
+cursor  fill       UI.tscn#MoveEntry/Field/Text:theme_override_colors/caret_color
 
 [Send Button Default]
 .      style       assets/interface/send_button_style.tres
@@ -224,9 +226,9 @@ handle/ribbon/ribbon  fill  assets/interface/ribbon-medium.svg#path894
 handle/label  text  UI.tscn#MoveEntry/Handle/Label
 [Move Entry Open]
 field-panel  style  assets/interface/background_inactive.tres
-field-panel/move-field  style  UI.tscn#MoveEntry/Field/Text:custom_styles/normal
-field-panel/move-field/placeholder  alpha  UI.tscn#MoveEntry/Field/Text:placeholder_alpha
-field-panel/move-field/placeholder  size  UI.tscn#MoveEntry/Field/Text:custom_fonts/font
+field-panel/move-field  style  UI.tscn#MoveEntry/Field/Text:theme_override_styles/normal
+field-panel/move-field/placeholder  alpha  UI.tscn#MoveEntry/Field/Text:theme_override_colors/font_placeholder_color
+field-panel/move-field/placeholder  size  UI.tscn#MoveEntry/Field/Text:theme_override_font_sizes/font_size
 field-panel/send  style  assets/interface/send_button_style.tres
 field-panel/send/Icon/diamond  shape  assets/interface/send-up.svg#diamond
 field-panel/send/Icon/arrow  shape  assets/interface/send-up.svg#arrow
@@ -234,24 +236,24 @@ field-panel/send/Icon/arrow  shape  assets/interface/send-up.svg#arrow
 // ---- A new game
 
 [Side Card Ninquë/Default]
-.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton:custom_styles/normal
+.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton:theme_override_styles/normal
 [Side Card Ninquë/Hover]
-.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton:custom_styles/hover
+.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton:theme_override_styles/hover
 [Side Card Ninquë/Editing]
-.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton:custom_styles/focus
+.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton:theme_override_styles/focus
 [Side Card Ninquë/Seated]
-.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton:custom_styles/disabled
+.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton:theme_override_styles/disabled
 player-name  text  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Display/Label
 [Side Card Ninquë/Default | Side Card Ninquë/Hover | Side Card Ninquë/Editing | Side Card Ninquë/Seated]
 side   text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Label
 [Side Card Morqua/Default]
-.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton:custom_styles/normal
+.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton:theme_override_styles/normal
 [Side Card Morqua/Hover]
-.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton:custom_styles/hover
+.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton:theme_override_styles/hover
 [Side Card Morqua/Editing]
-.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton:custom_styles/focus
+.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton:theme_override_styles/focus
 [Side Card Morqua/Seated]
-.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton:custom_styles/disabled
+.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton:theme_override_styles/disabled
 player-name  text  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Display/Label
 [Side Card Morqua/Default | Side Card Morqua/Hover | Side Card Morqua/Editing | Side Card Morqua/Seated]
 side   text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Label
@@ -265,17 +267,17 @@ player-name  text  tournament/Finalist.tscn#Name
 condition  text    tournament/Finalist.tscn#Condition
 
 [Text Field Menu/Filled]
-.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:custom_styles/normal menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/InputName:custom_styles/normal menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:custom_styles/normal menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input:custom_styles/normal menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input:custom_styles/normal
+.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:theme_override_styles/normal menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/InputName:theme_override_styles/normal menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:theme_override_styles/normal menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input:theme_override_styles/normal menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input:theme_override_styles/normal
 value  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/InputName
-value  fill        menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:custom_colors/font_color menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input:custom_colors/font_color menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input:custom_colors/font_color
+value  fill        menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:theme_override_colors/font_color menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input:theme_override_colors/font_color menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input:theme_override_colors/font_color
 [Text Field Menu/Placeholder]
-.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:custom_styles/normal
-placeholder  alpha  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:placeholder_alpha menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/InputName:placeholder_alpha menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:placeholder_alpha menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input:placeholder_alpha menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input:placeholder_alpha
-placeholder  size  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:custom_fonts/font
+.      style       menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:theme_override_styles/normal
+placeholder  alpha  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:theme_override_colors/font_placeholder_color menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/InputName:theme_override_colors/font_placeholder_color menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:theme_override_colors/font_placeholder_color menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/NameSection/Input:theme_override_colors/font_placeholder_color menus/MainMenu.tscn#CreateTournament/Panel/Margin/Form/Columns/Left/OrganizerSection/Input:theme_override_colors/font_placeholder_color
+placeholder  size  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:theme_override_font_sizes/font_size
 [Side Card Ninquë/Editing | Side Card Morqua/Editing]
-name-field  style  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:custom_styles/normal
-name-field/placeholder  alpha  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:placeholder_alpha
-name-field/placeholder  size  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:custom_fonts/font
+name-field  style  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:theme_override_styles/normal
+name-field/placeholder  alpha  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:theme_override_colors/font_placeholder_color
+name-field/placeholder  size  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/InputName:theme_override_font_sizes/font_size
 play   style       assets/interface/small_button_style.tres
 play/label  text   menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton
 
@@ -343,15 +345,15 @@ switch/knob  shape  assets/interface/toggle-disabled.svg#knob
 
 [Language Switch ES]
 es/label  fill     menus/MainMenu.gd#LANGUAGE_CHOSEN
-es/label  size     menus/MainMenu.tscn#Welcome/Language/Spanish:custom_fonts/font
+es/label  size     menus/MainMenu.tscn#Welcome/Language/Spanish:theme_override_font_sizes/font_size
 en/label  fill     menus/MainMenu.gd#LANGUAGE_OTHER
-en/label  size     menus/MainMenu.tscn#Welcome/Language/English:custom_fonts/font
+en/label  size     menus/MainMenu.tscn#Welcome/Language/English:theme_override_font_sizes/font_size
 separator  text    menus/MainMenu.tscn#Welcome/Language/Separator
 [Language Switch EN]
 en/label  fill     menus/MainMenu.gd#LANGUAGE_CHOSEN
-en/label  size     menus/MainMenu.tscn#Welcome/Language/English:custom_fonts/font
+en/label  size     menus/MainMenu.tscn#Welcome/Language/English:theme_override_font_sizes/font_size
 es/label  fill     menus/MainMenu.gd#LANGUAGE_OTHER
-es/label  size     menus/MainMenu.tscn#Welcome/Language/Spanish:custom_fonts/font
+es/label  size     menus/MainMenu.tscn#Welcome/Language/Spanish:theme_override_font_sizes/font_size
 separator  text    menus/MainMenu.tscn#Welcome/Language/Separator
 
 // ---- A new tournament. The edge of an empty Image Picker is dashed in
@@ -406,7 +408,7 @@ dot    stroke      tournament/styles/status_waiting_dot.tres#border_color
 dot    width       tournament/Status.gd#WAITING_DOT_EDGE
 label  fill        tournament/Status.gd#WAITING_TEXT
 [Status Live | Status Done | Status Waiting]
-label  size        tournament/Status.tscn#Label:custom_fonts/font
+label  size        tournament/Status.tscn#Label:theme_override_font_sizes/font_size
 
 [Round Step Done/True | Round Step Done/False]
 diamond  style     tournament/styles/round_done.tres
@@ -418,7 +420,7 @@ number   fill      tournament/RoundStep.gd#LIVE_NUMBER
 diamond  style     tournament/styles/round_upcoming.tres
 number   fill      tournament/RoundStep.gd#UPCOMING_NUMBER
 [Round Step Done/True | Round Step Done/False | Round Step Live/True | Round Step Live/False | Round Step Upcoming/True | Round Step Upcoming/False]
-number   size      tournament/RoundStep.tscn#Number:custom_fonts/font
+number   size      tournament/RoundStep.tscn#Number:theme_override_font_sizes/font_size
 [Round Step Done/True | Round Step Live/True | Round Step Upcoming/True]
 selected  fill     tournament/RoundStep.tscn#Selected:color
 // Only the round on show has its bar: RoundStep.gd hides the others
@@ -431,7 +433,7 @@ white/name     text   tournament/PairingRow.tscn#Cells/White/Name
 white/points   text   tournament/PairingRow.tscn#Cells/White/Points
 black/name     text   tournament/PairingRow.tscn#Cells/Black/Name
 black/points   text   tournament/PairingRow.tscn#Cells/Black/Points
-result/result  size   tournament/PairingRow.tscn#Cells/Result:custom_fonts/font
+result/result  size   tournament/PairingRow.tscn#Cells/Result:theme_override_font_sizes/font_size
 divider        fill   tournament/PairingRow.tscn#Divider:color
 [Pairing Row Live/None | Pairing Row Done/None | Pairing Row Waiting/None]
 .              style  tournament/styles/pairing_row.tres
@@ -475,7 +477,7 @@ mine   fill        tournament/StandingRow.tscn#Mine:color
 round/round    text   tournament/GameRow.tscn#Cells/Round
 opponent/name  text   tournament/GameRow.tscn#Cells/Opponent/Name
 result/score   text   tournament/GameRow.tscn#Cells/Result/Score
-result/word    size   tournament/GameRow.tscn#Cells/Result/Word:custom_fonts/font
+result/word    size   tournament/GameRow.tscn#Cells/Result/Word:theme_override_font_sizes/font_size
 action/action  text   tournament/GameRow.tscn#Cells/Action/Button
 action/action  text:hover  tournament/GameRow.tscn#Cells/Action/Button
 action/action  text:pressed  tournament/GameRow.tscn#Cells/Action/Button
@@ -493,7 +495,7 @@ selected  fill     tournament/Tab.tscn#Box/Bar:color
 [Tab False]
 label     fill     tournament/Tab.gd#OTHER_TEXT
 [Tab True | Tab False]
-label     size     tournament/Tab.tscn#Box/Label:custom_fonts/font
+label     size     tournament/Tab.tscn#Box/Label:theme_override_font_sizes/font_size
 
 [Entrant Row None/False | Entrant Row Mine/False | Entrant Row None/True]
 rank/rank  text    tournament/EntrantRow.tscn#Cells/Rank
@@ -513,7 +515,7 @@ action/action  text:pressed  tournament/EntrantRow.tscn#Cells/Action/Remove
 [Tooltip]
 .      style       ui/styles/tooltip.tres
 label  fill        assets/interface/Theme.tres#TooltipLabel/colors/font_color
-label  size        assets/interface/Theme.tres#TooltipLabel/fonts/font
+label  size        assets/interface/Theme.tres#TooltipLabel/font_sizes/font_size
 
 // ---- Resigning: the button under the moves takes the colour of its state as
 // a whole, text and flag; the flag is white in its SVG
@@ -585,40 +587,41 @@ Torneo — Organizador (eliminatoria terminada)/bracket/*  ignore
 
 [token]
 color.text.default  fill  assets/interface/Theme.tres#Label/colors/font_color
-type.dialog.text  size  assets/interface/Theme.tres#default_font
-color.text.accent  fill  UI.gd#TEXT_ACCENT menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/LocalBot:custom_colors/font_color menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Tak:custom_colors/font_color menus/MainMenu.tscn#Loading/Panel/Margin/Form/Label2:custom_colors/font_color menus/MainMenu.tscn#Welcome/RichTextLabel:bbcode_text
+type.dialog.text  size  assets/interface/Theme.tres#default_font_size
+color.text.accent  fill  UI.gd#TEXT_ACCENT menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/LocalBot:theme_override_colors/font_color menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Tak:theme_override_colors/font_color menus/MainMenu.tscn#Loading/Panel/Margin/Form/Label2:theme_override_colors/font_color menus/MainMenu.tscn#Welcome/RichTextLabel:text
 color.text.default  fill  ui/DemoPanel.gd#INSERT_HOVER
-color.text.parchment  fill  UI.tscn#Moves/MovesText:custom_colors/font_color_selected
-color.text.muted  fill  UI.tscn#Moves/MovesText:custom_colors/font_color_readonly UI.tscn#MoveEntry/Field/Text:custom_colors/font_color_uneditable
-color.selection  fill  UI.tscn#Moves/MovesText:custom_colors/selection_color
-type.list.moves  size  UI.tscn#Moves/MovesText:custom_fonts/font
-type.display.quote  size  menus/MainMenu.tscn#Loading/Panel/Margin/Form/Label:custom_fonts/font
-type.control.default  size  menus/MainMenu.tscn#Loading/Panel/Margin/Form/Label2:custom_fonts/font
-type.ui.body  size  menus/MainMenu.tscn#Welcome/RichTextLabel:custom_fonts/normal_font menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:custom_fonts/font
-type.control.option  size  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/LocalBot:custom_fonts/font menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Tak:custom_fonts/font
+color.text.parchment  fill  UI.tscn#Moves/MovesText:theme_override_colors/font_selected_color
+color.text.muted  fill  UI.tscn#Moves/MovesText:theme_override_colors/font_readonly_color UI.tscn#MoveEntry/Field/Text:theme_override_colors/font_uneditable_color
+color.selection  fill  UI.tscn#Moves/MovesText:theme_override_colors/selection_color
+type.list.moves  size  UI.tscn#Moves/MovesText:theme_override_font_sizes/font_size
+type.display.quote  size  menus/MainMenu.tscn#Loading/Panel/Margin/Form/Label:theme_override_font_sizes/font_size
+type.control.default  size  menus/MainMenu.tscn#Loading/Panel/Margin/Form/Label2:theme_override_font_sizes/font_size
+type.ui.body  size  menus/MainMenu.tscn#Welcome/RichTextLabel:theme_override_font_sizes/normal_font_size menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:theme_override_font_sizes/font_size
+type.control.option  size  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/LocalBot:theme_override_font_sizes/font_size menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Tak:theme_override_font_sizes/font_size
 color.scene.schematic.bg  fill  table/SchematicView.gd#SCHEMATIC_BACKGROUND
 color.scene.schematic.table  fill  table/SchematicView.gd#SCHEMATIC_TABLE
 color.scene.schematic.tray  fill  table/SchematicView.gd#SCHEMATIC_TRAY
 
 // The screen of the tournament: its own words and the lines between rounds
-color.text.parchment  fill  tournament/Tournament.tscn#Title:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Header/Title:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Header/Title:custom_colors/font_color
-color.text.muted  fill  tournament/Tournament.tscn#Facts:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Header/RoundsLabel:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Header/Summary:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Footer/Note:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Header/After:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Footer/Note:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Header/After:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Points/Caption:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Rank/Caption:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Now/Box/State/Moves:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Now/Box/Side/Label:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Later/Label:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Header/RoundsLabel:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Footer/Note:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/Table:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/White/Label:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/Black/Label:custom_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/State/Label:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/Table:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/White/Label:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/Black/Label:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/State/Label:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Rank:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Player:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Points:custom_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Tiebreak:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Rank:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Player:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Points:custom_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Tiebreak:custom_colors/font_color
-color.text.accent  fill  tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Points/Value:custom_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Rank/Value:custom_colors/font_color tournament/Tournament.tscn#Views/Back:custom_colors/font_color tournament/Tournament.tscn#Views/Back:custom_colors/font_color_hover tournament/Tournament.tscn#Views/Back:custom_colors/font_color_pressed
-color.text.default  fill  tournament/Tournament.tscn#Player/Mine/Margin/Box/Now/Box/Game:custom_colors/font_color
+color.text.parchment  fill  tournament/Tournament.tscn#Title:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Header/Title:theme_override_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Header/Title:theme_override_colors/font_color
+color.text.muted  fill  tournament/Tournament.tscn#Facts:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Header/RoundsLabel:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Header/Summary:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Footer/Note:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Header/After:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Footer/Note:theme_override_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Header/After:theme_override_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Points/Caption:theme_override_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Rank/Caption:theme_override_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Now/Box/State/Moves:theme_override_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Now/Box/Side/Label:theme_override_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Later/Label:theme_override_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Header/RoundsLabel:theme_override_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Footer/Note:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/Table:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/White/Label:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/Black/Label:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Pairings/Margin/Box/Captions/State/Label:theme_override_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/Table:theme_override_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/White/Label:theme_override_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/Black/Label:theme_override_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Pairings/Captions/State/Label:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Rank:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Player:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Points:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Captions/Tiebreak:theme_override_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Rank:theme_override_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Player:theme_override_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Points:theme_override_colors/font_color tournament/Tournament.tscn#Player/Pairings/Margin/Box/Standings/Captions/Tiebreak:theme_override_colors/font_color
+color.text.accent  fill  tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Points/Value:theme_override_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Figures/Rank/Value:theme_override_colors/font_color tournament/Tournament.tscn#Views/Back:theme_override_colors/font_color tournament/Tournament.tscn#Views/Back:theme_override_colors/font_hover_color tournament/Tournament.tscn#Views/Back:theme_override_colors/font_pressed_color
+color.text.default  fill  tournament/Tournament.tscn#Player/Mine/Margin/Box/Now/Box/Game:theme_override_colors/font_color
 color.border.accent  fill  tournament/Tournament.gd#LINK_PLAYED
 color.border.subtle  fill  tournament/Tournament.gd#LINK_AHEAD
-// Each typography of the tournament has a font of its own
+// Each typography of the tournament has a font of its own. Godot 4 keeps the
+// size on each node that uses it, and on the scripts that make such nodes
 type.display.quote  size  tournament/type/display_quote.tres
 type.display.clock  size  tournament/type/display_clock.tres
 type.control.default  size  tournament/type/control_default.tres
 type.control.option  size  tournament/type/control_option.tres
-type.label.tag  size  tournament/type/label_tag.tres
-type.ui.caption  size  tournament/type/ui_caption.tres
+type.label.tag  size  tournament/type/label_tag.tres ui/Tooltips.gd#FONT_SIZE
+type.ui.caption  size  tournament/type/ui_caption.tres tournament/BracketView.gd#CAPTION_SIZE
 
 // The dialogs, and the one to get ready: the window is Dialog Window, the
 // rest is made in the screens
 color.surface.card  fill  ui/Dialog.tscn#Veil:color ui/ReadyDialog.tscn#Veil:color
-color.text.parchment  fill  ui/Dialog.tscn#Window/Box/Question:custom_colors/font_color ui/Dialog.tscn#Window/Box/Result:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Question:custom_colors/font_color
-color.text.muted  fill  ui/Dialog.tscn#Window/Box/Body:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Body:custom_colors/font_color
-color.text.accent  fill  ui/Dialog.tscn#Window/Box/Title/Label:custom_colors/font_color ui/Dialog.tscn#Templates/Ghost:custom_colors/font_color ui/Dialog.tscn#Templates/Ghost:custom_colors/font_color_hover ui/Dialog.tscn#Templates/Ghost:custom_colors/font_color_pressed ui/Dialog.tscn#Templates/Ghost:custom_colors/font_color_focus ui/Dialog.tscn#Templates/Primary:custom_colors/font_color ui/Dialog.tscn#Templates/Primary:custom_colors/font_color_hover ui/Dialog.tscn#Templates/Primary:custom_colors/font_color_pressed ui/Dialog.tscn#Templates/Primary:custom_colors/font_color_focus ui/ReadyDialog.tscn#Window/Box/Title/Label:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_hover ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_pressed ui/ReadyDialog.tscn#Window/Box/Actions/Ready:custom_colors/font_color_focus
-color.text.danger  fill  ui/Dialog.tscn#Window/Box/Error:custom_colors/font_color ui/Dialog.tscn#Templates/Danger:custom_colors/font_color ui/Dialog.tscn#Templates/Danger:custom_colors/font_color_hover ui/Dialog.tscn#Templates/Danger:custom_colors/font_color_pressed ui/Dialog.tscn#Templates/Danger:custom_colors/font_color_focus
+color.text.parchment  fill  ui/Dialog.tscn#Window/Box/Question:theme_override_colors/font_color ui/Dialog.tscn#Window/Box/Result:theme_override_colors/font_color ui/ReadyDialog.tscn#Window/Box/Question:theme_override_colors/font_color
+color.text.muted  fill  ui/Dialog.tscn#Window/Box/Body:theme_override_colors/font_color ui/ReadyDialog.tscn#Window/Box/Body:theme_override_colors/font_color
+color.text.accent  fill  ui/Dialog.tscn#Window/Box/Title/Label:theme_override_colors/font_color ui/Dialog.tscn#Templates/Ghost:theme_override_colors/font_color ui/Dialog.tscn#Templates/Ghost:theme_override_colors/font_hover_color ui/Dialog.tscn#Templates/Ghost:theme_override_colors/font_pressed_color ui/Dialog.tscn#Templates/Ghost:theme_override_colors/font_focus_color ui/Dialog.tscn#Templates/Primary:theme_override_colors/font_color ui/Dialog.tscn#Templates/Primary:theme_override_colors/font_hover_color ui/Dialog.tscn#Templates/Primary:theme_override_colors/font_pressed_color ui/Dialog.tscn#Templates/Primary:theme_override_colors/font_focus_color ui/ReadyDialog.tscn#Window/Box/Title/Label:theme_override_colors/font_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:theme_override_colors/font_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:theme_override_colors/font_hover_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:theme_override_colors/font_pressed_color ui/ReadyDialog.tscn#Window/Box/Actions/Ready:theme_override_colors/font_focus_color
+color.text.danger  fill  ui/Dialog.tscn#Window/Box/Error:theme_override_colors/font_color ui/Dialog.tscn#Templates/Danger:theme_override_colors/font_color ui/Dialog.tscn#Templates/Danger:theme_override_colors/font_hover_color ui/Dialog.tscn#Templates/Danger:theme_override_colors/font_pressed_color ui/Dialog.tscn#Templates/Danger:theme_override_colors/font_focus_color

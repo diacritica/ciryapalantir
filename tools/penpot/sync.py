@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CLIENT = os.path.normpath(os.path.join(HERE, "..", "..", "client"))
 DESIGN = os.path.join(HERE, "design.json")
 MAP = os.path.join(HERE, "map.txt")
+THEME = "assets/interface/Theme.tres"
 STORY = "story"
 SCHEMATIC = "schematic"
 PROPERTIES = ["fill", "stroke", "width", "radius", "font", "shadow", "hidden"]
@@ -222,7 +223,7 @@ class Resource(Text):
 
     def node(self, path):
         parent, _, name = path.rpartition("/")
-        found = self.section(r'^\[node name="%s" type="[^"]*" parent="%s"[^\]]*\]$' % (re.escape(name), re.escape(parent or ".")))
+        found = self.section(r'^\[node name="%s"(?: type="[^"]*")? parent="%s"[^\]]*\]$' % (re.escape(name), re.escape(parent or ".")))
         if not found:
             raise Problem("%s has no node %s" % (self.path, path))
         return found
@@ -241,7 +242,7 @@ class Resource(Text):
             body = pattern.sub(lambda m: line, body, 1)
         else:
             kind = re.escape(name.split("/")[0] if "/" in name else name.rsplit("_", 1)[0])
-            kin = list(re.finditer(r"^%s.* = .*$" % kind, body, re.M)) or list(re.finditer(r"^(margin_|rect_|anchor_|content_margin_|bg_color).* = .*$", body, re.M))
+            kin = list(re.finditer(r"^%s.* = .*$" % kind, body, re.M)) or list(re.finditer(r"^(offset_|layout_|anchor|content_margin_|bg_color).* = .*$", body, re.M))
             at = kin[-1].end() if kin else 0
             body = body[:at] + "\n" + line + body[at:]
         self.text = self.text[:start] + body + self.text[end:]
@@ -294,14 +295,17 @@ class Client:
         if not follow or not name:
             return resource, start, name, "%s#%s" % (path, rest) if rest else path
         value = resource.get(start, name)
-        match = re.match(r"(Sub|Ext)Resource\( (\d+) \)", value or "")
+        return self.follow(resource, value, path)
+
+    # The properties of a SubResource or ExtResource that a property names
+    def follow(self, resource, value, path):
+        match = re.match(r'(Sub|Ext)Resource\("([^"]+)"\)', value or "")
         if not match:
             return None
         if match.group(1) == "Sub":
-            return resource, resource.section(r'^\[sub_resource type="[^"]*" id=%s\]$' % match.group(2)), "", "%s#SubResource(%s)" % (path, match.group(2))
-        ext = re.search(r'^\[ext_resource path="res://([^"]*)" type="[^"]*" id=%s\]$' % match.group(2), resource.text, re.M)
-        other = self.text(ext.group(1))
-        return other, other.section(r"^\[resource\]$"), "", ext.group(1)
+            return resource, resource.section(r'^\[sub_resource type="[^"]*" id="%s"\]$' % re.escape(match.group(2))), "", "%s#SubResource(%s)" % (path, match.group(2))
+        other = self.text(ext_path(resource, match.group(2)))
+        return other, other.section(r"^\[resource\]$"), "", other.path
 
     def put_color(self, address, value, source):
         path, _, rest = address.partition("#")
@@ -316,7 +320,7 @@ class Client:
         if not self.claims(place, value, source, same_color):
             return
         old = resource.get(start, name)
-        if name == "bbcode_text":
+        if name == "text":
             match = re.search(r"\[color=(#[0-9a-fA-F]{6})\]", old)
             if not same_color(color(match.group(1)), value):
                 new = "#%02X%02X%02X" % tuple(int(round(v * 255)) for v in value[:3])
@@ -325,7 +329,7 @@ class Client:
             return
         if old and same_color(read_color(old), value):
             return
-        new = "Color( %s )" % ", ".join(godot_number(v) for v in value)
+        new = "Color(%s)" % ", ".join(godot_number(v) for v in value)
         resource.set(start, name, new)
         self.change(place, old or "nothing", new, source)
 
@@ -405,6 +409,14 @@ class Client:
 
 def strip_source(content):
     return re.sub(r"<!--.*?-->", "", content, flags=re.S)
+
+
+# The file of client/ that an ExtResource of a scene or resource names
+def ext_path(resource, id):
+    ext = re.search(r'^\[ext_resource type="[^"]*"(?: uid="[^"]*")? path="res://([^"]*)" id="%s"\]$' % re.escape(id), resource.text, re.M)
+    if not ext:
+        raise Problem("%s has no ExtResource %s" % (resource.path, id))
+    return ext.group(1)
 
 
 def read_color(text):
@@ -487,14 +499,19 @@ def reach_of(shadow):
     return int(math.ceil(max(shadow["spread"] + shadow["blur"] + max(abs(shadow["x"]), abs(shadow["y"])), 0))) + 1 if shadow else 0
 
 
+# The margins come left, right, top and bottom, and are written as Godot 4
+# saves them. A content margin of None is left out, for Godot to take the
+# texture margin: the groove of a scroll bar is as wide as that
 def style_of(svg, width, height, margins, expand, content=None):
     names = ("left", "right", "top", "bottom")
-    lines = ['[gd_resource type="StyleBoxTexture" load_steps=2 format=2]', "", '[ext_resource path="res://%s" type="Texture" id=1]' % svg, "", "[resource]"]
+    side = lambda values: [(name, dict(zip(names, values))[name]) for name in ("left", "top", "right", "bottom")]
+    lines = ['[gd_resource type="StyleBoxTexture" format=3]', "", '[ext_resource type="Texture2D" path="res://%s" id="1"]' % svg, "", "[resource]"]
     if content:
-        lines += ["content_margin_%s = %.1f" % pair for pair in zip(names, content)]
-    lines += ["texture = ExtResource( 1 )", "region_rect = Rect2( 0, 0, %d, %d )" % (width, height)]
-    lines += ["margin_%s = %.1f" % pair for pair in zip(names, margins)]
-    lines += ["expand_margin_%s = %.1f" % pair for pair in zip(names, expand) if pair[1]]
+        lines += ["content_margin_%s = %.1f" % pair for pair in side(content) if pair[1] is not None]
+    lines += ['texture = ExtResource("1")']
+    lines += ["expand_margin_%s = %.1f" % pair for pair in side(expand) if pair[1]]
+    lines += ["region_rect = Rect2(0, 0, %d, %d)" % (width, height)]
+    lines += ["texture_margin_%s = %.1f" % pair for pair in side(margins)]
     return "\n".join(lines) + "\n"
 
 
@@ -560,7 +577,7 @@ def draw_scroll(client, design, component, path, base, source):
     else:
         drawing.layer(design.layer(component, "track" if path == "." else path + "/track"), 1, 1, width - 2, height - 2)
         drawing.layer(layer, 0, 0, width, height)
-    content = (2, 2, 2, 2) if path.endswith("grabber") else (0, 0, 0, 0)
+    content = (2, 2, 2, 2) if path.endswith("grabber") else (None, None, 0, 0)
     put_both(client, base, drawing, width, height, (width // 2,) * 4, (0,) * 4, source, content)
 
 
@@ -626,18 +643,22 @@ def apply_rule(client, design, component, path, kind, places):
             else:
                 client.put_constant(*place.split("#"), layer.width(), source)
         elif kind == "alpha":
+            # The colour of the text, as transparent as the layer
             resource, start, name, where = client.find(place)
-            client.write_number(resource, start, name, where, round(layer.fill()[3], 3), source, 0.6)
+            text = resource.get(start, name) or resource.get(start, "theme_override_colors/font_color")
+            if not text:
+                raise Problem("%s has no colour to make transparent" % place)
+            client.write_color(resource, start, name, where, read_color(text)[:3] + (round(layer.fill()[3], 3),), source)
         elif kind == "size":
             put_size(client, place, layer, source)
         elif kind == "text":
-            name = "font_color" + ("_" + state if state else "")
-            client.put_color("%s:custom_colors/%s" % (place, name), layer.fill(), source)
-            put_size(client, place + ":custom_fonts/font", layer, source)
+            name = "font_%s_color" % state if state else "font_color"
+            client.put_color("%s:theme_override_colors/%s" % (place, name), layer.fill(), source)
+            put_size(client, place + ":theme_override_font_sizes/font_size", layer, source)
         elif kind == "outline":
-            font = client.find(place + ":custom_fonts/font", True)
-            client.write_color(font[0], font[1], "outline_color", font[3] + ".outline_color", layer.stroke(), source)
-            client.write_number(font[0], font[1], "outline_size", font[3] + ".outline_size", layer.width(), source, 0)
+            client.put_color(place + ":theme_override_colors/font_outline_color", layer.stroke(), source)
+            resource, start, name, where = client.find(place + ":theme_override_constants/outline_size")
+            client.write_number(resource, start, name, where, layer.width(), source, 0)
         elif kind == "shape":
             look = {"fill": layer.fill(), "stroke": layer.stroke()}
             if layer.width():
@@ -661,20 +682,67 @@ def apply_rule(client, design, component, path, kind, places):
             raise Problem("map.txt does not know «%s»" % kind)
 
 
-# A text with no font of its own has the one of the theme
+# Godot 4 keeps the size of a text on its node, and a node with no size of
+# its own has the one of the theme. A font of the tournament (a resource with
+# no size) gives the size to every node of a scene that uses it
 def put_size(client, place, layer, source):
-    font = client.find(place, True)
-    if font:
-        resource, start, _, where = font
-        client.write_number(resource, start, "size", where + ".size", layer.font_size(), source, 16)
-        data = resource.get(start, "font_data")
-        ext = re.search(r'^\[ext_resource path="([^"]*)" type="[^"]*" id=%s\]$' % re.search(r"\d+", data).group(0), resource.text, re.M)
-        if layer.font_family().replace(" ", "") not in ext.group(1):
-            client.note("%s is in %s in Penpot: the font of %s has to be changed by hand" % (source, layer.font_family(), where))
-    else:
-        theme = client.find("assets/interface/Theme.tres#default_font", True)
-        if float(theme[0].get(theme[1], "size")) != layer.font_size():
-            client.note("%s is of %s px in Penpot, and %s has the font of the theme: it needs one of its own" % (source, layer.font_size(), place.split(":")[0]))
+    path, _, rest = place.partition("#")
+    if path.endswith(".gd"):
+        return client.put_constant(path, rest, layer.font_size(), source)
+    if not rest:
+        users = font_users(client, path)
+        if not users:
+            client.note("%s: no node uses %s" % (source, path))
+        for user in users:
+            put_size(client, user, layer, source)
+        return
+    theme = client.text(THEME)
+    usual = number(theme.get(theme.section(r"^\[resource\]$"), "default_font_size") or 16)
+    resource, start, name, where = client.find(place)
+    client.write_number(resource, start, name, where, layer.font_size(), source, usual)
+    check_family(client, resource, start, name.replace("font_sizes/", "fonts/").replace("_size", ""), layer, source, where)
+
+
+# The nodes of the scenes of the client whose font is that resource
+def font_users(client, font):
+    users = []
+    for folder, _, files in sorted(os.walk(CLIENT)):
+        if os.sep + "." in folder:
+            continue
+        for file in sorted(files):
+            if not file.endswith(".tscn"):
+                continue
+            path = os.path.relpath(os.path.join(folder, file), CLIENT)
+            scene = client.text(path)
+            for ext in re.finditer(r'^\[ext_resource type="[^"]*"(?: uid="[^"]*")? path="res://%s" id="([^"]+)"\]$' % re.escape(font), scene.text, re.M):
+                for node in re.finditer(r'^\[node name="([^"]*)"([^\]]*)\]$', scene.text, re.M):
+                    body = scene.text[node.end():scene.end(node.end())]
+                    match = re.search(r'^theme_override_fonts/(\w+) = ExtResource\("%s"\)$' % re.escape(ext.group(1)), body, re.M)
+                    if match:
+                        parent = re.search(r' parent="([^"]*)"', node.group(2))
+                        where = node.group(1) if parent and parent.group(1) == "." else parent and parent.group(1) + "/" + node.group(1)
+                        if not parent:
+                            client.note("%s: the root of %s uses %s, and its size is not followed" % (font, path, font))
+                            continue
+                        users.append("%s#%s:theme_override_font_sizes/%s_size" % (path, where, match.group(1)))
+    return users
+
+
+# The letters of the node, or of the theme, in the family of Penpot
+def check_family(client, resource, start, name, layer, source, where):
+    value = resource.get(start, name)
+    if not value:
+        resource = client.text(THEME)
+        start = resource.section(r"^\[resource\]$")
+        value = resource.get(start, "default_font")
+    found = client.follow(resource, value, resource.path)
+    if found:
+        other, at, _, _ = found
+        value = other.get(at, "base_font") or value
+        resource = other
+    match = re.match(r'ExtResource\("([^"]+)"\)', value or "")
+    if match and layer.font_family().replace(" ", "") not in ext_path(resource, match.group(1)):
+        client.note("%s is in %s in Penpot: the font of %s has to be changed by hand" % (source, layer.font_family(), where))
 
 
 def sync(check):

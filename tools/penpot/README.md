@@ -30,6 +30,10 @@ No llegan:
 ## Detalles
 
 - `map.txt` dice dónde va cada capa. Un componente nuevo se añade ahí; mientras falte, `sync.py` avisa.
+- `map.txt` usa los nombres de Godot 4 (`theme_override_colors/font_hover_color`) y `sync.py` escribe sus formatos. Godot 4
+  guarda el tamaño de letra en cada nodo, no en la fuente: el de una fuente del torneo (`tournament/type/*.tres`) va a cada
+  nodo de las escenas que la usa, y a las constantes de los scripts que crean esos nodos. Un texto sin tamaño propio recibe
+  uno si el de Penpot no es el del tema.
 - Cada componente tiene su estilo en `client/assets/interface/`, aunque hoy algunos se vean iguales, porque en Penpot cambian por
   separado. Los estados presionado y con el ratón encima comparten estilo: si dejan de ser iguales, avisa. Los botones de los diálogos
   tienen uno para cada estado.
