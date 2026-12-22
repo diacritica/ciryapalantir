@@ -50,7 +50,7 @@ func _play():
 
     ui.get_node("View/Story").emit_signal("pressed")
     check("the story is chosen", settings.view == settings.STORY)
-    check("the tavern comes back", game.get_node("table-tavern2").visible and game.get_node("SpotLight3D").visible)
+    check("the tavern comes back", game.get_node("table-tavern2").visible and game.get_node("Chandelier").visible)
     check("with its light", game.get_node("WorldEnvironment").environment == environment)
     check("and its depth of field", game.get_node("WorldEnvironment").camera_attributes is CameraAttributesPractical)
     check("the plain table goes", !game.has_node("SchematicTable") and !game.has_node("SchematicLight"))
@@ -78,7 +78,7 @@ func _schematic(board):
     check("the help is white on black", help.get("theme_override_colors/font_color") == ui.SCHEMATIC_HELP_TEXT and ui.get_node("HelpPanel").get("theme_override_styles/panel").bg_color == ui.SCHEMATIC_HELP_BACKGROUND)
     check("without the dark outline", help.get_theme_constant("outline_size") == 0)
 
-    for name in ["table-tavern2", "candle-tavern3", "wood-mug3", "Particles", "SpotLight3D", "light2"]:
+    for name in ["table-tavern2", "candle-tavern3", "wood-mug3", "Particles", "Chandelier", "LanternWhite", "Overhead", "TrayGlint1", "PieceSheen1"]:
         check("no %s" % name, !game.get_node(name).visible)
 
     var environment = game.get_node("WorldEnvironment").environment

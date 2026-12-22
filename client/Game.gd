@@ -33,8 +33,20 @@ const HAND_MIN_HEIGHT = 2.2
 const PLACE_GAP = 0.5
 const FALL_IMPULSE = Vector3(0, -0.1, 0)
 # Seconds for rejected pieces to fly back
-# Visual layer of the black pieces, the only thing BlackFill lights
-const BLACK_FILL_LAYER = 1 << 19
+# Visual layers of the trays and of the pieces: the light of the far side
+# shines on the bronze of the trays, and gives the pieces their polish, but
+# falls on nothing else (TrayGlint and PieceSheen)
+const TRAY_LIGHT_LAYER = 1 << 18
+const PIECE_LIGHT_LAYER = 1 << 17
+# And of the board. The shadows come from Overhead, a wide light from high
+# above, as the many candles of the chandelier: they fall the same way and
+# just as soft on every square. It lights the board, the pieces and the
+# trays, and leaves the table in the dark around the pool of the chandelier
+const BOARD_LIGHT_LAYER = 1 << 16
+# The renderer of the web and of phones (Compatibility) draws a light with
+# shadows much brighter than the desktop one: this much of Overhead gives
+# there about the same board
+const COMPATIBILITY_OVERHEAD = 0.36
 # Lines of the 3D picture at most, see _render_3d_apart
 const MAX_3D_LINES = 1440.0
 const RETURN_TIME = 0.35
@@ -95,11 +107,6 @@ func _ready():
         $CameraPlayer2.current = true
         $CameraPlayer1.free()
         $Particles.free()
-        # The lights of the tavern fall on the side of player 1: a soft light
-        # shows player 2 its own pieces as player 1 sees them. It lights only
-        # them, not the board or the tray
-        $BlackFill.light_cull_mask = BLACK_FILL_LAYER
-        $BlackFill.show()
 
     for fleet in [$Fleet, $Fleet2]:
         for piece in fleet.get_children():
@@ -109,9 +116,17 @@ func _ready():
                 piece.position = position
                 home[piece.get_instance_id()] = piece.global_transform
 
+    # What is left in the fleets are the trays
+    for fleet in [$Fleet, $Fleet2]:
+        _add_visual_layer(fleet, TRAY_LIGHT_LAYER)
+
     for piece in _pieces():
-        if piece.player == 2:
-            _add_visual_layer(piece, BLACK_FILL_LAYER)
+        _add_visual_layer(piece, PIECE_LIGHT_LAYER)
+
+    _add_visual_layer($Board, BOARD_LIGHT_LAYER)
+
+    if RenderingServer.get_current_rendering_method() == "gl_compatibility":
+        $Overhead.light_energy *= COMPATIBILITY_OVERHEAD
 
     $sandboxlogo.visible = Match.sandbox
     _follow_camera()

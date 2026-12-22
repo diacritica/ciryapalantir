@@ -10,6 +10,7 @@ const TRAYS = {
     7: ["res://assets/tray/tray-7x7.tscn", [[3, 3, 3, 3, -1], [3, 3, 3, 3, 3], [3, 3, 3, 4, -1]]],
 }
 const HALLACIRYA = -1
+const TRAY_SHADER = preload("res://assets/tray/Tray.gdshader")
 
 const FIRST_STACK = Vector3(2, 2, -4)
 const ROW_OFFSET = -2.5
@@ -25,7 +26,9 @@ var white = true
 
 func _ready():
     white = colour == "W"
-    add_child(load(TRAYS[traysize][0]).instantiate())
+    var tray = load(TRAYS[traysize][0]).instantiate()
+    _tame_highlights(tray)
+    add_child(tray)
 
     for row in range(TRAYS[traysize][1].size()):
         var stacks = TRAYS[traysize][1][row]
@@ -45,6 +48,25 @@ func _ready():
                 cirya.position = base + Vector3(randf_range(-0.002, 0.002), PIECE_HEIGHT * level, randf_range(-0.02, 0.02))
                 cirya.rotation.y = randi() % 5 + 1
                 add_child(cirya)
+
+# The bronze of the tray is almost a mirror: a light makes on it a small spot
+# that burns to white. Tray.gdshader draws the same material, with that spot
+# squeezed into a soft glow
+func _tame_highlights(node):
+    if node is MeshInstance3D:
+        for surface in node.mesh.get_surface_count():
+            var bronze = node.get_active_material(surface)
+
+            if bronze is StandardMaterial3D:
+                var tamed = ShaderMaterial.new()
+                tamed.shader = TRAY_SHADER
+                tamed.set_shader_parameter("albedo_texture", bronze.albedo_texture)
+                tamed.set_shader_parameter("normal_texture", bronze.normal_texture)
+                tamed.set_shader_parameter("metal_roughness_texture", bronze.roughness_texture)
+                node.set_surface_override_material(surface, tamed)
+
+    for child in node.get_children():
+        _tame_highlights(child)
 
 func _new_piece(hallacirya):
     var scene

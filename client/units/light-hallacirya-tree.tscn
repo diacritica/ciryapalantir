@@ -46,10 +46,3 @@ surface_material_override/0 = null
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1.451, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("2")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.205639, 1.91096, 0)
-light_color = Color(0.709804, 0.772549, 0.960784, 1)
-light_energy = 3.32
-omni_range = 0.94
-omni_attenuation = 0.36

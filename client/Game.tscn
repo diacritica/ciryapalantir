@@ -17,7 +17,7 @@
 
 [sub_resource type="ShaderMaterial" id="8"]
 shader = ExtResource("16")
-shader_parameter/color = Color(0.129412, 0.109804, 0.0666667, 1)
+shader_parameter/color = Color(0.126, 0.107, 0.082, 1)
 
 [sub_resource type="Sky" id="9"]
 sky_material = SubResource("8")
@@ -90,49 +90,67 @@ size = 20.0
 near = 0.09
 far = 240.8
 
-[node name="SpotLight3D" type="SpotLight3D" parent="."]
-transform = Transform3D(0.377408, 0.867381, -0.324366, 0.654092, -0.00173511, 0.756413, -0.655536, 0.497641, 0.568002, -5.7253, 17.7615, 11.4055)
-light_color = Color(0.870588, 0.619608, 0.372549, 1)
-light_energy = 7.85
-light_indirect_energy = 1.5
-light_specular = 0.53
-shadow_enabled = true
-shadow_bias = 0.03
-shadow_normal_bias = 4.0
-spot_range = 45.6
-spot_attenuation = 0.28
-spot_angle = 33.0
-spot_angle_attenuation = 8.5742
+[node name="Chandelier" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 18, 0)
+light_color = Color(1, 0.8, 0.58, 1)
+light_energy = 0.5
+spot_range = 80.0
+spot_attenuation = 0.0
+spot_angle = 53.5
+spot_angle_attenuation = 3.0
 
-[node name="light2" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.976264, -0.195537, -0.0931378, 0.0881728, -0.0339643, 0.995526, 0.197826, 0.980108, 0.0159171, 9.20603, 5.7252, -14.5256)
-light_color = Color(0.576471, 0.4, 0.188235, 1)
-light_energy = 0.1
-light_indirect_energy = 0.0
-light_specular = 0.02
-
-[node name="light4" type="SpotLight3D" parent="."]
-transform = Transform3D(0.794083, -0.242187, 0.557474, -0.503252, -0.776303, 0.379594, 0.340836, -0.581979, -0.73833, 7.89064, 4.87363, -8.75398)
-light_color = Color(0.235, 0.195, 0.15, 1)
-light_energy = 23.85
-spot_range = 31.0
-spot_attenuation = 0.48
-
-[node name="light5" type="SpotLight3D" parent="."]
-transform = Transform3D(0.794083, -0.242187, 0.557474, -0.503252, -0.776303, 0.379594, 0.340836, -0.581979, -0.73833, -9.28696, 4.87363, -12.5739)
-light_color = Color(0.245, 0.19, 0.13, 1)
-light_energy = 17.93
-spot_range = 31.0
-spot_attenuation = 0.48
-
-[node name="BlackFill" type="SpotLight3D" parent="."]
-transform = Transform3D(0.894427, -0.39036, 0.218218, 0, 0.48795, 0.872872, -0.447214, -0.78072, 0.436436, -10.3265, 15.8, 4.07663)
-visible = false
-light_color = Color(0.784314, 0.8, 0.847059, 1)
+[node name="LanternWhite" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 14.1913, 11.8, 3.39279)
+light_color = Color(1, 0.8, 0.58, 1)
 light_energy = 3.42
-spot_range = 32.4
-spot_angle = 25.0
-spot_attenuation = 0.64
+spot_range = 40.0
+spot_attenuation = 0.0
+spot_angle = 26.0
+spot_angle_attenuation = 2.0
+
+[node name="LanternBlack" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -14.3265, 11.8, -3.92337)
+light_color = Color(1, 0.8, 0.58, 1)
+light_energy = 3.42
+spot_range = 40.0
+spot_attenuation = 0.0
+spot_angle = 26.0
+spot_angle_attenuation = 2.0
+
+[node name="Overhead" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.664463, 0.7071068, 0.2418448, 0.3420201, 0, 0.9396926, 0.664463, 0.7071068, -0.2418448, 7.255343, 28.19078, -7.255343)
+light_color = Color(1, 0.8, 0.58, 1)
+light_energy = 0.55
+light_angular_distance = 4.0
+light_cull_mask = 458752
+shadow_enabled = true
+shadow_normal_bias = 1.0
+directional_shadow_mode = 0
+directional_shadow_max_distance = 130.0
+
+[node name="TrayGlint1" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.74983793, 0.2441145, -0.6149399, 0, 0.9294437, 0.368964, 0.6616215, 0.27666318, -0.69693214, -30, 18, -34)
+light_color = Color(1, 0.8, 0.58, 1)
+light_energy = 1.2
+light_cull_mask = 262144
+
+[node name="TrayGlint2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7498379, -0.24411455, 0.61494005, 0, 0.9294437, 0.368964, -0.66162163, -0.27666318, 0.6969321, 30, 18, 34)
+light_color = Color(1, 0.8, 0.58, 1)
+light_energy = 1.2
+light_cull_mask = 262144
+
+[node name="PieceSheen1" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.7498378, 0.14249033, -0.6460958, 0, 0.9765336, 0.21536526, 0.6616217, 0.16148901, -0.7322418, -30, 10, -34)
+light_color = Color(1, 0.8, 0.58, 1)
+light_energy = 0.315
+light_cull_mask = 131072
+
+[node name="PieceSheen2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7498379, -0.14249031, 0.64609575, 0, 0.9765336, 0.21536526, -0.66162163, -0.16148902, 0.73224187, 30, 10, 34)
+light_color = Color(1, 0.8, 0.58, 1)
+light_energy = 0.315
+light_cull_mask = 131072
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("2")

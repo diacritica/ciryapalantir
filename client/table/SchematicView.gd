@@ -6,7 +6,7 @@ extends RefCounted
 # from above over a plain grey table, with plain trays. The pieces and the
 # board change their own looks
 
-const TAVERN = ["table-tavern2", "candle-tavern3", "candle-tavern4", "wood-mug3", "wood-mug4", "Particles", "Particles2", "SpotLight3D", "light2", "light4", "light5", "BlackFill"]
+const TAVERN = ["table-tavern2", "candle-tavern3", "candle-tavern4", "wood-mug3", "wood-mug4", "Particles", "Particles2", "Chandelier", "LanternWhite", "LanternBlack", "Overhead", "TrayGlint1", "TrayGlint2", "PieceSheen1", "PieceSheen2"]
 const SCHEMATIC_BACKGROUND = Color(0.16, 0.16, 0.17)
 const SCHEMATIC_TABLE = Color(0.24, 0.24, 0.25)
 const SCHEMATIC_TRAY = Color(0.46, 0.46, 0.48)

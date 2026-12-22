@@ -50,6 +50,12 @@ const GRAIN_DEPTH = 1.5
 # No two pieces of wood are alike: every cirya shows another part of the
 # grain, a little lighter or darker than the others
 const SHADE = 0.05
+# The pieces are carved, turned and polished: a smoother wood, which turns the
+# light of the far side into small highlights on their edges. Its reflection is
+# weak, as that of oiled wood: a stronger one, or a coat of varnish, makes the
+# flat faces that catch the chandelier almost white, as if of metal
+const POLISHED = 0.7
+const REFLECTION = 0.2
 
 func _ready():
     story_material = $Mesh.mesh.surface_get_material(0).duplicate()
@@ -66,6 +72,8 @@ func _ready():
         wood = Color(wood.r * shade, wood.g * shade, wood.b * shade)
 
     story_material.albedo_color = wood
+    story_material.roughness = POLISHED
+    story_material.metallic_specular = REFLECTION
     story_material.emission_enabled = true
     story_material.emission_operator = StandardMaterial3D.EMISSION_OP_MULTIPLY
     story_material.emission_texture = story_material.albedo_texture
