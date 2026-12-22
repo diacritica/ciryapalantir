@@ -14,7 +14,8 @@ pero el tablero que vale es siempre el que manda el servidor en `status.board`.
 
 1. **Instalar las herramientas.**
    - Go ≥ 1.22 (`pacman -S go`).
-   - Editor **Godot 3.5.3** (binario oficial, debe coincidir con las plantillas 3.5.x).
+   - Editor **Godot 3.5.3** (binario oficial, debe coincidir con las plantillas 3.5.x). Desde la rama `godot-4` el
+     cliente es Godot 4.8, con sus plantillas 4.8 (ver [CLAUDE.md](CLAUDE.md)).
 2. **Unir `newlight` y `master`** en la rama de trabajo (`fix/multiplayer`).
    - Conflictos esperados en `Game.gd`, `Global.gd` y `project.godot`. Quedarse con la validación de `master`
      (`Validation.gd`, `Tile.gd`) y con el drag & drop de `newlight`.
@@ -517,10 +518,11 @@ rival es un bot. La partida es una partida online normal, con su sala, su reloj,
   - Henneth Annûn: en su turno juega la hallacirya donde más le sirva, salvo que eso pierda la partida.
 - Un solo nivel al principio ("aprendiz"); más adelante, niveles por profundidad y tiempo de búsqueda.
 
-**Rendimiento.** GDScript es lento y la exportación web de Godot 3.5 no tiene hilos, así que la búsqueda no puede bloquear el
-juego: se reparte entre fotogramas (una corrutina que hace N nodos por fotograma) con un tope de tiempo, por ejemplo 1–2 s,
-menos si el reloj aprieta, y se juega lo mejor encontrado. Una espera mínima de medio segundo para que no parezca
-instantáneo. En 5×5 con 2 capas y buen orden de jugadas debería bastar; se mide en la web antes de subir la profundidad.
+**Rendimiento.** GDScript es lento y la exportación web no tiene hilos (ni la de Godot 3.5 ni la de 4.8 que usamos
+ahora), así que la búsqueda no puede bloquear el juego: se reparte entre fotogramas (una corrutina que hace N nodos por
+fotograma) con un tope de tiempo, por ejemplo 1–2 s, menos si el reloj aprieta, y se juega lo mejor encontrado. Una
+espera mínima de medio segundo para que no parezca instantáneo. En 5×5 con 2 capas y buen orden de jugadas debería
+bastar; se mide en la web antes de subir la profundidad.
 
 **Pruebas.**
 - Unitarias: número de jugadas legales en posiciones conocidas (como el *perft* del ajedrez), las sueltas de un nossë, la

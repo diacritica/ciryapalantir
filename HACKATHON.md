@@ -5,7 +5,8 @@ La puesta a punto previa del multijugador está detallada en [PLAN_MULTIPLAYER.m
 
 ## Estado actual
 
-- **Cliente:** Godot **3.5** (`config_version=4`, plantillas 3.5.2 instaladas), GDScript.
+- **Cliente:** Godot **3.5** (`config_version=4`, plantillas 3.5.2 instaladas), GDScript. Desde diciembre de 2026 el
+  cliente es Godot **4.8**, en la rama `godot-4` (ver [CLAUDE.md](CLAUDE.md)).
 - **Servidor:** Go 1.15 + gorilla/mux + gorilla/websocket, almacenamiento en memoria.
 - **Ramas:** el último trabajo está repartido entre dos ramas que no se han juntado nunca:
   - `newlight` (Pablo, dic 2020): lightmaps horneados, materiales, drag & drop estable, **modo sandbox**.
@@ -68,6 +69,8 @@ Diseño propuesto:
   - Los raycasts ya usan `get_viewport().get_camera()`, así que no hace falta cambiarlos.
 
 Recomendación: **quedarse en Godot 3.5.x**. Pasar a Godot 4 (GDScript 2, lightmaps, nueva API de WebSocket) se comería la semana.
+
+> Después del hackathon sí se pasó: el cliente está en Godot 4.8 desde la rama `godot-4` (diciembre de 2026).
 
 ## Semana de hackathon
 
