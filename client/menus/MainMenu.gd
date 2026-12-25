@@ -21,6 +21,11 @@ const CLOCKS = [0, 180, 300, 600, 900]
 const TOURNAMENT_CLOCKS = [180, 300, 420, 600, 900]
 const TAK_CODE = "T4K"
 const BOT_NAME = "Bot local"
+# The game, the seconds its loading screen stays at least, and the canvas
+# layer of that screen, over the ones of the game
+const GAME_SCENE = "res://Game.tscn"
+const LOADING_TIME = 2.0
+const LOADING_LAYER = 100
 
 # The language in use, and the other one (color.text.accent and
 # color.text.muted in the Penpot design system)
@@ -42,6 +47,8 @@ var typed = ""
 # The bot of this client chosen for the other seat, and whether it was sent
 var local_bot = false
 var bot_started = false
+# The game is opening, behind the loading screen
+var opening = false
 # The clocks of the rounds and of the final of a new tournament
 var tournament_clocks = {"Rounds": 300, "Final": 420}
 
@@ -128,11 +135,11 @@ func _on_JoinGameCode_pressed():
 
 func _on_SandboxButton_pressed():
     Match.start_sandbox()
-    get_tree().change_scene_to_file("res://Game.tscn")
+    _open_game()
 
 func _on_DemoButton_pressed():
     Match.start_demo()
-    get_tree().change_scene_to_file("res://Game.tscn")
+    _open_game()
 
 # A new tournament, as designed in Penpot. It is made on the server with
 # Crear torneo, which waits for the user to be logged in
@@ -223,7 +230,7 @@ func _on_tournament_failed():
 
 # Before the fields, which would keep Escape
 func _input(event):
-    if !event.is_action_pressed("ui_cancel") or $Welcome.visible or $Loading.visible:
+    if !event.is_action_pressed("ui_cancel") or $Welcome.visible or opening:
         return
     # Getting ready for a game of a tournament cannot be left
     if $TournamentRoom.has_node("ReadyDialog"):
@@ -258,6 +265,33 @@ func _enter_room(code):
     _leave_welcome()
     $CreateGame.visible = true
     Server.join_room(code)
+
+# The game takes a while to load, at least two seconds on some computers: the
+# loading screen of Penpot fills that time, over the blurred tavern. It goes
+# over everything, out of the menu, so it stays while the game is made and
+# leaves once the game is there and two seconds have gone by, to be read
+# where the load is quicker
+func _open_game():
+    if opening:
+        return
+
+    opening = true
+    var screen = CanvasLayer.new()
+    screen.name = "LoadingScreen"
+    screen.layer = LOADING_LAYER
+    get_tree().root.add_child(screen)
+
+    for node in [$BackgroundBlur, $Loading]:
+        node.reparent(screen)
+        node.visible = true
+
+    # The time runs while the game loads, which holds everything else
+    get_tree().create_timer(LOADING_TIME).timeout.connect(screen.queue_free)
+
+    # A frame later it is on the screen, also without a window
+    await get_tree().process_frame
+    await get_tree().process_frame
+    get_tree().change_scene_to_file(GAME_SCENE)
 
 func _leave_welcome():
     $Background.visible = false
@@ -297,10 +331,10 @@ func _on_notification_received(message):
             # A game of a tournament that ended because nobody started it has
             # no board, and nothing to show
             if message.status.state != "NOT_STARTED" and message.status.get("board"):
-                get_tree().change_scene_to_file("res://Game.tscn")
+                _open_game()
 
         "StartGame":
-            get_tree().change_scene_to_file("res://Game.tscn")
+            _open_game()
 
         "PlayerLeft":
             seats.erase(int(message.params.player))
