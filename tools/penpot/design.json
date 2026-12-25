@@ -2126,6 +2126,50 @@
     "font": "type.label.tag"
    }
   },
+  "Top Piece Cirya/Morqua": {
+   "face": {
+    "fill": "color.piece.morqua.face",
+    "stroke": "color.piece.morqua.edge",
+    "width": "border.piece"
+   }
+  },
+  "Top Piece Cirya/Ninquë": {
+   "face": {
+    "fill": "color.piece.ninque.face",
+    "stroke": "color.piece.ninque.edge",
+    "width": "border.piece"
+   }
+  },
+  "Top Piece Hallacirya/Morqua": {
+   "face": {
+    "fill": "color.piece.morqua.face",
+    "stroke": "color.piece.morqua.edge",
+    "width": "border.piece"
+   }
+  },
+  "Top Piece Hallacirya/Ninquë": {
+   "face": {
+    "fill": "color.piece.ninque.face",
+    "stroke": "color.piece.ninque.edge",
+    "width": "border.piece"
+   }
+  },
+  "Top Piece Tampa/Morqua": {
+   "face": {
+    "fill": "color.piece.morqua.face",
+    "radius": 3,
+    "stroke": "color.piece.morqua.edge",
+    "width": "border.piece"
+   }
+  },
+  "Top Piece Tampa/Ninquë": {
+   "face": {
+    "fill": "color.piece.ninque.face",
+    "radius": 3,
+    "stroke": "color.piece.ninque.edge",
+    "width": "border.piece"
+   }
+  },
   "Turn Bar": {
    ".": {
     "fill": "color.surface.overlay"
@@ -2152,7 +2196,7 @@
     "font": "type.control.default"
    }
   },
-  "View Button Schematic/False": {
+  "View Button High Contrast/False": {
    "Icon/board": {
     "stroke": "color.icon.other",
     "width": 2.6
@@ -2165,7 +2209,7 @@
     "fill": "color.icon.other"
    }
   },
-  "View Button Schematic/True": {
+  "View Button High Contrast/True": {
    "Icon/board": {
     "stroke": "color.icon.chosen",
     "width": 2.6
@@ -2209,6 +2253,795 @@
  },
  "design": "Cirya DS",
  "overrides": [
+  [
+   "Menú — Nueva partida/card/start/label",
+   "font",
+   {
+    "family": "Alegreya",
+    "size": "24"
+   },
+   "type.control.small"
+  ],
+  [
+   "Menú — Nueva partida (para comenzar)/card/start/label",
+   "font",
+   "type.control.default",
+   "type.control.small"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#080808",
+   "color.piece.morqua.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#ffffff",
+   "color.piece.morqua.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "fill",
+   "#ffffff",
+   "color.piece.ninque.face"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "stroke",
+   "#080808",
+   "color.piece.ninque.edge"
+  ],
+  [
+   "Partida — Esquemático · Alto contraste/pieces/Top Piece/face",
+   "width",
+   2,
+   "border.piece"
+  ],
   [
    "Partida — Rendirse (confirmación)/resign-dialog/actions/resign/label",
    "fill",
@@ -2650,6 +3483,9 @@
     "border.1": "1",
     "border.1-25": "1.25",
     "border.2": "2",
+    "border.3": "3",
+    "border.4": "4",
+    "border.6": "6",
     "color.amber.200": "#ffc97d",
     "color.amber.500": "#FFB042",
     "color.amber.a35": "rgba(255, 176, 66, 0.35)",
@@ -2669,6 +3505,8 @@
     "color.bronze.600": "#7A5A32",
     "color.ember.950": "#0F0A05",
     "color.ember.a92": "rgba(15, 10, 5, 0.92)",
+    "color.flame.500": "#FF6B00",
+    "color.flame.700": "#C84B00",
     "color.grey.100": "#F0F0F0",
     "color.grey.200": "#E0E0E0",
     "color.grey.400": "#A1A1A1",
@@ -2684,6 +3522,7 @@
     "color.iron.900": "#211F25",
     "color.iron.950": "#1E1E23",
     "color.iron.a40": "rgba(77, 75, 89, 0.4)",
+    "color.linen.100": "#F5F2E8",
     "color.mist.a20": "rgba(230, 230, 230, 0.2)",
     "color.navy.700": "#143C64",
     "color.night.900": "#080808",
@@ -2704,6 +3543,10 @@
     "color.umber.a85": "rgba(26, 15, 5, 0.85)",
     "color.vermilion.500": "#F25445",
     "color.white.a100": "#FFFFFF",
+    "color.wood.dark.500": "#8A6A50",
+    "color.wood.dark.900": "#36231A",
+    "color.wood.light.200": "#E4C79B",
+    "color.wood.light.600": "#8F6B43",
     "font.family.alegreya": [
      "Alegreya"
     ],
@@ -2726,6 +3569,8 @@
     "radius.12-5": "12.5",
     "radius.2": "2",
     "radius.3": "3",
+    "size.12": "12",
+    "size.8": "8",
     "space.0": "0",
     "space.10": "10",
     "space.12": "12",
@@ -2750,6 +3595,7 @@
     "border.icon": "{border.2}",
     "border.ornament": "{border.1-25}",
     "border.panel": "{border.2}",
+    "border.scene.schematic.line": "{border.3}",
     "border.text-outline": "{border.2}",
     "color.action.bg": "{color.navy.700}",
     "color.action.bg-disabled": "{color.ash.a39}",
@@ -2767,6 +3613,8 @@
     "color.ornament.accent": "{color.amber.500}",
     "color.ornament.default": "{color.rust.700}",
     "color.scene.schematic.bg": "{color.slate.900}",
+    "color.scene.schematic.board": "{color.linen.100}",
+    "color.scene.schematic.line": "{color.night.900}",
     "color.scene.schematic.table": "{color.slate.800}",
     "color.scene.schematic.tray": "{color.slate.500}",
     "color.scroll.edge": "{color.iron.a40}",
@@ -3001,24 +3849,44 @@
     }
    }
   },
-  "view/schematic": {
+  "view/high-contrast": {
    "active": false,
    "tokens": {
     "border.banner": "{border.1}",
+    "border.piece": "{border.2}",
+    "border.piece-highlight": "{border.4}",
+    "border.sat.target": "{border.6}",
     "color.banner.bg": "{color.night.a92}",
     "color.banner.border": "{color.amber.500}",
     "color.banner.fg": "{color.white.a100}",
-    "color.banner.outline": "{color.transparent}"
+    "color.banner.outline": "{color.transparent}",
+    "color.piece.highlight": "{color.flame.700}",
+    "color.piece.morqua.edge": "{color.white.a100}",
+    "color.piece.morqua.face": "{color.night.900}",
+    "color.piece.ninque.edge": "{color.night.900}",
+    "color.piece.ninque.face": "{color.white.a100}",
+    "color.sat.target": "{color.flame.700}",
+    "size.piece.tampa": "{size.12}"
    }
   },
   "view/story": {
    "active": true,
    "tokens": {
     "border.banner": "{border.0}",
+    "border.piece": "{border.1-25}",
+    "border.piece-highlight": "{border.3}",
+    "border.sat.target": "{border.6}",
     "color.banner.bg": "{color.black.a40}",
     "color.banner.border": "{color.rust.700}",
     "color.banner.fg": "{color.parchment.100}",
-    "color.banner.outline": "{color.black.a80}"
+    "color.banner.outline": "{color.black.a80}",
+    "color.piece.highlight": "{color.parchment.100}",
+    "color.piece.morqua.edge": "{color.wood.dark.500}",
+    "color.piece.morqua.face": "{color.wood.dark.900}",
+    "color.piece.ninque.edge": "{color.wood.light.600}",
+    "color.piece.ninque.face": "{color.wood.light.200}",
+    "color.sat.target": "{color.flame.500}",
+    "size.piece.tampa": "{size.8}"
    }
   }
  },
@@ -3939,6 +4807,30 @@
    12,
    14
   ],
+  "Top Piece Cirya/Morqua": [
+   50,
+   48
+  ],
+  "Top Piece Cirya/Ninquë": [
+   50,
+   48
+  ],
+  "Top Piece Hallacirya/Morqua": [
+   50,
+   50
+  ],
+  "Top Piece Hallacirya/Ninquë": [
+   50,
+   50
+  ],
+  "Top Piece Tampa/Morqua": [
+   50,
+   50
+  ],
+  "Top Piece Tampa/Ninquë": [
+   50,
+   50
+  ],
   "Turn Bar": [
    691,
    122,
@@ -3947,7 +4839,7 @@
    0,
    41.5
   ],
-  "View Button Schematic/False": [
+  "View Button High Contrast/False": [
    36,
    40,
    0,
@@ -3955,7 +4847,7 @@
    0,
    0
   ],
-  "View Button Schematic/True": [
+  "View Button High Contrast/True": [
    36,
    40,
    0,

@@ -24,7 +24,7 @@ DESIGN = os.path.join(HERE, "design.json")
 MAP = os.path.join(HERE, "map.txt")
 THEME = "assets/interface/Theme.tres"
 STORY = "story"
-SCHEMATIC = "schematic"
+HIGH_CONTRAST = "high-contrast"
 PROPERTIES = ["fill", "stroke", "width", "radius", "font", "shadow", "hidden"]
 # What each kind of map.txt takes from a layer, to tell what nobody takes
 TAKES = {
@@ -749,7 +749,7 @@ def sync(check):
     with open(DESIGN, encoding="utf-8") as f:
         data = json.load(f)
     rules, ignored = read_map()
-    designs = {view: Design(data, view) for view in (STORY, SCHEMATIC)}
+    designs = {view: Design(data, view) for view in (STORY, HIGH_CONTRAST)}
     client = Client()
     taken = {}
 
@@ -774,9 +774,9 @@ def sync(check):
             where = "%s, %s" % (component, path) if path != "." else component
             if missing:
                 client.note("%s: no place in Godot for its %s" % (where, " and ".join(missing)))
-            if views and SCHEMATIC not in views:
-                story, schematic = (Layer(designs[view], raw, None) for view in (STORY, SCHEMATIC))
-                if any(story.value(key) != schematic.value(key) for key in raw):
+            if views and HIGH_CONTRAST not in views:
+                story, high_contrast = (Layer(designs[view], raw, None) for view in (STORY, HIGH_CONTRAST))
+                if any(story.value(key) != high_contrast.value(key) for key in raw):
                     client.note("%s changes with the view, and Godot only has the one of the story" % where)
 
     for path, key, copy, main in data["overrides"]:
