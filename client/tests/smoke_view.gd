@@ -145,17 +145,20 @@ func _schematic(board):
     check("and the board the same", state.board.equals(board) and state.move_notation() == "c3")
 
 # What is taken has a thick outline of a strong colour, and the squares it
-# can go to light up plain in the same colour
+# can go to get a frame of it, with the board seen inside
 func _strong_lights():
     var piece = instance_from_id(state.board.stack(Notation.parse_square("c3"))[0])
     game.take(piece)
     var outline = piece.get_node("Mesh/Outline").material_override
-    check("the piece taken has the strong outline", outline.get_shader_parameter("outline_color") == piece.HIGHLIGHT and outline.get_shader_parameter("outline_width") == piece.HIGHLIGHT_WIDTH)
+    check("the piece taken has the strong outline", outline.get_shader_parameter("outline_color") == piece.HIGH_CONTRAST_HIGHLIGHT and outline.get_shader_parameter("outline_width") == piece.HIGHLIGHT_WIDTH)
 
     var tile = game.get_node("Board").tile(Notation.parse_square("c3"))
     check("its square lights up", tile.visible)
     var light = tile.get_node("MeshInstance3D").material_override
-    check("plain and strong", light != null and light.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED and light.albedo_color == tile.HIGH_CONTRAST_HIGHLIGHT)
+    check("a frame of the strong colour", light is ShaderMaterial and light.get_shader_parameter("color") == tile.HIGH_CONTRAST_TARGET)
+    var outer = light.get_shader_parameter("outer")
+    var inner = light.get_shader_parameter("inner")
+    check("inside the lines, with the board in the middle", outer < game.get_node("Board").TILE_STEP / 2 and inner > 0.5 and inner < outer)
 
     game.release(tile)
     await process_frame

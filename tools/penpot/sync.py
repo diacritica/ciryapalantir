@@ -32,7 +32,7 @@ TAKES = {
     "box": {"fill", "stroke", "width", "radius", "shadow"}, "frame": {"fill", "stroke", "width", "radius", "shadow"},
     "window": {"fill", "stroke", "width", "radius", "shadow"}, "scroll": {"fill", "stroke", "width", "radius"},
     "text": {"fill", "font"}, "fill": {"fill"}, "alpha": {"fill"}, "stroke": {"stroke"}, "width": {"width"},
-    "size": {"font"}, "outline": {"stroke", "width"},
+    "size": {"font"}, "outline": {"stroke", "width"}, "radius": {"radius"},
 }
 # The height of a line of Alegreya in Godot, for its size
 LINE = 34.0 / 24
@@ -642,6 +642,8 @@ def apply_rule(client, design, component, path, kind, places):
                 client.put_svg(*place.split("#"), {"stroke-width": round(layer.width() * float(state or 1), 5)}, source)
             else:
                 client.put_constant(*place.split("#"), layer.width(), source)
+        elif kind == "radius":
+            client.put_constant(*place.split("#"), layer.radius(), source)
         elif kind == "alpha":
             # The colour of the text, as transparent as the layer
             resource, start, name, where = client.find(place)

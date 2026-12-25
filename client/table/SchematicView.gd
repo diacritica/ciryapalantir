@@ -47,8 +47,11 @@ const CIRYA_OUTLINE = [
     Vector2(39.87, 6.43), Vector2(44.87, 10.2), Vector2(49.75, 28.25), Vector2(38.87, 47.5), Vector2(10.87, 47.5),
 ]
 const CIRYA_SIZE = Vector2(49.75, 47.5)
-# A tampa is a bar of rounded ends, turned to rise to the right
-const TAMPA_SIZE = Vector2(50, 8)
+# A tampa is a bar of rounded ends, turned to rise to the right, thicker in
+# high contrast (token size.piece.tampa of each view)
+const TAMPA_LENGTH = 50.0
+const STORY_TAMPA_THICKNESS = 8.0
+const HIGH_CONTRAST_TAMPA_THICKNESS = 12.0
 const TAMPA_RADIUS = 3.0
 const TAMPA_TURN = deg_to_rad(-45.0)
 # Over a thin bar the mouse finds the tampa this wide
@@ -57,15 +60,27 @@ const EMBLEM = 32.0
 const EMBLEMS = {1: preload("res://assets/interface/white-icon.png"), 2: preload("res://assets/interface/black-icon.png")}
 # The colours of the pieces, from the tokens color.piece.* and border.piece
 # of each view: the woods of the story, and white and black outlined in the
-# other colour in high contrast. A piece that lights up gets a thick edge of
-# the strong colour of the pieces
-const STORY_FACE = {1: Color("#e4c79b"), 2: Color("#36231a")}
-const STORY_EDGE = {1: Color("#8f6b43"), 2: Color("#8a6a50")}
+# other colour in high contrast. A piece that lights up keeps its edge and
+# gets a halo around it, of color.piece.highlight and border.piece-highlight:
+# subtle in the story, and strong in high contrast, where it goes in dashes
+# while the piece is in the hand
+const STORY_NINQUE_FACE = Color(0.894118, 0.780392, 0.607843)
+const STORY_NINQUE_EDGE = Color(0.560784, 0.419608, 0.262745)
+const STORY_MORQUA_FACE = Color(0.211765, 0.137255, 0.101961)
+const STORY_MORQUA_EDGE = Color(0.541176, 0.415686, 0.313726)
+const STORY_FACE = {1: STORY_NINQUE_FACE, 2: STORY_MORQUA_FACE}
+const STORY_EDGE = {1: STORY_NINQUE_EDGE, 2: STORY_MORQUA_EDGE}
 const STORY_BORDER = 1.25
 const HIGH_CONTRAST_FACE = {1: Unit.HIGH_CONTRAST_WHITE, 2: Unit.HIGH_CONTRAST_BLACK}
 const HIGH_CONTRAST_EDGE = {1: Unit.HIGH_CONTRAST_BLACK, 2: Unit.HIGH_CONTRAST_WHITE}
 const HIGH_CONTRAST_BORDER = 2.0
-const HIGHLIGHT_BORDER = 4.0
+const STORY_HIGHLIGHT = Color(1, 0.921569, 0.780392)
+const STORY_HIGHLIGHT_BORDER = 3.0
+const HIGH_CONTRAST_HIGHLIGHT = Unit.HIGH_CONTRAST_HIGHLIGHT
+const HIGH_CONTRAST_HIGHLIGHT_BORDER = 4.0
+# The dashes of the halo, and the gaps between them
+const DASH = 10.0
+const DASH_GAP = 8.0
 # Where the camera looks on the 5x5 board, in units right of and below its
 # centre on the screen, and how high the picture is; then the trays, at a
 # part of their size, their centres from that point: the one of the player
@@ -133,9 +148,10 @@ func _init(table):
         fleet_homes[fleet] = fleet.global_transform
 
     outlines["C"] = PackedVector2Array(CIRYA_OUTLINE.map(func(point): return point - CIRYA_SIZE / 2))
-    outlines["T"] = Transform2D(TAMPA_TURN, Vector2.ZERO) * _rounded_rectangle(TAMPA_SIZE, TAMPA_RADIUS)
+    outlines["T"] = Transform2D(TAMPA_TURN, Vector2.ZERO) * _rounded_rectangle(Vector2(TAMPA_LENGTH, STORY_TAMPA_THICKNESS), TAMPA_RADIUS)
+    outlines["high contrast T"] = Transform2D(TAMPA_TURN, Vector2.ZERO) * _rounded_rectangle(Vector2(TAMPA_LENGTH, HIGH_CONTRAST_TAMPA_THICKNESS), TAMPA_RADIUS)
     outlines["H"] = _circle(PIECE / 2)
-    outlines["reach T"] = Transform2D(TAMPA_TURN, Vector2.ZERO) * _rounded_rectangle(Vector2(TAMPA_SIZE.x, TAMPA_REACH), TAMPA_RADIUS)
+    outlines["reach T"] = Transform2D(TAMPA_TURN, Vector2.ZERO) * _rounded_rectangle(Vector2(TAMPA_LENGTH, TAMPA_REACH), TAMPA_RADIUS)
     outlines["tray"] = _rounded_rectangle(TRAY_EDGE_SIZE, TRAY_EDGE_RADIUS)
 
 func active():
@@ -508,20 +524,22 @@ func _draw():
         var scale = _scale_at(piece.global_position)
         canvas.draw_set_transform(camera.unproject_position(piece.global_position), 0.0, Vector2(scale, scale))
         var kind = piece.get_notation_name()
+        var outline = outlines["high contrast T" if kind == "T" and high_contrast else kind]
         var face = (HIGH_CONTRAST_FACE if high_contrast else STORY_FACE)[piece.player]
         var edge = (HIGH_CONTRAST_EDGE if high_contrast else STORY_EDGE)[piece.player]
         var border = HIGH_CONTRAST_BORDER if high_contrast else STORY_BORDER
-
-        if piece.glowing:
-            edge = Unit.HIGHLIGHT
-            border = HIGHLIGHT_BORDER
+        var halo = HIGH_CONTRAST_HIGHLIGHT if high_contrast else STORY_HIGHLIGHT
 
         if piece.faded:
             face.a = Unit.FADED
             edge.a = Unit.FADED
+            halo.a = Unit.FADED
 
-        canvas.draw_colored_polygon(outlines[kind], face)
-        _draw_edge(outlines[kind], edge, border)
+        if piece.glowing:
+            _draw_halo(outline, halo, HIGH_CONTRAST_HIGHLIGHT_BORDER if high_contrast else STORY_HIGHLIGHT_BORDER, high_contrast and piece.is_in_group("hand"))
+
+        canvas.draw_colored_polygon(outline, face)
+        _draw_edge(outline, edge, border)
 
         if kind == "H":
             canvas.draw_texture_rect(EMBLEMS[piece.player], Rect2(-Vector2(EMBLEM, EMBLEM) / 2, Vector2(EMBLEM, EMBLEM)), false, Color(1, 1, 1, face.a))
@@ -543,6 +561,58 @@ func _draw_edge(outline, color, width):
 
     if edges[key]:
         canvas.draw_polyline(edges[key], color, width, true)
+
+# A line around an outline, as the outer strokes of Penpot, whole or in dashes
+func _draw_halo(outline, color, width, dashed):
+    var key = [outline, width, dashed]
+
+    if !edges.has(key):
+        var around = Geometry2D.offset_polygon(outline, width / 2, Geometry2D.JOIN_MITER)
+        var line = around[0] if around else PackedVector2Array()
+
+        if line:
+            line.append(line[0])
+
+        edges[key] = _dashes(line) if dashed else line
+
+    if !edges[key]:
+        return
+
+    if dashed:
+        canvas.draw_multiline(edges[key], color, width, true)
+    else:
+        canvas.draw_polyline(edges[key], color, width, true)
+
+# The pieces of a line drawn in dashes, as pairs of ends, the dashes going on
+# from one segment to the next
+func _dashes(line):
+    var pairs = PackedVector2Array()
+    var drawing = true
+    var left = DASH
+
+    for index in range(line.size() - 1):
+        var from = line[index]
+        var to = line[index + 1]
+        var length = from.distance_to(to)
+        var done = 0.0
+
+        while done < length:
+            var part = min(left, length - done)
+            var start = from.lerp(to, done / length)
+            var end = from.lerp(to, (done + part) / length)
+
+            if drawing:
+                pairs.append(start)
+                pairs.append(end)
+
+            done += part
+            left -= part
+
+            if left <= 0.0:
+                drawing = !drawing
+                left = DASH if drawing else DASH_GAP
+
+    return pairs
 
 # They show as the trays arrive
 func _draw_tray_edges():

@@ -21,10 +21,12 @@ var high_contrast = false
 # How much is seen of a faded piece
 const FADED = 0.35
 # The high contrast view, and the outline of a piece there: thin in the other
-# colour, and thick and strong when it lights up
+# colour, and thick and strong when it lights up, of the colour of the token
+# color.piece.highlight, dark enough to be seen on white, on black and on the
+# board
 const HIGH_CONTRAST_WHITE = Color(1, 1, 1)
 const HIGH_CONTRAST_BLACK = Color(0.03, 0.03, 0.03)
-const HIGHLIGHT = Color(1, 0.42, 0)
+const HIGH_CONTRAST_HIGHLIGHT = Color(0.784314, 0.294118, 0)
 const OUTLINE_WIDTH = 3.5
 const HIGHLIGHT_WIDTH = 10.0
 const OUTLINE = preload("res://units/outline.tres")
@@ -138,7 +140,7 @@ func _paint():
             material.albedo_color.a = FADED
 
         var outline = OUTLINE.duplicate()
-        outline.set_shader_parameter("outline_color", HIGHLIGHT if glowing else (HIGH_CONTRAST_BLACK if fleet.white else HIGH_CONTRAST_WHITE))
+        outline.set_shader_parameter("outline_color", HIGH_CONTRAST_HIGHLIGHT if glowing else (HIGH_CONTRAST_BLACK if fleet.white else HIGH_CONTRAST_WHITE))
         outline.set_shader_parameter("outline_width", HIGHLIGHT_WIDTH if glowing else OUTLINE_WIDTH)
         $Mesh.material_override = material
         $Mesh/Outline.material_override = outline

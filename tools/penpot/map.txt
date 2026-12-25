@@ -15,7 +15,7 @@
 //
 //   style    a StyleBoxFlat: fill, edge, its width and the corners
 //   text     a node: colour and size of its text; text:hover, the colour of a state
-//   fill, stroke, width, size, alpha   only that; width:0.5, half of it
+//   fill, stroke, width, size, alpha, radius   only that; width:0.5, half of it
 //   outline  the line around the letters of a node
 //   shape    an element of an SVG
 //   box, frame, window, scroll   an SVG and its style, drawn by sync.py
@@ -203,6 +203,26 @@ Icon/board  width  assets/interface/view-high-contrast.svg#board
 Icon/grid   stroke  UI.gd#VIEW_OTHER
 Icon/grid  width  assets/interface/view-high-contrast.svg#grid
 Icon/stone  fill    UI.gd#VIEW_OTHER
+
+// ---- The pieces seen from above, in the schematic view: the face of each,
+// with the woods of the story and white and black in high contrast
+
+[Top Piece Cirya/Ninquë | Top Piece Tampa/Ninquë | Top Piece Hallacirya/Ninquë]
+face  fill                 table/SchematicView.gd#STORY_NINQUE_FACE
+face  stroke               table/SchematicView.gd#STORY_NINQUE_EDGE
+face  width                table/SchematicView.gd#STORY_BORDER
+face  fill@high-contrast    units/Unit.gd#HIGH_CONTRAST_WHITE
+face  stroke@high-contrast  units/Unit.gd#HIGH_CONTRAST_BLACK
+face  width@high-contrast   table/SchematicView.gd#HIGH_CONTRAST_BORDER
+[Top Piece Cirya/Morqua | Top Piece Tampa/Morqua | Top Piece Hallacirya/Morqua]
+face  fill                 table/SchematicView.gd#STORY_MORQUA_FACE
+face  stroke               table/SchematicView.gd#STORY_MORQUA_EDGE
+face  width                table/SchematicView.gd#STORY_BORDER
+face  fill@high-contrast    units/Unit.gd#HIGH_CONTRAST_BLACK
+face  stroke@high-contrast  units/Unit.gd#HIGH_CONTRAST_WHITE
+face  width@high-contrast   table/SchematicView.gd#HIGH_CONTRAST_BORDER
+[Top Piece Tampa/Ninquë | Top Piece Tampa/Morqua]
+face  radius               table/SchematicView.gd#TAMPA_RADIUS
 
 // ---- Writing a move
 
@@ -605,6 +625,18 @@ type.control.option  size  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seat
 color.scene.schematic.bg  fill  table/HighContrastView.gd#HIGH_CONTRAST_BACKGROUND
 color.scene.schematic.table  fill  table/HighContrastView.gd#HIGH_CONTRAST_TABLE
 color.scene.schematic.tray  fill  table/HighContrastView.gd#HIGH_CONTRAST_TRAY
+color.scene.schematic.board  fill  Board.gd#HIGH_CONTRAST_BOARD_COLOR
+color.scene.schematic.line  fill  Board.gd#HIGH_CONTRAST_LINE_COLOR
+// What lights up: the halo of a piece and the frame of a square it can go to,
+// and how thick a tampa is seen from above, in each view
+color.piece.highlight  fill  table/SchematicView.gd#STORY_HIGHLIGHT
+color.piece.highlight  fill@high-contrast  units/Unit.gd#HIGH_CONTRAST_HIGHLIGHT
+border.piece-highlight  width  table/SchematicView.gd#STORY_HIGHLIGHT_BORDER
+border.piece-highlight  width@high-contrast  table/SchematicView.gd#HIGH_CONTRAST_HIGHLIGHT_BORDER
+color.sat.target  fill@high-contrast  Tile.gd#HIGH_CONTRAST_TARGET
+border.sat.target  width@high-contrast  Tile.gd#HIGH_CONTRAST_TARGET_WIDTH
+size.piece.tampa  width  table/SchematicView.gd#STORY_TAMPA_THICKNESS
+size.piece.tampa  width@high-contrast  table/SchematicView.gd#HIGH_CONTRAST_TAMPA_THICKNESS
 
 // The screen of the tournament: its own words and the lines between rounds
 color.text.parchment  fill  tournament/Tournament.tscn#Title:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Header/Title:theme_override_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Header/Title:theme_override_colors/font_color

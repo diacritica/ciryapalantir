@@ -114,7 +114,7 @@ func set_high_contrast(on, player):
 
     for row in tiles:
         for tile in row:
-            tile.set_high_contrast(on)
+            tile.set_high_contrast(on, TILE_STEP)
 
 func _high_contrast_board(player):
     var board = Node3D.new()
