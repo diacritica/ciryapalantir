@@ -4,9 +4,9 @@ extends Node
 # The screen refresh paces the frames (vsync), and a window without the focus
 # draws fewer, so several clients on one computer do not fight for the GPU.
 #
-# The view of the game: the story, the tavern as it is, or the schematic one,
-# the same game in high contrast. The game always opens in the story, and
-# the schematic view lasts while the player stays in the game
+# The view of the game: the story, the tavern as it is, or the high contrast
+# one, the same game in black and white. The game always opens in the story,
+# and the high contrast view lasts while the player stays in the game
 #
 # The language: the one chosen in the first screen, kept with the user, or
 # else the one of the system. The texts are written in Spanish in the code
@@ -16,7 +16,7 @@ extends Node
 const BACKGROUND_FPS = 30
 
 const STORY = "story"
-const SCHEMATIC = "schematic"
+const HIGH_CONTRAST = "high-contrast"
 
 const SPANISH = "es"
 const ENGLISH = "en"
@@ -74,8 +74,8 @@ func choose_language(language):
     TranslationServer.set_locale(language)
     Server.keep("user", "language", language)
 
-func schematic():
-    return view == SCHEMATIC
+func high_contrast():
+    return view == HIGH_CONTRAST
 
 func _notification(what):
     match what:

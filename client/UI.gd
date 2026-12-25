@@ -21,7 +21,7 @@ const TournamentGame = preload("res://ui/TournamentGame.gd")
 const TournamentGames = preload("res://core/TournamentGames.gd")
 
 signal turn_confirmation(confirmed)
-# Settings.STORY or Settings.SCHEMATIC, chosen by its buttons
+# Settings.STORY or Settings.HIGH_CONTRAST, chosen by its buttons
 signal view_chosen(view)
 
 # Seconds a passing message stays before the help comes back
@@ -43,14 +43,14 @@ const TENTHS_TIME = 10000
 # The button of the view in use, and the other one
 const VIEW_CHOSEN = Color(1, 0.690196, 0.258824)
 const VIEW_OTHER = Color(0.631373, 0.631373, 0.631373, 0.7)
-# In the schematic view the help is white on black with a thin amber edge,
+# In the high contrast view the help is white on black with a thin amber edge,
 # as the button to confirm, and without the dark outline that the story
 # needs over the wood
-const SCHEMATIC_HELP_BACKGROUND = Color(0.04, 0.04, 0.04, 0.92)
-const SCHEMATIC_HELP_TEXT = Color(1, 1, 1)
-const SCHEMATIC_HELP_EDGE = Color(1, 0.690196, 0.258824)
-const SCHEMATIC_HELP_EDGE_WIDTH = 1
-const SCHEMATIC_HELP_OUTLINE = Color(0, 0, 0, 0)
+const HIGH_CONTRAST_HELP_BACKGROUND = Color(0.04, 0.04, 0.04, 0.92)
+const HIGH_CONTRAST_HELP_TEXT = Color(1, 1, 1)
+const HIGH_CONTRAST_HELP_EDGE = Color(1, 0.690196, 0.258824)
+const HIGH_CONTRAST_HELP_EDGE_WIDTH = 1
+const HIGH_CONTRAST_HELP_OUTLINE = Color(0, 0, 0, 0)
 
 # Room under the seals of the rules in the panel of the code
 const SEAL_MARGIN = 10
@@ -69,9 +69,9 @@ const SEAL_MARGIN = 10
 var messages = 0
 # The message says a nossë is too high for now
 var telling_too_tall = false
-# The look of the help in the story, and in the schematic view
+# The look of the help in the story, and in the high contrast view
 var story_help = {}
-var schematic_help = {}
+var high_contrast_help = {}
 # The bottom of the panel of the code before the seals of the rules, and the
 # top of the first seal
 var code_bottom = 0
@@ -103,7 +103,7 @@ func _ready():
     $BlackTurn/User.set_message_translation(false)
     $MoveEntry.connect("confirm_requested", Callable(self, "_on_confirm_requested"))
     $View/Story.connect("pressed", Callable(self, "_choose_view").bind(Settings.STORY))
-    $View/Schematic.connect("pressed", Callable(self, "_choose_view").bind(Settings.SCHEMATIC))
+    $View/HighContrast.connect("pressed", Callable(self, "_choose_view").bind(Settings.HIGH_CONTRAST))
     show_view()
 
     _show_room()
@@ -214,13 +214,13 @@ func _choose_view(view):
     show_view()
 
 func show_view():
-    $View/Story.modulate = VIEW_OTHER if Settings.schematic() else VIEW_CHOSEN
-    $View/Schematic.modulate = VIEW_CHOSEN if Settings.schematic() else VIEW_OTHER
+    $View/Story.modulate = VIEW_OTHER if Settings.high_contrast() else VIEW_CHOSEN
+    $View/HighContrast.modulate = VIEW_CHOSEN if Settings.high_contrast() else VIEW_OTHER
 
     if story_help.is_empty():
         _make_help_looks()
 
-    var look = schematic_help if Settings.schematic() else story_help
+    var look = high_contrast_help if Settings.high_contrast() else story_help
     var label = $HelpPanel/AdviceLavel
     $HelpPanel.add_theme_stylebox_override("panel", look.panel)
     label.add_theme_color_override("font_color", look.color)
@@ -238,11 +238,11 @@ func _make_help_looks():
     }
 
     var panel = StyleBoxFlat.new()
-    panel.bg_color = SCHEMATIC_HELP_BACKGROUND
-    panel.border_color = SCHEMATIC_HELP_EDGE
-    panel.set_border_width_all(SCHEMATIC_HELP_EDGE_WIDTH)
-    var outline = story_help.outline_size if SCHEMATIC_HELP_OUTLINE.a > 0 else 0
-    schematic_help = {"panel": panel, "color": SCHEMATIC_HELP_TEXT, "outline_color": SCHEMATIC_HELP_OUTLINE, "outline_size": outline}
+    panel.bg_color = HIGH_CONTRAST_HELP_BACKGROUND
+    panel.border_color = HIGH_CONTRAST_HELP_EDGE
+    panel.set_border_width_all(HIGH_CONTRAST_HELP_EDGE_WIDTH)
+    var outline = story_help.outline_size if HIGH_CONTRAST_HELP_OUTLINE.a > 0 else 0
+    high_contrast_help = {"panel": panel, "color": HIGH_CONTRAST_HELP_TEXT, "outline_color": HIGH_CONTRAST_HELP_OUTLINE, "outline_size": outline}
 
 # The seals of the Henneth Annûn rule and the variant T4K, one under the
 # other below the code, when the game has them; the panel grows for them

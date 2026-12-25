@@ -16,14 +16,14 @@ var fleet = null
 var story_material = null
 var glowing = false
 var faded = false
-var schematic = false
+var high_contrast = false
 
 # How much is seen of a faded piece
 const FADED = 0.35
-# The schematic view, and the outline of a piece there: thin in the other
+# The high contrast view, and the outline of a piece there: thin in the other
 # colour, and thick and strong when it lights up
-const SCHEMATIC_WHITE = Color(1, 1, 1)
-const SCHEMATIC_BLACK = Color(0.03, 0.03, 0.03)
+const HIGH_CONTRAST_WHITE = Color(1, 1, 1)
+const HIGH_CONTRAST_BLACK = Color(0.03, 0.03, 0.03)
 const HIGHLIGHT = Color(1, 0.42, 0)
 const OUTLINE_WIDTH = 3.5
 const HIGHLIGHT_WIDTH = 10.0
@@ -118,19 +118,19 @@ func fade(on):
     faded = on
     _paint()
 
-# The schematic view: pure white or pure black, outlined in the other colour,
+# The high contrast view: pure white or pure black, outlined in the other colour,
 # and a thick outline of a strong colour when it lights up
-func set_schematic(on):
-    if on != schematic:
-        schematic = on
+func set_high_contrast(on):
+    if on != high_contrast:
+        high_contrast = on
         _paint()
 
 func _paint():
-    $Mesh/Outline.visible = schematic
+    $Mesh/Outline.visible = high_contrast
 
-    if schematic:
+    if high_contrast:
         var material = StandardMaterial3D.new()
-        material.albedo_color = SCHEMATIC_WHITE if fleet.white else SCHEMATIC_BLACK
+        material.albedo_color = HIGH_CONTRAST_WHITE if fleet.white else HIGH_CONTRAST_BLACK
         material.roughness = 0.9
 
         if faded:
@@ -138,7 +138,7 @@ func _paint():
             material.albedo_color.a = FADED
 
         var outline = OUTLINE.duplicate()
-        outline.set_shader_parameter("outline_color", HIGHLIGHT if glowing else (SCHEMATIC_BLACK if fleet.white else SCHEMATIC_WHITE))
+        outline.set_shader_parameter("outline_color", HIGHLIGHT if glowing else (HIGH_CONTRAST_BLACK if fleet.white else HIGH_CONTRAST_WHITE))
         outline.set_shader_parameter("outline_width", HIGHLIGHT_WIDTH if glowing else OUTLINE_WIDTH)
         $Mesh.material_override = material
         $Mesh/Outline.material_override = outline

@@ -6,14 +6,14 @@ extends Node3D
 # scripts of their own:
 #
 #   table/WrittenMove.gd    a turn written in the field, made as the mouse would
-#   table/SchematicView.gd  the tavern or the plain schematic table
+#   table/HighContrastView.gd  the tavern or the plain table of high contrast
 #   table/HeadSway.gd       the camera moving around the board with W, A, S and D
 #                           and coming closer with the wheel
 
 const Rules = preload("res://core/Rules.gd")
 const Status = preload("res://core/Status.gd")
 const HeadSway = preload("res://table/HeadSway.gd")
-const SchematicView = preload("res://table/SchematicView.gd")
+const HighContrastView = preload("res://table/HighContrastView.gd")
 const WrittenMove = preload("res://table/WrittenMove.gd")
 
 # Collision layers as bit masks: the tiles, the pieces, and what the dragged
@@ -78,7 +78,7 @@ var turn_start = {}
 var home = {}
 # Times the board was out of step with the server and had to be rebuilt
 var rebuilds = 0
-# The look of the table, story or schematic, and the turns written in the field
+# The look of the table, story or high contrast, and the turns written in the field
 var view = null
 var written = null
 # The camera leaning to a side
@@ -133,7 +133,7 @@ func _ready():
     sway = HeadSway.new(self)
     _fade_hallaciryar()
 
-    view = SchematicView.new(self)
+    view = HighContrastView.new(self)
     written = WrittenMove.new(self)
     $UI.view_chosen.connect(_on_view_chosen)
 
@@ -438,13 +438,13 @@ func _on_view_chosen(view):
 
 # Changes the view at once, without loading the scene again
 func _show_view():
-    var schematic = Settings.schematic()
-    view.show(schematic)
+    var high_contrast = Settings.high_contrast()
+    view.show(high_contrast)
 
     for piece in _pieces():
-        piece.set_schematic(schematic)
+        piece.set_high_contrast(high_contrast)
 
-    $Board.set_schematic(schematic, _view_player())
+    $Board.set_high_contrast(high_contrast, _view_player())
     _on_entry_shown($UI/MoveEntry.open and $UI/MoveEntry.visible)
 
 func _view_player():

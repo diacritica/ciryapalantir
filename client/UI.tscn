@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/interface/ribbon-small.svg" id="16"]
 [ext_resource type="Texture2D" path="res://assets/interface/send-up.svg" id="17"]
 [ext_resource type="Texture2D" path="res://assets/interface/view-story.svg" id="18"]
-[ext_resource type="Texture2D" path="res://assets/interface/view-schematic.svg" id="19"]
+[ext_resource type="Texture2D" path="res://assets/interface/view-high-contrast.svg" id="19"]
 [ext_resource type="Script" path="res://ui/MoveEntry.gd" id="20"]
 [ext_resource type="StyleBox" path="res://assets/interface/player_waiting.tres" id="21"]
 [ext_resource type="StyleBox" path="res://assets/interface/clock_waiting.tres" id="22"]
@@ -335,14 +335,14 @@ icon = ExtResource("18")
 flat = true
 expand_icon = true
 
-[node name="Schematic" type="Button" parent="View"]
+[node name="HighContrast" type="Button" parent="View"]
 layout_mode = 1
 anchors_preset = -1
 offset_left = 54.0
 offset_top = -1.0
 offset_right = 90.0
 offset_bottom = 39.0
-tooltip_text = "Esquemático: la misma partida en alto contraste, sin decorado"
+tooltip_text = "Alto contraste: la misma partida en blanco y negro, sin decorado"
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = ExtResource("29")

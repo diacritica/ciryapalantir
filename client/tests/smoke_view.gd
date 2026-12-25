@@ -1,7 +1,7 @@
 extends SceneTree
 
 # Changes the view of a game in the sandbox with its buttons, from the story
-# to the schematic one and back, at once and without touching the board:
+# to the high contrast one and back, at once and without touching the board:
 # the tavern goes and comes back, the board and the pieces turn plain and
 # high contrast, and what is taken and where it can go light up strongly.
 # Leaving the game goes back to the story. From the client folder:
@@ -44,8 +44,8 @@ func _play():
     var board = state.board.copy()
     var environment = game.get_node("WorldEnvironment").environment
 
-    ui.get_node("View/Schematic").emit_signal("pressed")
-    _schematic(board)
+    ui.get_node("View/HighContrast").emit_signal("pressed")
+    _high_contrast(board)
     await _strong_lights()
 
     ui.get_node("View/Story").emit_signal("pressed")
@@ -53,15 +53,15 @@ func _play():
     check("the tavern comes back", game.get_node("table-tavern2").visible and game.get_node("Chandelier").visible)
     check("with its light", game.get_node("WorldEnvironment").environment == environment)
     check("and its depth of field", game.get_node("WorldEnvironment").camera_attributes is CameraAttributesPractical)
-    check("the plain table goes", !game.has_node("SchematicTable") and !game.has_node("SchematicLight"))
-    check("the wooden board comes back", !game.get_node("Board").has_node("Schematic") and game.get_node("Board/tabletop-5x5-wood/5x5-wood").visible)
+    check("the plain table goes", !game.has_node("HighContrastTable") and !game.has_node("HighContrastLight"))
+    check("the wooden board comes back", !game.get_node("Board").has_node("HighContrast") and game.get_node("Board/tabletop-5x5-wood/5x5-wood").visible)
     check("and the wooden pieces", game.get_node("Pieces").get_child(0).get_node("Mesh").material_override == null)
     check("the story button shows chosen", ui.get_node("View/Story").modulate == ui.VIEW_CHOSEN)
     check("the help of the tavern comes back", ui.get_node("HelpPanel/AdviceLavel").get_theme_constant("outline_size") > 0)
     check("the board is still the same", state.board.equals(board) and state.move_notation() == "c3")
 
-    # The schematic view lasts while in the game
-    ui.get_node("View/Schematic").emit_signal("pressed")
+    # The high contrast view lasts while in the game
+    ui.get_node("View/HighContrast").emit_signal("pressed")
     ui._back_to_menu()
     check("leaving the game goes back to the story", settings.view == settings.STORY)
     await process_frame
@@ -71,11 +71,11 @@ func _play():
     print("smoke view: %d failures" % failures)
     quit(1 if failures else 0)
 
-func _schematic(board):
-    check("the schematic view is chosen", settings.view == settings.SCHEMATIC)
-    check("the schematic button shows chosen", ui.get_node("View/Schematic").modulate == ui.VIEW_CHOSEN and ui.get_node("View/Story").modulate == ui.VIEW_OTHER)
+func _high_contrast(board):
+    check("the high contrast view is chosen", settings.view == settings.HIGH_CONTRAST)
+    check("the high contrast button shows chosen", ui.get_node("View/HighContrast").modulate == ui.VIEW_CHOSEN and ui.get_node("View/Story").modulate == ui.VIEW_OTHER)
     var help = ui.get_node("HelpPanel/AdviceLavel")
-    check("the help is white on black", help.get("theme_override_colors/font_color") == ui.SCHEMATIC_HELP_TEXT and ui.get_node("HelpPanel").get("theme_override_styles/panel").bg_color == ui.SCHEMATIC_HELP_BACKGROUND)
+    check("the help is white on black", help.get("theme_override_colors/font_color") == ui.HIGH_CONTRAST_HELP_TEXT and ui.get_node("HelpPanel").get("theme_override_styles/panel").bg_color == ui.HIGH_CONTRAST_HELP_BACKGROUND)
     check("without the dark outline", help.get_theme_constant("outline_size") == 0)
 
     for name in ["table-tavern2", "candle-tavern3", "wood-mug3", "Particles", "Chandelier", "LanternWhite", "Overhead", "TrayGlint1", "PieceSheen1"]:
@@ -84,8 +84,8 @@ func _schematic(board):
     var environment = game.get_node("WorldEnvironment").environment
     check("no effects", !environment.glow_enabled and !environment.ssao_enabled and !environment.fog_enabled)
     check("and everything sharp", game.get_node("WorldEnvironment").camera_attributes == null)
-    check("a plain table and an even light", game.has_node("SchematicTable") and game.has_node("SchematicLight"))
-    check("the plain board instead of the wooden one", game.get_node("Board").has_node("Schematic") and !game.get_node("Board/tabletop-5x5-wood/5x5-wood").visible)
+    check("a plain table and an even light", game.has_node("HighContrastTable") and game.has_node("HighContrastLight"))
+    check("the plain board instead of the wooden one", game.get_node("Board").has_node("HighContrast") and !game.get_node("Board/tabletop-5x5-wood/5x5-wood").visible)
 
     var white = true
     var black = true
@@ -95,9 +95,9 @@ func _schematic(board):
         var outline = piece.get_node("Mesh/Outline").material_override.get_shader_parameter("outline_color")
 
         if piece.fleet.white:
-            white = white and color == piece.SCHEMATIC_WHITE and outline == piece.SCHEMATIC_BLACK
+            white = white and color == piece.HIGH_CONTRAST_WHITE and outline == piece.HIGH_CONTRAST_BLACK
         else:
-            black = black and color == piece.SCHEMATIC_BLACK and outline == piece.SCHEMATIC_WHITE
+            black = black and color == piece.HIGH_CONTRAST_BLACK and outline == piece.HIGH_CONTRAST_WHITE
 
     check("white pieces pure white outlined in black", white)
     check("black pieces pure black outlined in white", black)
@@ -105,7 +105,7 @@ func _schematic(board):
 
     # The coordinates are printed: the ones over the board are not needed
     ui.get_node("MoveEntry/Handle").emit_signal("pressed")
-    check("no coordinates over the schematic board", !game.get_node("Board").has_node("Coordinates") or !game.get_node("Board/Coordinates").visible)
+    check("no coordinates over the high contrast board", !game.get_node("Board").has_node("Coordinates") or !game.get_node("Board/Coordinates").visible)
     ui.get_node("MoveEntry/Handle").emit_signal("pressed")
 
 # What is taken has a thick outline of a strong colour, and the squares it
@@ -119,8 +119,8 @@ func _strong_lights():
     var tile = game.get_node("Board").tile(Notation.parse_square("c3"))
     check("its square lights up", tile.visible)
     var light = tile.get_node("MeshInstance3D").material_override
-    check("plain and strong", light != null and light.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED and light.albedo_color == tile.SCHEMATIC_HIGHLIGHT)
+    check("plain and strong", light != null and light.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED and light.albedo_color == tile.HIGH_CONTRAST_HIGHLIGHT)
 
     game.release(tile)
     await process_frame
-    check("dropped, it is outlined as before", piece.get_node("Mesh/Outline").material_override.get_shader_parameter("outline_color") == piece.SCHEMATIC_BLACK or piece.get_node("Mesh/Outline").material_override.get_shader_parameter("outline_color") == piece.SCHEMATIC_WHITE)
+    check("dropped, it is outlined as before", piece.get_node("Mesh/Outline").material_override.get_shader_parameter("outline_color") == piece.HIGH_CONTRAST_BLACK or piece.get_node("Mesh/Outline").material_override.get_shader_parameter("outline_color") == piece.HIGH_CONTRAST_WHITE)

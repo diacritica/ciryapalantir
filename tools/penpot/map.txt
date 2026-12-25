@@ -159,13 +159,13 @@ label  text        UI.tscn#CodePanel/HennethAnnun UI.tscn#CodePanel/Tak
 
 [Help Banner]
 .      style       UI.tscn#HelpPanel:theme_override_styles/panel
-.      fill@schematic    UI.gd#SCHEMATIC_HELP_BACKGROUND
-.      stroke@schematic  UI.gd#SCHEMATIC_HELP_EDGE
-.      width@schematic   UI.gd#SCHEMATIC_HELP_EDGE_WIDTH
+.      fill@schematic    UI.gd#HIGH_CONTRAST_HELP_BACKGROUND
+.      stroke@schematic  UI.gd#HIGH_CONTRAST_HELP_EDGE
+.      width@schematic   UI.gd#HIGH_CONTRAST_HELP_EDGE_WIDTH
 advice  text       UI.tscn#HelpPanel/AdviceLavel
 advice  outline    UI.tscn#HelpPanel/AdviceLavel
-advice  fill@schematic    UI.gd#SCHEMATIC_HELP_TEXT
-advice  stroke@schematic  UI.gd#SCHEMATIC_HELP_OUTLINE
+advice  fill@schematic    UI.gd#HIGH_CONTRAST_HELP_TEXT
+advice  stroke@schematic  UI.gd#HIGH_CONTRAST_HELP_OUTLINE
 
 [Turn Bar]
 .      style       UI.tscn#TurnPanel:theme_override_styles/panel
@@ -182,9 +182,9 @@ Icon/lines  stroke  UI.gd#VIEW_CHOSEN
 Icon/lines  width  assets/interface/view-story.svg#lines
 [View Button Schematic/True]
 Icon/board  stroke  UI.gd#VIEW_CHOSEN
-Icon/board  width  assets/interface/view-schematic.svg#board
+Icon/board  width  assets/interface/view-high-contrast.svg#board
 Icon/grid   stroke  UI.gd#VIEW_CHOSEN
-Icon/grid  width  assets/interface/view-schematic.svg#grid
+Icon/grid  width  assets/interface/view-high-contrast.svg#grid
 Icon/stone  fill    UI.gd#VIEW_CHOSEN
 [View Button Story/False]
 Icon/book   stroke  UI.gd#VIEW_OTHER
@@ -195,9 +195,9 @@ Icon/lines  stroke  UI.gd#VIEW_OTHER
 Icon/lines  width  assets/interface/view-story.svg#lines
 [View Button Schematic/False]
 Icon/board  stroke  UI.gd#VIEW_OTHER
-Icon/board  width  assets/interface/view-schematic.svg#board
+Icon/board  width  assets/interface/view-high-contrast.svg#board
 Icon/grid   stroke  UI.gd#VIEW_OTHER
-Icon/grid  width  assets/interface/view-schematic.svg#grid
+Icon/grid  width  assets/interface/view-high-contrast.svg#grid
 Icon/stone  fill    UI.gd#VIEW_OTHER
 
 // ---- Writing a move
@@ -598,9 +598,9 @@ type.display.quote  size  menus/MainMenu.tscn#Loading/Panel/Margin/Form/Label:th
 type.control.default  size  menus/MainMenu.tscn#Loading/Panel/Margin/Form/Label2:theme_override_font_sizes/font_size
 type.ui.body  size  menus/MainMenu.tscn#Welcome/RichTextLabel:theme_override_font_sizes/normal_font_size menus/MainMenu.tscn#JoinGame/Panel/Margin/Form/CodeSection/InputCode:theme_override_font_sizes/font_size
 type.control.option  size  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/LocalBot:theme_override_font_sizes/font_size menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Config/Tak:theme_override_font_sizes/font_size
-color.scene.schematic.bg  fill  table/SchematicView.gd#SCHEMATIC_BACKGROUND
-color.scene.schematic.table  fill  table/SchematicView.gd#SCHEMATIC_TABLE
-color.scene.schematic.tray  fill  table/SchematicView.gd#SCHEMATIC_TRAY
+color.scene.schematic.bg  fill  table/HighContrastView.gd#HIGH_CONTRAST_BACKGROUND
+color.scene.schematic.table  fill  table/HighContrastView.gd#HIGH_CONTRAST_TABLE
+color.scene.schematic.tray  fill  table/HighContrastView.gd#HIGH_CONTRAST_TRAY
 
 // The screen of the tournament: its own words and the lines between rounds
 color.text.parchment  fill  tournament/Tournament.tscn#Title:theme_override_colors/font_color tournament/Tournament.tscn#Organizer/Standings/Margin/Box/Header/Title:theme_override_colors/font_color tournament/Tournament.tscn#Player/Mine/Margin/Box/Header/Title:theme_override_colors/font_color

@@ -44,17 +44,17 @@ const COORDINATES_MARGIN = 0.28
 const COORDINATES_ALONG = 1.0 / 6
 const COORDINATES_REACH = 0.5
 
-# The schematic board: as big as the wooden one, light and plain, with thick
+# The high contrast board: as big as the wooden one, light and plain, with thick
 # black lines on the tiles and the names of the files and ranks outside the
 # grid, as the player sees it. Lengths in units of the board
 const BOARD_SIZE = 17.64
 const BOARD_TOP = 0.355
-const SCHEMATIC_BOARD_COLOR = Color(0.96, 0.95, 0.91)
-const SCHEMATIC_LINE_COLOR = Color(0.03, 0.03, 0.03)
-const SCHEMATIC_LINE = 0.06
-const SCHEMATIC_FRAME = 0.14
-const SCHEMATIC_NAMES_OUT = 0.6
-const SCHEMATIC_FONT_SIZE = 110
+const HIGH_CONTRAST_BOARD_COLOR = Color(0.96, 0.95, 0.91)
+const HIGH_CONTRAST_LINE_COLOR = Color(0.03, 0.03, 0.03)
+const HIGH_CONTRAST_LINE = 0.06
+const HIGH_CONTRAST_FRAME = 0.14
+const HIGH_CONTRAST_NAMES_OUT = 0.6
+const HIGH_CONTRAST_FONT_SIZE = 110
 # Seconds the pictures of the board are drawn on every frame
 const RENDER_TIME = 0.5
 
@@ -87,9 +87,9 @@ func tile(square):
 
 # The coordinates as the player sees the board: player 2 looks from the side
 # of the last rank, so its near edge and its left are the other ones. The
-# schematic board has them printed
+# high contrast board has them printed
 func show_coordinates(shown, player):
-    shown = shown and !has_node("Schematic")
+    shown = shown and !has_node("HighContrast")
 
     if shown and !has_node("Coordinates"):
         _draw_coordinates(player)
@@ -97,15 +97,15 @@ func show_coordinates(shown, player):
     if has_node("Coordinates"):
         $Coordinates.visible = shown
 
-# The schematic board takes the place of the wooden one, which stays as what
+# The high contrast board takes the place of the wooden one, which stays as what
 # the pieces rest on
-func set_schematic(on, player):
+func set_high_contrast(on, player):
     $"tabletop-5x5-wood/5x5-wood".visible = !on
 
-    if on and !has_node("Schematic"):
-        add_child(_schematic_board(player))
-    elif !on and has_node("Schematic"):
-        var board = $Schematic
+    if on and !has_node("HighContrast"):
+        add_child(_high_contrast_board(player))
+    elif !on and has_node("HighContrast"):
+        var board = $HighContrast
         remove_child(board)
         board.queue_free()
 
@@ -114,14 +114,14 @@ func set_schematic(on, player):
 
     for row in tiles:
         for tile in row:
-            tile.set_schematic(on)
+            tile.set_high_contrast(on)
 
-func _schematic_board(player):
+func _high_contrast_board(player):
     var board = Node3D.new()
-    board.name = "Schematic"
+    board.name = "HighContrast"
 
     var plain = StandardMaterial3D.new()
-    plain.albedo_color = SCHEMATIC_BOARD_COLOR
+    plain.albedo_color = HIGH_CONTRAST_BOARD_COLOR
     plain.roughness = 1.0
 
     # The grid lies on the body with room enough for the depth of the far
@@ -143,15 +143,15 @@ func _schematic_board(player):
     _render_for_a_while(viewport)
 
     var background = ColorRect.new()
-    background.color = SCHEMATIC_BOARD_COLOR
+    background.color = HIGH_CONTRAST_BOARD_COLOR
     background.size = picture_size
     viewport.add_child(background)
 
     # The lines between the tiles, and a thicker frame around them
     var grid = Vector2(rows, columns) * TILE_STEP * resolution
     var corner = (picture_size - grid) / 2
-    var line = SCHEMATIC_LINE * resolution
-    var frame = SCHEMATIC_FRAME * resolution
+    var line = HIGH_CONTRAST_LINE * resolution
+    var frame = HIGH_CONTRAST_FRAME * resolution
 
     for row in range(rows + 1):
         var width = frame if row == 0 or row == rows else line
@@ -164,16 +164,16 @@ func _schematic_board(player):
     # The files along the near edge and the ranks along the right one, in the
     # middle of their squares
     var font = load("res://assets/interface/WorkSans-Regular.ttf")
-    var out = SCHEMATIC_NAMES_OUT * resolution
+    var out = HIGH_CONTRAST_NAMES_OUT * resolution
     var step = TILE_STEP * resolution
     var near = corner.x - out if player != 2 else corner.x + grid.x + out
     var right = corner.y + grid.y + out if player != 2 else corner.y - out
 
     for column in range(columns):
-        viewport.add_child(_name(FILES[column], Vector2(near, corner.y + (column + 0.5) * step), font, SCHEMATIC_FONT_SIZE, player))
+        viewport.add_child(_name(FILES[column], Vector2(near, corner.y + (column + 0.5) * step), font, HIGH_CONTRAST_FONT_SIZE, player))
 
     for row in range(rows):
-        viewport.add_child(_name(str(row + 1), Vector2(corner.x + (row + 0.5) * step, right), font, SCHEMATIC_FONT_SIZE, player))
+        viewport.add_child(_name(str(row + 1), Vector2(corner.x + (row + 0.5) * step, right), font, HIGH_CONTRAST_FONT_SIZE, player))
 
     var material = StandardMaterial3D.new()
     material.albedo_texture_force_srgb = true
@@ -200,7 +200,7 @@ func _render_for_a_while(viewport):
 
 func _bar(position, size):
     var bar = ColorRect.new()
-    bar.color = SCHEMATIC_LINE_COLOR
+    bar.color = HIGH_CONTRAST_LINE_COLOR
     bar.position = position
     bar.size = size
     return bar
@@ -211,7 +211,7 @@ func _name(text, center, font, font_size, player):
     label.text = text
     label.add_theme_font_override("font", font)
     label.add_theme_font_size_override("font_size", font_size)
-    label.add_theme_color_override("font_color", SCHEMATIC_LINE_COLOR)
+    label.add_theme_color_override("font_color", HIGH_CONTRAST_LINE_COLOR)
     label.size = _text_size(text, font, font_size)
     label.pivot_offset = label.size / 2
     label.rotation_degrees = -90 if player == 2 else 90
