@@ -708,8 +708,8 @@ theme_override_font_sizes/font_size = 14
 [node name="Cards" type="Control" parent="CreateGame/Panel/Margin/Form/Seats"]
 layout_mode = 2
 offset_right = 500.0
-offset_bottom = 296.0
-custom_minimum_size = Vector2(500, 296)
+offset_bottom = 280.0
+custom_minimum_size = Vector2(500, 280)
 mouse_filter = 2
 
 [node name="WhiteButton" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards"]
@@ -1134,7 +1134,7 @@ vertical_alignment = 1
 theme_override_font_sizes/font_size = 20
 
 [node name="Start" type="Button" parent="CreateGame/Panel/Margin/Form"]
-custom_minimum_size = Vector2(120, 35)
+custom_minimum_size = Vector2(140, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -1150,7 +1150,7 @@ theme_override_styles/focus = ExtResource("31")
 theme_override_styles/disabled = ExtResource("30")
 theme_override_styles/normal = ExtResource("30")
 text = "Comenzar"
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 24
 
 [node name="JoinGame" type="Control" parent="."]
 layout_mode = 1
