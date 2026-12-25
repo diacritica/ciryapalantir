@@ -19,12 +19,6 @@ const STEP_TIME = 0.35
 const ARRIVAL_GAP = 0.3
 const SETTLE_TIME = 0.12
 const BACK_TIME = 0.25
-# Where the pieces rest, measured on the board: a flat cirya or a standing
-# tampa this high over its tile, each flat piece under it raising it, and a
-# hallacirya that much under the top it lies on
-const FLOOR = 0.232
-const THICKNESS = 0.28
-const HALLACIRYA_DROP = -0.116
 
 @onready var Match = get_node("/root/Match")
 
@@ -133,7 +127,7 @@ func _show(turn, time):
         if piece.block != state.blocks.has(piece.get_instance_id()):
             piece.toggle_block()
 
-        var target = _resting(piece)
+        var target = game.resting(piece)
 
         # Seen from above the tokens go to their places themselves, and the
         # pieces are laid out again when the view comes down
@@ -151,28 +145,6 @@ func _show(turn, time):
         await tween.finished
     else:
         await get_tree().process_frame
-
-# Where the piece rests on the board now: on its square, over the flat
-# pieces under it, or in its place in the fleet
-func _resting(piece):
-    var piece_id = piece.get_instance_id()
-    var square = Match.board.square_of(piece_id)
-
-    if square == null:
-        return game.home[piece_id]
-
-    var transform = piece.global_transform
-    transform.origin = _place_on(square, Match.board.stack(square).find(piece_id), piece)
-    return game.stacked(piece, square, transform)
-
-func _place_on(square, height, piece):
-    var place = game.get_node("Board").tile(square).global_transform.origin
-    place.y += FLOOR + THICKNESS * height
-
-    if piece.type == "HALLACIRYA":
-        place.y += HALLACIRYA_DROP
-
-    return place
 
 # The pieces of a turn go to their squares in order, the ones dropped on the
 # same square together: from the fleet for a placement, and square after
@@ -207,7 +179,7 @@ func _move(steps, after):
             if drop.stand and !piece.block:
                 piece.toggle_block()
 
-            var target = _place_on(drop.square, after.board.stack(drop.square).find(piece_id), piece)
+            var target = game.rest_on(drop.square, after.board.stack(drop.square).find(piece_id), piece)
             target.y += ARRIVAL_GAP
             tween.tween_property(piece, "position", target, STEP_TIME)
 

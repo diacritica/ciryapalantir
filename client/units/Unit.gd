@@ -182,6 +182,12 @@ func get_height():
 
     return $CollisionShape3D.scale.z * 2
 
+# How far over its origin the lowest point of the body is (under it when it
+# is negative): the hallacirya of each colour has its origin elsewhere
+func get_bottom():
+    var shape = $CollisionShape3D
+    return (shape.transform * shape.shape.get_debug_mesh().get_aabb()).position.y
+
 func get_notation_name():
     if type == "HALLACIRYA":
         return "H"

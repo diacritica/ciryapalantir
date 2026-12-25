@@ -34,6 +34,15 @@ const HAND_MIN_HEIGHT = 2.2
 # over the one before, or the physics may leave them the other way round
 const PLACE_GAP = 0.5
 const FALL_IMPULSE = Vector3(0, -0.1, 0)
+# Where the pieces rest, measured on the board: the bodies lie on a floor
+# this high over the tiles, and each flat piece under one raises it so much.
+# A piece put there is already still, and nothing falls when the board is
+# laid out again
+const FLOOR = 0.0872
+const THICKNESS = 0.27
+# The pieces of a stack of the tray are this near each other, and far nearer
+# than the stacks around
+const STACK_WIDTH = 0.5
 # Seconds for rejected pieces to fly back
 # Visual layers of the trays and of the pieces: the light of the far side
 # shines on the bronze of the trays, and gives the pieces their polish, but
@@ -360,7 +369,12 @@ func cancel():
 # The pieces leave the board and fly to their place in the fleet
 func send_home():
     Match.take_off(_hand_ids())
-    _fly_back(home)
+    var places = {}
+
+    for piece in hand.get_children():
+        places[piece.get_instance_id()] = resting(piece)
+
+    _fly_back(places)
 
 func _fly_back(places):
     var tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -604,22 +618,53 @@ func _fade_hallaciryar(_phase = null):
             var waiting = Match.board.square_of(piece.get_instance_id()) == null and !Match.hallacirya_playable(piece.player)
             piece.fade(waiting)
 
-# Every piece where the board says: on its square, or back in its fleet
+# Every piece where the board says, resting already: on its square, or back
+# in its fleet
 func _lay_out():
     for piece in _pieces():
-        if Match.board.square_of(piece.get_instance_id()) == null:
-            piece.global_transform = home[piece.get_instance_id()]
+        piece.global_transform = resting(piece)
+        piece.linear_velocity = Vector3.ZERO
+        piece.angular_velocity = Vector3.ZERO
 
-    for row in range(Match.board.size()):
-        for column in range(Match.board.size()):
-            var square = Vector2(row, column)
-            var position = $Board.tile(square).global_transform.origin
-            position.y = STACK_BASE
+# Where the piece rests now: on its square, over the flat pieces under it, or
+# in its place in the fleet
+func resting(piece):
+    var piece_id = piece.get_instance_id()
+    var square = Match.board.square_of(piece_id)
 
-            for piece_id in Match.board.stack(square):
-                var piece = instance_from_id(piece_id)
-                _put_at(piece, position + Vector3(0, HAND_GAP, 0), square)
-                position.y += piece.get_height()
+    if square == null:
+        return _rest_in_fleet(piece)
+
+    var transform = piece.global_transform
+    transform.origin = rest_on(square, Match.board.stack(square).find(piece_id), piece)
+    return stacked(piece, square, transform)
+
+# A piece in the fleet rests in its stack of the tray, as low as the pieces of
+# that stack still there let it: one taken from under it leaves its place free
+func _rest_in_fleet(piece):
+    var own = home[piece.get_instance_id()]
+    var heights = []
+    var level = 0
+
+    for other in _pieces():
+        var other_home = home[other.get_instance_id()]
+
+        if Vector2(other_home.origin.x - own.origin.x, other_home.origin.z - own.origin.z).length() < STACK_WIDTH:
+            heights.append(other_home.origin.y)
+
+            if other_home.origin.y < own.origin.y and Match.board.square_of(other.get_instance_id()) == null:
+                level += 1
+
+    heights.sort()
+    var transform = own
+    transform.origin.y = heights[level]
+    return transform
+
+# Where a piece rests on a square with so many pieces under it
+func rest_on(square, height, piece):
+    var place = $Board.tile(square).global_transform.origin
+    place.y += FLOOR + THICKNESS * height - piece.get_bottom()
+    return place
 
 # Puts a piece on top of a square. A hallacirya flattens the tampa under it
 func _place(piece, square):

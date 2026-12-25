@@ -302,7 +302,7 @@ func _finish():
 
     game.get_node("WorldEnvironment").camera_attributes = null if high_contrast else game.view.story_attributes
 
-    # The pieces fall on their stacks and go back to their trays
+    # Every piece is already where it rests: on its stack, or in its tray
     game._lay_out()
 
 func _hide_tavern():
@@ -462,25 +462,13 @@ func _around_the_board(from, to, weight):
     var turn = Basis(from.basis.get_rotation_quaternion().slerp(to.basis.get_rotation_quaternion(), weight)).scaled(scale)
     return Transform3D(turn, Vector3(centre.x + flat.x, lerp(from.origin.y, to.origin.y, weight), centre.z + flat.y))
 
-# Where the pieces go back to: on their stacks, and their places in the trays
+# Where the pieces go back to: resting on their stacks, and in their places
+# in the trays
 func _side_places():
     var places = {}
-    var board = game.Match.board
 
     for piece in game._pieces():
-        if board.square_of(piece.get_instance_id()) == null:
-            places[piece] = game.home[piece.get_instance_id()].origin
-
-    for row in range(board.size()):
-        for column in range(board.size()):
-            var square = Vector2(row, column)
-            var at = game.get_node("Board").tile(square).global_position
-            at.y = game.STACK_BASE + game.HAND_GAP
-
-            for piece_id in board.stack(square):
-                var piece = instance_from_id(piece_id)
-                places[piece] = at
-                at.y += piece.get_height()
+        places[piece] = game.resting(piece).origin
 
     return places
 

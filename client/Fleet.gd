@@ -12,10 +12,12 @@ const TRAYS = {
 const HALLACIRYA = -1
 const TRAY_SHADER = preload("res://assets/tray/Tray.gdshader")
 
-const FIRST_STACK = Vector3(2, 2, -4)
+# The pieces start resting on the floor of the tray, measured, so that none
+# of them falls when the game begins or when one goes back to its place
+const FIRST_STACK = Vector3(2, 0.143, -4)
 const ROW_OFFSET = -2.5
 const STACK_OFFSET = 2.2
-const PIECE_HEIGHT = 0.3
+const PIECE_HEIGHT = 0.27
 
 @export var traysize: int = 5
 @export var colour: String = "W"
@@ -38,14 +40,14 @@ func _ready():
 
             if stacks[column] == HALLACIRYA:
                 var hallacirya = _new_piece(true)
-                hallacirya.position = base + Vector3(randf_range(-0.002, 0.002), 0, randf_range(-0.02, 0.02))
+                hallacirya.position = base + Vector3(randf_range(-0.002, 0.002), -hallacirya.get_bottom(), randf_range(-0.02, 0.02))
                 hallacirya.rotation.y = 110
                 add_child(hallacirya)
                 continue
 
             for level in range(stacks[column]):
                 var cirya = _new_piece(false)
-                cirya.position = base + Vector3(randf_range(-0.002, 0.002), PIECE_HEIGHT * level, randf_range(-0.02, 0.02))
+                cirya.position = base + Vector3(randf_range(-0.002, 0.002), PIECE_HEIGHT * level - cirya.get_bottom(), randf_range(-0.02, 0.02))
                 cirya.rotation.y = randi() % 5 + 1
                 add_child(cirya)
 
