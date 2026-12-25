@@ -57,19 +57,19 @@ label  text:disabled  menus/MainMenu.tscn#Welcome/Panel/Margin/Form/More/Extras/
 
 [Button Small/Primary/None/Default]
 .      style       assets/interface/small_button_style.tres
-label  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/Start menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/PlayButton menus/MainMenu.tscn#Welcome/TournamentButton
+label  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Start menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/PlayButton menus/MainMenu.tscn#Welcome/TournamentButton
 [Button Small/Primary/None/Hover]
 .      style       assets/interface/small_button_style_hover.tres
-label  text:hover  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/Start menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/PlayButton menus/MainMenu.tscn#Welcome/TournamentButton
+label  text:hover  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Start menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/PlayButton menus/MainMenu.tscn#Welcome/TournamentButton
 [Button Small/Primary/None/Pressed]
 .      style       assets/interface/small_button_style_hover.tres
-label  text:pressed  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/Start menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/PlayButton menus/MainMenu.tscn#Welcome/TournamentButton
+label  text:pressed  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Start menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/PlayButton menus/MainMenu.tscn#Welcome/TournamentButton
 [Button Small/Primary/None/Focus]
 .      style       assets/interface/small_button_style_hover.tres
-label  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/Start menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/PlayButton menus/MainMenu.tscn#Welcome/TournamentButton
+label  text        menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Start menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/PlayButton menus/MainMenu.tscn#Welcome/TournamentButton
 [Button Small/Primary/None/Disabled]
 .      style       assets/interface/small_button_style.tres
-label  text:disabled  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/Start menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/PlayButton menus/MainMenu.tscn#Welcome/TournamentButton
+label  text:disabled  menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Start menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/WhiteButton/Edit/PlayButton menus/MainMenu.tscn#CreateGame/Panel/Margin/Form/Seats/Cards/BlackButton/Edit/PlayButton menus/MainMenu.tscn#Welcome/TournamentButton
 
 [Button Large/Ghost/None/Default]
 .      style       UI.tscn#TurnPanel/Undo:theme_override_styles/normal

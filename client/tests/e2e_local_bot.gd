@@ -1,10 +1,11 @@
 extends SceneTree
 
 # A game against the bot of this client, through the real menu and the real
-# server: white sits, the card of black turns the bot on, off and on again,
-# Comenzar sits it, and the game starts with the bot playing black. White
-# writes a few turns, each on a free square, and the bot answers each one.
-# Back in the menu the bot is gone. tests/e2e.sh passes the room
+# server: Comenzar is there but cannot be pressed until white sits and the
+# card of black turns the bot on (off and on again). Comenzar sits the bot,
+# and the game starts with it playing black. White writes a few turns, each
+# on a free square, and the bot answers each one. Back in the menu the bot is
+# gone. tests/e2e.sh passes the room
 
 const Spanish = preload("res://tests/Spanish.gd")
 const Notation = preload("res://core/Notation.gd")
@@ -41,24 +42,27 @@ func _play():
     await _until("the status", "_has_status")
 
     var panel = menu.get_node("CreateGame/Panel/Margin/Form/Seats/Cards")
+    var start = menu.get_node("CreateGame/Panel/Margin/Form/Start")
     var white = panel.get_node("WhiteButton")
     var black = panel.get_node("BlackButton")
-    check("no bot before sitting", !panel.get_node("LocalBot").visible and !panel.get_node("Start").visible)
+    check("no bot before sitting", !panel.get_node("LocalBot").visible)
+    check("Comenzar is there, but cannot be pressed", start.visible and start.disabled)
 
     white.emit_signal("pressed")
     white.get_node("Edit/InputName").text = "E2E"
     white.get_node("Edit/PlayButton").emit_signal("pressed")
     await _until("the seat", "_seated", [1])
+    check("not with one player alone", start.disabled)
 
     black.emit_signal("pressed")
-    check("the card of black turns the bot on", panel.get_node("LocalBot").visible and panel.get_node("Start").visible)
+    check("the card of black turns the bot on", panel.get_node("LocalBot").visible and !start.disabled)
     check("under the card", panel.get_node("LocalBot").position.y >= black.position.y + black.size.y)
     black.emit_signal("pressed")
-    check("and off", !panel.get_node("LocalBot").visible and !panel.get_node("Start").visible)
+    check("and off", !panel.get_node("LocalBot").visible and start.disabled)
     black.emit_signal("pressed")
     check("and on again", panel.get_node("LocalBot").visible)
 
-    panel.get_node("Start").emit_signal("pressed")
+    start.emit_signal("pressed")
     await _until("the game", "_in_game")
     await process_frame
     await process_frame

@@ -75,6 +75,27 @@ func _play():
     enter.pressed.connect(menu._on_enter_tournament_pressed)
     menu.get_node("JoinTournament").visible = false
 
+    # Comenzar can be pressed once both players sit, and when the other one
+    # pressed it this client gets ready too. Nothing reaches a server here
+    var start_game = menu.get_node("CreateGame/Panel/Margin/Form/Start")
+    var state_of_match = get_root().get_node("Match")
+    check("Comenzar is always there, but not to press", start_game.visible and start_game.disabled)
+    state_of_match.player = 1
+    server.context["player"] = 1
+    var socket = server.ws
+    server.ws = load("res://Socket.gd").new()
+    menu._on_notification_received({"type": "PlayerJoined", "params": {"player": 1, "color": "white", "name": "Pablo"}})
+    check("not with one player alone", start_game.disabled)
+    menu._on_notification_received({"type": "PlayerJoined", "params": {"player": 2, "color": "black", "name": "Duna"}})
+    check("with both it can be pressed", !start_game.disabled)
+    menu._on_notification_received({"type": "ReadyChanged", "params": {"player": 2, "ready": true}})
+    check("the other pressed it: this one is ready too", menu.ready_seats.get(1, false) and start_game.disabled)
+    state_of_match.player = 0
+    menu.seats = {}
+    menu.ready_seats = {}
+    menu.started = false
+    server.ws = socket
+
     menu.get_node("Welcome/TournamentButton").emit_signal("pressed")
     var clocks = "CreateTournament/Panel/Margin/Form/Columns/Right/%sSection/Rows/Clock/"
     var rounds = menu.get_node(clocks % "Rounds")

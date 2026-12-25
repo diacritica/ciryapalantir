@@ -1013,30 +1013,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 theme_override_font_sizes/font_size = 20
 
-[node name="Start" type="Button" parent="CreateGame/Panel/Margin/Form/Seats/Cards"]
-layout_mode = 1
-anchors_preset = -1
-visible = false
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -60.0
-offset_top = 263.0
-offset_right = 60.0
-offset_bottom = 298.0
-focus_mode = 0
-theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
-theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
-theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
-theme_override_fonts/font = SubResource("10")
-theme_override_styles/hover = ExtResource("31")
-theme_override_styles/pressed = ExtResource("31")
-theme_override_styles/focus = ExtResource("31")
-theme_override_styles/disabled = ExtResource("30")
-theme_override_styles/normal = ExtResource("30")
-text = "Comenzar"
-theme_override_font_sizes/font_size = 16
-
 [node name="Config" type="VBoxContainer" parent="CreateGame/Panel/Margin/Form"]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -1156,6 +1132,25 @@ text = "◆ Variante T4K: sin límite del nossë ◆"
 horizontal_alignment = 1
 vertical_alignment = 1
 theme_override_font_sizes/font_size = 20
+
+[node name="Start" type="Button" parent="CreateGame/Panel/Margin/Form"]
+custom_minimum_size = Vector2(120, 35)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+disabled = true
+theme_override_colors/font_disabled_color = Color(0.478431, 0.352941, 0.196078, 1)
+theme_override_colors/font_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_hover_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.788235, 0.490196, 1)
+theme_override_fonts/font = SubResource("10")
+theme_override_styles/hover = ExtResource("31")
+theme_override_styles/pressed = ExtResource("31")
+theme_override_styles/focus = ExtResource("31")
+theme_override_styles/disabled = ExtResource("30")
+theme_override_styles/normal = ExtResource("30")
+text = "Comenzar"
+theme_override_font_sizes/font_size = 16
 
 [node name="JoinGame" type="Control" parent="."]
 layout_mode = 1

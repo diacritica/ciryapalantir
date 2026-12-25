@@ -2,9 +2,10 @@ extends Control
 
 # The first screen: create a room, join one with its code, open the sandbox
 # or the demo, or start a tournament.
-# In a room each player picks a colour and a name, and the game starts when
-# both are ready. Before that the clock and the Henneth Annûn rule are chosen
-# by whoever sits first: the second one sees them and cannot change them.
+# In a room each player picks a colour and a name, and once both sit either
+# one starts the game with Comenzar. Before that the clock and the Henneth
+# Annûn rule are chosen by whoever sits first: the second one sees them and
+# cannot change them.
 # Typing T4K there, out of any field, takes away the limit to the height of
 # a nossë, almost as in Tak, and typing it again brings it back.
 # Once seated, the card of the other colour turns the bot of this client on
@@ -47,6 +48,9 @@ var typed = ""
 # The bot of this client chosen for the other seat, and whether it was sent
 var local_bot = false
 var bot_started = false
+# The seats whose player is ready, and whether this client pressed Comenzar
+var ready_seats = {}
+var started = false
 # The game is opening, behind the loading screen
 var opening = false
 # The clocks of the rounds and of the final of a new tournament
@@ -60,7 +64,7 @@ func _ready():
     Config.get_node("Clock/Less").connect("pressed", Callable(self, "_change_clock").bind(-1))
     Config.get_node("Clock/More").connect("pressed", Callable(self, "_change_clock").bind(1))
     Config.get_node("HennethAnnun").connect("toggled", Callable(self, "_on_henneth_annun_toggled"))
-    $CreateGame/Panel/Margin/Form/Seats/Cards/Start.connect("pressed", Callable(self, "_on_start_pressed"))
+    $CreateGame/Panel/Margin/Form/Start.connect("pressed", Callable(self, "_on_start_pressed"))
     $Welcome/Language/Spanish.connect("pressed", Callable(self, "_choose_language").bind(Settings.SPANISH))
     $Welcome/Language/English.connect("pressed", Callable(self, "_choose_language").bind(Settings.ENGLISH))
     for part in tournament_clocks:
@@ -321,11 +325,12 @@ func _on_notification_received(message):
             seats[int(params.player)] = true
             _show_player(WhiteButton if params.color == "white" else BlackButton, params.name)
             _show_config()
-
-            if int(params.player) == Match.player:
-                Server.send_set_ready(true)
-
             _offer_local_bot()
+            _follow_ready()
+
+        "ReadyChanged":
+            ready_seats[int(message.params.player)] = message.params.ready
+            _follow_ready()
 
         # A game already started opens at once: for a player coming back or
         # for someone who comes to watch
@@ -335,14 +340,19 @@ func _on_notification_received(message):
             seats = {}
             config = message.status.get("config", config)
 
+            ready_seats = {}
+
             if players.has("1"):
                 seats[1] = true
+                ready_seats[1] = players["1"].get("ready", false)
                 _show_player(WhiteButton, players["1"].name)
             if players.has("2"):
                 seats[2] = true
+                ready_seats[2] = players["2"].get("ready", false)
                 _show_player(BlackButton, players["2"].name)
 
             _show_config()
+            _show_local_bot()
 
             # A game of a tournament that ended because nobody started it has
             # no board, and nothing to show
@@ -354,6 +364,7 @@ func _on_notification_received(message):
 
         "PlayerLeft":
             seats.erase(int(message.params.player))
+            ready_seats.erase(int(message.params.player))
             _show_config()
             _offer_local_bot()
 
@@ -413,24 +424,45 @@ func _toggle_local_bot():
     local_bot = !local_bot
     _show_local_bot()
 
-# The label under the card of the bot, and the button to start above the
-# options of the game
+# The label under the card of the bot, and the button to start under the
+# options of the game: always there, and it can be pressed once both players
+# are, this one seated and the other one too or the bot chosen for its seat.
+# The options are not needed
 func _show_local_bot():
     var label = $CreateGame/Panel/Margin/Form/Seats/Cards/LocalBot
-    var start = $CreateGame/Panel/Margin/Form/Seats/Cards/Start
+    var start = $CreateGame/Panel/Margin/Form/Start
+    var seated = Match.player != 0 and seats.has(Match.player)
     label.visible = local_bot
-    start.visible = local_bot
-    start.disabled = bot_started
+    start.disabled = !seated or !(seats.has(3 - Match.player) or local_bot) or started
 
     if local_bot:
         var card = _card(3 - Match.player)
         label.position = Vector2(card.position.x, card.position.y + card.size.y + 4)
         label.size.x = card.size.x
 
+# Either player starts the game for both: this one says it is ready, and the
+# other one follows (_follow_ready). The bot is ready as soon as it sits
 func _on_start_pressed():
-    bot_started = true
+    started = true
+
+    if local_bot and !seats.has(3 - Match.player):
+        bot_started = true
+        Server.start_bot(3 - Match.player, tr(BOT_NAME))
+    else:
+        Server.send_set_ready(true)
+
     _show_local_bot()
-    Server.start_bot(3 - Match.player, tr(BOT_NAME))
+
+# The other player pressed Comenzar, or is a bot: this one gets ready too, and
+# the server starts the game
+func _follow_ready():
+    var seated = Match.player != 0 and seats.has(Match.player)
+
+    if seated and ready_seats.get(3 - Match.player, false) and !ready_seats.get(Match.player, false):
+        ready_seats[Match.player] = true
+        started = true
+        Server.send_set_ready(true)
+        _show_local_bot()
 
 # The seat is taken: it shows the name and cannot be picked any more
 func _show_player(button, name):

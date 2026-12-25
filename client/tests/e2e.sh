@@ -5,7 +5,8 @@
 # scripted one breaks a nossë and ends by Londë, another is configured in the
 # menu first, another reaches the turns of the hallaciryar with the Henneth
 # Annûn rule, two more end with the offer of a rematch, accepted and refused,
-# and in the last ones two bots of the client play each other. Between them,
+# two people with a client each start one with a single Comenzar, and in the
+# last ones two bots of the client play each other. Between them,
 # the lobby of a tournament, for its organizer and for a player, a player who
 # gets ready for its first game, and one who loses its game in the middle and
 # comes back to it with the code of the tournament. Set GODOT to the Godot 4.8
@@ -127,6 +128,18 @@ ROOM=$(new_room)
 output=$("$GODOT" --headless --path client -s tests/e2e_local_bot.gd -- --server="127.0.0.1:$PORT" --profile=e2e_local_bot --room="$ROOM" 2>&1) || status=1
 echo "$output" | grep -E "FAIL|SCRIPT ERROR|e2e"
 echo "$output" | grep -q "SCRIPT ERROR" && status=1
+
+# Two people in a room, each with its own client: one Comenzar starts the game for both
+ROOM=$(new_room)
+for seat in 1 2; do
+    "$GODOT" --headless --path client -s tests/e2e_two_players.gd -- --server="127.0.0.1:$PORT" --profile=e2e_two_players_$seat --room="$ROOM" --seat=$seat > "$BIN/two-players-$seat.log" 2>&1 &
+    eval "TWO_$seat=\$!"
+done
+for seat in 1 2; do
+    eval "wait \$TWO_$seat" || status=1
+    grep -E "FAIL|SCRIPT ERROR|e2e" "$BIN/two-players-$seat.log"
+    grep -q "SCRIPT ERROR" "$BIN/two-players-$seat.log" && status=1
+done
 
 # Two bots of the client play each other through the server, with the usual rules and with T4K and Henneth Annûn
 for rules in usual t4k; do
