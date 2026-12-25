@@ -21,8 +21,10 @@ const TournamentGame = preload("res://ui/TournamentGame.gd")
 const TournamentGames = preload("res://core/TournamentGames.gd")
 
 signal turn_confirmation(confirmed)
-# Settings.STORY or Settings.HIGH_CONTRAST, chosen by its buttons
+# Settings.STORY or Settings.HIGH_CONTRAST, chosen by its buttons, and the
+# board seen from above or not, by its switch
 signal view_chosen(view)
+signal schematic_chosen(on)
 
 # Seconds a passing message stays before the help comes back
 const MESSAGE_TIME = 4.0
@@ -104,6 +106,8 @@ func _ready():
     $MoveEntry.connect("confirm_requested", Callable(self, "_on_confirm_requested"))
     $View/Story.connect("pressed", Callable(self, "_choose_view").bind(Settings.STORY))
     $View/HighContrast.connect("pressed", Callable(self, "_choose_view").bind(Settings.HIGH_CONTRAST))
+    $View/Schematic.set_pressed_no_signal(Settings.schematic)
+    $View/Schematic.toggled.connect(func(on): schematic_chosen.emit(on))
     show_view()
 
     _show_room()
@@ -471,6 +475,7 @@ func _on_leave_answered(action):
 func _back_to_menu():
     Match.leave()
     Settings.view = Settings.STORY
+    Settings.schematic = false
     Server.leave_room()
     var started = Server.get_tournament_code() != "" and Server.tournament.get("state", "LOBBY") != "LOBBY"
     get_tree().change_scene_to_file("res://tournament/Tournament.tscn" if started else "res://menus/MainMenu.tscn")

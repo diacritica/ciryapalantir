@@ -4,7 +4,9 @@ extends SceneTree
 # to the high contrast one and back, at once and without touching the board:
 # the tavern goes and comes back, the board and the pieces turn plain and
 # high contrast, and what is taken and where it can go light up strongly.
-# Leaving the game goes back to the story. From the client folder:
+# Then its switch shows the board from above, with the pieces as tokens, and
+# brings everything back as it was. Leaving the game goes back to the story
+# seen from the side. From the client folder:
 #
 #   godot --headless --path . -s tests/smoke_view.gd
 
@@ -60,10 +62,14 @@ func _play():
     check("the help of the tavern comes back", ui.get_node("HelpPanel/AdviceLavel").get_theme_constant("outline_size") > 0)
     check("the board is still the same", state.board.equals(board) and state.move_notation() == "c3")
 
-    # The high contrast view lasts while in the game
+    await _schematic(board)
+
+    # The high contrast view and the schematic one last while in the game
     ui.get_node("View/HighContrast").emit_signal("pressed")
+    ui.get_node("View/Schematic").button_pressed = true
     ui._back_to_menu()
     check("leaving the game goes back to the story", settings.view == settings.STORY)
+    check("and to the side", !settings.schematic)
     await process_frame
     await process_frame
 
@@ -107,6 +113,36 @@ func _high_contrast(board):
     ui.get_node("MoveEntry/Handle").emit_signal("pressed")
     check("no coordinates over the high contrast board", !game.get_node("Board").has_node("Coordinates") or !game.get_node("Board/Coordinates").visible)
     ui.get_node("MoveEntry/Handle").emit_signal("pressed")
+
+# The switch raises the camera over the board: the pieces become tokens in
+# their fans and the trays go to the side. Switched off, everything is back
+func _schematic(board):
+    var camera = game.get_viewport().get_camera_3d()
+    var side = camera.global_transform
+    var fleet = game.get_node("Fleet").global_transform
+    var c3 = instance_from_id(state.board.stack(Notation.parse_square("c3"))[0])
+    var tile = game.get_node("Board").tile(Notation.parse_square("c3")).global_position
+
+    ui.get_node("View/Schematic").button_pressed = true
+    check("the schematic view is chosen", settings.schematic and game.schematic.active())
+    await create_timer(game.schematic.DURATION + 0.3).timeout
+    check("the camera is up", game.schematic.up())
+    check("looking straight down, without perspective", camera.projection == Camera3D.PROJECTION_ORTHOGONAL and camera.global_transform.basis.z.is_equal_approx(Vector3.UP))
+    check("as the picture of the scene", game.get_node("View3D").get_child(0).global_transform.is_equal_approx(camera.global_transform))
+    check("the tokens are drawn over it", game.has_node("SchematicTokens") and game.get_node("SchematicTokens").get_index() == game.get_node("Picture3D").get_index() + 1)
+    check("instead of the pieces", !c3.get_node("Mesh").visible and c3.freeze)
+    check("the cirya alone in the middle of c3", is_equal_approx(c3.global_position.x, tile.x) and is_equal_approx(c3.global_position.z, tile.z))
+    check("and the mouse finds it by its token", game.schematic.piece_at(camera.unproject_position(c3.global_position)) == c3)
+    check("the trays go to the side", !game.get_node("Fleet").global_transform.is_equal_approx(fleet))
+
+    ui.get_node("View/Schematic").button_pressed = false
+    check("off again", !settings.schematic)
+    await create_timer(game.schematic.DURATION + 0.3).timeout
+    check("the camera is back", !game.schematic.active() and camera.projection == Camera3D.PROJECTION_PERSPECTIVE and camera.global_transform.is_equal_approx(side))
+    check("no tokens", !game.has_node("SchematicTokens"))
+    check("the pieces again", c3.get_node("Mesh").visible and !c3.freeze)
+    check("the trays back", game.get_node("Fleet").global_transform.is_equal_approx(fleet))
+    check("and the board the same", state.board.equals(board) and state.move_notation() == "c3")
 
 # What is taken has a thick outline of a strong colour, and the squares it
 # can go to light up plain in the same colour

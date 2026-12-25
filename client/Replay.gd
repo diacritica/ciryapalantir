@@ -135,6 +135,11 @@ func _show(turn, time):
 
         var target = _resting(piece)
 
+        # Seen from above the tokens go to their places themselves, and the
+        # pieces are laid out again when the view comes down
+        if game.schematic.active():
+            continue
+
         if piece.global_transform.origin.distance_to(target.origin) > 0.01:
             if tween == null:
                 tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -173,6 +178,12 @@ func _place_on(square, height, piece):
 # same square together: from the fleet for a placement, and square after
 # square in a nossë. They arrive lit over their place in the board after
 func _move(steps, after):
+    # Seen from above there is no way through the air: the tokens slide to
+    # where the turn leaves them
+    if game.schematic.active():
+        await get_tree().process_frame
+        return
+
     var drops = []
 
     for step in steps:

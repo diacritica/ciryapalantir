@@ -5,8 +5,9 @@ extends Node
 # draws fewer, so several clients on one computer do not fight for the GPU.
 #
 # The view of the game: the story, the tavern as it is, or the high contrast
-# one, the same game in black and white. The game always opens in the story,
-# and the high contrast view lasts while the player stays in the game
+# one, the same game in black and white. Either can be seen from the side or,
+# schematic, from straight above. The game always opens in the story and from
+# the side, and what the player chooses lasts while they stay in the game
 #
 # The language: the one chosen in the first screen, kept with the user, or
 # else the one of the system. The texts are written in Spanish in the code
@@ -59,6 +60,7 @@ var ssao_quality = SSAOQuality.DISABLED
 var bloom_quality = BloomQuality.HIGH
 var resolution = Resolution.NATIVE
 var view = STORY
+var schematic = false
 
 @onready var Server = get_node("/root/Server")
 
