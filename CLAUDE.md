@@ -70,6 +70,9 @@ Las pantallas se diseñan en el archivo Cirya DS de Penpot; `tools/penpot` lleva
 - Los `*.import` de los assets y los `*.uid` de scripts y shaders se commitean; la carpeta `.godot/` no.
 - **Solo espacios, nunca tabuladores**, en todo lo de `client/` (scripts, escenas, recursos y configuración): cuatro
   espacios por nivel, como el código de alrededor.
+- **ENTER confirma en un campo de una línea** (`LineEdit`) que tenga un botón de confirmar o equivalente: pulsa ese
+  botón, y solo cuando se puede pulsar (visible y activo). En el menú se conecta con `_submit_with(campo, botón)`. Los
+  campos de varias líneas (`TextEdit`) y los que no tienen botón quedan como están.
 
 ## Tests
 

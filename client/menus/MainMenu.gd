@@ -76,6 +76,16 @@ func _ready():
     Server.connect("tournament_failed", Callable(self, "_on_tournament_failed"))
     Server.connect("tournament_message", Callable(self, "_on_tournament_message"))
     _on_join_tournament_typed()
+
+    # Enter in a field of one line does what its button does
+    for card in [WhiteButton, BlackButton]:
+        _submit_with(card.get_node("Edit/InputName"), card.get_node("Edit/PlayButton"))
+    _submit_with($JoinGame/Panel/Margin/Form/CodeSection/InputCode, $JoinGame/Panel/Margin/Form/JoinGameButton2)
+    for field in ["CodeSection/InputCode", "NameSection/InputName"]:
+        _submit_with(_join_form().get_node(field), _join_form().get_node("EnterButton"))
+    for field in ["NameSection/Input", "OrganizerSection/Input"]:
+        _submit_with($CreateTournament/Panel/Margin/Form/Columns/Left.get_node(field), $CreateTournament/Panel/Margin/Form/CreateMargin/Create)
+
     # Tournaments are made and entered on the server, as the user
     $CreateTournament/Panel/Margin/Form/CreateMargin/Create.disabled = true
     $Welcome/JoinTournamentButton.disabled = true
@@ -98,6 +108,12 @@ func _ready():
 
 func _exit_tree():
     Server.let_go(self)
+
+# Enter in the field presses the button, while it can be pressed
+func _submit_with(field, button):
+    field.text_submitted.connect(func(_text):
+        if button.is_visible_in_tree() and !button.disabled:
+            button.pressed.emit())
 
 # The texts of the scene change by themselves, the one of the clock does not
 func _choose_language(language):

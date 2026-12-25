@@ -55,6 +55,26 @@ func _play():
     check("Spanish shows chosen", _chosen(language) == "Spanish")
     check("and it is kept too", _kept(server) == "es")
 
+    # Enter in a field of one line presses its button, only while it can be
+    # pressed. The tournament is not looked for here: the button only counts
+    var form = menu._join_form()
+    var enter = form.get_node("EnterButton")
+    var presses = [0]
+    var count = func(): presses[0] += 1
+    enter.pressed.disconnect(menu._on_enter_tournament_pressed)
+    enter.pressed.connect(count)
+    menu.get_node("JoinTournament").visible = true
+    form.get_node("CodeSection/InputCode").text = "K7Q2MX"
+    form.get_node("CodeSection/InputCode").text_submitted.emit("K7Q2MX")
+    check("Enter without a name does nothing", presses[0] == 0)
+    form.get_node("NameSection/InputName").text = "Nauta"
+    menu._on_join_tournament_typed()
+    form.get_node("NameSection/InputName").text_submitted.emit("Nauta")
+    check("Enter with both enters the tournament", presses[0] == 1)
+    enter.pressed.disconnect(count)
+    enter.pressed.connect(menu._on_enter_tournament_pressed)
+    menu.get_node("JoinTournament").visible = false
+
     menu.get_node("Welcome/TournamentButton").emit_signal("pressed")
     var clocks = "CreateTournament/Panel/Margin/Form/Columns/Right/%sSection/Rows/Clock/"
     var rounds = menu.get_node(clocks % "Rounds")
