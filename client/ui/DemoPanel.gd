@@ -13,8 +13,9 @@ signal replay_stopped
 
 # Seconds the help of the demo stays, so it does not get in the way after
 const DEMO_HELP_TIME = 10.0
-# Width of the panels on the left, with no names of players
-const DEMO_WIDTH = 230
+# Width of the panels on the left, with no names of players: as in a game, as
+# Penpot has them, so the row of the view fits as well
+const DEMO_WIDTH = 320
 # Room in the moves for one line under the title, and in the panel of the
 # logo for the link to play
 const DEMO_MOVES_HEIGHT = 110

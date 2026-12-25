@@ -51,7 +51,7 @@ func _not_a_game():
         check("the %s panel stays" % panel, ui.get_node(panel).visible)
         check("with no name", !ui.get_node(panel + "/User").visible)
         check("and no turn", !ui.get_node(panel + "/CurrentTurn").visible)
-        check("narrow", ui.get_node(panel).size.x == ui.get_node("Demo").DEMO_WIDTH)
+        check("as wide as in Penpot", ui.get_node(panel).size.x == ui.get_node("Demo").DEMO_WIDTH)
     check("the moves say it is the demo", ui.get_node("Moves").visible and ui.get_node("Moves/DemoText").text == "Modo Demo" and !ui.get_node("Moves/MovesText").visible)
     var demo = ui.get_node("Moves/DemoText")
     check("and it fits", demo.get_minimum_size().x < demo.size.x and demo.get_global_rect().end.y <= ui.get_node("Moves").get_global_rect().end.y)
