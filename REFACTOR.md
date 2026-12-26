@@ -73,7 +73,7 @@ Quedan para la 2.4: mostrar `connection_error` al jugador y la reconexión.
 | # | Paso | Riesgo |
 |---|---|---|
 | C1 | Quitar código muerto y trazas: `render_board`, `restore_piece_position`, `simulation`, `undo_board_state`, variables sin uso, bloques comentados y unos 20 `print` | Mecánico |
-| C2 | Los ficheros sin uso (`GameUI.*`, `camera.gd`, `Main.tscn`, `Tray5.tscn`, `table-palace2.tscn`, `HallaciryaLV.tscn` y las piezas VIP) **se conservan** por decisión de Pablo. Las ramas VIP de `Fleet.gd` cargan `CiryaLV.tscn`, que no existe: se deja un comentario | Mecánico |
+| C2 | Los ficheros sin uso (`GameUI.*`, `camera.gd`, `Main.tscn`, `Tray5.tscn`, `HallaciryaLV.tscn` y las piezas VIP) **se conservan** por decisión de Pablo. `table-palace2.tscn` y `environment/table-palace.tscn` se borraron: cargaban `table-palace.glb`, que ya no existe, y daban un error en cada exportación. Las ramas VIP de `Fleet.gd` cargan `CiryaLV.tscn`, que no existe: se deja un comentario | Mecánico |
 | C3 | Quitar de `Game.tscn` el nodo `Server` repetido | Cuidado (escena) |
 | C4 | Constantes para capas de colisión, alturas de pila, duración de la animación y letras de columna | Mecánico |
 | C5 | Nombres en snake_case (`show_highlight`, métodos de `Fleet`) y erratas (`pice_index`, `stackOffest`) | Mecánico |
