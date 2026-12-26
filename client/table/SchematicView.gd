@@ -81,6 +81,9 @@ const HIGH_CONTRAST_HIGHLIGHT_BORDER = 4.0
 # The dashes of the halo, and the gaps between them
 const DASH = 10.0
 const DASH_GAP = 8.0
+# A faded piece in high contrast is not seen through but striped, with lines
+# of its edge rising to the right, this far apart along a row
+const HATCH_STEP = 9.0
 # Where the camera looks on the 5x5 board, in units right of and below its
 # centre on the screen, and how high the picture is; then the trays, at a
 # part of their size, their centres from that point: the one of the player
@@ -530,7 +533,9 @@ func _draw():
         var border = HIGH_CONTRAST_BORDER if high_contrast else STORY_BORDER
         var halo = HIGH_CONTRAST_HIGHLIGHT if high_contrast else STORY_HIGHLIGHT
 
-        if piece.faded:
+        var striped = piece.faded and high_contrast
+
+        if piece.faded and !high_contrast:
             face.a = Unit.FADED
             edge.a = Unit.FADED
             halo.a = Unit.FADED
@@ -539,6 +544,10 @@ func _draw():
             _draw_halo(outline, halo, HIGH_CONTRAST_HIGHLIGHT_BORDER if high_contrast else STORY_HIGHLIGHT_BORDER, high_contrast and piece.is_in_group("hand"))
 
         canvas.draw_colored_polygon(outline, face)
+
+        if striped:
+            _draw_stripes(outline, edge, border)
+
         _draw_edge(outline, edge, border)
 
         if kind == "H":
@@ -561,6 +570,39 @@ func _draw_edge(outline, color, width):
 
     if edges[key]:
         canvas.draw_polyline(edges[key], color, width, true)
+
+# Lines rising to the right across an outline, cut at its edge, as the
+# stripes under a mask in Penpot
+func _draw_stripes(outline, color, width):
+    var key = [outline, "stripes"]
+
+    if !edges.has(key):
+        var pairs = PackedVector2Array()
+        var box = Rect2(outline[0], Vector2.ZERO)
+
+        for point in outline:
+            box = box.expand(point)
+
+        var reach = box.size.length()
+        var start = box.position.x + box.position.y
+        var step = HATCH_STEP
+        var sum = start - fmod(start, step) - step
+
+        # Each stripe is the line x + y = sum, long enough to cross the outline
+        while sum < box.end.x + box.end.y + step:
+            var middle = Vector2(sum / 2, sum / 2)
+            var line = PackedVector2Array([middle - Vector2(1, -1) * reach, middle + Vector2(1, -1) * reach])
+
+            for piece in Geometry2D.intersect_polyline_with_polygon(line, outline):
+                pairs.append(piece[0])
+                pairs.append(piece[piece.size() - 1])
+
+            sum += step
+
+        edges[key] = pairs
+
+    if edges[key]:
+        canvas.draw_multiline(edges[key], color, width, true)
 
 # A line around an outline, as the outer strokes of Penpot, whole or in dashes
 func _draw_halo(outline, color, width, dashed):

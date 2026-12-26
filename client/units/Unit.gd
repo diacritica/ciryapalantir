@@ -18,7 +18,7 @@ var glowing = false
 var faded = false
 var high_contrast = false
 
-# How much is seen of a faded piece
+# How much is seen of a faded piece in the story
 const FADED = 0.35
 # The high contrast view, and the outline of a piece there: thin in the other
 # colour, and thick and strong when it lights up, of the colour of the token
@@ -30,6 +30,10 @@ const HIGH_CONTRAST_HIGHLIGHT = Color(0.784314, 0.294118, 0)
 const OUTLINE_WIDTH = 3.5
 const HIGHLIGHT_WIDTH = 10.0
 const OUTLINE = preload("res://units/outline.tres")
+# A faded piece in high contrast is not seen through: it gets the stripes of
+# the schematic view, as in Penpot
+const HATCH = preload("res://units/hatch.gdshader")
+const SchematicView = preload("res://table/SchematicView.gd")
 # The white pieces are of a pale wood, as birch, and the black ones of a cold
 # dark one, as ebony: the textures are two browns, and under the candle the
 # layers of a stack were hard to tell apart
@@ -131,13 +135,18 @@ func _paint():
     $Mesh/Outline.visible = high_contrast
 
     if high_contrast:
+        var face = HIGH_CONTRAST_WHITE if fleet.white else HIGH_CONTRAST_BLACK
         var material = StandardMaterial3D.new()
-        material.albedo_color = HIGH_CONTRAST_WHITE if fleet.white else HIGH_CONTRAST_BLACK
+        material.albedo_color = face
         material.roughness = 0.9
 
         if faded:
-            material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-            material.albedo_color.a = FADED
+            material = ShaderMaterial.new()
+            material.shader = HATCH
+            material.set_shader_parameter("face", face)
+            material.set_shader_parameter("stripe", HIGH_CONTRAST_BLACK if fleet.white else HIGH_CONTRAST_WHITE)
+            material.set_shader_parameter("period", SchematicView.HATCH_STEP * sqrt(0.5) / SchematicView.PENPOT_UNIT)
+            material.set_shader_parameter("width", SchematicView.HIGH_CONTRAST_BORDER / SchematicView.PENPOT_UNIT)
 
         var outline = OUTLINE.duplicate()
         outline.set_shader_parameter("outline_color", HIGH_CONTRAST_HIGHLIGHT if glowing else (HIGH_CONTRAST_BLACK if fleet.white else HIGH_CONTRAST_WHITE))

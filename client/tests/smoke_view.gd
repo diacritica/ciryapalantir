@@ -160,6 +160,14 @@ func _strong_lights():
     var inner = light.get_shader_parameter("inner")
     check("inside the lines, with the board in the middle", outer < game.get_node("Board").TILE_STEP / 2 and inner > 0.5 and inner < outer)
 
+    # A piece that cannot come into play is striped, not seen through
+    var waiting = game._pieces().filter(func(each): return each.get_notation_name() == "H")[0]
+    waiting.fade(true)
+    var striped = waiting.get_node("Mesh").material_override
+    check("a faded piece is striped", striped is ShaderMaterial and striped.shader == waiting.HATCH and striped.get_shader_parameter("face").a == 1.0)
+    waiting.fade(false)
+    check("and plain again", waiting.get_node("Mesh").material_override is StandardMaterial3D)
+
     game.release(tile)
     await process_frame
     check("dropped, it is outlined as before", piece.get_node("Mesh/Outline").material_override.get_shader_parameter("outline_color") == piece.HIGH_CONTRAST_BLACK or piece.get_node("Mesh/Outline").material_override.get_shader_parameter("outline_color") == piece.HIGH_CONTRAST_WHITE)
